@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AR-15 Parts Builder (prototype)</title>
+<style>
+  :root{--bg:#121417;--panel:#1b1e23;--panel2:#23272e;--line:#323842;--text:#e8eaed;--mute:#9aa3ad;--acc:#f0a830;--err:#ff5d5d;--warn:#ffb648;--info:#59a8ff;--ok:#4cc38a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  button,select,input{font:inherit;color:inherit}
+  header{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+  header h1{font-size:16px;margin:0;flex:1}
+  header .total{font-size:18px;font-weight:700;color:var(--acc)}
+  .badge{display:inline-block;min-width:20px;padding:1px 7px;border-radius:10px;font-size:12px;font-weight:700;text-align:center}
+  .b-err{background:var(--err);color:#000}.b-warn{background:var(--warn);color:#000}.b-ok{background:var(--ok);color:#000}
+  main>*{min-width:0}
+  main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);height:calc(100% - 50px)}
+  #view{position:relative;min-height:300px;background:radial-gradient(circle at 50% 35%,#6b7480,#2c323a 75%)}
+  #exitCompare{position:absolute;right:10px;top:8px;display:none;z-index:2}
+  .cmp{margin:6px 0 0;width:100%}
+  #view canvas{display:block;width:100%;height:100%;touch-action:none}
+  #viewHint{position:absolute;left:10px;bottom:8px;color:var(--mute);font-size:12px;pointer-events:none}
+  #viewSel{position:absolute;left:10px;top:8px;background:#000a;padding:4px 8px;border-radius:6px;font-size:13px}
+  #glFail{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--mute);padding:20px;text-align:center}
+  aside{display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--panel);min-height:0}
+  .tabs{display:flex;border-bottom:1px solid var(--line)}
+  .tabs button{flex:1;padding:10px 4px;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;color:var(--mute)}
+  .tabs button.on{color:var(--text);border-bottom-color:var(--acc)}
+  .pane{display:none;overflow:auto;padding:12px;flex:1;min-height:0}
+  .pane.on{display:block}
+  .warns{margin-bottom:10px}
+  .w{padding:7px 9px;border-radius:6px;margin-bottom:6px;font-size:13px;border-left:4px solid}
+  .w.error{background:#ff5d5d1a;border-color:var(--err)}
+  .w.warn{background:#ffb6481a;border-color:var(--warn)}
+  .w.info{background:#59a8ff14;border-color:var(--info)}
+  .w b{display:block;margin-bottom:2px}
+  .slot{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:var(--panel2)}
+  .slot.sel{border-color:var(--acc)}
+  .slot-h{display:flex;align-items:center;gap:8px;padding:9px 10px;cursor:pointer}
+  .swatch{width:12px;height:12px;border-radius:3px;flex:none}
+  .slot-h .nm{font-weight:600;width:110px;flex:none}
+  .slot-h .cur{flex:1;min-width:0;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .slot-h .pr{font-weight:600}
+  .opts{display:none;padding:0 8px 8px}
+  .slot.sel .opts{display:block}
+  .opt{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px;border:1px solid var(--line);border-radius:6px;margin-top:6px;cursor:pointer;background:var(--panel)}
+  .opt.on{border-color:var(--acc);background:#f0a83014}
+  .opt .t{font-weight:600}
+  .opt .s{color:var(--mute);font-size:12px;grid-column:1}
+  .opt .p{text-align:right;font-weight:700}
+  .opt .act{grid-column:2;text-align:right;display:flex;gap:6px;justify-content:flex-end;align-items:center}
+  .approx{font-size:11px;color:var(--warn);font-weight:600}
+  .opt a{color:var(--info);font-size:12px}
+  .watch{background:none;border:1px solid var(--line);border-radius:12px;padding:1px 8px;font-size:12px;cursor:pointer;color:var(--mute)}
+  .watch.on{border-color:var(--acc);color:var(--acc)}
+  table{width:100%;border-collapse:collapse}
+  td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  tfoot td{font-weight:700;font-size:15px;color:var(--acc)}
+  .note{color:var(--mute);font-size:12px;margin-top:8px}
+  ol.guide{padding-left:20px;margin:0}
+  ol.guide li{margin-bottom:12px}
+  ol.guide .tool{color:var(--mute);font-size:12px}
+  .safety{background:#ff5d5d14;border:1px solid #ff5d5d55;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:13px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .btn{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+  .btn.pri{background:var(--acc);color:#000;border-color:var(--acc);font-weight:600}
+  .btn:hover{filter:brightness(1.15)}
+  input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;flex:1;min-width:140px}
+  .saved{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .saved span{flex:1}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000d;padding:8px 14px;border-radius:8px;display:none;z-index:9}
+  @media (max-width:820px){
+    main{grid-template-columns:1fr;grid-template-rows:42vh auto;height:auto}
+    aside{border-left:0;border-top:1px solid var(--line)}
+    .pane{max-height:none}
+    header h1{font-size:14px}
+    .slot-h .nm{width:92px}
+    .tabs button{font-size:13px}
+    #viewHint{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>AR-15 Parts Builder <span style="color:var(--mute);font-weight:400">prototype</span></h1>
+  <span id="warnBadge" class="badge b-ok">OK</span>
+  <span class="total" id="total">$0</span>
+</header>
+<main>
+  <section id="view">
+    <div id="viewSel"></div>
+    <div id="viewHint">Drag to rotate · scroll/pinch to zoom · tap a part to select it</div>
+    <button class="btn pri" id="exitCompare">← Back to rifle</button>
+    <div id="glFail">3D view could not start (WebGL unavailable). The builder still works.</div>
+  </section>
+  <aside>
+    <nav class="tabs">
+      <button data-tab="build" class="on">Build</button>
+      <button data-tab="list">Parts list</button>
+      <button data-tab="guide">Build guide</button>
+      <button data-tab="saves">Save / Watch</button>
+    </nav>
+    <div class="pane on" id="pane-build"><div class="warns" id="warns"></div><div id="slots"></div></div>
+    <div class="pane" id="pane-list"></div>
+    <div class="pane" id="pane-guide"></div>
+    <div class="pane" id="pane-saves"></div>
+  </aside>
+</main>
+<div id="toast"></div>
+
+<script>
+/* three.js r160 (MIT) + OrbitControls, bundled inline so the page makes no network requests */
+/*__THREE_BUNDLE__*/
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   DATA — one PARTS object per category. To add PCs later, add another
+   category with its own slots/parts and a rules function.
+   price: MSRP in USD. approx:true = could not verify the maker's listed
+   price; value is an estimate from retailer listings / memory.
+   ===================================================================== */
+const PARTS = {
+  ar15: {
+    name: 'AR-15',
+    slots: [
+      {id:'lower',    label:'Lower',          color:0x6b7a8f, required:true},
+      {id:'upper',    label:'Upper',          color:0x8899aa, required:true},
+      {id:'barrel',   label:'Barrel',         color:0x555a60, required:true},
+      {id:'handguard',label:'Handguard',      color:0x3f6f4f, required:true},
+      {id:'muzzle',   label:'Muzzle device',  color:0xb0603a, required:false},
+      {id:'stock',    label:'Stock',          color:0x8a6d3b, required:true},
+      {id:'grip',     label:'Grip',           color:0x9c4f7a, required:true},
+      {id:'trigger',  label:'Trigger',        color:0xe0c040, required:true, internal:true},
+      {id:'bcg',      label:'Bolt carrier',   color:0x40a0c0, required:true, internal:true},
+      {id:'charging', label:'Charging handle',color:0xd06060, required:true},
+      {id:'optic',    label:'Optic',          color:0x3a7bd5, required:false},
+      {id:'mag',      label:'Magazine',       color:0x777777, required:true},
+    ],
+    parts: {
+      lower: [
+        {id:'aero-m4e1-lower', brand:'Aero Precision', name:'M4E1 Stripped Lower Receiver', price:175.00, approx:true,
+         url:'https://www.aeroprecisionusa.com/ar15/lower-receivers', spec:{platform:'ar15', triggerPin:0.154}},
+        {id:'bcm-lower', brand:'BCM', name:'BCM Stripped Lower Receiver', price:185.00, approx:true,
+         url:'https://bravocompanyusa.com/search.php?search_query=stripped+lower', spec:{platform:'ar15', triggerPin:0.154}},
+        {id:'psa-lower', brand:'Palmetto State Armory', name:'PA-15 Stripped Lower Receiver', price:79.99, approx:true,
+         url:'https://palmettostatearmory.com/catalogsearch/result/?q=pa-15+stripped+lower', spec:{platform:'ar15', triggerPin:0.154}},
+        {id:'aero-m5-lower', brand:'Aero Precision', name:'M5 (.308) Stripped Lower Receiver', price:200.00, approx:true,
+         url:'https://www.aeroprecisionusa.com/ar10', spec:{platform:'ar10', triggerPin:0.154}},
+      ],
+      upper: [
+        {id:'aero-m4e1-thr', brand:'Aero Precision', name:'M4E1 Threaded Stripped Upper - Black', price:150.00,
+         url:'https://www.aeroprecisionusa.com/m4e1-threaded-stripped-upper-receiver-anodized-black', spec:{platform:'ar15', hgInterface:'milspec-thread', billetStyle:true}},
+        {id:'aero-m4e1-enh', brand:'Aero Precision', name:'M4E1 Enhanced Upper Receiver Stripped - Black', price:194.99,
+         url:'https://www.aeroprecisionusa.com/ar15/upper-receivers/stripped-uppers', spec:{platform:'ar15', hgInterface:'aero-enhanced'}},
+        {id:'aero-ar15-upper', brand:'Aero Precision', name:'AR15 Stripped Upper Receiver - Black', price:115.00,
+         url:'https://www.aeroprecisionusa.com/ar15/upper-receivers/stripped-uppers', spec:{platform:'ar15', hgInterface:'milspec-thread'}},
+        {id:'bcm-upper', brand:'BCM', name:'BCM Upper Receiver (M4 flat-top, stripped)', price:150.00, approx:true,
+         url:'https://bravocompanyusa.com/search.php?search_query=upper+receiver', spec:{platform:'ar15', hgInterface:'milspec-thread'}},
+        {id:'aero-m5-upper', brand:'Aero Precision', name:'M5 (.308) Stripped Upper Receiver', price:180.00, approx:true,
+         url:'https://www.aeroprecisionusa.com/ar10', spec:{platform:'ar10', hgInterface:'ar10-thread'}},
+      ],
+      barrel: [
+        {id:'bcm-16-mid', brand:'BCM', name:'Standard 16" Mid Length Barrel, Stripped', price:350.00,
+         url:'https://bravocompanyusa.com/16-barrels/', spec:{platform:'ar15', caliber:'5.56', length:16, gas:'mid', thread:'1/2x28', journal:0.750}},
+        {id:'bcm-16-mid-elw-bfh', brand:'BCM', name:'BFH 16" Mid Length (Enhanced Light Weight) Barrel', price:463.50,
+         url:'https://bravocompanyusa.com/bcm-bfh-16-mid-length-enhanced-light-weight-barrel-stripped-625/', spec:{platform:'ar15', caliber:'5.56', length:16, gas:'mid', thread:'1/2x28', journal:0.625}},
+        {id:'bcm-16-m4', brand:'BCM', name:'Standard 16" M4 (carbine gas) Barrel, Stripped', price:350.00,
+         url:'https://bravocompanyusa.com/16-barrels/', spec:{platform:'ar15', caliber:'5.56', length:16, gas:'carbine', thread:'1/2x28', journal:0.750}},
+        {id:'bcm-11-5', brand:'BCM', name:'Standard 11.5" Carbine Barrel, Stripped', price:350.00, approx:true,
+         url:'https://bravocompanyusa.com/search.php?search_query=11.5+barrel', spec:{platform:'ar15', caliber:'5.56', length:11.5, gas:'carbine', thread:'1/2x28', journal:0.750}},
+        {id:'ba-18-rifle', brand:'Ballistic Advantage', name:'18" .223 Wylde Rifle Length Modern Series Barrel', price:209.00, approx:true,
+         url:'https://ballisticadvantage.com/', spec:{platform:'ar15', caliber:'5.56', length:18, gas:'rifle', thread:'1/2x28', journal:0.750}},
+        {id:'aero-m5-16', brand:'Aero Precision', name:'M5 16" .308 Mid Length Barrel', price:300.00, approx:true,
+         url:'https://www.aeroprecisionusa.com/ar10', spec:{platform:'ar10', caliber:'.308', length:16, gas:'mid', thread:'5/8x24', journal:0.750}},
+      ],
+      handguard: [
+        {id:'geissele-mk16-13', brand:'Geissele', name:'13.5" Super Modular Rail MK16 M-LOK', price:350.00,
+         url:'https://geissele.com/13-5-super-modular-rail-mk16-m-lokr.html', spec:{platform:'ar15', length:13.5, interface:'milspec-thread', nut:'Geissele proprietary barrel nut (included)'}},
+        {id:'geissele-mk16-9', brand:'Geissele', name:'9.3" Super Modular Rail MK16 M-LOK', price:350.00, approx:true,
+         url:'https://geissele.com/handguards.html', spec:{platform:'ar15', length:9.3, interface:'milspec-thread', nut:'Geissele proprietary barrel nut (included)'}},
+        {id:'bcm-raider-m13', brand:'BCM', name:'RAIDER-M13 Rail (M-LOK)', price:265.00,
+         url:'https://bravocompanyusa.com/bcm-raider-m13-rail-m-lok-compatible-mounting-slots/', spec:{platform:'ar15', length:13, interface:'milspec-thread', nut:'BCM barrel nut (included)'}},
+        {id:'bcm-mcmr-13', brand:'BCM', name:'MCMR-13 Rail (M-LOK)', price:224.95, approx:true,
+         url:'https://bravocompanyusa.com/search.php?search_query=mcmr', spec:{platform:'ar15', length:13, interface:'milspec-thread', nut:'BCM steel barrel nut (included)'}},
+        {id:'aero-atlas-s1-15', brand:'Aero Precision', name:'ATLAS S-ONE M-LOK Handguard 15"', price:204.99, approx:true,
+         url:'https://www.aeroprecisionusa.com/ar15/handguards', spec:{platform:'ar15', length:15, interface:'milspec-thread', nut:'Aero barrel nut (included)'}},
+        {id:'aero-enh-15', brand:'Aero Precision', name:'M4E1 Enhanced M-LOK Handguard 15"', price:180.00, approx:true,
+         url:'https://www.aeroprecisionusa.com/ar15/handguards', spec:{platform:'ar15', length:15, interface:'aero-enhanced', nut:'Aero Enhanced barrel nut (included)'}},
+      ],
+      muzzle: [
+        {id:'sf-warcomp-556', brand:'SureFire', name:'WARCOMP 5.56 Flash Hider (1/2-28)', price:169.00,
+         url:'https://www.surefire.com/warcomp-flash-hider/', spec:{platform:'ar15', thread:'1/2x28', length:2.7, kind:'comp'}},
+        {id:'bcm-comp-mod0', brand:'BCM', name:'BCMGUNFIGHTER Compensator Mod 0 (5.56)', price:89.95, approx:true,
+         url:'https://bravocompanyusa.com/search.php?search_query=compensator', spec:{platform:'ar15', thread:'1/2x28', length:2.0, kind:'comp'}},
+        {id:'aero-a2', brand:'Aero Precision', name:'A2 Flash Hider 5.56 (1/2x28)', price:12.00, approx:true,
+         url:'https://www.aeroprecisionusa.com/', spec:{platform:'ar15', thread:'1/2x28', length:2.1, kind:'flash'}},
+        {id:'sf-warcomp-762', brand:'SureFire', name:'WARCOMP 7.62 Flash Hider (5/8-24)', price:169.00,
+         url:'https://www.surefire.com/warcomp-flash-hider/', spec:{platform:'ar10', thread:'5/8x24', length:2.6, kind:'comp'}},
+      ],
+      stock: [
+        {id:'magpul-moe-sl', brand:'Magpul', name:'MOE SL Carbine Stock – Mil-Spec', price:69.95,
+         url:'https://magpul.com/moe-sl-carbine-stock-mil-spec.html', spec:{type:'collapsible', buffer:'carbine', len:7.3}},
+        {id:'magpul-ctr', brand:'Magpul', name:'CTR Carbine Stock – Mil-Spec', price:69.95,
+         url:'https://magpul.com/firearms-accessories/stocks/ar15-m4-m16-sr25-m110-ar10.html', spec:{type:'collapsible', buffer:'carbine', len:7.4}},
+        {id:'magpul-sl-k', brand:'Magpul', name:'MOE SL-K Carbine Stock – Mil-Spec', price:49.95,
+         url:'https://magpul.com/firearms-accessories/stocks/ar15-m4-m16-sr25-m110-ar10.html', spec:{type:'collapsible', buffer:'carbine', len:6.0}},
+        {id:'bcm-stock-mod0', brand:'BCM', name:'BCMGUNFIGHTER Stock Mod 0', price:64.95, approx:true,
+         url:'https://bravocompanyusa.com/search.php?search_query=stock+mod+0', spec:{type:'collapsible', buffer:'carbine', len:7.0}},
+        {id:'magpul-prs-g3', brand:'Magpul', name:'PRS GEN3 Precision-Adjustable Stock', price:254.95, approx:true,
+         url:'https://magpul.com/firearms-accessories/stocks/ar15-m4-m16-sr25-m110-ar10.html', spec:{type:'fixed', buffer:'rifle', len:10}},
+      ],
+      grip: [
+        {id:'bcm-grip-mod3', brand:'BCM', name:'BCMGUNFIGHTER Grip Mod 3', price:22.00,
+         url:'https://bravocompanyusa.com/bcm-grip-mod-3-black/', spec:{}},
+        {id:'magpul-moe-grip', brand:'Magpul', name:'MOE Grip – AR15/M4', price:24.95, approx:true,
+         url:'https://magpul.com/', spec:{}},
+        {id:'magpul-k2', brand:'Magpul', name:'MOE-K2 Grip – AR15/M4', price:26.95, approx:true,
+         url:'https://magpul.com/', spec:{}},
+        {id:'dd-grip', brand:'Daniel Defense', name:'Pistol Grip', price:30.00, approx:true,
+         url:'https://danieldefense.com/', spec:{}},
+      ],
+      trigger: [
+        {id:'geissele-ssae', brand:'Geissele', name:'Super Semi-Automatic Enhanced (SSA-E) Trigger', price:250.00,
+         url:'https://geissele.com/triggers.html', spec:{pin:0.154, stages:2}},
+        {id:'geissele-ssa', brand:'Geissele', name:'Super Semi-Automatic (SSA) Trigger', price:250.00,
+         url:'https://geissele.com/triggers.html', spec:{pin:0.154, stages:2}},
+        {id:'geissele-ssae-lp', brand:'Geissele', name:'SSA-E Trigger – Large Pin (.170")', price:310.00,
+         url:'https://geissele.com/triggers.html', spec:{pin:0.170, stages:2}},
+        {id:'alg-act', brand:'ALG Defense', name:'Advanced Combat Trigger (ACT)', price:69.00, approx:true,
+         url:'https://www.algdefense.com/', spec:{pin:0.154, stages:1}},
+      ],
+      bcg: [
+        {id:'bcm-bcg', brand:'BCM', name:'BCM Bolt Carrier Group (MPI/HPT)', price:209.00, approx:true,
+         url:'https://bravocompanyusa.com/search.php?search_query=bolt+carrier+group', spec:{platform:'ar15'}},
+        {id:'aero-bcg', brand:'Aero Precision', name:'AR15 5.56 Bolt Carrier Group', price:135.00, approx:true,
+         url:'https://www.aeroprecisionusa.com/', spec:{platform:'ar15'}},
+        {id:'toolcraft-bcg', brand:'Toolcraft', name:'5.56 Nitride Bolt Carrier Group', price:139.00, approx:true,
+         url:'https://toolcraft.com/', spec:{platform:'ar15'}},
+        {id:'aero-m5-bcg', brand:'Aero Precision', name:'M5 .308 Bolt Carrier Group', price:200.00, approx:true,
+         url:'https://www.aeroprecisionusa.com/ar10', spec:{platform:'ar10'}},
+      ],
+      charging: [
+        {id:'radian-raptor', brand:'Radian', name:'Raptor Ambidextrous Charging Handle 5.56', price:94.95,
+         url:'https://radianweapons.com/', spec:{platform:'ar15'}},
+        {id:'radian-raptor-lt', brand:'Radian', name:'Raptor-LT Charging Handle 5.56', price:79.95,
+         url:'https://radianweapons.com/', spec:{platform:'ar15'}},
+        {id:'bcm-ch-mod4', brand:'BCM', name:'BCMGUNFIGHTER Charging Handle Mod 4', price:49.95, approx:true,
+         url:'https://bravocompanyusa.com/search.php?search_query=charging+handle', spec:{platform:'ar15'}},
+        {id:'geissele-ach', brand:'Geissele', name:'Airborne Charging Handle (ACH) 5.56', price:95.00, approx:true,
+         url:'https://geissele.com/', spec:{platform:'ar15'}},
+      ],
+      optic: [
+        {id:'aimpoint-pro-lrp', brand:'Aimpoint', name:'Patrol Rifle Optic (PRO) – LRP Mount', price:512.00,
+         url:'https://aimpoint.us/', spec:{type:'reddot', height:1.5, mountIncluded:true}},
+        {id:'aimpoint-pro-fast', brand:'Aimpoint', name:'PRO – Unity FAST PRO 2.26" Mount', price:599.00,
+         url:'https://aimpoint.us/', spec:{type:'reddot', height:2.26, mountIncluded:true}},
+        {id:'holosun-510c', brand:'Holosun', name:'HS510C Open Reflex (QD mount)', price:364.69,
+         url:'https://www.holosun.com/products/hs510c', spec:{type:'reflex', height:1.41, mountIncluded:true}},
+        {id:'vortex-se16', brand:'Vortex', name:'Strike Eagle 1-6x24 LPVO', price:499.99,
+         url:'https://vortexoptics.com/limited-distribution-products.html', spec:{type:'lpvo', height:1.54, mountIncluded:false}},
+        {id:'vortex-spitfire3', brand:'Vortex', name:'Spitfire 3x Prism Scope', price:449.99,
+         url:'https://vortexoptics.com/limited-distribution-products.html', spec:{type:'prism', height:1.6, mountIncluded:true}},
+      ],
+      mag: [
+        {id:'pmag30-window', brand:'Magpul', name:'PMAG 30 AR/M4 GEN M3 Window', price:17.95,
+         url:'https://magpul.com/firearm-accessories/pmags/ar15-m4-m16/pmag-30-ar-m4-gen-m3-window.html', spec:{platform:'ar15', rounds:30}},
+        {id:'pmag30', brand:'Magpul', name:'PMAG 30 AR/M4 GEN M3', price:15.95, approx:true,
+         url:'https://magpul.com/firearm-accessories/pmags/ar15-m4-m16.html', spec:{platform:'ar15', rounds:30}},
+        {id:'lancer-l5awm', brand:'Lancer Systems', name:'L5AWM 30-Round Magazine (Translucent Smoke)', price:19.99,
+         url:'https://lancer-systems.com/product/l5awm-30-magazine/', spec:{platform:'ar15', rounds:30}},
+        {id:'pmag20-lr', brand:'Magpul', name:'PMAG 20 LR/SR GEN M3 (.308)', price:19.95, approx:true,
+         url:'https://magpul.com/', spec:{platform:'ar10', rounds:20}},
+      ],
+    },
+    presets: {
+      'Starter build': {lower:'aero-m4e1-lower', upper:'aero-m4e1-thr', barrel:'bcm-16-mid', handguard:'bcm-mcmr-13',
+        muzzle:'aero-a2', stock:'magpul-moe-sl', grip:'bcm-grip-mod3', trigger:'alg-act', bcg:'bcm-bcg',
+        charging:'bcm-ch-mod4', optic:'holosun-510c', mag:'pmag30-window'},
+    },
+  },
+};
+
+const CAT = PARTS.ar15;
+const GAS_BLOCK_POS = {carbine:6.0, mid:8.0, rifle:12.0}; // approx inches from receiver face to gas block
+const GAS_OK = {carbine:[10.3,16.1], mid:[14.5,18.1], rifle:[18,24]}; // barrel lengths where each gas system is typical
+const LS = {sel:'ar15.selection', watch:'ar15.watch', builds:'ar15.builds'};
+
+/* ============================ STATE ============================ */
+const $ = s => document.querySelector(s);
+const fmt = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
+const byId = {}; for (const [slot, list] of Object.entries(CAT.parts)) for (const p of list) byId[p.id] = {...p, slot};
+// Storage: localStorage when allowed; in-memory fallback (sandboxed iframes, some file:// viewers).
+const store = (() => {
+  const mem = {};
+  try { const ls = window.localStorage; const t = '__ar15_test'; ls.setItem(t, '1'); ls.removeItem(t); return ls; }
+  catch { return {getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }}; }
+})();
+const load = (k, d) => { try { return JSON.parse(store.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { store.setItem(k, JSON.stringify(v)); } catch {} };
+
+let sel = load(LS.sel, null) || {...CAT.presets['Starter build']};
+let watch = load(LS.watch, {});
+let activeSlot = 'barrel';
+const part = slot => sel[slot] ? byId[sel[slot]] : null;
+
+/* ========================= COMPATIBILITY ========================= */
+function checkBuild() {
+  const out = [], P = Object.fromEntries(CAT.slots.map(s => [s.id, part(s.id)]));
+  const add = (level, title, msg, slots=[]) => out.push({level, title, msg, slots});
+  for (const s of CAT.slots) if (s.required && !P[s.id]) add('error', `Missing ${s.label.toLowerCase()}`, `Pick a ${s.label.toLowerCase()} to finish the build.`, [s.id]);
+
+  const platform = P.lower?.spec.platform || 'ar15';
+  for (const [slot, p] of Object.entries(P)) {
+    if (p?.spec.platform && p.spec.platform !== platform)
+      add('error', 'Platform mismatch', `${p.name} is an ${p.spec.platform.toUpperCase()} part, but the lower is ${platform.toUpperCase()}. AR-10 (.308) and AR-15 (5.56) parts do not interchange.`, [slot,'lower']);
+  }
+  const {upper, barrel, handguard: hg, muzzle, trigger, lower, optic, stock} = P;
+  if (upper && hg && hg.spec.platform === upper.spec.platform) {
+    if (upper.spec.hgInterface === 'aero-enhanced' && hg.spec.interface !== 'aero-enhanced')
+      add('error', 'Handguard will not mount', `The Aero M4E1 Enhanced upper uses Aero's proprietary threaded front. It only takes Aero Enhanced handguards, not the ${hg.brand} ${hg.name}. Use an M4E1 Threaded upper or an Aero Enhanced handguard.`, ['upper','handguard']);
+    else if (hg.spec.interface === 'aero-enhanced' && upper.spec.hgInterface !== 'aero-enhanced')
+      add('error', 'Handguard will not mount', `The Aero Enhanced handguard needs the Aero M4E1 Enhanced upper. It will not thread onto a standard upper.`, ['upper','handguard']);
+    else if (hg.brand === 'Geissele' && upper.spec.billetStyle)
+      add('info', 'Check rail alignment', `Geissele says its rails are built for mil-spec M4 uppers and fit on billet-style receivers is unknown. The barrel nut threads on, but the top rail may not line up flush with the M4E1's angular profile.`, ['upper','handguard']);
+  }
+  if (barrel) {
+    if (barrel.spec.length < 16)
+      add('warn', 'Short-barreled rifle (NFA)', `${barrel.spec.length}" barrel on a rifle with a stock is an SBR under federal law. It needs an approved ATF Form 1 and tax stamp BEFORE you assemble it. Building it first is a felony. Alternative: pin-and-weld a muzzle device to reach 16".`, ['barrel']);
+    const [lo, hi] = GAS_OK[barrel.spec.gas];
+    if (barrel.spec.length < lo || barrel.spec.length > hi)
+      add('info', 'Unusual gas length', `${barrel.spec.gas} gas is normally used on ${lo}–${Math.floor(hi)}" barrels. Expect tuning (buffer/gas block).`, ['barrel']);
+    if (barrel.spec.gas === 'carbine' && barrel.spec.length >= 16)
+      add('info', 'Carbine gas on a 16" barrel', 'Works (classic M4 clone setup), but recoils harder than mid-length. A heavier H2 buffer is a common tune.', ['barrel']);
+  }
+  if (barrel && hg) {
+    const gb = GAS_BLOCK_POS[barrel.spec.gas];
+    if (hg.spec.length < gb + 0.8)
+      add('warn', 'Gas block not covered', `${barrel.spec.gas}-length gas block sits ~${gb}" out from the receiver; the ${hg.spec.length}" handguard won't cover a low-profile gas block. Use a handguard of at least ${(gb+0.8).toFixed(1)}" or a front-sight gas block.`, ['barrel','handguard']);
+    if (hg.spec.length > barrel.spec.length - 0.75)
+      add('warn', 'Handguard longer than barrel', `The ${hg.spec.length}" handguard would reach past the ${barrel.spec.length}" barrel's muzzle threads. You couldn't install or wrench on a muzzle device. Go ${Math.floor(barrel.spec.length - 1)}" or shorter.`, ['barrel','handguard']);
+  }
+  if (barrel && muzzle && muzzle.spec.thread !== barrel.spec.thread)
+    add('error', 'Muzzle thread mismatch', `${muzzle.name} is threaded ${muzzle.spec.thread}, but the barrel is ${barrel.spec.thread} (${barrel.spec.caliber}). It will not thread on.`, ['muzzle','barrel']);
+  if (barrel && !muzzle)
+    add('info', 'Bare threads', 'No muzzle device picked. Put a thread protector on the barrel.', ['muzzle']);
+  if (trigger && lower && trigger.spec.pin !== lower.spec.triggerPin)
+    add('error', 'Trigger pin size', `${trigger.name} uses ${trigger.spec.pin}" pins; the ${lower.name} is drilled for ${lower.spec.triggerPin}" (mil-spec small pin).`, ['trigger','lower']);
+  if (optic) {
+    if (!optic.spec.mountIncluded)
+      add('warn', 'Optic needs a mount', `${optic.name} ships without a mount. Add a 30mm cantilever AR mount (about 1.5"–1.54" height). It is not counted in the total.`, ['optic']);
+    if (optic.spec.height < 1.4)
+      add('warn', 'Optic too low', 'Under ~1.41" you have to crush your cheek on an AR-15 stock.', ['optic']);
+    if (optic.spec.height > 2.0)
+      add('info', 'Tall optic mount', `${optic.spec.height}" mount: heads-up posture and more offset between sight and bore up close (hold over at 5–10 yds).`, ['optic']);
+  }
+  if (stock?.spec.buffer === 'rifle')
+    add('info', 'Rifle buffer system', `${stock.name} needs a rifle-length receiver extension, rifle buffer and rifle spring, not the carbine kit. Budget ~$60–90 extra.`, ['stock']);
+  return out;
+}
+
+/* ============================ UI ============================ */
+function hex(c){ return '#' + c.toString(16).padStart(6,'0'); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function total(){ return CAT.slots.reduce((t,s) => t + (part(s.id)?.price || 0), 0); }
+
+function specLine(p){
+  const s = p.spec, b = [];
+  if (s.platform) b.push(s.platform === 'ar10' ? 'AR-10 / .308' : 'AR-15');
+  if (s.length && p.slot === 'barrel') b.push(`${s.length}" · ${s.gas} gas · ${s.thread}`);
+  else if (s.length && p.slot === 'handguard') b.push(`${s.length}" · ${s.nut}`);
+  else if (s.thread) b.push(s.thread);
+  if (s.pin) b.push(`${s.pin}" pins · ${s.stages}-stage`);
+  if (s.height) b.push(`${s.type} · ${s.height}" height${s.mountIncluded ? '' : ' · no mount'}`);
+  if (s.buffer) b.push(`${s.type} · ${s.buffer} buffer`);
+  if (s.rounds) b.push(`${s.rounds} rd`);
+  return b.join(' · ');
+}
+
+function renderSlots(warns){
+  const flagged = new Set(warns.filter(w => w.level !== 'info').flatMap(w => w.slots));
+  $('#slots').innerHTML = CAT.slots.map(s => {
+    const p = part(s.id);
+    const opts = `<button class="btn cmp" data-compare="${s.id}">Compare all ${s.label.toLowerCase()} options in 3D</button>` + CAT.parts[s.id].map(o => `
+      <div class="opt ${sel[s.id]===o.id?'on':''}" data-pick="${s.id}:${o.id}">
+        <div><div class="t">${esc(o.name)}</div><div class="s">${esc(o.brand)} · ${esc(specLine({...o, slot:s.id}))}</div></div>
+        <div class="p">${fmt(o.price)}${o.approx?'<div class="approx">approx</div>':''}</div>
+        <div class="act" style="grid-column:1/3">
+          <a href="${o.url}" target="_blank" rel="noopener">maker page ↗</a>
+          <button class="watch ${watch[o.id]?'on':''}" data-watch="${o.id}">${watch[o.id]?'★ Watching':'☆ Watch for sales'}</button>
+        </div>
+      </div>`).join('') + (s.required ? '' : `<div class="opt ${!sel[s.id]?'on':''}" data-pick="${s.id}:"><div class="t">None</div><div class="p">$0.00</div></div>`);
+    return `<div class="slot ${activeSlot===s.id?'sel':''}" data-slot="${s.id}">
+      <div class="slot-h" data-toggle="${s.id}">
+        <span class="swatch" style="background:${hex(s.color)}"></span>
+        <span class="nm">${s.label}${flagged.has(s.id)?' <span style="color:var(--err)">●</span>':''}</span>
+        <span class="cur">${p ? esc(p.brand + ' ' + p.name) : 'None'}</span>
+        <span class="pr">${p ? fmt(p.price) : ''}</span>
+      </div>
+      <div class="opts">${opts}</div></div>`;
+  }).join('');
+}
+
+function renderWarns(warns){
+  $('#warns').innerHTML = warns.length ? warns.map(w => `<div class="w ${w.level}"><b>${w.level==='error'?'✖':w.level==='warn'?'⚠':'ℹ'} ${esc(w.title)}</b>${esc(w.msg)}</div>`).join('')
+    : '<div class="w info"><b>✓ No fit problems found</b>All selected parts are compatible.</div>';
+  const e = warns.filter(w=>w.level==='error').length, wn = warns.filter(w=>w.level==='warn').length;
+  const b = $('#warnBadge');
+  b.className = 'badge ' + (e ? 'b-err' : wn ? 'b-warn' : 'b-ok');
+  b.textContent = e ? `${e} error${e>1?'s':''}` : wn ? `${wn} warning${wn>1?'s':''}` : 'Fits';
+}
+
+function renderList(){
+  const rows = CAT.slots.map(s => { const p = part(s.id); return p ? `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a></td><td class="r">${fmt(p.price)}${p.approx?'<div class="approx">approx</div>':''}</td></tr>` : `<tr><td>${s.label}</td><td style="color:var(--mute)">None</td><td class="r">—</td></tr>`; }).join('');
+  const approxN = CAT.slots.filter(s => part(s.id)?.approx).length;
+  $('#pane-list').innerHTML = `<table><thead><tr><th>Slot</th><th>Part</th><th class="r">MSRP</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td colspan="2">Total</td><td class="r">${fmt(total())}</td></tr></tfoot></table>
+    <p class="note">${approxN} price${approxN===1?'':'s'} marked approx (not verified on the maker's site). Not included: lower parts kit, gas block + gas tube, receiver extension/buffer/spring, optic mount where needed. Plan roughly $150–250 for those.</p>`;
+}
+
+function renderGuide(){
+  const n = s => { const p = part(s); return p ? `<b>${esc(p.brand)} ${esc(p.name)}</b>` : `<i>(no ${s} picked)</i>`; };
+  const b = part('barrel'), h = part('handguard'), st = part('stock'), o = part('optic'), m = part('muzzle'), t = part('trigger');
+  const steps = [
+    ['Set up a safe bench', 'No ammunition anywhere in the work area. Wear eye protection: detent springs launch. Check your state and local laws on configuration before you buy.', 'Vise + upper/lower vise blocks, roll-pin punches, small hammer, AR armorer\'s wrench, torque wrench'],
+    ['Lower parts kit', `Install the mag catch, bolt catch, pivot and takedown pins with their detents, and the safety selector into the ${n('lower')}. Don't install the factory trigger group. You're using an aftermarket trigger.`, 'Roll-pin punch set, bolt-catch punch, tape to protect the finish'],
+    ['Trigger', `Drop in the ${n('trigger')}. ${t?.spec.pin===0.170?'This is a large-pin (.170") trigger; it will not fit a mil-spec .154" lower.':'Uses standard .154" pins.'} Follow the maker's spring orientation exactly. Don't dry-fire until the upper is on or the hammer is caught by hand.`, 'Slave pin (often included)'],
+    ['Grip', `Put the safety detent and spring in, then install the ${n('grip')} over them and tighten the screw (snug, ~35 in-lb).`, 'Long hex/screwdriver'],
+    ['Receiver extension and stock', `Install the ${st?.spec.buffer==='rifle'?'rifle-length':'mil-spec carbine'} receiver extension with buffer retainer, end plate and castle nut (~40 ft-lb), then stake the castle nut. Insert buffer and spring, then slide on the ${n('stock')}.`, 'Armorer\'s wrench, staking tool'],
+    ['Upper receiver', `Install the forward assist and ejection port door on the ${n('upper')} if they're not already in.`, 'Upper vise block'],
+    ['Barrel and gas system', `Seat the ${n('barrel')} in the upper (index pin up). Install the ${b?.spec.gas||''}-length gas tube and a ${b?.spec.journal||'0.750'}" gas block lined up over the gas port. Thread on the ${h?esc(h.spec.nut):'barrel nut'} and torque to the handguard maker's spec (typically 30–80 ft-lb; don't exceed it to time it).`, 'Upper vise block, torque wrench, barrel-nut wrench for the handguard'],
+    ['Handguard', `Slide on the ${n('handguard')}, line its top rail up with the upper's rail, and tighten its clamp/anti-rotation screws to spec with blue thread locker.`, 'Torque driver'],
+    ['Muzzle device', m ? `Thread on the ${n('muzzle')} (${esc(m.spec.thread)}) with a crush washer or shims and time it so the ports point up/sideways as the maker shows.` : 'No muzzle device picked. Install a thread protector.', 'Crush washer or shim kit, wrench'],
+    ['Bolt carrier group and charging handle', `Lube the ${n('bcg')} (rails, cam pin, bolt). Insert the ${n('charging')} into the upper, then the BCG. Check headspace with GO/NO-GO gauges whenever the bolt and barrel weren't sold as a pair.`, 'Headspace gauges (5.56 or .308)'],
+    ['Optic', o ? `Mount the ${n('optic')} on the upper's top rail${o.spec.mountIncluded?` (${o.spec.height}" mount)`:'; buy a 30mm AR mount first (not included)'}. Torque the mount to the maker's spec and zero at 50 or 100 yards.` : 'No optic picked. Add back-up iron sights or an optic before shooting.', 'Torque driver'],
+    ['Function check (UNLOADED)', `Pin the upper to the lower. With no ammo in the room: (1) SAFE: pull the trigger; the hammer must not fall. (2) FIRE: pull; hammer falls. (3) Hold the trigger back, cycle the charging handle, release slowly; you should hear and feel the reset. (4) Seat an empty ${n('mag')} and make sure the bolt locks back. If any step fails, don't fire it.`, 'Snap caps (optional)'],
+  ];
+  $('#pane-guide').innerHTML = `<div class="safety"><b>Safety:</b> This is a general order of operations, not a replacement for each maker's instructions. If you're not sure about a step, have a gunsmith check the build before live fire. Wear eye and ear protection on your first range trip.</div>
+    <ol class="guide">${steps.map(([t,d,tool]) => `<li><b>${t}</b><br>${d}<div class="tool">Tools: ${tool}</div></li>`).join('')}</ol>`;
+}
+
+function renderSaves(){
+  const builds = load(LS.builds, {});
+  const watched = Object.keys(watch).filter(id => byId[id]);
+  $('#pane-saves').innerHTML = `
+    <h3 style="margin:4px 0">Builds</h3>
+    <div class="row"><input type="text" id="buildName" placeholder="Build name"><button class="btn pri" id="saveBuild">Save current</button></div>
+    <div class="row">${Object.keys(CAT.presets).map(k => `<button class="btn" data-preset="${esc(k)}">Load preset: ${esc(k)}</button>`).join('')}</div>
+    ${Object.entries(builds).map(([k,v]) => `<div class="saved"><span>${esc(k)} <span class="note">· ${fmt(Object.values(v.sel).reduce((t,id)=>t+(byId[id]?.price||0),0))} · ${new Date(v.at).toLocaleDateString()}</span></span><button class="btn" data-loadb="${esc(k)}">Load</button><button class="btn" data-delb="${esc(k)}">✕</button></div>`).join('') || '<p class="note">No saved builds yet.</p>'}
+    <h3 style="margin:18px 0 4px">Watching for sales (${watched.length})</h3>
+    ${watched.map(id => `<div class="saved"><span>${esc(byId[id].brand)} ${esc(byId[id].name)} <span class="note">· MSRP ${fmt(byId[id].price)}</span></span><button class="btn" data-watch="${id}">Remove</button></div>`).join('') || '<p class="note">Tap "Watch for sales" on any part to tag it.</p>'}
+    <div class="row"><button class="btn pri" id="exportWatch">Download JSON</button><button class="btn" id="copyWatch">Copy JSON</button></div>
+    <p class="note">Tags are saved in this browser. Live price tracking will be hooked up to this list later.</p>`;
+}
+
+function watchJSON(){
+  return JSON.stringify({exportedAt: new Date().toISOString(), category: CAT.name,
+    parts: Object.entries(watch).filter(([id]) => byId[id]).map(([id, at]) => ({id, slot: byId[id].slot, brand: byId[id].brand, name: byId[id].name, msrp: byId[id].price, msrpApprox: !!byId[id].approx, url: byId[id].url, watchedSince: at}))}, null, 2);
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 1800); }
+
+function renderAll(){
+  const warns = checkBuild();
+  $('#total').textContent = fmt(total());
+  renderWarns(warns); renderSlots(warns); renderList(); renderGuide(); renderSaves();
+  const sl = CAT.slots.find(s => s.id === activeSlot), p = part(activeSlot);
+  $('#viewSel').innerHTML = `<span style="color:${hex(sl.color)}">■</span> ${sl.label}: ${p ? esc(p.name) : 'None'}`;
+  save(LS.sel, sel);
+  scene3d?.rebuild();
+}
+
+function selectSlot(id, scroll){
+  activeSlot = id;
+  document.querySelectorAll('.slot').forEach(e => e.classList.toggle('sel', e.dataset.slot === id));
+  const sl = CAT.slots.find(s => s.id === id), p = part(id);
+  $('#viewSel').innerHTML = `<span style="color:${hex(sl.color)}">■</span> ${sl.label}: ${p ? esc(p.name) : 'None'}`;
+  scene3d?.highlight();
+  if (scroll) { showTab('build'); document.querySelector(`.slot[data-slot="${id}"]`)?.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+}
+function showTab(t){
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t));
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-compare],#exitCompare,[data-tab],[data-toggle],[data-pick],[data-watch],[data-preset],[data-loadb],[data-delb],#saveBuild,#exportWatch,#copyWatch');
+  if (!el) return;
+  if (el.dataset.compare) { selectSlot(el.dataset.compare); return scene3d?.compare(el.dataset.compare); }
+  if (el.id === 'exitCompare') return scene3d?.exitCompare();
+  if (el.dataset.tab) return showTab(el.dataset.tab);
+  if (el.dataset.watch) { e.stopPropagation(); const id = el.dataset.watch; if (watch[id]) delete watch[id]; else watch[id] = new Date().toISOString(); save(LS.watch, watch); toast(watch[id] ? 'Watching for sales' : 'Removed from watch list'); return renderAll(); }
+  if (el.dataset.toggle) { const id = el.dataset.toggle; return selectSlot(activeSlot === id ? '' : id); }
+  if (el.dataset.pick !== undefined) { if (e.target.closest('a')) return; const [slot, id] = el.dataset.pick.split(':'); if (id) sel[slot] = id; else delete sel[slot]; activeSlot = slot; return renderAll(); }
+  if (el.dataset.preset) { sel = {...CAT.presets[el.dataset.preset]}; toast('Loaded ' + el.dataset.preset); return renderAll(); }
+  if (el.dataset.loadb) { sel = {...load(LS.builds, {})[el.dataset.loadb].sel}; toast('Loaded ' + el.dataset.loadb); return renderAll(); }
+  if (el.dataset.delb) { const b = load(LS.builds, {}); delete b[el.dataset.delb]; save(LS.builds, b); return renderSaves(); }
+  if (el.id === 'saveBuild') { const name = $('#buildName').value.trim() || `Build ${new Date().toLocaleString()}`; const b = load(LS.builds, {}); b[name] = {sel: {...sel}, at: Date.now()}; save(LS.builds, b); toast('Saved'); return renderSaves(); }
+  if (el.id === 'exportWatch') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([watchJSON()], {type:'application/json'})); a.download = 'ar15-watchlist.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return; }
+  if (el.id === 'copyWatch') { (navigator.clipboard?.writeText(watchJSON()) || Promise.reject()).then(() => toast('Copied'), () => toast('Copy blocked; use Download')); }
+});
+
+/*__VIEW3D__*/
+renderAll();
+selectSlot(activeSlot);
+try { init3D(); } catch (err) { $('#glFail').style.display = 'flex'; }
+</script>
+</body>
+</html>

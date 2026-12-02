@@ -1,0 +1,563 @@
+/* =====================================================================
+   3D MODELS — one function per product id (MODELS[id]).
+   Units: inches. Frame: bore axis = +x (muzzle forward), +y up, +z = right side.
+   Each model is built in its own local frame (see ANCHORS) and placed by the
+   assembler. Dimensions come from maker spec sheets / MIL-STD drawings where
+   published (see refs.md); the rest are estimated from product photos.
+   v3: bevelled solids, real Picatinny (MIL-STD-1913) and M-LOK slot geometry,
+   procedural surface textures, laser-engraved roll marks via canvas decals.
+   ===================================================================== */
+function buildModelKit(THREE, mergeGeometries){
+  const PI = Math.PI;
+  /* ---------- procedural textures (generated once, shared, tiny) ---------- */
+  const TEX = {};
+  const canvasTex = (key, size, draw, rep=1, srgb=false) => { if (TEX[key]) return TEX[key];
+    const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d'); draw(x, size);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); if (srgb) t.colorSpace = THREE.SRGBColorSpace; return TEX[key] = t; };
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // fine grain: hard-coat anodize / phosphate are not perfectly uniform
+  const grain = (key, base, amp, rep) => canvasTex(key, 128, (x, s) => { const im = x.createImageData(s, s);
+    for (let i = 0; i < s*s; i++) { const v = Math.max(0, Math.min(255, base + (rnd() - 0.5) * 2 * amp)); im.data.set([v, v, v, 255], i*4); } x.putImageData(im, 0, 0); }, rep);
+  // polymer stipple / TSP texture (used as a bump map)
+  const stipple = (key, dots, r0, r1, rep) => canvasTex(key, 128, (x, s) => { x.fillStyle = '#808080'; x.fillRect(0, 0, s, s);
+    for (let i = 0; i < dots; i++) { const px = rnd()*s, py = rnd()*s, r = r0 + rnd()*(r1 - r0); const gr = x.createRadialGradient(px, py, 0, px, py, r);
+      gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr;
+      for (const [ox, oy] of [[0,0],[s,0],[-s,0],[0,s],[0,-s]]) { x.beginPath(); x.arc(px+ox, py+oy, r, 0, PI*2); x.fill(); } } }, rep);
+  // straight knurl / serrations (bump map, lines across u)
+  const lines = (key, n, rep) => canvasTex(key, 64, (x, s) => { x.fillStyle = '#000'; x.fillRect(0, 0, s, s); x.fillStyle = '#fff';
+    for (let i = 0; i < n; i++) x.fillRect(i*s/n, 0, s/n*0.5, s); }, rep);
+  const diamond = (key, rep) => canvasTex(key, 64, (x, s) => { x.fillStyle = '#000'; x.fillRect(0, 0, s, s); x.strokeStyle = '#fff'; x.lineWidth = 3;
+    for (let i = -s; i <= 2*s; i += 8) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + s, s); x.stroke(); x.beginPath(); x.moveTo(i, s); x.lineTo(i + s, 0); x.stroke(); } }, rep);
+
+  // [color, metalness, roughness, opacity?, texture?]
+  const FIN = {
+    anoBlack:[0x1c1d20,0.3,0.58,null,'grain'], anoBlack2:[0x242629,0.28,0.62,null,'grain'], anoMachined:[0x2b2d32,0.45,0.45,null,'grain'],
+    ddc:[0x8a7a62,0.3,0.6], cerakoteGrey:[0x5d6063,0.15,0.7],
+    polymer:[0x19191a,0.0,0.74,null,'stip'], polyMatte:[0x1d1d1f,0,0.92,null,'stip'], gripTex:[0x1c1c1e,0,0.88,null,'tsp'],
+    rubber:[0x101010,0,0.95,null,'stip'], softTouch:[0x2a2b2e,0,0.97,null,'tsp'],
+    phosphate:[0x2f3034,0.35,0.72,null,'grain'], nitride:[0x151618,0.68,0.36,null,'grain'], dlc:[0x141416,0.75,0.24],
+    steel:[0xa9adb2,0.95,0.25], stainless:[0x8e9196,0.9,0.36], titanium:[0x3f4246,0.6,0.45,null,'grain'], alum:[0x9a9ea3,0.85,0.35],
+    knurlAlum:[0x8f9398,0.85,0.4,null,'knurl'], knurlBlack:[0x1d1e21,0.45,0.55,null,'knurl'], serrBlack:[0x1d1e21,0.45,0.55,null,'serr'],
+    brass:[0xc9a24a,0.9,0.3], copper:[0xb36b3d,0.9,0.35], solar:[0x14203d,0.5,0.12],
+    hole:[0x040404,0,1], white:[0xdddddd,0,0.6], lensCoat:[0x1a2238,0.3,0.05],
+    glass:[0x9fc8ee,0.2,0.05,0.28], amberLens:[0xd9a441,0.1,0.1,0.45], smoke:[0x2b2c30,0.0,0.35,0.58],
+    window:[0x3c3d42,0.0,0.3,0.42], ghost:[0x59a8ff,0,0.5,0.18],
+  };
+  const cache = {};
+  const M = f => { if (cache[f]) return cache[f]; const d = FIN[f];
+    const o = {color:d[0], metalness:d[1], roughness:d[2], side:THREE.DoubleSide};
+    if (d[3] != null) Object.assign(o, {transparent:true, opacity:d[3], depthWrite:false});
+    if (d[4] === 'grain') o.roughnessMap = grain('grain', 222, 30, 3);
+    if (d[4] === 'stip') { o.bumpMap = stipple('stip', 260, 1.2, 2.6, 3); o.bumpScale = 0.6; }
+    if (d[4] === 'tsp')  { o.bumpMap = stipple('tsp', 140, 2.5, 4.5, 4); o.bumpScale = 1.6; }
+    if (d[4] === 'knurl') { o.bumpMap = diamond('knurl', 6); o.bumpScale = 1.2; }
+    if (d[4] === 'serr')  { o.bumpMap = lines('serr', 8, 4); o.bumpScale = 1.2; }
+    return cache[f] = new THREE.MeshStandardMaterial(o); };
+  const G = () => new THREE.Group();
+  const mesh = (g, geo, f, x=0, y=0, z=0, rx=0, ry=0, rz=0) => { const m = new THREE.Mesh(geo, M(f)); m.position.set(x,y,z); m.rotation.set(rx,ry,rz); g.add(m); return m; };
+  const box = (g,f,l,h,w,x=0,y=0,z=0,rx=0,ry=0,rz=0) => mesh(g,new THREE.BoxGeometry(l,h,w),f,x,y,z,rx,ry,rz);
+  // bevelled box (edge radius r)
+  const rbox = (g,f,l,h,w,r,x=0,y=0,z=0,rx=0,ry=0,rz=0) => { const RB = window.RoundedBoxGeometry;
+    r = Math.min(r, l/2-1e-3, h/2-1e-3, w/2-1e-3); return mesh(g, RB && r > 0.004 ? new RB(l,h,w,2,r) : new THREE.BoxGeometry(l,h,w), f,x,y,z,rx,ry,rz); };
+  // cylinder centered at (x,y,z) along axis; r = rear/bottom radius, r2 = front/top radius
+  const cyl = (g,f,r,len,x=0,y=0,z=0,axis='x',seg=28,r2) => { const geo = new THREE.CylinderGeometry(r2 ?? r, r, len, seg);
+    if (axis==='x') geo.rotateZ(-PI/2); else if (axis==='z') geo.rotateX(PI/2); return mesh(g,geo,f,x,y,z); };
+  // revolve [[x,r],...] around the x axis
+  const lathe = (g,f,pts,x0=0,y=0,z=0,seg=40) => { const geo = new THREE.LatheGeometry(pts.map(([x,r]) => new THREE.Vector2(Math.max(r,0.0001), x)), seg); geo.rotateZ(-PI/2); return mesh(g,geo,f,x0,y,z); };
+  // revolve around an arbitrary axis ('y' or 'z'): pts [[t,r]] with t along the axis
+  const latheAx = (g,f,pts,axis,x=0,y=0,z=0,seg=32) => { const geo = new THREE.LatheGeometry(pts.map(([t,r]) => new THREE.Vector2(Math.max(r,0.0001), t)), seg);
+    if (axis==='z') geo.rotateX(PI/2); else if (axis==='x') geo.rotateZ(-PI/2); return mesh(g,geo,f,x,y,z); };
+  const shape = (pts, holes=[]) => { const s = new THREE.Shape(pts.map(([a,b]) => new THREE.Vector2(a,b)));
+    for (const h of holes) s.holes.push(Array.isArray(h) ? new THREE.Path(h.map(([a,b]) => new THREE.Vector2(a,b))) : h); return s; };
+  const circ = (cx,cy,r) => { const p = new THREE.Path(); p.absarc(cx,cy,r,0,PI*2,true); return p; };
+  // rounded rectangle path (cx,cy center)
+  const rrect = (cx,cy,w,h,r,asShape) => { const p = asShape ? new THREE.Shape() : new THREE.Path(), x0 = cx-w/2, y0 = cy-h/2; r = Math.min(r, w/2, h/2);
+    p.moveTo(x0+r,y0); p.lineTo(x0+w-r,y0); p.absarc(x0+w-r,y0+r,r,-PI/2,0); p.lineTo(x0+w,y0+h-r); p.absarc(x0+w-r,y0+h-r,r,0,PI/2);
+    p.lineTo(x0+r,y0+h); p.absarc(x0+r,y0+h-r,r,PI/2,PI); p.lineTo(x0,y0+r); p.absarc(x0+r,y0+r,r,PI,PI*1.5); return p; };
+  // side silhouette (x,y) extruded across z, centered on z. zs(x,y) optionally scales z (taper).
+  const extZ = (g,f,pts,w,z=0,holes=[],bev=0.04,zs) => { const geo = new THREE.ExtrudeGeometry(Array.isArray(pts) ? shape(pts,holes) : pts, {depth:Math.max(w-2*bev,0.01), bevelEnabled:bev>0, bevelThickness:bev, bevelSize:bev, bevelOffset:-bev, bevelSegments:bev>0.08?4:2, curveSegments:16});
+    geo.translate(0,0,-(w-2*bev)/2);
+    if (zs) { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) * zs(p.getX(i), p.getY(i))); }
+    return mesh(g,geo,f,0,0,z); };
+  // cross-section (z,y) extruded along +x from x0
+  const prismX = (pts,len,x0=0,holes=[],bev=0) => { const flip = a => a.map(([z,y]) => [-z,y]);
+    const hs = holes.map(h => Array.isArray(h) ? flip(h) : h);
+    const geo = new THREE.ExtrudeGeometry(shape(flip(pts),hs), {depth:Math.max(len-2*bev,0.01), bevelEnabled:bev>0, bevelThickness:bev, bevelSize:bev, bevelSegments:2, curveSegments:20});
+    geo.rotateY(PI/2); geo.translate(x0+bev,0,0); return geo; };
+  const extX = (g,f,pts,len,x0=0,holes=[],bev=0) => mesh(g,prismX(pts,len,x0,holes,bev),f);
+  // top view (x,z) extruded down along -y from y0
+  const extY = (g,f,pts,thick,y0=0,holes=[],bev=0.03) => { const geo = new THREE.ExtrudeGeometry(Array.isArray(pts) ? shape(pts,holes) : pts, {depth:thick, bevelEnabled:bev>0, bevelThickness:bev, bevelSize:bev, bevelSegments:2});
+    geo.rotateX(PI/2); return mesh(g,geo,f,0,y0,0); };
+  const merged = (g,f,geos) => geos.length && mesh(g, mergeGeometries(geos.map(q => q.index ? q.toNonIndexed() : q).map(q => { for (const k of Object.keys(q.attributes)) if (!['position','normal','uv'].includes(k)) q.deleteAttribute(k); return q; })), f);
+
+  /* ---------- laser-engraved roll marks: a transparent canvas decal ---------- */
+  const decal = (g, w, h, draw, x, y, z, rx=0, ry=0, rz=0, ppi=150) => {
+    const c = document.createElement('canvas'); c.width = Math.ceil(w*ppi); c.height = Math.ceil(h*ppi);
+    const ctx = c.getContext('2d'); ctx.scale(ppi, ppi); ctx.fillStyle = ctx.strokeStyle = '#c4c8cc'; draw(ctx, w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const mat = new THREE.MeshStandardMaterial({map:t, transparent:true, depthWrite:false, metalness:0.55, roughness:0.45, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-4});
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x,y,z); m.rotation.set(rx,ry,rz); g.add(m); return m; };
+  const txt = (ctx, s, x, y, size, opt={}) => { ctx.font = `${opt.weight||700} ${size}px ${opt.font||'Arial, Helvetica, sans-serif'}`; ctx.textAlign = opt.align||'left'; ctx.textBaseline = 'middle';
+    if (opt.spacing && 'letterSpacing' in ctx) ctx.letterSpacing = opt.spacing + 'px'; ctx.fillText(s, x, y); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'; };
+
+  /* ---------- MIL-STD-1913 Picatinny: 0.835" top width, 45° dovetail, 0.206" x 0.118" recoil grooves on 0.394" centers ---------- */
+  const RAIL_BASE = [[-0.309,0],[0.309,0],[0.309,0.1],[0.4175,0.205],[0.4175,0.252],[-0.4175,0.252],[-0.4175,0.205],[-0.309,0.1]];
+  const RAIL_LUG  = [[-0.4175,0.24],[0.4175,0.24],[0.4175,0.29],[0.345,0.367],[-0.345,0.367],[-0.4175,0.29]];
+  const rail = (g,f,len,x0,y,z=0,tmarks=false) => { const geos = [prismX(RAIL_BASE,len,x0)];
+    const n = Math.max(1, Math.floor((len-0.188)/0.394)+1), off = (len - ((n-1)*0.394+0.188))/2;
+    for (let i=0;i<n;i++) geos.push(prismX(RAIL_LUG,0.188,x0+off+i*0.394,[],0.012));
+    geos.forEach(q => q.translate(0,y,z)); merged(g,f,geos);
+    if (tmarks) decal(g, len, 0.5, (c,w,h) => { for (let i=0;i<n;i++) txt(c, String(i+1), off+i*0.394+0.094, h/2, 0.13, {align:'center'}); }, x0+len/2, y+0.369, z, -PI/2, 0, 0, 120);
+    return n; };
+  /* ---------- M-LOK: 32 x 7 mm slots, 2.38 mm corner radius, 40 mm pitch ---------- */
+  const MLOK_L = 1.26, MLOK_W = 0.276, MLOK_R = 0.094, MLOK_P = 1.575;
+  const mlokSlots = (len, margin=0.55) => { const n = Math.max(0, Math.floor((len - 2*margin + 0.315)/MLOK_P)); const span = n*MLOK_P - 0.315, s0 = (len - span)/2;
+    return Array.from({length:n}, (_,i) => s0 + i*MLOK_P + MLOK_L/2); };   // slot centers along the face
+  // dark slot insets on a solid face whose outward normal is at angle a (0=up, PI/2=right)
+  const mlok = (g,x0,len,yc,zc,a,count) => { let cs = mlokSlots(len, 0.15); if (count) cs = cs.slice(0, count); const geos = [];
+    for (const u of cs) { const q = new THREE.ShapeGeometry(rrect(0,0,MLOK_L,MLOK_W,MLOK_R,true), 4); q.rotateX(a - PI/2); q.translate(x0+u, yc+Math.cos(a)*0.005, zc+Math.sin(a)*0.005); geos.push(q); }
+    merged(g,'hole',geos); };
+  /* handguard tube built from flat plates, one per edge of the cross-section polygon [[z,y]...];
+     faces whose outward normal matches o.slots (radians) get real through-cut M-LOK slots */
+  const plates = (g,f,poly,L,o) => { const n = poly.length, cz = poly.reduce((s,p)=>s+p[0],0)/n, cy = poly.reduce((s,p)=>s+p[1],0)/n, geos = [], t = o.t ?? 0.11;
+    for (let i=0;i<n;i++) { const a = poly[i], b = poly[(i+1)%n], dz = b[0]-a[0], dy = b[1]-a[1], e = Math.hypot(dz,dy); if (e < 1e-4) continue;
+      const uz = dz/e, uy = dy/e; let nz = uy, ny = -uz; if (nz*((a[0]+b[0])/2-cz) + ny*((a[1]+b[1])/2-cy) < 0) { nz = -nz; ny = -ny; }
+      const ang = Math.atan2(nz, ny), holes = [];
+      const want = (o.slots||[]).some(s => Math.abs(Math.atan2(Math.sin(ang-s), Math.cos(ang-s))) < 0.12);
+      if (want && e >= MLOK_W + 0.06) for (const u of mlokSlots(L - (o.front||0), o.margin ?? 0.6)) holes.push(rrect(u, e/2, MLOK_L, MLOK_W, MLOK_R));
+      if (o.cuts) for (const c of o.cuts(ang, e, L)) holes.push(c);
+      const geo = new THREE.ExtrudeGeometry(shape([[0,0],[L,0],[L,e],[0,e]], holes), {depth:t, bevelEnabled:false, curveSegments:4});
+      const m4 = new THREE.Matrix4().makeBasis(new THREE.Vector3(1,0,0), new THREE.Vector3(0,uy,uz), new THREE.Vector3(0,-ny,-nz)).setPosition(0,a[1],a[0]);
+      geo.applyMatrix4(m4); geos.push(geo); }
+    return merged(g,f,geos); };
+  const ring = (n,rz,ry,r,cy=0) => Array.from({length:n},(_,i)=>{const t=i/n*PI*2; return [Math.sin(t)*rz, cy+Math.cos(t)*ry];});
+  // sample a quadratic curve
+  const quad = (a,c,b,n=10) => Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t; return [u*u*a[0]+2*u*t*c[0]+t*t*b[0], u*u*a[1]+2*u*t*c[1]+t*t*b[1]];});
+  // round tube cross-section (z,y) of radius r centered at cy, cut flat at y=top for the rail
+  const roundProf = (r,cy,top,n=28) => { const t0 = Math.acos(Math.min(1,(top-cy)/r)), out = [];
+    for (let i=0;i<=n;i++){ const t = t0 + (2*PI-2*t0)*i/n; out.push([r*Math.sin(t), cy+r*Math.cos(t)]); } return out; };
+  // round tube with machined flats (width fw) at the given angles (0 = up, PI/2 = right) — where M-LOK slots go
+  const roundFlats = (r,cy,top,flats,fw=0.42,step=PI/14) => { const t0 = Math.acos(Math.min(1,(top-cy)/r)), ts = [], iv = flats.map(f => { const d = Math.asin(fw/2/r); return [f-d, f+d]; });
+    const inIv = t => iv.some(([a,b]) => t > a+1e-6 && t < b-1e-6);
+    for (let t = t0; t <= 2*PI - t0 + 1e-6; t += step) if (!inIv(t)) ts.push(t);
+    for (const [a,b] of iv) ts.push(a, b); ts.push(2*PI - t0); ts.sort((p,q) => p-q);
+    return ts.filter((t,i) => i === 0 || t - ts[i-1] > 1e-4).map(t => [r*Math.sin(t), cy + r*Math.cos(t)]); };
+  // threads (zig-zag lathe profile)
+  const threads = (x0, len, r0, r1, pitch) => { const p = []; for (let x = 0; x <= len + 1e-6; x += pitch) p.push([x0+x, r0], [x0+x+pitch/2, r1]); return p; };
+  return {PI,roundProf,roundFlats,THREE,FIN,M,G,mesh,box,rbox,cyl,lathe,latheAx,extZ,extX,extY,prismX,rail,mlok,mlokSlots,plates,ring,quad,circ,rrect,merged,decal,txt,threads,shape};
+}
+
+/* Anchors (where each model's local origin sits on the rifle):
+   lower/upper: receiver frame (bore y=0, upper x 0..7.1)      barrel/bcg: bolt face
+   handguard: upper front face     muzzle: barrel shoulder     stock: rear of buffer tower
+   grip: grip screw boss           trigger: trigger pin        charging: rear of upper, top channel
+   optic: rail top, optic center   mag: top of magwell                                              */
+function buildModels(K){
+  const {PI,roundProf,roundFlats,THREE,G,box,rbox,cyl,lathe,latheAx,extZ,extX,extY,rail,mlok,plates,ring,quad,mesh,circ,rrect,decal,txt,threads} = K;
+
+  /* ---------------- LOWERS ----------------
+     Mil-spec TDP layout: takedown pin 0.55" and pivot pin 6.75" (0.72" below bore), trigger pin 2.95",
+     hammer pin 2.15", selector 1.55". Magwell 0.25" wider than the fire-control pocket. */
+  function lower(o){ const g = G(), f = o.fin, L = -1, R = 1;
+    // fire-control body + upper deck
+    extZ(g,f,[[-0.1,-0.55],[6.92,-0.55],[7.02,-0.64],[7.02,-0.86],[6.9,-1.02],[4.4,-1.02],[4.4,-1.6],[2.3,-1.6],[2.3,-1.7],[2.0,-1.7],
+      ...quad([1.98,-1.82],[1.9,-1.95],[1.6,-1.95],4),[1.0,-1.95],...quad([0.85,-1.85],[0.55,-1.45],[0.1,-1.28],5),[-0.3,-1.1]],0.86,0,[],0.045);
+    // buffer tower: ring around the receiver extension + web down to the grip tang
+    lathe(g,f,[[-0.62,0],[-0.62,0.62],[-0.58,0.68],[-0.06,0.68],[-0.02,0.64],[-0.02,0]],0,0,0,36);
+    extZ(g,f,[[-0.6,0.1],[-0.05,0.1],[-0.05,-0.6],[0.2,-1.2],[-0.35,-1.12],[-0.6,-0.7]],0.98,0,[],0.06);
+    cyl(g,'hole',0.52,0.02,-0.63,0,0,'x',28);                                            // threaded bore (receiver extension)
+    cyl(g,'hole',0.07,0.03,-0.58,-0.62,0,'x',10);                                         // buffer retainer hole
+    // magwell (flared at the mouth when o.flare)
+    const mw = o.flare ? [[4.38,-0.98],[6.95,-0.98],[6.95,-2.42],[7.12,-2.86],[4.16,-2.86],[4.33,-2.42]] : [[4.4,-0.98],[6.92,-0.98],[6.92,-2.55],[6.98,-2.78],[4.26,-2.78],[4.36,-2.55]];
+    extZ(g,f,mw,1.06,0,[],0.05, o.flare ? (x,y) => 1 + Math.max(0,-2.4-y)*0.32 : null);
+    box(g,'hole',2.42,0.02,0.84,5.62,o.flare?-2.87:-2.79,0);                              // mag opening
+    if (o.cuts) { // Aero M4E1: angular billet facets — machined bevel along the magwell front and pocketed sides
+      for (const s of [L,R]) rbox(g,'anoMachined',2.2,1.15,0.03,0.04,5.6,-1.85,s*0.535);
+      rbox(g,'anoMachined',0.22,1.4,0.9,0.05,6.93,-1.75,0);
+    } else for (const s of [L,R]) rbox(g,f,2.1,1.05,0.03,0.08,5.62,-1.82,s*0.53);         // forged raised marking panel
+    // trigger guard
+    if (o.guard === 'integrated') extZ(g,f,[[4.42,-1.55],[4.42,-2.05],...quad([4.42,-2.15],[4.3,-2.7],[3.6,-2.7],5),[2.4,-2.68],...quad([2.2,-2.66],[1.92,-2.62],[1.92,-2.2],4),[1.92,-1.6]],0.5,0,
+        [[[4.18,-1.62],[4.18,-2.1],...quad([4.12,-2.3],[4.0,-2.46],[3.6,-2.46],3),[2.45,-2.45],...quad([2.3,-2.44],[2.15,-2.38],[2.15,-2.15],3),[2.15,-1.62]]],0.05);
+    else { extZ(g,f,[[1.92,-1.6],[2.32,-1.6],[2.32,-2.06],[2.15,-2.22],[1.95,-2.15]],0.5,0,[],0.04);           // rear ears
+      extZ(g,'anoBlack2',[[1.98,-2.06],...quad([2.05,-2.3],[2.25,-2.42],[2.5,-2.42],3),[3.95,-2.42],...quad([4.2,-2.42],[4.35,-2.3],[4.38,-1.85],3),[4.22,-1.85],...quad([4.2,-2.18],[4.05,-2.28],[3.9,-2.28],3),[2.5,-2.28],...quad([2.3,-2.28],[2.18,-2.2],[2.13,-2.04],3)],0.42,0,[],0.03);
+      for (const s of [L,R]) { cyl(g,'nitride',0.05,0.03,2.15,-2.08,s*0.26,'z',10); cyl(g,'steel',0.05,0.03,4.28,-1.95,s*0.22,'z',10); } }  // roll pin / detent
+    box(g,'hole',1.45,0.02,0.38,3.2,-1.605,0);                                              // trigger slot
+    // takedown + pivot pins: heads on the right, detent ends on the left
+    for (const x of [0.55,6.75]) { latheAx(g,'nitride',[[0,0.17],[0.07,0.16],[0.09,0.12],[0.09,0]],'z',x,-0.72,0.43,20); cyl(g,'nitride',0.1,0.03,x,-0.72,-0.44,'z',14); }
+    for (const [x,y] of [[2.95,-1.2],[2.15,-1.1]]) for (const s of [L,R]) cyl(g,'nitride',0.077,0.02,x,y,s*0.435,'z',12); // trigger/hammer pins
+    // bolt catch (left): raised boss + serrated two-pad paddle
+    rbox(g,f,0.42,0.95,0.12,0.05,4.25,-1.05,-0.47);
+    extZ(g,'anoBlack2',[[4.12,-0.6],[4.52,-0.6],[4.52,-0.84],[4.4,-0.9],[4.4,-1.2],[4.62,-1.26],[4.64,-1.52],[4.12,-1.52],[4.15,-1.2],[4.24,-0.9],[4.12,-0.84]],0.08,-0.565,[],0.02);
+    for (let i=0;i<4;i++) box(g,'hole',0.02,0.17,0.02,4.22+i*0.11,-1.39,-0.61);                // paddle serrations
+    for (let i=0;i<3;i++) box(g,'hole',0.02,0.13,0.02,4.22+i*0.11,-0.72,-0.61);
+    latheAx(g,'anoBlack2',[[0,0.15],[0.05,0.15],[0.06,0.12],[0.06,0]],'z',4.68,-1.35,-0.53,18).rotation.y = PI;   // mag catch (left end)
+    if (o.threadedCatch) cyl(g,'nitride',0.075,0.04,4.25,-0.65,-0.55,'y',12); else cyl(g,'steel',0.045,0.04,4.25,-0.6,-0.5,'y',10);
+    // magazine release (right): fence + serrated button
+    if (o.cuts) extZ(g,f,[[4.38,-0.98],[5.05,-0.98],[5.05,-1.12],[4.85,-1.12],[4.85,-1.58],[5.05,-1.58],[5.05,-1.72],[4.38,-1.72]],0.08,0.56,[],0.02);
+    else for (const y of [-1.08,-1.62]) rbox(g,f,0.62,0.11,0.1,0.04,4.68,y,0.55);
+    latheAx(g,'anoBlack2',[[0,0.19],[0.08,0.19],[0.12,0.17],[0.12,0]],'z',4.68,-1.35,0.53,24);
+    for (let i=-2;i<=2;i++) box(g,'hole',0.02,0.26,0.01,4.68+i*0.06,-1.35,0.655);
+    // selector (left, SAFE = forward) + right-side detent end
+    latheAx(g,'anoBlack2',[[0,0.22],[0.08,0.22],[0.1,0.18],[0.1,0]],'z',1.55,-0.95,-0.43,24).rotation.y = PI;
+    rbox(g,'anoBlack2',0.66,0.17,0.07,0.03,1.86,-0.95,-0.52); rbox(g,'anoBlack2',0.12,0.26,0.1,0.03,2.15,-0.95,-0.53);
+    cyl(g,'anoBlack2',0.13,0.04,1.55,-0.95,0.44,'z',16);
+    decal(g,2.0,0.9,(c)=>{ txt(c,'SAFE',0.17,0.34,0.12,{align:'center'}); txt(c,'FIRE',1.05,0.8,0.12,{align:'center'}); },1.6,-0.95,-0.4335,0,PI,0);
+    // roll marks on the left side of the magwell (o.marks: lines)
+    if (o.marks) decal(g,2.1,1.35,(c,w,h)=>{ o.marks(c,w,h); },5.62,-1.82,o.cuts?-0.553:-0.548,0,PI,0);
+    // grip tang hole + rear takedown detent
+    cyl(g,'hole',0.11,0.02,1.5,-1.96,0,'y',12);
+    if (o.scale) g.scale.setScalar(o.scale); return g; }
+  const rollAero = (model) => (c,w,h) => { c.lineWidth = 0.035; c.beginPath(); c.moveTo(0.25,0.5); c.lineTo(0.42,0.22); c.lineTo(0.59,0.5); c.stroke();   // simple wing mark
+    txt(c,'AERO',0.72,0.3,0.2,{weight:900}); txt(c,'PRECISION',0.72,0.5,0.12,{weight:700,spacing:0.01});
+    txt(c,model,0.25,0.8,0.15,{weight:800}); txt(c,'CAL MULTI',0.25,1.0,0.09); txt(c,'TACOMA, WA',0.25,1.13,0.08,{weight:500}); };
+  const rollBCM = (c,w,h) => { txt(c,'BCM',0.22,0.36,0.38,{weight:900,font:'Arial Black, Arial, sans-serif'}); txt(c,'BRAVO COMPANY MFG.',0.22,0.67,0.1);
+    txt(c,'HARTLAND, WI',0.22,0.82,0.08,{weight:500}); txt(c,'CAL 5.56 NATO',0.22,1.02,0.09); txt(c,'BCM4',0.22,1.17,0.08,{weight:500}); };
+  const rollPSA = (c,w,h) => { txt(c,'PALMETTO',0.22,0.28,0.15,{weight:800}); txt(c,'STATE ARMORY',0.22,0.46,0.15,{weight:800});
+    txt(c,'PA-15',0.22,0.74,0.2,{weight:900}); txt(c,'MULTI CAL',0.22,0.96,0.09); txt(c,'WEST COLUMBIA, SC',0.22,1.1,0.08,{weight:500}); };
+
+  /* ---------------- UPPERS ----------------
+     Flat-top M4 upper with a full-length MIL-STD-1913 rail (T-marked), ejection port + closed dust cover,
+     brass deflector, forward assist, front pivot / rear takedown lugs, 1-3/16-16 barrel-nut threads. */
+  function upper(o){ const g = G(), f = o.fin;
+    const prof = o.angular ? [[-0.4,0.6],[0.4,0.6],[0.49,0.5],[0.49,-0.08],[0.33,-0.5],[-0.33,-0.5],[-0.49,-0.08],[-0.49,0.5]]
+                           : [[-0.4,0.6],[0.4,0.6],[0.47,0.5],[0.48,0.0],...Array.from({length:11},(_,i)=>{const t=(i+1)/12*PI; return [0.48*Math.cos(t), -0.5*Math.sin(t)];}),[-0.48,0.0],[-0.47,0.5]];
+    extX(g,f,prof,7.1,0,[],0.025);
+    rail(g,f,7.0,0.05,0.6,0,true);
+    box(g,'hole',0.03,0.24,0.4,-0.01,0.42,0);                                              // charging-handle channel (rear face)
+    // ejection port (dark gap visible around the closed dust cover)
+    rbox(g,'hole',2.5,0.64,0.04,0.04,4.25,0.13,0.49);
+    const dc = G(); g.add(dc); dc.position.set(4.25,-0.19,0.515);                          // dust cover hinged at the bottom edge
+    rbox(dc,o.dcFin||'phosphate',2.4,0.58,0.035,0.015,0,0.3,0.02);
+    rbox(dc,o.dcFin||'phosphate',2.2,0.05,0.03,0.012,0,0.3,0.045);                            // stiffening rib
+    rbox(dc,o.dcFin||'phosphate',0.18,0.12,0.05,0.02,-1.02,0.5,0.05);                         // latch bump
+    cyl(g,'steel',0.032,2.62,4.25,-0.19,0.52,'x',10);                                      // hinge rod
+    for (const x of [2.95,5.55]) rbox(g,f,0.12,0.14,0.1,0.03,x,-0.19,0.5);                   // hinge lugs
+    // brass deflector (triangular boss behind the port)
+    if (o.deflector) extY(g,f,o.angular ? [[2.35,0.44],[3.0,0.44],[3.0,0.82],[2.82,0.82]] : [[2.3,0.44],[2.98,0.44],[2.98,0.8],...quad([2.85,0.82],[2.55,0.72],[2.3,0.46],4)],0.62,0.55);
+    // forward assist
+    if (o.fa) { const fa = G(); g.add(fa); fa.position.set(0.42,0.16,0.44); fa.rotation.y = 0.16;
+      if (o.angular) { extX(fa,f,[[-0.17,0.26],[0.17,0.26],[0.27,0.1],[0.27,-0.14],[0.12,-0.27],[-0.17,-0.27]],1.9,0,[],0.02); }
+      else lathe(fa,f,[[0,0],[0,0.27],[0.05,0.29],[0.95,0.29],[1.4,0.22],[1.65,0.08],[1.7,0]],0,0,0,28);
+      lathe(fa,o.dcFin||'phosphate',[[-0.32,0],[-0.32,0.2],[-0.29,0.24],[-0.02,0.24],[0,0.2]],0,0,0,24);         // button
+      for (let i=0;i<4;i++) cyl(fa,'hole',0.245,0.02,-0.27+i*0.07,0,0,'x',24); }
+    // lugs (with pin holes)
+    extZ(g,f,[[6.45,-0.46],[7.0,-0.46],[7.0,-0.74],[6.86,-0.92],[6.62,-0.92],[6.45,-0.76]],0.48,0,[circ(6.75,-0.72,0.09)],0.03);
+    extZ(g,f,[[0.25,-0.46],[0.86,-0.46],[0.86,-0.7],[0.7,-0.92],[0.42,-0.92],[0.25,-0.76]],0.42,0,[circ(0.55,-0.72,0.09)],0.03);
+    if (o.collar) { lathe(g,f,[[7.06,0],[7.06,0.72],[7.12,0.765],[7.75,0.765],[7.8,0.72],[7.8,0.6]],0,0,0,40);      // M4E1 Enhanced integral threaded front (fits inside the Enhanced handguard)
+      lathe(g,f,threads(7.8,0.3,0.68,0.72,0.0625),0,0,0,36);
+      for (let i=0;i<6;i++) { const a = i/6*PI*2; box(g,'hole',0.6,0.08,0.18,7.45,Math.cos(a)*0.77,Math.sin(a)*0.77,a); } }
+    else lathe(g,f,[[7.08,0.6],...threads(7.1,0.12,0.58,0.62,0.0625)],0,0,0,36);
+    if (o.marks) decal(g,1.6,0.32,o.marks,1.6,0.28,-0.49,0,PI,0);
+    if (o.scale) g.scale.setScalar(o.scale); return g; }
+
+  /* ---------------- BARRELS (origin = bolt face; receiver face at x=1.5) ---------------- */
+  const GASPOS = {carbine:6.0, mid:8.0, rifle:12.0}; // block center ahead of receiver face (approx)
+  function barrel(o){ const g = G(), L = o.len, rf = 1.5, gb = rf + GASPOS[o.gas], j = o.journal/2, tr = o.thread==='5/8x24'?0.3:0.245;
+    const p = [[0,0.5],[1.55,0.5],[1.6,0.56],[2.4,0.56],[3.1,o.chamberR ?? 0.5]]; if (o.step) p.push([3.45,o.step]);
+    for (const [x,r] of o.body(L,gb,j)) p.push([x,r]);
+    p.push([L-0.62,tr+0.06],[L-0.6,tr]); lathe(g,o.fin,[[0,0],...p,...threads(L-0.6,0.56,tr-0.03,tr,0.07),[L,tr-0.03],[L,0.11],[L-0.02,0.11],[L-0.02,0]]);
+    // barrel extension (8 lug star visible behind the barrel nut) + low-profile gas block with set screws
+    rbox(g,'anoBlack',0.85,0.42+j,0.62,0.06,gb,0.21,0); cyl(g,'anoBlack',j+0.16,0.85,gb,0,0,'x',32);
+    for (const x of [gb-0.2,gb+0.2]) cyl(g,'hole',0.06,0.02,x,-j-0.16,0,'y',10);
+    cyl(g,'stainless',0.09,gb-rf-0.3,(rf+gb)/2,0.6,0,'x',12);       // gas tube
+    return g; }
+  const govBody = (L,gb,j) => [[gb-1.2,0.3125],[gb-0.45,0.3125],[gb-0.43,j],[gb+0.45,j],[gb+0.5,0.375],[L-1.0,0.36]];
+  const m4Body  = (L,gb,j) => [[gb-1.2,0.3125],[gb-0.45,0.3125],[gb-0.43,j],[gb+0.45,j],[gb+0.5,0.3125],[gb+1.4,0.3125],[gb+1.45,0.29],[gb+1.95,0.29],[gb+2.0,0.3125],[L-1.0,0.31]]; // M203 cut
+  const elwBody = (L,gb,j) => [[4.0,0.43],[gb-0.45,0.34],[gb-0.43,j],[gb+0.45,j],[gb+0.5,0.33],[L-1.0,0.305]];
+  const midBody = (L,gb,j) => [[4.0,0.45],[gb-0.45,0.36],[gb-0.43,j],[gb+0.45,j],[gb+0.5,0.36],[L-1.0,0.33]];
+
+  /* ---------------- HANDGUARDS (origin = upper front face) ----------------
+     Tube = flat plates per cross-section face, M-LOK slots through-cut at real 32x7 mm / 40 mm pitch;
+     solid barrel-nut section at the rear, end cap at the front. */
+  function handguard(o){ const g = G(), L = o.len, f = o.fin, rear = o.rear ?? 0.9, maxZ = Math.max(...o.prof.map(p => p[0]));
+    plates(g,f,o.prof,L,{slots:o.slots, t:0.1, margin:rear+0.12});
+    extX(g,f,o.prof,rear,0,[circ(0,0,o.id/2)],0.02);
+    extX(g,f,o.prof,0.22,L-0.22,[circ(0,0,o.id/2)],0.02);
+    if (o.rail === 'full') rail(g,f,L-0.1,0.05,0.6);
+    else { rail(g,f,o.railRear,0.05,0.6); rail(g,f,o.railFront,L-o.railFront-0.05,0.6);
+      for (const z of [-0.12,0.12]) box(g,'hole',L-o.railRear-o.railFront-0.4,0.02,0.05,o.railRear+(L-o.railRear-o.railFront)/2,o.topY+0.005,z); } // S-ONE indexing grooves
+    if (o.mark) decal(g,rear-0.1,0.5,o.mark,rear/2,o.markY ?? -0.25,maxZ+0.025,0,0,0);
+    o.extra?.(g,L);
+    return g; }
+  const octo = (w,top,bot,ch) => [[-w/2+ch,top],[w/2-ch,top],[w/2,top-ch],[w/2,bot+ch],[w/2-ch,bot],[-w/2+ch,bot],[-w/2,bot+ch],[-w/2,top-ch]];
+  const RIGHT = PI/2, BOTTOM = PI, LEFT = 3*PI/2, LR45 = 3*PI/4, LL45 = 5*PI/4;
+  const hgMark = (a, b) => (c,w,h) => { txt(c,a,0.05,h*0.4,0.16,{weight:900}); if (b) txt(c,b,0.05,h*0.72,0.09,{weight:600}); };
+
+  /* ---------------- MUZZLE DEVICES (origin = barrel shoulder) ---------------- */
+  function slotsAround(g,x,len,r,angles,w=0.1){ for (const a of angles){ const geo = new THREE.BoxGeometry(len,0.04,w); geo.rotateX(a); geo.translate(x,Math.cos(a)*r,Math.sin(a)*r); mesh(g,geo,'hole'); } }
+  function warcomp(L,R,fin){ const g = G();
+    lathe(g,fin,[[0,0],[0,R*0.82],[0.15,R*0.82],[0.2,R*0.9],[0.55,R*0.9],[0.62,R],[L*0.45,R],[L*0.47,R*0.94],[L,R*0.94],[L,0.24]]);
+    for (const z of [-1,1]) box(g,fin,0.35,0.4,0.04,0.38,0,z*R*0.86);              // wrench flats
+    slotsAround(g,L*0.76,L*0.46,R*0.95,[PI*2/3,PI,PI*4/3],0.12);                     // 3 open tines
+    slotsAround(g,L*0.3,0.18,R,[0.0],0.35); slotsAround(g,L*0.42,0.18,R,[0.0],0.35); // top comp ports
+    return g; }
+
+  /* ---------------- STOCKS (origin = rear of buffer tower, extends -x) ---------------- */
+  function bufferTube(g,rifle){ const L = rifle ? 9.8 : 7.1, r = rifle ? 0.585 : 0.574;
+    lathe(g,'anoBlack',[[-L,0],[-L,r-0.04],[-L+0.04,r],[-0.35,r],...threads(-0.35,0.3,r-0.02,r+0.01,0.0625)],0,0,0,32);
+    // castle nut (with notches) + receiver end plate (sling loop)
+    lathe(g,'phosphate',[[-0.62,r],[-0.62,0.74],[-0.58,0.78],[-0.26,0.78],[-0.22,0.74],[-0.22,r]],0,0,0,32);
+    for (let i=0;i<8;i++) { const a = i/8*PI*2 + PI/8; box(g,'hole',0.12,0.06,0.13,-0.56,Math.cos(a)*0.76,Math.sin(a)*0.76,a); }
+    extZ(g,'phosphate',[[-0.22,0.72],[-0.06,0.72],[-0.06,-1.0],[-0.12,-1.12],[-0.22,-1.0]],1.15,0,[circ(-0.14,-0.88,0.05)],0.02);
+    if (!rifle) { box(g,'anoBlack',L-1.1,0.12,0.3,-L/2-0.4,-r+0.02,0);                                   // bottom key rib
+      for (let i=0;i<6;i++) cyl(g,'hole',0.07,0.03,-2.0-i*0.75,-r-0.04,0,'y',12); }
+    return L; }
+  function stockBody(g,o){ const x0 = o.at;   // o.pts in stock-local (x from stock front, negative back)
+    const sh = p => p.map(([x,y]) => [x+x0,y]);
+    extZ(g,o.fin,sh(o.pts),o.w,0,(o.holes||[]).map(sh),o.bev ?? 0.12, o.taper ? (x,y) => o.taper(x-x0,y) : null);
+    if (o.pad) extZ(g,'rubber',sh(o.pad),o.padW ?? o.w+0.25,0,[],0.08, o.taper ? (x,y) => o.taper(x-x0,y) : null);
+    o.extra?.(g,x0); }
+  const qd = (g,x,y,zAbs,f='polymer') => { for (const s of [-1,1]) { latheAx(g,'nitride',[[0,0.24],[0.06,0.24],[0.08,0.2],[0.08,0]],'z',x,y,s*zAbs,20).rotation.y = s<0?PI:0;
+    cyl(g,'hole',0.13,0.02,x,y,s*(zAbs+0.085),'z',16); } };
+
+  /* ---------------- GRIPS (origin = grip screw boss) ----------------
+     Built with a level top (it bears on the receiver tang) and the body sheared back by the grip angle. */
+  function grip(o){ const g = G(), k = Math.tan(o.angle*PI/180), sh = p => p.map(([x,y]) => [x + Math.min(y,0)*k, y]);
+    const w = o.w, taper = (x,y) => 1 - Math.min(0.18, Math.max(0, -y-3.2)*0.15);
+    extZ(g,o.fin,sh(o.pts),w,0,[],0.13,taper);
+    for (const p of o.panels||[]) extZ(g,p.fin,sh(p.pts),w+0.03,0,[],0.05,taper);
+    if (o.core) { const [cx,cy] = sh([o.core])[0]; mesh(g,new THREE.CircleGeometry(0.3,20).scale(1.3,0.75,1).rotateX(PI/2),'hole',cx,cy-0.006,0); }
+    o.extra?.(g,sh,k);
+    return g; }
+
+  /* ---------------- TRIGGERS (origin = trigger pin) ---------------- */
+  function trigger(o){ const g = G();
+    const bend = o.curved ? 0.22 : 0.04;
+    extZ(g,o.shoe,[...quad([0.32,-0.15],[0.3+bend,-0.6],[0.22+bend*1.6,-1.05]), ...quad([0.06+bend*1.6,-1.0],[0.12+bend,-0.6],[0.1,-0.15])],0.22,0,[],0.03);
+    rbox(g,o.body,1.1,0.35,0.3,0.04,0.25,0.05,0);
+    rbox(g,o.body,0.55,0.25,0.26,0.04,-0.25,0.28,0);
+    const hx = -0.8, hy = 0.1;
+    extZ(g,o.hammer,[[hx-0.25,hy-0.25],[hx+0.3,hy-0.2],[hx+0.35,hy+0.4],[hx+0.15,hy+0.95],[hx-0.2,hy+1.05],[hx-0.35,hy+0.5]],0.3);
+    cyl(g,'steel',o.pin/2,0.95,0,0,0,'z',16); cyl(g,'steel',o.pin/2,0.95,hx,hy,0,'z',16);
+    if (o.springs) for (const z of [-0.2,0.2]) cyl(g,'steel',0.09,0.25,hx,hy,z,'z',12);
+    return g; }
+
+  /* ---------------- BCG (origin = bolt face, extends -x) ---------------- */
+  function bcg(o){ const g = G(), s = o.scale||1;
+    lathe(g,o.fin,[[-7.2,0],[-7.2,0.44],[-7.15,0.49],[-3.6,0.49],[-3.55,0.47],[-3.3,0.47],[-3.25,0.49],[-0.5,0.49],[-0.45,0.45],[-0.45,0]],0,0,0,32);
+    cyl(g,o.boltFin,0.37,0.75,-0.375,0,0,'x',24);
+    for (let i=0;i<7;i++){ const a = i/7*PI*2; rbox(g,o.boltFin,0.18,0.12,0.12,0.02,-0.09,Math.cos(a)*0.36,Math.sin(a)*0.36,a); }
+    rbox(g,o.keyFin||o.fin,2.1,0.32,0.36,0.04,-2.05,0.62,0); rbox(g,o.keyFin||o.fin,0.5,0.22,0.24,0.03,-0.8,0.6,0);
+    for (const x of [-1.6,-2.4]) { cyl(g,'steel',0.075,0.08,x,0.81,0,'y',6); for (const z of [-0.06,0.06]) cyl(g,'steel',0.03,0.06,x+0.13,0.77,z,'y',6); } // staked screws
+    cyl(g,'steel',0.13,0.25,-1.2,0.5,-0.12,'y',12); box(g,'hole',1.3,0.05,0.5,-2.6,0.2,0.48,0.6);
+    if (s !== 1) g.scale.setScalar(s); return g; }
+
+  /* ---------------- CHARGING HANDLES (origin = rear of upper, top channel) ---------------- */
+  function chBase(g,f){ rbox(g,f,6.3,0.22,0.36,0.04,3.15,0,0); rbox(g,f,0.42,0.3,0.68,0.05,-0.2,0,0); }
+
+  /* ---------------- OPTICS (origin = rail top, optic center) ---------------- */
+  // Aimpoint PRO: 30 mm-class tube, front hood, tethered turret caps, 10-position rotary knob (left), battery cap (right)
+  function aimpointBody(g,h){ lathe(g,'anoBlack',[[-2.35,0],[-2.35,0.86],[-2.28,0.92],[-1.85,0.92],[-1.75,0.86],[1.45,0.86],[1.6,0.94],[2.3,0.98],[2.35,0.95],[2.35,0.8]],0,h);
+    cyl(g,'glass',0.8,0.04,-2.3,h,0,'x'); cyl(g,'lensCoat',0.78,0.02,2.0,h,0,'x');
+    rbox(g,'anoBlack',1.4,0.3,0.9,0.05,0.1,h+0.82,0);                                        // turret saddle
+    latheAx(g,'knurlBlack',[[0,0.34],[0.35,0.34],[0.4,0.3],[0.4,0]],'y',0.15,h+0.92,0,24); latheAx(g,'knurlBlack',[[0,0.34],[0.35,0.34],[0.4,0.3],[0.4,0]],'z',0.15,h,0.8,24);
+    latheAx(g,'serrBlack',[[0,0.48],[0.3,0.48],[0.36,0.42],[0.36,0]],'z',-0.95,h,-0.82,30).rotation.y = PI;      // rotary switch (left)
+    latheAx(g,'anoBlack2',[[0,0.42],[0.42,0.42],[0.48,0.36],[0.48,0]],'z',1.0,h,0.82,24);                         // battery cap (right)
+    // flip-up covers: rubber band + hinged caps (front solid, rear transparent amber)
+    for (const [x,f,ry] of [[2.2,'rubber',0.3],[-2.2,'amberLens',0.3]]) { cyl(g,'rubber',0.99,0.18,x,h,0,'x',36);
+      const c = G(); g.add(c); c.position.set(x + Math.sign(x)*0.12, h+0.98, 0); c.rotation.z = Math.sign(x)*-ry;
+      cyl(c,f,0.9,0.1,Math.sign(x)*0.08,0.9,0,'x',32); rbox(c,'rubber',0.12,0.25,0.4,0.03,Math.sign(x)*0.1,1.85,0); } }
+  function ghostMount(g,h,len){ box(g,'ghost',len,h-0.55,1.2,0,(h-0.55)/2,0); }
+  // Picatinny clamp base (spans slots), with recoil lug
+  function clampBase(g,f,len,hgt=0.3,w=1.15){ rbox(g,f,len,hgt,w,0.05,0,hgt/2-0.02,0); box(g,f,0.18,0.1,0.84,0,-0.04,0); }
+
+  /* ---------------- MAGAZINES (origin = top of magwell, front = +x) ---------------- */
+  function curvedMag(L,depth,curve){ const fr = quad([depth/2,0],[depth/2+curve*0.15,-L*0.55],[depth/2+curve,-L]),
+    rr = quad([-depth/2,0],[-depth/2+curve*0.1,-L*0.5],[-depth/2+curve*1.05,-L]); return [...fr, ...rr.reverse()]; }
+  function mag(o){ const g = G(), L = o.len, d = o.depth, c = o.curve, w = o.w;
+    const pts = curvedMag(L-0.35,d,c); extZ(g,o.body,pts,w,0,[],0.05);
+    extZ(g,o.lips||o.body,[[-d/2+0.1,0.05],[d/2-0.7,0.05],[d/2-0.9,0.35],[-d/2+0.35,0.35]],w-0.25);
+    const fx = c*1.0, fy = -(L-0.35);
+    extZ(g,o.floor,[[fx-d/2-0.15,fy+0.05],[fx+d/2+0.2,fy+0.12],[fx+d/2+0.25,fy-0.25],[fx-d/2-0.2,fy-0.33]],w+0.12);
+    o.extra?.(g,L,d,c,w); return g; }
+
+  /* ===================== MODELS keyed by product id ===================== */
+  const darkMark = (lines) => (c,w,h) => { c.fillStyle = 'rgba(70,72,76,.9)'; lines.forEach(([s,x,y,sz,wt]) => txt(c,s,x,y,sz,{weight:wt||800})); };
+  return {
+    // ---- Lowers (left side carries the roll marks; compare view shows the left side)
+    'aero-m4e1-lower': () => lower({fin:'anoBlack', guard:'integrated', flare:true, cuts:true, threadedCatch:true, marks:rollAero('M4E1')}),
+    'bcm-lower':       () => lower({fin:'anoBlack', guard:'pin', marks:rollBCM}),
+    'psa-lower':       () => lower({fin:'anoBlack2', guard:'pin', marks:rollPSA}),
+    'aero-m5-lower':   () => lower({fin:'anoBlack', guard:'integrated', flare:true, cuts:true, threadedCatch:true, scale:1.12, marks:rollAero('M5  .308')}),
+    // ---- Uppers
+    'aero-m4e1-thr':   () => upper({fin:'anoBlack', angular:true, fa:true, deflector:true, dcFin:'anoBlack2'}),
+    'aero-m4e1-enh':   () => upper({fin:'anoBlack', angular:true, fa:true, deflector:true, dcFin:'anoBlack2', collar:true}),
+    'aero-ar15-upper': () => upper({fin:'anoBlack', fa:true, deflector:true}),
+    'bcm-upper':       () => upper({fin:'anoBlack2', fa:true, deflector:true}),
+    'aero-m5-upper':   () => upper({fin:'anoBlack', fa:true, deflector:true, scale:1.12}),
+    // ---- Barrels
+    'bcm-16-mid':         () => barrel({len:16, gas:'mid', journal:0.75, thread:'1/2x28', fin:'phosphate', body:govBody, step:0.34}),
+    'bcm-16-mid-elw-bfh': () => barrel({len:16, gas:'mid', journal:0.625, thread:'1/2x28', fin:'phosphate', body:elwBody}),
+    'bcm-16-m4':          () => barrel({len:16, gas:'carbine', journal:0.75, thread:'1/2x28', fin:'phosphate', body:m4Body, step:0.34}),
+    'bcm-11-5':           () => barrel({len:11.5, gas:'carbine', journal:0.75, thread:'1/2x28', fin:'phosphate', body:govBody, step:0.34}),
+    'ba-18-rifle':        () => barrel({len:18, gas:'rifle', journal:0.75, thread:'1/2x28', fin:'nitride', body:midBody}),
+    'aero-m5-16':         () => barrel({len:16, gas:'mid', journal:0.875, thread:'5/8x24', fin:'nitride', chamberR:0.6, body:(L,gb,j)=>[[4,0.52],[gb-0.45,0.43],[gb-0.43,j],[gb+0.45,j],[gb+0.5,0.42],[L-1,0.38]]}),
+    // ---- Handguards
+    'geissele-mk16-13': () => mk16(13.5),
+    'geissele-mk16-9':  () => mk16(9.3),
+    'bcm-mcmr-13': () => handguard({len:13.4, id:1.3, fin:'anoBlack', rail:'full', prof:roundFlats(0.75,-0.05,0.6,[RIGHT,LR45,BOTTOM,LL45,LEFT]), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
+        mark:hgMark('BCM','MCMR-13'), markY:-0.05,
+        extra:(g,L) => { lathe(g,'anoBlack',[[0,0.7],[0,0.84],[0.32,0.82],[0.42,0.77]],0,-0.05); rbox(g,'anoBlack',0.35,0.2,0.3,0.04,-0.12,0.72,0);   // flared rear + 12 o'clock index tab
+          for (const s of [-1,1]) cyl(g,'hole',0.16,0.04,L-0.55,-0.05,s*0.78,'z',16); }}),
+    'bcm-raider-m13': () => handguard({len:13.2, id:1.3, fin:'anoBlack', rail:'full', prof:octo(1.62,0.6,-0.98,0.4), slots:[RIGHT,BOTTOM,LEFT],
+        mark:hgMark('BCM','RAIDER-M13'), markY:-0.2,
+        extra:(g,L) => { for (const s of [-1,1]) { rbox(g,'anoBlack2',L-1.6,0.1,0.07,0.03,L/2+0.4,0.36,s*0.79); rbox(g,'anoBlack2',L-1.6,0.1,0.07,0.03,L/2+0.4,-0.74,s*0.79); }  // double-wall ribs
+          lathe(g,'anoBlack',[[L-0.3,0.7],[L,0.86],[L,0.62]],0,-0.18);
+          for (const s of [-1,1]) for (const x of [0.5, L-0.6]) cyl(g,'hole',0.17,0.04,x,-0.18,s*0.82,'z',16); }}),       // end cap + QD sockets
+    'aero-atlas-s1-15': () => handguard({len:15, id:1.3, fin:'anoBlack', rail:'ends', railRear:2.9, railFront:2.4, topY:0.6,
+        prof:roundFlats(0.75,-0.05,0.6,[RIGHT,LR45,BOTTOM,LL45,LEFT]), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT], mark:hgMark('AERO','ATLAS S-ONE'), markY:-0.05,
+        extra:(g,L) => { for (const [z,y] of [[0.76,-0.05],[-0.76,-0.05],[0,-0.81]]) { cyl(g,'hole',0.18,0.04,L-0.45,y,z,z?'z':'y',16); }
+          for (const z of [-0.22,0.22]) cyl(g,'steel',0.16,0.45,0.45,-0.82,z,'z',16); cyl(g,'steel',0.06,0.95,0.45,-0.82,0,'z',10); }}), // ATLAS taper-lock nuts + turnbuckle
+    'aero-enh-15': () => handguard({len:15, id:1.6, rear:1.0, fin:'anoBlack', rail:'full', prof:octo(1.72,0.6,-0.92,0.38), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
+        mark:hgMark('AERO','ENHANCED'), markY:-0.15,
+        extra:(g) => { for (const s of [-1,1]) cyl(g,'steel',0.07,0.3,0.6,-0.6,s*0.8,'z',10); }}),
+    // ---- Muzzle devices
+    'sf-warcomp-556': () => warcomp(2.7,0.46,'dlc'),
+    'sf-warcomp-762': () => warcomp(2.9,0.52,'dlc'),
+    'bcm-comp-mod0': () => { const g = G(); lathe(g,'nitride',[[0,0],[0,0.4],[0.3,0.44],[2.1,0.44],[2.1,0.18],[2.1,0]]);
+        for (const z of [-1,1]) for (const x of [0.95,1.45]) box(g,'hole',0.32,0.36,0.05,x,0.05,z*0.43);
+        for (const x of [0.7,1.15,1.6]) box(g,'hole',0.16,0.04,0.42,x,0.43,0);
+        return g; },
+    'aero-a2': () => { const g = G(); lathe(g,'phosphate',[[0,0],[0,0.36],[0.25,0.43],[1.75,0.43],[1.75,0.2],[1.75,0]]);
+        slotsAround(g,1.1,1.0,0.43,[0,PI/3+PI/10,-PI/3-PI/10,PI*0.62,-PI*0.62],0.11);
+        return g; },
+    // ---- Stocks (silhouettes traced to the makers' published L x H; width tapers toward the toe)
+    'magpul-moe-sl': () => { const g = G(); bufferTube(g,false);
+        stockBody(g,{at:-2.6, fin:'polymer', w:1.62, taper:(x,y) => 1 - Math.min(0.38, Math.max(0,-y-0.7)*0.11),
+          pts:[[0.05,0.45],...quad([0.05,0.5],[0.03,0.62],[-0.15,0.64],3),[-1.0,0.68],[-5.3,0.92],...quad([-5.3,0.92],[-6.85,1.06],[-6.85,0.5],6),[-6.85,-3.82],...quad([-6.85,-3.82],[-6.82,-4.06],[-6.45,-4.06],4),
+            ...quad([-6.45,-4.06],[-4.4,-1.55],[-2.1,-1.06],10),[-0.9,-0.95],...quad([-0.3,-0.92],[0.05,-0.9],[0.05,-0.6],3)],
+          pad:[[-6.82,0.52],...quad([-7.1,0.6],[-7.38,-1.6],[-7.32,-3.92],6),[-7.2,-4.12],[-6.84,-4.05]], padW:1.62,
+          extra:(g,x0)=>{ qd(g,x0-0.75,-0.45,0.8); rbox(g,'polymer',1.75,0.2,0.56,0.06,x0-0.5,-1.03,0); rbox(g,'polymer',0.3,0.28,0.6,0.06,x0+0.35,-1.0,0);   // lock lever
+            decal(g,1.2,0.3,darkMark([['MAGPUL',0,0.15,0.17,900]]),x0-3.4,0.15,0.815,0,0,0); }}); return g; },
+    'magpul-ctr': () => { const g = G(); bufferTube(g,false);
+        stockBody(g,{at:-2.6, fin:'polymer', w:1.55, taper:(x,y) => 1 - Math.min(0.3, Math.max(0,-y-1.0)*0.1),
+          pts:[[0.05,0.5],[0,0.7],[-6.35,0.88],...quad([-6.35,0.88],[-6.95,0.92],[-6.95,0.45],5),[-6.95,-3.88],...quad([-6.95,-3.88],[-6.92,-4.08],[-6.62,-4.08],3),[-6.25,-4.0],[-2.25,-1.48],[-0.6,-1.42],[-0.6,-0.98],[0.05,-0.88]],
+          holes:[[[-2.95,-1.02],[-6.42,-1.02],[-6.42,-3.42]]],
+          pad:[[-6.92,0.48],[-7.42,0.5],[-7.44,-3.92],[-7.32,-4.12],[-6.92,-4.05]], padW:1.6,
+          extra:(g,x0)=>{ rbox(g,'polyMatte',1.5,0.52,1.12,0.08,x0-0.85,-1.15,0); rbox(g,'polymer',1.05,0.1,0.7,0.04,x0-0.9,-1.46,0);   // friction-lock housing + lever
+            }}); return g; },
+    'magpul-sl-k': () => { const g = G(); bufferTube(g,false);
+        stockBody(g,{at:-3.4, fin:'polymer', w:1.5, taper:(x,y) => 1 - Math.min(0.32, Math.max(0,-y-0.8)*0.11),
+          pts:[[0.05,0.48],[0,0.66],[-4.4,0.9],...quad([-4.4,0.9],[-5.5,0.98],[-5.5,0.45],5),[-5.5,-3.58],...quad([-5.5,-3.58],[-5.45,-3.8],[-5.15,-3.8],3),[-4.85,-3.62],[-1.5,-0.98],[0.05,-0.84]],
+          holes:[[[-2.1,-0.8],[-4.95,-0.8],[-4.95,-2.95]]],
+          pad:[[-5.47,0.46],[-5.86,0.5],[-5.88,-3.6],[-5.76,-3.8],[-5.47,-3.72]], padW:1.55,
+          extra:(g,x0)=>{ rbox(g,'polymer',1.5,0.2,0.52,0.06,x0-0.45,-0.98,0); qd(g,x0-0.6,-0.4,0.74); }}); return g; },
+    'bcm-stock-mod0': () => { const g = G(); bufferTube(g,false);
+        stockBody(g,{at:-2.6, fin:'polymer', w:1.58, taper:(x,y) => 1 - Math.min(0.3, Math.max(0,-y-0.9)*0.1),
+          pts:[[0.05,0.5],[0,0.7],[-3.0,0.8],[-5.9,1.02],...quad([-5.9,1.02],[-6.75,1.06],[-6.75,0.58],5),[-6.75,-3.75],...quad([-6.75,-3.75],[-6.7,-3.96],[-6.4,-3.96],3),[-6.0,-3.8],
+            ...quad([-5.3,-3.2],[-3.6,-1.55],[-2.4,-1.2],6),[-0.5,-0.98],[0.05,-0.86]],
+          holes:[[[-6.45,-2.75],[-6.0,-2.75],[-6.0,-3.4],[-6.45,-3.4]]],                                          // rear sling slot
+          pad:[[-6.72,0.58],[-7.08,0.62],[-7.1,-3.75],[-6.98,-3.96],[-6.72,-3.9]], padW:1.6,
+          extra:(g,x0)=>{ qd(g,x0-0.95,-0.5,0.79); rbox(g,'polymer',1.6,0.2,0.54,0.06,x0-0.55,-1.02,0);
+            decal(g,1.3,0.32,darkMark([['BCM',0,0.16,0.22,900],['GUNFIGHTER',0.5,0.16,0.1,700]]),x0-3.6,0.25,0.8,0,0,0); }}); return g; },
+    'magpul-prs-g3': () => { const g = G(); bufferTube(g,true); const x0 = -0.4, X = p => p.map(([x,y]) => [x+x0,y]);
+        extZ(g,'polymer',X([[0.05,0.6],[0,0.78],[-8.7,0.85],[-9.0,0.6],[-9.0,-1.5],[-4.2,-1.55],...quad([-3.2,-1.5],[-1.8,-1.1],[-0.6,-0.95],4),[0.05,-0.9]]),1.62,0,[],0.12);
+        extZ(g,'polymer',X([[-1.6,1.05],[-8.55,1.05],[-8.7,1.2],[-8.55,1.62],[-2.2,1.56],[-1.6,1.3]]),1.5,0,[],0.12);                    // cheek riser
+        for (const x of [-2.6,-7.8]) cyl(g,'alum',0.12,0.3,x0+x,0.95,0,'y',14);
+        for (const s of [-1,1]) { cyl(g,'knurlBlack',0.55,0.32,x0-1.1,0.05,s*0.97,'z',32); cyl(g,'knurlBlack',0.62,0.34,x0-8.25,-0.35,s*0.98,'z',32);   // cheek + LOP knobs
+          cyl(g,'anoBlack2',0.2,0.04,x0-1.1,0.05,s*1.14,'z',16); cyl(g,'anoBlack2',0.22,0.04,x0-8.25,-0.35,s*1.16,'z',16); }
+        extZ(g,'polymer',X([[-3.9,-1.45],[-8.85,-1.45],[-8.85,-2.08],[-4.4,-2.08]]),1.2,0,[],0.06); mlok(g,x0-8.7,4.3,-2.09,0,PI,2);   // bottom monopod rail
+        extZ(g,'anoBlack',X([[-9.0,1.35],[-9.42,1.35],[-9.42,-3.2],[-9.0,-3.2]]),1.72,0,[],0.06);                                    // butt plate
+        extZ(g,'rubber',X([[-9.42,1.3],[-9.92,1.25],[-9.96,-3.05],[-9.84,-3.25],[-9.42,-3.2]]),1.86,0,[],0.08);
+        cyl(g,'knurlBlack',0.38,0.36,x0-9.1,-2.55,0.98,'z',24); return g; },
+    // ---- Grips (upright pts; level top at y=0; sheared back by the published grip angle)
+    'bcm-grip-mod3':   () => grip({fin:'polymer', w:1.2, angle:20,
+        pts:[[0.9,0],[0.88,-0.28],[0.62,-0.42],...quad([0.62,-0.5],[0.82,-1.9],[0.62,-3.75],8),[0.55,-4.0],[0.4,-4.12],[-0.85,-4.12],[-0.96,-4.0],...quad([-0.98,-3.8],[-1.06,-2.0],[-0.88,-0.75],8),...quad([-0.9,-0.6],[-0.98,0.0],[-1.3,0.12],5),...quad([-1.38,0.22],[-1.2,0.42],[-0.9,0.3],3),[-0.72,0]],
+        panels:[{fin:'gripTex', pts:[[0.42,-0.75],...quad([0.5,-1.5],[0.6,-2.6],[0.45,-3.55],4),[-0.72,-3.55],[-0.78,-2.0],[-0.66,-0.8]]}],
+        extra:(g,sh)=>{ const [bx,by] = sh([[-0.22,-4.12]])[0]; rbox(g,'polyMatte',1.05,0.05,0.8,0.02,bx,by-0.02,0,0,0,0);                  // trap door
+          decal(g,0.9,0.25,darkMark([['BCM',0.05,0.12,0.17,900]]),-0.25,-0.5,0.63,0,0,0); }}),
+    'magpul-moe-grip': () => grip({fin:'polymer', w:1.18, angle:25, core:[-0.2,-4.05],
+        pts:[[0.6,0],[0.6,-0.2],...quad([0.6,-0.2],[0.74,-2.0],[0.62,-3.85],8),[0.5,-4.05],[-0.9,-4.05],[-1.0,-3.9],...quad([-1.0,-3.9],[-0.96,-1.8],[-0.76,-0.4],8),[-0.72,0]],
+        panels:[{fin:'gripTex', pts:[[0.38,-1.0],...quad([0.48,-1.8],[0.55,-2.8],[0.4,-3.6],4),[-0.75,-3.6],[-0.74,-1.6],[-0.6,-0.9]]}]}),
+    'magpul-k2':       () => grip({fin:'polymer', w:1.2, angle:17, core:[-0.2,-4.1],
+        pts:[[0.6,0],[0.6,-0.2],...quad([0.6,-0.2],[0.8,-2.0],[0.65,-3.9],8),[0.52,-4.1],[-0.92,-4.1],[-1.02,-3.95],...quad([-1.02,-3.95],[-1.02,-1.8],[-0.86,-0.7],8),...quad([-0.86,-0.62],[-0.96,0.0],[-1.26,0.1],5),...quad([-1.34,0.2],[-1.18,0.38],[-0.9,0.28],3),[-0.72,0]],
+        panels:[{fin:'gripTex', pts:[[0.4,-0.9],...quad([0.52,-1.8],[0.58,-2.8],[0.42,-3.65],4),[-0.75,-3.65],[-0.78,-1.7],[-0.65,-0.95]]}],
+        extra:(g,sh,k)=>{ for (let i=0;i<6;i++) { const y = -1.3-i*0.38, [x] = sh([[-1.0,y]])[0]; rbox(g,'polyMatte',0.08,0.06,0.9,0.025,x+0.01,y,0,0,0,0); } }}),   // ridged backstrap
+    'dd-grip':         () => grip({fin:'polymer', w:1.22, angle:18,
+        pts:[[0.6,0],[0.6,-0.2],...quad([0.6,-0.2],[0.72,-0.9],[0.56,-1.4],4),...quad([0.56,-1.4],[0.78,-2.6],[0.62,-3.85],6),[0.5,-4.05],[-0.9,-4.05],[-1.0,-3.9],...quad([-1.0,-3.9],[-1.0,-1.8],[-0.85,-0.6],8),...quad([-0.85,-0.6],[-0.92,-0.05],[-1.12,0.1],4),[-1.08,0.26],[-0.7,0.05]],
+        panels:[{fin:'softTouch', pts:[[0.48,-0.45],...quad([0.52,-1.0],[0.62,-2.6],[0.5,-3.8],6),[-0.85,-3.8],[-0.88,-1.8],[-0.75,-0.45]]}]}),
+    // ---- Triggers
+    'geissele-ssae':    () => trigger({curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true}),
+    'geissele-ssa':     () => trigger({curved:true, shoe:'phosphate', body:'phosphate', hammer:'phosphate', pin:0.154, springs:true}),
+    'geissele-ssae-lp': () => trigger({curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.170, springs:true}),
+    'alg-act':          () => trigger({curved:true, shoe:'steel', body:'stainless', hammer:'stainless', pin:0.154}),
+    // ---- Bolt carrier groups
+    'bcm-bcg':       () => bcg({fin:'phosphate', boltFin:'phosphate', keyFin:'steel'}),
+    'aero-bcg':      () => bcg({fin:'nitride', boltFin:'nitride'}),
+    'toolcraft-bcg': () => bcg({fin:'nitride', boltFin:'nitride', keyFin:'nitride'}),
+    'aero-m5-bcg':   () => bcg({fin:'nitride', boltFin:'nitride', scale:1.12}),
+    // ---- Charging handles
+    'radian-raptor': () => { const g = G(); chBase(g,'anoBlack');
+        extY(g,'anoBlack',[[0.05,-0.3],[0.05,-1.25],[-0.25,-1.42],[-0.62,-1.32],[-0.55,0],[-0.62,1.32],[-0.25,1.42],[0.05,1.25],[0.05,0.3]],0.3,0.15);
+        for (const s of [-1,1]) for (let i=0;i<4;i++) box(g,'hole',0.04,0.04,0.5,-0.18-i*0.1,0.16,s*1.0); return g; },
+    'radian-raptor-lt': () => { const g = G(); chBase(g,'anoBlack');
+        extY(g,'anoBlack',[[0.05,-0.3],[0.05,-1.2],[-0.22,-1.36],[-0.55,-1.26],[-0.5,0],[-0.55,1.26],[-0.22,1.36],[0.05,1.2],[0.05,0.3]],0.24,0.12,[K.circ(-0.25,-0.95,0.13),K.circ(-0.25,0.95,0.13),K.circ(-0.2,-0.6,0.1),K.circ(-0.2,0.6,0.1)]);
+        return g; },
+    'bcm-ch-mod4': () => { const g = G(); chBase(g,'anoBlack');
+        extY(g,'anoBlack',[[0.0,-0.3],[0.0,-0.95],[-0.3,-1.02],[-0.55,-0.9],[-0.6,0],[-0.5,0.62],[-0.2,0.66],[0,0.3]],0.28,0.14);
+        for (let i=0;i<4;i++) box(g,'hole',0.04,0.04,0.3,-0.12-i*0.11,0.155,-0.82); return g; },
+    'geissele-ach': () => { const g = G(); chBase(g,'anoBlack');
+        extY(g,'anoBlack',[[0.02,-0.3],[0.02,-0.98],[-0.15,-1.08],[-0.48,-1.0],[-0.52,0],[-0.48,1.0],[-0.15,1.08],[0.02,0.98],[0.02,0.3]],0.26,0.13);
+        for (const s of [-1,1]) box(g,'anoBlack',0.35,0.22,0.12,-0.3,-0.05,s*1.0,0,0,0); return g; },
+    // ---- Optics
+    'aimpoint-pro-lrp': () => { const g = G(), h = 1.5; aimpointBody(g,h);
+        lathe(g,'anoBlack',[[-0.42,0.86],[-0.42,1.0],[-0.38,1.05],[0.38,1.05],[0.42,1.0],[0.42,0.86]],0,h,0,36);                         // ring
+        extZ(g,'anoBlack',[[-0.62,0.08],[0.62,0.08],[0.5,h-0.82],[-0.5,h-0.82]],1.0,0,[],0.05); clampBase(g,'anoBlack',1.6,0.3,1.25);
+        const lv = G(); g.add(lv); lv.position.set(-0.55,0.18,0.7); lv.rotation.z = 0.12;                                              // LRP throw lever (right)
+        extZ(lv,'anoBlack2',[[0,-0.08],[1.25,-0.04],[1.3,0.08],[0,0.08]],0.14,0,[],0.03); cyl(lv,'anoBlack2',0.14,0.16,0,0,0,'z',16); return g; },
+    'aimpoint-pro-fast': () => { const g = G(), h = 2.26; aimpointBody(g,h);
+        for (const x of [-0.5,0.5]) { lathe(g,'anoBlack',[[x-0.17,0.86],[x-0.17,1.02],[x+0.17,1.02],[x+0.17,0.86]],0,h,0,36);
+          extZ(g,'anoBlack',[[x-0.2,0.2],[x+0.2,0.2],[x+0.17,h-0.86],[x-0.17,h-0.86]],0.55,0,[],0.04); }
+        clampBase(g,'anoBlack',1.7,0.32,1.2); rbox(g,'anoBlack2',0.8,0.14,0.1,0.03,0.1,0.22,0.66);
+        rbox(g,'anoBlack',0.16,0.75,0.6,0.04,-0.9,h-1.25,0); cyl(g,'hole',0.07,0.18,-0.9,h-1.0,0,'x',12); return g; },               // built-in rear aperture
+    'holosun-510c': () => { const g = G();
+        extZ(g,'anoBlack',[[-1.65,0],[1.65,0],[1.65,0.28],[1.5,0.42],[-1.55,0.42],[-1.65,0.3]],1.3,0,[],0.04); box(g,'anoBlack',0.18,0.1,0.84,0.2,-0.04,0);
+        extZ(g,'anoBlack',[[-1.6,0.4],[-0.15,0.4],[-0.15,1.2],[-0.4,1.42],[-1.35,1.42],[-1.6,1.15]],1.6,0,[],0.06);                 // rear housing
+        box(g,'solar',0.85,0.02,1.15,-0.88,1.43,0);                                                                                  // solar panel
+        for (const s of [-1,1]) extZ(g,'anoBlack',[[-0.25,0.4],[1.55,0.4],[1.55,0.62],[0.95,1.68],[0.35,1.74],[-0.25,1.42]],0.13,s*0.775,[[[0.05,0.62],[1.2,0.62],[0.8,1.4],[0.35,1.5],[0.05,1.3]]],0.03);
+        rbox(g,'titanium',0.78,0.1,1.72,0.04,0.64,1.74,0,0,0,-0.1);   // titanium hood
+        rbox(g,'anoBlack',1.7,0.18,1.55,0.05,0.7,0.5,0);
+        box(g,'glass',0.03,1.12,1.42,0.55,1.04,0,0,0,0.18);
+        rbox(g,'anoBlack2',0.75,0.55,0.08,0.03,-0.95,0.85,0.83);                                                                      // side battery tray (right)
+        for (const x of [-1.2,-0.7]) rbox(g,'rubber',0.28,0.22,0.06,0.03,x,0.9,-0.83);                                               // +/- buttons (left)
+        cyl(g,'anoBlack2',0.12,0.1,-0.4,1.0,0.83,'z',14); cyl(g,'anoBlack2',0.12,0.1,-0.55,1.45,0,'y',14);                           // W/E adjusters
+        rbox(g,'anoBlack2',1.15,0.16,0.12,0.04,0.35,0.22,0.71,0,0,-0.12); cyl(g,'anoBlack2',0.14,0.14,-0.2,0.2,0.71,'z',16); return g; },    // QD lever
+    'vortex-se16': () => { const g = G(), h = 1.54;
+        lathe(g,'anoBlack',[[5.25,0],[5.25,0.62],[5.15,0.64],[4.55,0.64],[4.4,0.59],[2.35,0.59],[2.2,0.72],[0.3,0.72],[0.15,0.59],[-1.35,0.59],[-1.9,0.82],[-3.55,0.82],[-3.6,0.78],[-4.15,0.78],[-4.2,0.85],[-4.7,0.85],[-4.75,0.82],[-5.25,0.82],[-5.25,0]],0,h);
+        cyl(g,'lensCoat',0.56,0.02,5.24,h,0,'x'); cyl(g,'glass',0.74,0.03,-5.24,h,0,'x');
+        cyl(g,'serrBlack',0.9,0.5,-3.88,h,0,'x',40); rbox(g,'anoBlack',0.22,0.55,0.18,0.04,-3.88,h+1.1,0);                          // magnification ring + throw lever
+        cyl(g,'rubber',0.86,0.4,-5.0,h,0,'x',36);                                                                                   // eyepiece / diopter
+        rbox(g,'anoBlack',1.55,0.9,1.25,0.15,1.25,h,0);                                                                            // turret saddle
+        latheAx(g,'knurlBlack',[[0,0.42],[0.45,0.42],[0.5,0.38],[0.5,0]],'y',1.25,h+0.42,0,28); latheAx(g,'knurlBlack',[[0,0.42],[0.45,0.42],[0.5,0.38],[0.5,0]],'z',1.25,h,0.6,28);
+        latheAx(g,'serrBlack',[[0,0.5],[0.42,0.5],[0.48,0.44],[0.48,0]],'z',1.25,h,-0.6,28).rotation.y = PI;
+        ghostMount(g,h,6.0); return g; },
+    'vortex-spitfire3': () => { const g = G(), h = 1.6;
+        rbox(g,'anoBlack',2.5,1.5,1.42,0.22,0.2,h+0.05,0);
+        lathe(g,'anoBlack',[[1.4,0.6],[1.5,0.62],[2.45,0.7],[2.68,0.74],[2.68,0.62]],0,h,0,36); lathe(g,'anoBlack',[[-1.0,0.62],[-1.9,0.72],[-2.1,0.76],[-2.15,0.7]],0,h,0,36);
+        lathe(g,'rubber',[[-2.15,0.6],[-2.15,0.76],[-2.6,0.8],[-2.65,0.75],[-2.65,0.6]],0,h,0,36);
+        cyl(g,'lensCoat',0.6,0.02,2.66,h,0,'x'); cyl(g,'glass',0.6,0.03,-2.63,h,0,'x');
+        latheAx(g,'knurlBlack',[[0,0.34],[0.32,0.34],[0.36,0.3],[0.36,0]],'y',0.4,h+0.78,0,24); latheAx(g,'knurlBlack',[[0,0.34],[0.32,0.34],[0.36,0.3],[0.36,0]],'z',0.4,h,0.7,24);
+        latheAx(g,'serrBlack',[[0,0.48],[0.34,0.48],[0.4,0.42],[0.4,0]],'z',-0.1,h,-0.7,28).rotation.y = PI;
+        extZ(g,'anoBlack',[[-0.95,0.0],[1.35,0.0],[1.2,h-0.55],[-0.8,h-0.55]],0.98,0,[],0.06); box(g,'anoBlack',0.18,0.1,0.84,0.2,-0.04,0);
+        for (const x of [-0.5,0.9]) { cyl(g,'steel',0.07,1.2,x,0.2,0,'z',10); cyl(g,'anoBlack2',0.2,0.16,x,0.2,0.62,'z',6); } return g; },
+    // ---- Magazines
+    'pmag30-window': () => mag({len:7.6, depth:2.5, curve:0.75, w:1.0, body:'polymer', floor:'polymer',
+        extra:(g,L,d,c,w)=>{ for (const z of [-1,1]) { extZ(g,'window',K.quad([-d/2+0.12,-0.9],[-d/2+0.2,-3.0],[-d/2+0.55,-5.6]).concat(K.quad([-d/2+0.55,-5.6],[-d/2+0.45,-3.0],[-d/2+0.42,-0.9]).slice(1)),0.04,z*(w/2+0.01),[],0);
+          box(g,'polyMatte',d+0.05,0.12,w+0.04,0.1,-1.3,0); } for (let i=0;i<4;i++) box(g,'polyMatte',0.5,0.08,w+0.05,c*0.7+0.1,-5.8-i*0.25,0); }}),
+    'pmag30': () => mag({len:7.6, depth:2.5, curve:0.75, w:1.0, body:'polymer', floor:'polymer',
+        extra:(g,L,d,c,w)=>{ box(g,'polyMatte',d+0.05,0.12,w+0.04,0.1,-1.3,0); for (let i=0;i<4;i++) box(g,'polyMatte',0.5,0.08,w+0.05,c*0.7+0.1,-5.8-i*0.25,0); }}),
+    'lancer-l5awm': () => mag({len:7.32, depth:2.45, curve:0.72, w:1.02, body:'smoke', lips:'steel', floor:'polymer',
+        extra:(g,L,d,c,w)=>{ for (let i=0;i<14;i++){ const t=i/14, y=-0.4-t*(L-1.2), x=0.55*t*c+0.15*t*t*c+(i%2?0.05:-0.05);
+            const cart=G(); cyl(cart,'brass',0.18,1.45,-0.15,0,0,'x',12,0.16); cyl(cart,'copper',0.1,0.4,0.78,0,0,'x',12,0.03); cart.position.set(x-0.05,y,(i%2?0.12:-0.12)); cart.rotation.z=-t*0.25; g.add(cart); }
+          }}),
+    'pmag20-lr': () => mag({len:5.9, depth:2.95, curve:0.05, w:1.15, body:'polymer', floor:'polymer',
+        extra:(g,L,d,c,w)=>{ box(g,'polyMatte',d+0.05,0.12,w+0.04,0,-1.2,0); for (let i=0;i<4;i++) box(g,'polyMatte',0.55,0.08,w+0.05,0.1,-4.3-i*0.25,0); }}),
+  };
+
+  /* Geissele SMR MK16: 1.59" wide, 2.39" tall incl. rail, 1.26" ID; M-LOK at 3/6/9 and the lower 45s; anti-rotation tabs on the upper rail */
+  function mk16(L){ return handguard({len:L, id:1.26, rear:1.0, fin:'anoBlack', rail:'full', prof:octo(1.59,0.6,-1.42,0.36), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
+    mark:hgMark('GEISSELE','SMR MK16'), markY:-0.45,
+    extra:(g,L) => { for (const z of [-0.36,0.36]) rbox(g,'anoBlack',0.55,0.3,0.1,0.03,-0.2,0.72,z);
+      for (const z of [-0.2,0.2]) cyl(g,'hole',0.07,0.05,0.5,-1.43,z,'y',10);
+      rbox(g,'anoBlack2',0.3,0.5,1.45,0.05,L-0.15,-1.05,0); }}); }
+}

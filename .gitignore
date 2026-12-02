@@ -1,0 +1,7 @@
+node_modules/
+before/
+compare/
+after-zoom/
+*.png
+index.cdn-backup.html
+AR-15-Builder-v3.html
