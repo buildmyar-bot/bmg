@@ -514,3 +514,7 @@ Fix:
 - General rule (view3d.js `clipToLower`): mag, trigger, grip and stock meshes get a fragment-shader clip in world space. Any pixel of those parts that falls in the lower's wall band (magwell, fire-control pocket, grip tang, buffer tower) but outside its cavity is discarded. Parts outside the lower (mag below the mouth, grip, trigger guard, selector levers, stock) are untouched. It scales with the AR-10 lower (k = 1.12).
 
 Screenshots: `shots-d60/d60-side.png`, `d60-side-close.png`, `d60-threequarter.png`, `d60-underside.png`, `d60-trigger-side.png`, `d60-buffer-side.png`, plus `mag-<id>-side-close.png`, `-threequarter.png`, `-underside.png` for pmag30, pmag30-window, pmag40, pmag20, pmag10 and lancer-l5awm.
+
+## v5.4: Sort by on every part slot (2026-12-04)
+
+Every slot list has a compact "Sort by" `<select>`. Common options: Price low to high, Price high to low, Brand A-Z, and Featured (catalog order). Default is Price low to high, using the live/sale price when one is available, otherwise MSRP (`unitPrice`, not the bundled $0). Slot-specific options: Length (barrel, handguard, suppressor, muzzle, stock, light, and complete uppers by included barrel length), Capacity (mags), Magnification (optics — max zoom parsed from the name, red dots/reflex as 1x), Height (optic mounts), Stages (triggers), Throw (selectors, first number), Points (slings). "None" is pinned at the top of optional slots. The chosen sort is stored per slot in `localStorage` key `ar15.sort` and is not part of share links.

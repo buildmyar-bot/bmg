@@ -121,6 +121,10 @@
   .saved{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
   .saved span{flex:1}
   #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000d;padding:8px 14px;border-radius:8px;display:none;z-index:9}
+
+  .opts-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:8px 0 2px}
+  .sort{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);min-width:0}
+  .sort select{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-height:32px;max-width:100%;color:var(--text)}
   @media (max-width:820px){
     main{grid-template-columns:1fr;grid-template-rows:42vh auto;height:auto}
     aside{border-left:0;border-top:1px solid var(--line)}
@@ -130,6 +134,9 @@
     .slot-h .nm{width:92px}
     .tabs button{font-size:13px}
     #viewHint{font-size:11px}
+    .opts-tools{justify-content:stretch}
+    .sort{flex:1}
+    .sort select{flex:1;min-height:36px;width:100%}
   }
 </style>
 </head>
@@ -4420,7 +4427,7 @@ const PARTS = {
 const CAT = PARTS.ar15;
 const GAS_BLOCK_POS = {carbine:6.0, mid:8.0, rifle:12.0}; // approx inches from receiver face to gas block
 const GAS_OK = {carbine:[10.3,16.1], mid:[14.5,18.1], rifle:[18,24]}; // barrel lengths where each gas system is typical
-const LS = {sel:'ar15.selection', watch:'ar15.watch', builds:'ar15.builds', incl:'ar15.included', spare:'ar15.spare'};
+const LS = {sel:'ar15.selection', watch:'ar15.watch', builds:'ar15.builds', incl:'ar15.included', spare:'ar15.spare', sort:'ar15.sort'};
 
 /* ============================ STATE ============================ */
 const $ = s => document.querySelector(s);
@@ -4439,6 +4446,7 @@ let sel = load(LS.sel, null) || {...CAT.presets['Starter build']};
 let watch = load(LS.watch, {});
 let included = load(LS.incl, {}) || {};
 let spare = load(LS.spare, {}) || {};
+let slotSort = load(LS.sort, {}) || {};
 let activeSlot = 'barrel';
 /* Build-pane section tabs: Lower | Upper (sub-tabs: Upper parts | Rail) | Accessories | All */
 const SECTIONS = [['lower','Lower'],['upper','Upper'],['acc','Accessories'],['all','All']];
@@ -4855,12 +4863,79 @@ function specLine(p){
   return b.join(' · ');
 }
 
+
+const DEFAULT_SORT = 'price-asc';
+function opticMag(p){
+  const n = p.name || '', range = n.match(/(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)x/i);
+  if (range) return +range[2];
+  const one = n.match(/(\d+(?:\.\d+)?)x/i);
+  if (one) return +one[1];
+  if (p.spec?.type === 'reddot' || p.spec?.type === 'reflex') return 1;
+  return null;
+}
+function includedBarrelLen(p){
+  const inc = p.includes?.find(i => i.slot === 'barrel');
+  return inc ? byId[inc.part]?.spec?.length ?? null : 0;
+}
+const SORT_EXTRA = {
+  barrel:     {id:'length', label:'Length',        key: p => p.spec?.length},
+  handguard:  {id:'length', label:'Length',        key: p => p.spec?.length},
+  suppressor: {id:'length', label:'Length',        key: p => p.spec?.m?.len ?? p.spec?.len},
+  muzzle:     {id:'length', label:'Length',        key: p => p.spec?.length},
+  stock:      {id:'length', label:'Length',        key: p => p.spec?.len},
+  light:      {id:'length', label:'Length',        key: p => p.spec?.len},
+  mag:        {id:'capacity', label:'Capacity',    key: p => p.spec?.rounds},
+  optic:      {id:'mag', label:'Magnification',    key: opticMag},
+  mount:      {id:'height', label:'Height',        key: p => p.spec?.height ?? p.spec?.adds},
+  trigger:    {id:'stages', label:'Stages',        key: p => p.spec?.stages},
+  selector:   {id:'throw', label:'Throw',          key: p => { const t = parseFloat(p.spec?.throw); return Number.isFinite(t) ? t : null; }},
+  upper:      {id:'length', label:'Length',        key: includedBarrelLen},
+  sling:      {id:'points', label:'Points',        key: p => p.spec?.points},
+};
+function sortModes(slot){
+  const extra = SORT_EXTRA[slot];
+  return [
+    {id:'price-asc', label:'Price low to high'},
+    {id:'price-desc', label:'Price high to low'},
+    {id:'brand', label:'Brand A-Z'},
+    ...(extra ? [{id:extra.id, label:extra.label}] : []),
+    {id:'featured', label:'Featured'},
+  ];
+}
+function sortKey(slot){
+  const ids = sortModes(slot).map(m => m.id);
+  return ids.includes(slotSort[slot]) ? slotSort[slot] : DEFAULT_SORT;
+}
+function sortedParts(slot){
+  const list = CAT.parts[slot].slice(), mode = sortKey(slot), extra = SORT_EXTRA[slot];
+  const byName = (a,b) => a.brand.localeCompare(b.brand, undefined, {sensitivity:'base'}) || a.name.localeCompare(b.name, undefined, {sensitivity:'base'});
+  if (mode === 'featured') return list;
+  list.sort((a,b) => {
+    if (mode === 'price-asc') return unitPrice(a) - unitPrice(b) || byName(a,b);
+    if (mode === 'price-desc') return unitPrice(b) - unitPrice(a) || byName(a,b);
+    if (mode === 'brand') return byName(a,b);
+    if (extra && mode === extra.id) {
+      const ka = extra.key(a), kb = extra.key(b);
+      const na = ka == null || ka === '' || (typeof ka === 'number' && Number.isNaN(ka));
+      const nb = kb == null || kb === '' || (typeof kb === 'number' && Number.isNaN(kb));
+      if (na && nb) return byName(a,b);
+      if (na) return 1; if (nb) return -1;
+      return (ka - kb) || byName(a,b);
+    }
+    return 0;
+  });
+  return list;
+}
+
 function renderSlots(warns){
   const flagged = new Set(warns.filter(w => w.level !== 'info').flatMap(w => w.slots));
   renderSecBar(flagged);
   $('#slots').innerHTML = CAT.slots.map(s => {
     const p = part(s.id);
-    const opts = `<button class="btn cmp" data-compare="${s.id}">Compare all ${s.label.toLowerCase()} options in 3D</button>` + CAT.parts[s.id].map(o => `
+    const mode = sortKey(s.id);
+    const sortBar = `<div class="opts-tools"><label class="sort">Sort by <select data-sort="${s.id}" aria-label="Sort ${esc(s.label)} by">${sortModes(s.id).map(m => `<option value="${m.id}"${m.id===mode?' selected':''}>${m.label}</option>`).join('')}</select></label></div>`;
+    const none = s.required ? '' : `<div class="opt ${!sel[s.id]?'on':''}" data-pick="${s.id}:"><div class="t">None</div><div class="p">$0.00</div></div>`;
+    const opts = sortBar + `<button class="btn cmp" data-compare="${s.id}">Compare all ${s.label.toLowerCase()} options in 3D</button>` + none + sortedParts(s.id).map(o => `
       <div class="opt ${sel[s.id]===o.id?'on':''}" data-pick="${s.id}:${o.id}">
         <div><div class="t">${esc(o.name)}</div><div class="s">${esc(o.brand)} · ${esc(specLine({...o, slot:s.id}))}</div></div>
         <div class="p">${priceHTML(o, s.id)}</div>
@@ -4871,7 +4946,7 @@ function renderSlots(warns){
           <a href="${o.url}" target="_blank" rel="noopener">maker page ↗</a>
           <button class="watch ${watch[o.id]?'on':''}" data-watch="${o.id}">${watch[o.id]?'★ Watching':'☆ Watch for sales'}</button>
         </div>
-      </div>`).join('') + (s.required ? '' : `<div class="opt ${!sel[s.id]?'on':''}" data-pick="${s.id}:"><div class="t">None</div><div class="p">$0.00</div></div>`);
+      </div>`).join('');
     const hid = secTab !== 'all' && s.section !== secTab;
     return `<div class="slot ${activeSlot===s.id?'sel':''} ${hid?'hid':''}" data-slot="${s.id}" data-section="${s.section}">
       <div class="slot-h" data-toggle="${s.id}">
@@ -5045,6 +5120,13 @@ function showTab(t){
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t));
 }
 
+document.addEventListener('change', e => {
+  const el = e.target.closest('[data-sort]');
+  if (!el) return;
+  slotSort[el.dataset.sort] = el.value;
+  save(LS.sort, slotSort);
+  renderAll();
+});
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-sec],[data-compare],#exitCompare,[data-tab],[data-toggle],[data-pick],[data-watch],[data-preset],[data-loadb],[data-delb],[data-shareb],#saveBuild,#exportWatch,#copyWatch,#shareBtn,#saveShared,#backToMine');
   if (!el) return;
