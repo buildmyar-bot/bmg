@@ -66,13 +66,23 @@ function init3D(){
   let HG = null;
   const PI = Math.PI;
   const LIGHT_AT = {inline:[0, 0.62], offset:[0.55, 0.42]};   // light axis relative to the mount's side face (y, z)
+  // Parts with no model of their own (the included-only parts, new fit-critical slots) come from MODELS.gen(slot, part)
+  const modelOf = (slot, p) => MODELS[p.id]?.() || MODELS.gen?.(slot, p) || null;
+  // Small internal parts are only drawn when their slot is selected (the stock, lower and handguard fade so you can see them)
+  const IDLE_HIDDEN = {lpk:1, bufftube:1, buffer:1, bufferspring:1, castlenut:1, endplate:1, barrelnut:1};
+  const FADE_FOR = {bufftube:['stock','lower'], buffer:['stock','lower'], bufferspring:['stock','lower'], castlenut:['stock'], endplate:['stock'],
+    gasblock:['handguard','upper'], gastube:['handguard','upper'], barrelnut:['handguard','upper']};
+  const GASPOS = {carbine:6.0, mid:8.0, rifle:12.0};
   function place(slot, p, F){
-    const m = MODELS[p.id]?.(); if (!m) return null;
+    const m = modelOf(slot, p); if (!m) return null;
     const mount = part('mount'), optic = part('optic');
     const bl = part('barrel')?.spec.length ?? 16, muzzleX = F.boltFace + bl - 0.6,   // thread shoulder: devices and direct-thread cans cover the 0.6" of threads
       H = HG || {end:F.front + 13, z:0.8, bot:-0.8, top:F.railTop};
     const pos = {lower:[0,0], upper:[0,0], barrel:[F.boltFace,0], bcg:[F.boltFace,0], handguard:[F.front,0], stock:[F.rear,0],
-      grip:F.grip, trigger:F.trig, charging:[0,F.chY], optic:[F.optX,F.railTop], mag:F.mag, muzzle:[muzzleX, 0], selector:F.sel, mount:[F.optX,F.railTop]}[slot];
+      grip:F.grip, trigger:F.trig, charging:[0,F.chY], optic:[F.optX,F.railTop], mag:F.mag, muzzle:[muzzleX, 0], selector:F.sel, mount:[F.optX,F.railTop],
+      gasblock:[F.boltFace + 1.5 + GASPOS[part('barrel')?.spec.gas || 'mid'], 0], gastube:[F.boltFace, 0], barrelnut:[F.front, 0],
+      lpk:[0,0], bufftube:[F.rear,0], buffer:[F.rear,0], bufferspring:[F.rear,0], castlenut:[F.rear,0], endplate:[F.rear,0], washer:[muzzleX, 0]}[slot];
+    if (slot === 'barrel') for (const n of ['gasblockB','gastubeB']) m.getObjectByName(n)?.removeFromParent();   // the chosen gas block / tube parts are drawn instead
     if (pos) m.position.set(pos[0], pos[1], 0);
     if (slot === 'mag') m.rotation.z = -0.04;
     if (slot === 'optic') {
@@ -133,7 +143,7 @@ function init3D(){
     gun.visible = false; grid.visible = false;
     const list = CAT.parts[compareSlot], items = [];
     const pose = {charging:[1.2,0,0], muzzle:[0.45,-0.5,0], optic:[0.15,-0.55,0], mag:[0,0.45,0], trigger:[0,0.3,0], grip:[0,0.35,0], bcg:[0.3,-0.3,0], lower:[0.1,Math.PI-0.3,0], upper:[0.2,0.3,0], suppressor:[0.35,-0.45,0], selector:[0.2,-0.4,0], light:[0.3,-0.5,0], laser:[0.2,-0.5,0], switch:[0.3,-0.3,0], qd:[0.3,-0.5,0], railcover:[0.3,-0.2,0], lightmount:[0.25,-0.6,0], buis:[0.15,-0.5,0], buisf:[0.15,-0.5,0], mount:[0.15,-0.5,0], foregrip:[0.1,-0.4,0], sling:[0.2,0,0]}[compareSlot] || [0.12,0,0];
-    for (const p of list) { const m = MODELS[p.id]?.(); if (!m) continue; tag(m, compareSlot, p.id); m.rotation.set(...pose); m.updateMatrixWorld(true);
+    for (const p of list) { if (p.spec?.incOnly && sel[compareSlot] !== p.id) continue; const m = modelOf(compareSlot, p); if (!m) continue; tag(m, compareSlot, p.id); m.rotation.set(...pose); m.updateMatrixWorld(true);
       const b = new THREE.Box3().setFromObject(m); items.push({p, m, b}); }
     const maxL = Math.max(...items.map(i => i.b.max.x - i.b.min.x)), maxH = Math.max(...items.map(i => i.b.max.y - i.b.min.y));
     const gapX = maxL + 1.6, gapY = maxH + 2.6; let cols = 1, best = 0;
@@ -156,11 +166,13 @@ function init3D(){
 
   function highlight(){
     const internal = CAT.slots.find(s => s.id === activeSlot)?.internal;
+    const fadeSlots = compareSlot ? [] : internal ? ['upper','lower'] : (FADE_FOR[activeSlot] || []);
     for (const m of meshes) {
       const {slot, id, baseOpacity, baseTransparent} = m.userData, mat = m.material;
       const on = compareSlot ? id === sel[compareSlot] : slot === activeSlot;
       mat.emissive?.setHex(on ? slotColor[slot] : 0x000000); mat.emissiveIntensity = on && !compareSlot ? 0.14 : 0;
-      const fade = !compareSlot && internal && (slot === 'upper' || slot === 'lower');
+      const fade = fadeSlots.includes(slot);
+      m.visible = compareSlot || !IDLE_HIDDEN[slot] || slot === activeSlot;
       mat.transparent = fade || baseTransparent; mat.opacity = fade ? 0.18 : baseOpacity; mat.depthWrite = !mat.transparent;
     }
   }

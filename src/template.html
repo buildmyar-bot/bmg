@@ -99,6 +99,9 @@
   .opt .hist svg{background:var(--bg);border:1px solid var(--line);border-radius:4px}
   .opt .pnote{font-size:12px;color:var(--mute);grid-column:1/3}
   .incl{display:inline-block;background:var(--info);color:#041018;border-radius:8px;padding:0 6px;font-size:11px;font-weight:700}
+  .tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:8px;font-size:11px;font-weight:700;vertical-align:1px;white-space:nowrap}
+  .tag.adj{background:rgba(70,200,120,.18);color:#6fdc9c;border:1px solid rgba(70,200,120,.55)}
+  .tag.fix{background:rgba(150,160,175,.15);color:#aab4c0;border:1px solid rgba(150,160,175,.4)}
   .spare{font-size:12px;color:var(--mute);margin:4px 0 0;grid-column:1/3}
   .saved.hot{border-left:3px solid var(--ok);padding-left:8px;background:#4cc38a14}
   .opt a{color:var(--info);font-size:12px}
@@ -196,14 +199,24 @@ const PARTS = {
     slots: [
       {id:'lower',    label:'Lower',          color:0x6b7a8f, required:true,  section:'lower'},
       {id:'trigger',  label:'Trigger',        color:0xe0c040, required:true,  section:'lower', internal:true},
+      {id:'lpk',      label:'Lower parts kit',color:0xb8a46a, required:true,  section:'lower'},
       {id:'grip',     label:'Grip',           color:0x9c4f7a, required:true,  section:'lower'},
       {id:'selector', label:'Safety selector',color:0xc98a3a, required:false, section:'lower'},
+      {id:'bufftube', label:'Buffer tube / kit',color:0x7d6a52, required:true, section:'lower'},
+      {id:'buffer',   label:'Buffer',         color:0x9b8466, required:true,  section:'lower'},
+      {id:'bufferspring',label:'Buffer spring',color:0xa89a82, required:true, section:'lower'},
+      {id:'castlenut',label:'Castle nut',     color:0x8e8e96, required:true,  section:'lower'},
+      {id:'endplate', label:'End plate',      color:0x6f7a86, required:true,  section:'lower'},
       {id:'stock',    label:'Stock',          color:0x8a6d3b, required:true,  section:'lower'},
       {id:'mag',      label:'Magazine',       color:0x777777, required:true,  section:'lower'},
       {id:'upper',    label:'Upper',          color:0x8899aa, required:true,  section:'upper'},
       {id:'barrel',   label:'Barrel',         color:0x555a60, required:true,  section:'upper'},
+      {id:'gasblock', label:'Gas block',      color:0xc0c4cc, required:true,  section:'upper'},
+      {id:'gastube',  label:'Gas tube',       color:0xa3a8b0, required:true,  section:'upper'},
       {id:'handguard',label:'Handguard',      color:0x3f6f4f, required:true,  section:'upper'},
+      {id:'barrelnut',label:'Barrel nut',     color:0x7b8794, required:true,  section:'upper'},
       {id:'muzzle',   label:'Muzzle device',  color:0xb0603a, required:false, section:'upper'},
+      {id:'washer',   label:'Crush washer / shims',color:0xc9a07a, required:false, section:'upper'},
       {id:'suppressor',label:'Suppressor',    color:0x8f8f9f, required:false, section:'upper'},
       {id:'bcg',      label:'Bolt carrier',   color:0x40a0c0, required:true,  section:'upper', internal:true},
       {id:'charging', label:'Charging handle',color:0xd06060, required:true,  section:'upper'},
@@ -221,6 +234,203 @@ const PARTS = {
       {id:'sling',    label:'Sling',          color:0x8b7d5a, required:false, section:'acc'},
     ],
     parts: {
+      gasblock: [
+        {id:'bcm-gb-750', brand:'BCM', name:'Low Profile Gas Block, Steel, Set Screws (.750)', price:50.00,
+         url:'https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-750/', note:'Fixed set-screw block. BCM lists $50 MSRP; the shop price is often lower.',
+         spec:{dia:0.750, adj:false, style:'lowpro'}},
+        {id:'bcm-gb-625', brand:'BCM', name:'Low Profile Gas Block, Steel, Set Screws (.625)', price:50.00,
+         url:'https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-625/', note:'Fixed set-screw block for .625" gas journals (lightweight/pencil profiles).',
+         spec:{dia:0.625, adj:false, style:'lowpro'}},
+        {id:'aero-gb-750', brand:'Aero Precision', name:'.750 Low Profile Gas Block', price:40.00,
+         url:'https://www.aeroprecisionusa.com/750-low-profile-gas-block', note:'Fixed block; fits under slim free-float handguards.',
+         spec:{dia:0.750, adj:false, style:'lowpro'}},
+        {id:'kak-gb-750', brand:'KAK Industry', name:'Steel .750 Low Profile Gas Block', price:22.50,
+         url:'https://kakindustry.com/steel-750-low-profile-gas-block', note:'Cheapest fixed block here.',
+         spec:{dia:0.750, adj:false, style:'lowpro'}},
+        {id:'aero-agb-625', brand:'Aero Precision', name:'Adjustable Gas Block, .625 Low Profile', price:80.00,
+         url:'https://www.aeroprecisionusa.com/adjustable-gas-block-625-low-profile', note:'Adjustable; Aero ships a 6" 3/32 adjustment wrench that reaches under an installed handguard. Aero lists it for .625 journals only for now.',
+         spec:{dia:0.625, adj:true, style:'adj-set'}},
+        {id:'sa-agb-750', brand:'Superlative Arms', name:'.750 Adjustable Gas Block, Stainless, Clamp-On, Melonite', price:99.99,
+         url:'https://suparms.com/750-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html', note:'Adjustable clamp-on (no set-screw dimples needed).',
+         spec:{dia:0.750, adj:true, style:'adj-clamp'}},
+        {id:'sa-agb-625', brand:'Superlative Arms', name:'.625 Adjustable Gas Block, Stainless, Clamp-On, Melonite', price:99.99,
+         url:'https://suparms.com/625-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html', note:'Adjustable clamp-on for .625" journals.',
+         spec:{dia:0.625, adj:true, style:'adj-clamp'}},
+        {id:'seekins-select-750', brand:'Seekins Precision', name:'Select Adjustable Gas Block (.750)', price:119.00,
+         url:'https://seekinsprecision.com/parts/select-gas-block', note:'Patented 30-setting, tool-free adjustable block (adjust on the fly, suppressed to unsuppressed). Seekins also lists other journal sizes (.875); this entry is the .750 option.',
+         spec:{dia:0.750, adj:true, style:'select'}},
+        {id:'slr-jet-750', brand:'SLR Rifleworks', name:'JET Adjustable Gas Block (.750)', price:122.56,
+         url:'https://slrrifleworks.com/slr-jet-adjustable-gas-block/', note:'Adjustable set-screw block for .750" journals (.400 set screw spacing).',
+         spec:{dia:0.750, adj:true, style:'adj-set'}},
+        {id:'slr-sentry7-750', brand:'SLR Rifleworks', name:'Sentry 7 Clamp-On Adjustable Gas Block (.750)', price:157.58,
+         url:'https://slrrifleworks.com/sentry-7-clamp-on-adjustable-gas-block/', note:'Adjustable clamp-on block for .750" journals.',
+         spec:{dia:0.750, adj:true, style:'adj-clamp'}},
+      ],
+      gastube: [
+        {id:'bcm-gt-carbine', brand:'BCM', name:'Gas Tube, Carbine Length', price:15.00,
+         url:'https://bravocompanyusa.com/gas-tube-carbine-length/',
+         spec:{gas:'carbine'}},
+        {id:'bcm-gt-mid', brand:'BCM', name:'Gas Tube, Mid Length', price:15.00,
+         url:'https://bravocompanyusa.com/gas-tube-mid-length/',
+         spec:{gas:'mid'}},
+        {id:'bcm-gt-rifle', brand:'BCM', name:'Gas Tube, Rifle Length', price:16.00,
+         url:'https://bravocompanyusa.com/gas-tube-rifle-length/',
+         spec:{gas:'rifle'}},
+        {id:'aero-gt-carbine', brand:'Aero Precision', name:'Stainless Gas Tube, Carbine (9.8")', price:19.00,
+         url:'https://www.aeroprecisionusa.com/gas-tube-stainless-steel',
+         spec:{gas:'carbine', len:9.8}},
+        {id:'aero-gt-mid', brand:'Aero Precision', name:'Stainless Gas Tube, Mid (11.75")', price:20.00,
+         url:'https://www.aeroprecisionusa.com/gas-tube-stainless-steel',
+         spec:{gas:'mid', len:11.75}},
+        {id:'aero-gt-rifle', brand:'Aero Precision', name:'Stainless Gas Tube, Rifle (15.125")', price:21.00,
+         url:'https://www.aeroprecisionusa.com/gas-tube-stainless-steel',
+         spec:{gas:'rifle', len:15.125}},
+      ],
+      lpk: [
+        {id:'at3-lpk-bare', brand:'AT3 Tactical', name:'Pro-Builder AR-15 Lower Parts Kit (no grip, no trigger assembly)', price:29.99,
+         url:'https://www.stngrusa.com/at3-pro-builder-ar-15-lower-parts-kit-no-grip-or-trigger-assembly/', note:'Small parts only: pick your own trigger and grip. Price from the STNGR USA product page.',
+         spec:{fcg:false, grip:false}},
+        {id:'aero-lpk-moe', brand:'Aero Precision', name:'AR15 MOE Lower Parts Kit, Minus FCG', price:65.00,
+         url:'https://www.aeroprecisionusa.com/ar15-moe-lower-parts-kit-minus-fcg', note:'Includes a Magpul MOE grip and trigger guard; no fire control group, so pick a trigger.',
+         includes:[{slot:'grip', part:'magpul-moe-grip'}],
+         spec:{fcg:false, grip:true}},
+        {id:'bcm-lpk-enh', brand:'BCM', name:'AR-15 Enhanced Lower Parts Kit (PNT trigger, Mod 3 grip)', price:130.00,
+         url:'https://bravocompanyusa.com/bcm-ar-15-enhanced-lower-parts-kit-black/', note:'BCM lists $130 MSRP. Includes the PNT trigger assembly and a Mod 3 grip.',
+         includes:[{slot:'trigger', part:'bcm-pnt'},{slot:'grip', part:'bcm-grip-mod3'}],
+         spec:{fcg:true, grip:true}},
+        {id:'psa-lpk-classic', brand:'Palmetto State Armory', name:'Classic Lower Parts Kit (trigger group + A2 grip)', price:49.99,
+         url:'https://palmettostatearmory.com/palmetto-state-armory-classic-lpk-black-6983.html', note:'Price from the PSA page (PSA blocks automatic price checks, so there is no live price). Pin size is not stated; mil-spec .154" assumed.',
+         spec:{fcg:true, grip:true}},
+      ],
+      bufftube: [
+        {id:'aero-bt-carbine', brand:'Aero Precision', name:'Carbine Buffer Tube (mil-spec dimensions)', price:44.00,
+         url:'https://www.aeroprecisionusa.com/carbine-buffer-tube-aero', note:'Tube only. Add a buffer, spring, castle nut and end plate.',
+         spec:{kind:'carbine', std:'milspec'}},
+        {id:'aero-enh-kit', brand:'Aero Precision', name:'AR15 Enhanced Carbine Buffer Kit', price:85.00,
+         url:'https://www.aeroprecisionusa.com/ar15-enhanced-carbine-buffer-kit', note:'Tube, carbine buffer and carbine spring (per the page). The page does not list a castle nut or end plate, so those stay separate.',
+         includes:[{slot:'buffer', part:'aero-buf-carbine'},{slot:'bufferspring', part:'aero-spring-carbine'}],
+         spec:{kind:'carbine', std:'milspec', kit:true}},
+        {id:'bcm-hw-kit', brand:'BCM', name:'Mil-Spec Stock Hardware Mounting Kit (tube, end plate, castle nut, spring, buffer)', price:69.00,
+         url:'https://bravocompanyusa.com/bcm-milspec-carbine-stock-hardware-mounting-kit-mil-spec/', note:'BCM lists $69 MSRP. Buffer weight and spring are options on the page; the standard 3.0 oz carbine buffer and carbine spring are assumed here.',
+         includes:[{slot:'buffer', part:'bcm-buf-std'},{slot:'bufferspring', part:'bcm-spring-carbine'},{slot:'castlenut', part:'bcm-castle'},{slot:'endplate', part:'bcm-endplate'}],
+         spec:{kind:'carbine', std:'milspec', kit:true}},
+        {id:'kak-bt-carbine', brand:'KAK Industry', name:'Mil-Spec Carbine Buffer Tube', price:22.00,
+         url:'https://kakindustry.com/mil-spec-carbine-buffer-tube', note:'Tube only.',
+         spec:{kind:'carbine', std:'milspec'}},
+        {id:'kak-h2-kit', brand:'KAK Industry', name:'Milspec H2 Buffer Tube Kit', price:119.95,
+         url:'https://kakindustry.com/milspec-h2-buffer-tube-kit/', note:'Tube, carbine spring, H2 buffer (4.6 oz), castle nut and end plate.',
+         includes:[{slot:'bufferspring', part:'kak-spring-carbine'}],
+         spec:{kind:'carbine', std:'milspec', kit:true}},
+        {id:'kak-bt-a5', brand:'KAK Industry', name:'A5-Style 9-Position Buffer Tube', price:39.95,
+         url:'https://kakindustry.com/a5-style-buffer-tube-9-position/', note:'Needs A5-style buffers and rifle-length springs (per KAK). Stock-diameter standard is not stated; mil-spec assumed.',
+         spec:{kind:'a5', std:'milspec'}},
+        {id:'kak-bt-a2', brand:'KAK Industry', name:'A2 Standard Rifle Buffer Tube', price:34.00,
+         url:'https://kakindustry.com/a2-standard-rifle-buffer-tube', note:'For fixed A2-style stocks (rifle-length buffer and spring).',
+         spec:{kind:'rifle'}},
+        {id:'vltor-a5-kit', brand:'VLTOR', name:'A5 Buffer Kit (RE-A5, A5H2, spring, lockplate, castle nut)', price:182.90,
+         url:'https://vltor.com/products/re-a5-and-sp-a5', note:'Out of stock when checked. Tube, A5H2 buffer (5.3 oz), A5 spring, lockplate and castle nut.',
+         includes:[{slot:'buffer', part:'vltor-a5h2'},{slot:'castlenut', part:'vltor-castle'},{slot:'endplate', part:'vltor-lockplate'}],
+         spec:{kind:'a5', std:'milspec', kit:true}},
+        {id:'luth-commercial', brand:'Luth-AR (PSA)', name:'Commercial Carbine Buffer Tube Assembly', price:46.99,
+         url:'https://palmettostatearmory.com/luth-ar-commercial-carbine-buffer-tube-assembly.html', note:'Commercial-spec (slightly larger diameter) tube; needs a commercial-spec stock. PSA page does not itemize the rest of the assembly, so buffer, spring, nut and plate stay separate. PSA blocks automatic price checks.',
+         spec:{kind:'carbine', std:'commercial'}},
+      ],
+      buffer: [
+        {id:'aero-buf-carbine', brand:'Aero Precision', name:'AR15 Carbine Buffer (3.0 oz)', price:15.00,
+         url:'https://www.aeroprecisionusa.com/ar15-carbine-buffer',
+         spec:{oz:3.0, sys:'carbine'}},
+        {id:'bcm-buf-std', brand:'BCM', name:'Carbine Buffer (3.0 oz)', price:20.00,
+         url:'https://bravocompanyusa.com/carbine-buffer/', note:'BCM lists $20 MSRP.',
+         spec:{oz:3.0, sys:'carbine'}},
+        {id:'bcm-buf-h', brand:'BCM', name:'H Carbine Buffer (3.8 oz)', price:83.00,
+         url:'https://bravocompanyusa.com/h-carbine-buffer/', note:'BCM lists $83 MSRP.',
+         spec:{oz:3.8, sys:'carbine'}},
+        {id:'kak-buf-h1', brand:'KAK Industry', name:'H1 Carbine Buffer (3.8 oz)', price:59.95,
+         url:'https://kakindustry.com/h1-carbine-buffer',
+         spec:{oz:3.8, sys:'carbine'}},
+        {id:'kak-buf-h2', brand:'KAK Industry', name:'H2 Buffer (4.7 oz)', price:64.95,
+         url:'https://kakindustry.com/buffer-h2-4-7-oz-carbine-satin-gold-anodize/', note:'Out of stock when checked.',
+         spec:{oz:4.7, sys:'carbine'}},
+        {id:'kak-buf-h3', brand:'KAK Industry', name:'H3 Buffer (5.6 oz)', price:84.95,
+         url:'https://kakindustry.com/buffer-h3-5-6-oz-carbine-satin-gold-anodize/', note:'Out of stock when checked.',
+         spec:{oz:5.6, sys:'carbine'}},
+        {id:'aero-buf-rifle', brand:'Aero Precision', name:'AR15 Rifle Buffer (5.0 oz)', price:25.00,
+         url:'https://www.aeroprecisionusa.com/ar15-rifle-buffer',
+         spec:{oz:5.0, sys:'rifle'}},
+        {id:'vltor-a5h1', brand:'VLTOR', name:'A5H1 Buffer (4.56 oz)', price:64.95,
+         url:'https://vltor.com/products/a5h1', note:'A5-system buffer (longer than a carbine buffer).',
+         spec:{oz:4.56, sys:'a5'}},
+        {id:'vltor-a5h2', brand:'VLTOR', name:'A5H2 Buffer (5.3 oz)', price:95.95,
+         url:'https://vltor.com/products/a5h2', note:'A5-system buffer (longer than a carbine buffer).',
+         spec:{oz:5.3, sys:'a5'}},
+      ],
+      bufferspring: [
+        {id:'aero-spring-carbine', brand:'Aero Precision', name:'Carbine Buffer Spring', price:6.00,
+         url:'https://www.aeroprecisionusa.com/ar15-carbine-buffer-spring',
+         spec:{sys:'carbine'}},
+        {id:'bcm-spring-carbine', brand:'BCM', name:'Carbine Action Spring', price:4.50,
+         url:'https://bravocompanyusa.com/carbine-action-spring/',
+         spec:{sys:'carbine'}},
+        {id:'kak-spring-carbine', brand:'KAK Industry', name:'Carbine Buffer Spring', price:5.00,
+         url:'https://kakindustry.com/ar-15-carbine-buffer-spring',
+         spec:{sys:'carbine'}},
+        {id:'aero-spring-rifle', brand:'Aero Precision', name:'Rifle Buffer Spring', price:6.00,
+         url:'https://www.aeroprecisionusa.com/ar15-rifle-buffer-spring',
+         spec:{sys:'rifle'}},
+      ],
+      castlenut: [
+        {id:'aero-castle', brand:'Aero Precision', name:'Receiver Extension Lock Nut (castle nut)', price:10.00,
+         url:'https://www.aeroprecisionusa.com/receiver-extension-lock-nut',
+         spec:{}},
+        {id:'bcm-castle', brand:'BCM', name:'Receiver Extension Nut (castle nut)', price:7.00,
+         url:'https://bravocompanyusa.com/receiver-extension-nut-castle-nut/',
+         spec:{}},
+        {id:'vltor-castle', brand:'VLTOR', name:'M3 Castle Nut', price:5.95,
+         url:'https://vltor.com/products/v2-1069-m3',
+         spec:{}},
+      ],
+      endplate: [
+        {id:'aero-endplate', brand:'Aero Precision', name:'Receiver Extension End Plate', price:5.00,
+         url:'https://www.aeroprecisionusa.com/receiver-extension-end-plate', note:'Out of stock when checked.',
+         spec:{qd:false}},
+        {id:'bcm-endplate', brand:'BCM', name:'Receiver End Plate', price:4.00,
+         url:'https://bravocompanyusa.com/receiver-end-plate/',
+         spec:{qd:false}},
+        {id:'bcm-qd-endplate', brand:'BCM', name:'QD End Plate', price:20.00,
+         url:'https://bravocompanyusa.com/bcm-qd-end-plate/', note:'BCM lists $20 MSRP. QD sling socket.',
+         spec:{qd:true}},
+        {id:'vltor-lockplate', brand:'VLTOR', name:'Lockplate (end plate)', price:5.95,
+         url:'https://vltor.com/products/v2-1069-m1',
+         spec:{qd:false}},
+      ],
+      barrelnut: [
+        {id:'aero-bn-std', brand:'Aero Precision', name:'AR15 Barrel Nut', price:10.00,
+         url:'https://www.aeroprecisionusa.com/ar15-barrel-nut', note:'Standard mil-spec-thread nut for handguards that do not ship their own.',
+         spec:{kind:'std'}},
+        {id:'aero-bn-atlas', brand:'Aero Precision', name:'ATLAS / EPC R-ONE and S-ONE Barrel Nut', price:35.00,
+         url:'https://www.aeroprecisionusa.com/ar15-atlas-barrel-nut-aluminum', note:'Replacement nut for Aero ATLAS-series handguards (S-ONE, R-ONE).',
+         spec:{kind:'atlas'}},
+        {id:'aero-bn-bar', brand:'Aero Precision', name:'AR15 BAR Barrel Nut', price:40.00,
+         url:'https://www.aeroprecisionusa.com/ar15-bar-barrel-nut', note:'Out of stock when checked.',
+         spec:{kind:'bar'}},
+      ],
+      washer: [
+        {id:'bcm-crush-556', brand:'BCM', name:'Crush Washer, 5.56', price:2.25,
+         url:'https://bravocompanyusa.com/crush-washer-5-56/',
+         spec:{kind:'crush', thread:'1/2x28'}},
+        {id:'aero-crush', brand:'Aero Precision', name:'AR15 Crush Washer', price:5.00,
+         url:'https://www.aeroprecisionusa.com/ar15-crush-washer',
+         spec:{kind:'crush', thread:'1/2x28'}},
+        {id:'kak-crush-half', brand:'KAK Industry', name:'1/2" Stainless Crush Washer', price:5.00,
+         url:'https://kakindustry.com/1-2-crush-washer-stainless',
+         spec:{kind:'crush', thread:'1/2x28'}},
+        {id:'kak-shim-half', brand:'KAK Industry', name:'1/2" Shim Kit', price:4.24,
+         url:'https://kakindustry.com/1-2-shim-kit/', note:'Shims let you time a muzzle device without crushing a washer.',
+         spec:{kind:'shim', thread:'1/2x28'}},
+        {id:'aero-accu-kit', brand:'Aero Precision / Precision Armament', name:'1/2-28 Accu-Washer Kit', price:24.99,
+         url:'https://www.aeroprecisionusa.com/12-28-accu-washer-kit', note:'Timing washer kit. Out of stock when checked.',
+         spec:{kind:'shim', thread:'1/2x28'}},
+      ],
       lower: [
         {id:'aero-m4e1-lower', brand:'Aero Precision', name:'M4E1 Stripped Lower Receiver – Anodized Black', price:155.00,
          url:'https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black', spec:{platform:'ar15', triggerPin:0.154}},
@@ -323,7 +533,7 @@ const PARTS = {
         {id:'aero-atlas-s1-15', brand:'Aero Precision', name:'S-ONE M-LOK Handguard 15" (ATLAS taper-lock) – Anodized Black', price:225.00,
          url:'https://www.aeroprecisionusa.com/ar15-s-one-mlok-handguard', spec:{platform:'ar15', length:15, interface:'milspec-thread', nut:'Aero barrel nut (included)'}},
         {id:'aero-enh-15', brand:'Aero Precision', name:'M4E1 Enhanced M-LOK Handguard 15" – Anodized Black', price:180.00,
-         url:'https://www.aeroprecisionusa.com/ar15-enhanced-mlok-handguards', spec:{platform:'ar15', length:15, interface:'aero-enhanced', nut:'Aero Enhanced barrel nut (included)'}},
+         url:'https://www.aeroprecisionusa.com/ar15-enhanced-mlok-handguards', spec:{platform:'ar15', length:15, interface:'aero-enhanced', nut:'Aero Enhanced barrel nut (comes with the M4E1 Enhanced upper)'}},
         {id:'bcm-mcmr-15', brand:'BCM', name:'MCMR-15 Rail (M-LOK)', price:250.00,
          url:'https://bravocompanyusa.com/bcm-mcmr-15-m-lok-compatible-modular-rail/',
          spec:{platform:'ar15', length:15, interface:'milspec-thread', nut:'BCM steel barrel nut (included)'}},
@@ -354,7 +564,7 @@ const PARTS = {
          url:'https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-762-5%2F8-24', spec:{platform:'ar10', thread:'5/8x24', length:2.6, kind:'comp'}},
         {id:'bcm-a2-fh', brand:'BCM', name:'Flash Hider A2 (1/2x28)', price:8.00,
          url:'https://bravocompanyusa.com/flash-hider-a2/',
-         spec:{platform:'ar15', thread:'1/2x28', length:2.1, kind:'flash'}},
+         spec:{platform:'ar15', thread:'1/2x28', length:2.1, kind:'flash', washer:'none'}},
         {id:'bcm-comp-mod2', brand:'BCM', name:'BCM Compensator Mod 2 (5.56)', price:100.00,
          url:'https://bravocompanyusa.com/bcm-compensator-mod-2-5-56/',
          spec:{platform:'ar15', thread:'1/2x28', length:1.9, kind:'comp'}},
@@ -383,27 +593,27 @@ const PARTS = {
       ],
       stock: [
         {id:'magpul-moe-sl', brand:'Magpul', name:'MOE SL Carbine Stock – Mil-Spec', price:69.95,
-         url:'https://magpul.com/moe-sl-carbine-stock-mil-spec.html', spec:{type:'collapsible', buffer:'carbine', len:7.3}},
+         url:'https://magpul.com/moe-sl-carbine-stock-mil-spec.html', spec:{type:'collapsible', buffer:'carbine', tubeKinds:['carbine','a5'], tubeStd:'milspec', len:7.3}},
         {id:'magpul-ctr', brand:'Magpul', name:'CTR Carbine Stock – Mil-Spec', price:69.95,
-         url:'https://magpul.com/ctr-carbine-stock-mil-spec.html', spec:{type:'collapsible', buffer:'carbine', len:7.4}},
+         url:'https://magpul.com/ctr-carbine-stock-mil-spec.html', spec:{type:'collapsible', buffer:'carbine', tubeKinds:['carbine','a5'], tubeStd:'milspec', len:7.4}},
         {id:'magpul-sl-k', brand:'Magpul', name:'MOE SL-K Carbine Stock – Mil-Spec', price:49.95,
-         url:'https://magpul.com/moe-sl-k-stock-mil-spec.html', spec:{type:'collapsible', buffer:'carbine', len:6.0}},
+         url:'https://magpul.com/moe-sl-k-stock-mil-spec.html', spec:{type:'collapsible', buffer:'carbine', tubeKinds:['carbine','a5'], tubeStd:'milspec', len:6.0}},
         {id:'bcm-stock-mod0', brand:'BCM', name:'BCM Stock Mod 0', price:60.00,
-         url:'https://bravocompanyusa.com/bcm-stock-mod-0-black/', spec:{type:'collapsible', buffer:'carbine', len:7.0}},
+         url:'https://bravocompanyusa.com/bcm-stock-mod-0-black/', spec:{type:'collapsible', buffer:'carbine', tubeKinds:['carbine','a5'], tubeStd:'milspec', len:7.0}},
         {id:'magpul-prs-g3', brand:'Magpul', name:'PRS GEN3 Precision-Adjustable Stock', price:259.95,
-         url:'https://magpul.com/prs-gen3-precision-adjustable-stock.html', spec:{type:'fixed', buffer:'rifle', len:10}},
+         url:'https://magpul.com/prs-gen3-precision-adjustable-stock.html', spec:{type:'fixed', buffer:'rifle', tubeKinds:['rifle','a5'], len:10}},
         {id:'bcm-stock-mod3', brand:'BCM', name:'BCM Stock Mod 3', price:55.00,
          url:'https://bravocompanyusa.com/bcm-stock-mod-3-black/',
-         spec:{type:'collapsible', buffer:'carbine', len:7.0}},
+         spec:{type:'collapsible', buffer:'carbine', tubeKinds:['carbine','a5'], tubeStd:'milspec', len:7.0}},
         {id:'magpul-str', brand:'Magpul', name:'STR Carbine Stock – Mil-Spec', price:94.95,
          url:'https://magpul.com/str-carbine-stock-mil-spec.html',
-         spec:{type:'collapsible', buffer:'carbine', len:7.4}},
+         spec:{type:'collapsible', buffer:'carbine', tubeKinds:['carbine','a5'], tubeStd:'milspec', len:7.4}},
         {id:'magpul-moe-sl-s', brand:'Magpul', name:'MOE SL-S Carbine Stock – Mil-Spec', price:94.95,
          url:'https://magpul.com/moe-sl-s-carbine-stock-mil-spec.html',
-         spec:{type:'collapsible', buffer:'carbine', len:7.0}},
+         spec:{type:'collapsible', buffer:'carbine', tubeKinds:['carbine','a5'], tubeStd:'milspec', len:7.0}},
         {id:'aero-a2-stock', brand:'Aero Precision', name:'A2 Fixed Buttstock – Black', price:65.00,
          url:'https://www.aeroprecisionusa.com/a2-fixed-buttstock-black', note:'Fixed A2 stock: needs a rifle-length receiver extension and rifle buffer (not the carbine tube in the BCM complete lower).',
-         spec:{type:'fixed', buffer:'rifle', len:10}},
+         spec:{type:'fixed', buffer:'rifle', tubeKinds:['rifle'], len:10}},
       ],
       grip: [
         {id:'bcm-grip-mod3', brand:'BCM', name:'BCMGUNFIGHTER Grip Mod 3', price:22.00,
@@ -722,11 +932,11 @@ const PARTS = {
       ],
     },
     presets: {
-      'Starter build': {lower:'aero-m4e1-lower', upper:'aero-m4e1-thr', barrel:'bcm-16-mid', handguard:'bcm-mcmr-13',
-        muzzle:'aero-a2', stock:'magpul-moe-sl', grip:'bcm-grip-mod3', trigger:'alg-act', bcg:'bcm-bcg',
+      'Starter build': {lower:'aero-m4e1-lower', upper:'aero-m4e1-thr', barrel:'bcm-16-mid', gasblock:'bcm-gb-750', gastube:'bcm-gt-mid', handguard:'bcm-mcmr-13',
+        muzzle:'aero-a2', washer:'aero-crush', lpk:'at3-lpk-bare', bufftube:'aero-enh-kit', castlenut:'aero-castle', endplate:'bcm-endplate', stock:'magpul-moe-sl', grip:'bcm-grip-mod3', trigger:'alg-act', bcg:'bcm-bcg',
         charging:'bcm-ch-mod4', optic:'holosun-510c', mag:'pmag30-window'},
-      'Suppressed kit': {lower:'aero-m4e1-lower', upper:'aero-m4e1-thr', barrel:'bcm-16-mid', handguard:'bcm-mcmr-13',
-        muzzle:'sf-socom-3prong', suppressor:'sf-socom556-rc2', stock:'magpul-moe-sl', grip:'bcm-grip-mod3', trigger:'alg-act', selector:'radian-talon', bcg:'bcm-bcg',
+      'Suppressed kit': {lower:'aero-m4e1-lower', upper:'aero-m4e1-thr', barrel:'bcm-16-mid', gasblock:'sa-agb-750', gastube:'bcm-gt-mid', handguard:'bcm-mcmr-13',
+        muzzle:'sf-socom-3prong', washer:'kak-shim-half', lpk:'aero-lpk-moe', bufftube:'kak-h2-kit', castlenut:'bcm-castle', endplate:'bcm-qd-endplate', suppressor:'sf-socom556-rc2', stock:'magpul-moe-sl', trigger:'alg-act', selector:'radian-talon', bcg:'bcm-bcg',
         charging:'bcm-ch-mod4', optic:'vortex-se16', mount:'unity-fast-lpvo', buis:'kac-45-offset', mag:'pmag30-window',
         light:'sf-m640dft-pro', switch:'unity-axon', laser:'holosun-le221-gr', foregrip:'magpul-handstop-mlok', qd:'magpul-mlok-qd', railcover:'magpul-mlok-cover-t1', sling:'magpul-ms4-qd'},
     },
@@ -734,6 +944,45 @@ const PARTS = {
 };
 
 const CAT = PARTS.ar15;
+const NEW_SLOTS = ['lpk','bufftube','buffer','bufferspring','castlenut','endplate','gasblock','gastube','barrelnut','washer'];
+const FIT_REQ = new Set(['lpk','bufftube','buffer','bufferspring','castlenut','endplate','gasblock','gastube','barrelnut']); // required slots with their own "missing" wording
+/* Included-only parts: things that only exist because a host product ships with them (a complete lower's
+   buffer tube, a handguard's own barrel nut, the gas block on a complete upper). They cost $0, are hidden
+   from the pickers unless selected, and are generated from the host so the link and name stay in sync.
+   inferred = the maker doesn't itemize it; we infer it from the product being sold assembled. */
+(function addIncludedOnly(){
+  const find = id => { for (const list of Object.values(CAT.parts)) { const p = list.find(x => x.id === id); if (p) return p; } };
+  const add = (hostId, slot, name, spec, inferred) => {
+    const host = find(hostId); if (!host) return;
+    const id = 'inc-' + slot + '-' + hostId;
+    CAT.parts[slot].push({id, brand: host.brand, name, price: 0, url: host.url,
+      note: inferred ? 'Comes with the ' + host.name + '. Inferred: the maker sells it assembled but does not itemize this part.' : 'Comes with the ' + host.name + '.',
+      spec: {...spec, incOnly: true, ...(inferred ? {inferred: true} : {})}});
+    (host.includes ||= []).push({slot, part: id});
+  };
+  for (const h of CAT.parts.handguard) if (h.id !== 'aero-enh-15') add(h.id, 'barrelnut', h.spec.nut.replace(/\s*\(included\)/, '') + ' (comes with the handguard)', {kind:'proprietary'});
+  add('aero-m4e1-enh', 'barrelnut', 'Aero Enhanced barrel nut (comes with the Enhanced upper)', {kind:'bar'});
+  for (const u of CAT.parts.upper) if (u.spec.complete && u.spec.gasSystem) {
+    const b = find(u.includes.find(i => i.slot === 'barrel')?.part); if (!b) continue;
+    const verified = u.id.startsWith('aero-');
+    add(u.id, 'gasblock', 'Low profile gas block (on the complete upper)', {dia: b.spec.journal, adj:false, style:'lowpro'}, !verified);
+    add(u.id, 'gastube', b.spec.gas + '-length gas tube (on the complete upper)', {gas: b.spec.gas}, !verified);
+    if (u.includes.some(i => i.slot === 'muzzle')) add(u.id, 'washer', 'Crush washer (on the complete upper)', {kind:'crush', thread:'1/2x28'}, true);
+  }
+  for (const m of ['bcm-comp-mod0','bcm-comp-mod4']) add(m, 'washer', 'BCM crush washer (comes with the compensator)', {kind:'crush', thread:'1/2x28'});
+  add('bcm-lower', 'lpk', 'BCM lower parts kit (on the complete lower)', {fcg:false, grip:false});
+  add('bcm-lower', 'bufftube', 'Mil-spec carbine receiver extension (on the complete lower)', {kind:'carbine', std:'milspec'});
+  add('bcm-lower', 'buffer', 'USGI H buffer (3.8 oz, on the complete lower)', {oz:3.8, sys:'carbine'});
+  add('bcm-lower', 'bufferspring', 'Carbine spring (on the complete lower)', {sys:'carbine'}, true);
+  add('bcm-lower', 'castlenut', 'Staked M4 castle nut (on the complete lower)', {});
+  add('bcm-lower', 'endplate', 'QD end plate (on the complete lower)', {qd:true});
+  add('kak-h2-kit', 'buffer', 'KAK H2 buffer (4.6 oz, in the kit)', {oz:4.6, sys:'carbine'});
+  add('kak-h2-kit', 'castlenut', 'Castle nut (in the kit)', {});
+  add('kak-h2-kit', 'endplate', 'End plate (in the kit)', {qd:false});
+  add('vltor-a5-kit', 'bufferspring', 'VLTOR A5 spring (in the kit)', {sys:'a5'});
+  add('psa-lpk-classic', 'trigger', 'PSA Classic trigger group (in the kit)', {pin:0.154, stages:1}, true);
+  add('psa-lpk-classic', 'grip', 'A2 pistol grip (in the kit)', {}, true);
+})();
 const GAS_BLOCK_POS = {carbine:6.0, mid:8.0, rifle:12.0}; // approx inches from receiver face to gas block
 const GAS_OK = {carbine:[10.3,16.1], mid:[14.5,18.1], rifle:[18,24]}; // barrel lengths where each gas system is typical
 const LS = {sel:'ar15.selection', watch:'ar15.watch', builds:'ar15.builds', incl:'ar15.included', spare:'ar15.spare', sort:'ar15.sort'};
@@ -751,7 +1000,7 @@ const store = (() => {
 const load = (k, d) => { try { return JSON.parse(store.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { store.setItem(k, JSON.stringify(v)); } catch {} };
 
-let sel = load(LS.sel, null) || {...CAT.presets['Starter build']};
+let sel = load(LS.sel, null) || {};
 let watch = load(LS.watch, {});
 let included = load(LS.incl, {}) || {};
 let spare = load(LS.spare, {}) || {};
@@ -760,7 +1009,7 @@ let activeSlot = 'barrel';
 /* Build-pane section tabs: Lower | Upper (sub-tabs: Upper parts | Rail) | Accessories | All */
 const SECTIONS = [['lower','Lower'],['upper','Upper'],['acc','Accessories'],['all','All']];
 const SUBSECTIONS = [['upper','Upper parts'],['rail','Rail']];
-const SEC_HINT = {lower:'Lower receiver, fire controls, stock and magazine.', upper:'Upper, barrel, muzzle, suppressor, BCG, optic and sights.', rail:'Things that bolt onto the handguard: light, switch, laser, grip, sling mount, covers.', acc:'Gear that goes with the rifle.', all:'Every slot on one page.'};
+const SEC_HINT = {lower:'Lower receiver, parts kit, fire controls, buffer system, stock and magazine.', upper:'Upper, barrel, gas system, handguard, muzzle, suppressor, BCG, optic and sights.', rail:'Things that bolt onto the handguard: light, switch, laser, grip, sling mount, covers.', acc:'Gear that goes with the rifle.', all:'Every slot on one page.'};
 const slotSec = id => CAT.slots.find(s => s.id === id)?.section || 'upper';
 let secTab = slotSec(activeSlot);
 const part = slot => sel[slot] ? byId[sel[slot]] : null;
@@ -785,13 +1034,47 @@ function sanitizeBundles(){
   }
 }
 function clearIncludesOf(hostId){
-  for (const [slot, hid] of Object.entries({...included})) if (hid === hostId) { delete sel[slot]; delete included[slot]; delete spare[slot]; }
+  for (const [slot, hid] of Object.entries({...included})) if (hid === hostId) {
+    const child = sel[slot];
+    delete sel[slot]; delete included[slot]; delete spare[slot];
+    if (child && byId[child]?.includes) clearIncludesOf(child);   // nested: complete upper -> handguard -> barrel nut
+  }
 }
-function applyIncludes(hostId){
-  const host = byId[hostId]; if (!host?.includes) return;
-  for (const inc of host.includes) { if (!byId[inc.part]) continue; sel[inc.slot] = inc.part; included[inc.slot] = hostId; delete spare[inc.slot]; }
+function applyIncludes(hostId, depth = 0){
+  const host = byId[hostId]; if (!host?.includes || depth > 4) return;
+  for (const inc of host.includes) {
+    if (!byId[inc.part]) continue;
+    const old = sel[inc.slot];
+    if (old && old !== inc.part && byId[old]?.includes && included[inc.slot] !== hostId) clearIncludesOf(old);
+    sel[inc.slot] = inc.part; included[inc.slot] = hostId; delete spare[inc.slot];
+    if (byId[inc.part].includes) applyIncludes(inc.part, depth + 1);
+  }
+}
+/* Builds made before the fit-critical slots existed have none of them. Fill only those new slots from the
+   parts that come with a selected host (complete lower/upper, handguard, muzzle). Anything still missing
+   then shows as a normal warning. Returns true when it filled something. */
+function migrateIncludes(selObj, incObj){
+  if (NEW_SLOTS.some(k => selObj[k])) return false;
+  let any = false;
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    for (const s of CAT.slots) {
+      const host = byId[selObj[s.id]]; if (!host?.includes) continue;
+      for (const inc of host.includes) if (NEW_SLOTS.includes(inc.slot) && !selObj[inc.slot] && byId[inc.part]) { selObj[inc.slot] = inc.part; incObj[inc.slot] = host.id; changed = any = true; }
+    }
+    if (!changed) break;
+  }
+  return any;
+}
+function applyPreset(name){
+  sel = {}; included = {}; spare = {};
+  for (const s of CAT.slots) { const id = CAT.presets[name][s.id]; if (id) pickPart.quiet(s.id, id); }
 }
 function pickPart(slot, id){
+  pickPart.quiet(slot, id);
+  renderAll();
+}
+pickPart.quiet = function(slot, id){
   const prevId = sel[slot];
   if (prevId && prevId !== id && byId[prevId]?.includes) clearIncludesOf(prevId);
   if (id) sel[slot] = id; else delete sel[slot];
@@ -804,9 +1087,10 @@ function pickPart(slot, id){
   }
   if (id && byId[id]?.includes && id !== prevId) applyIncludes(id);
   activeSlot = slot;
-  renderAll();
-}
+};
 
+if (!Object.keys(sel).length) { applyPreset('Starter build'); activeSlot = 'barrel'; }
+migrateIncludes(sel, included);
 sanitizeBundles();
 
 /* ===== share links: #b=v2;slot=partId;inc=slot,slot;sp=slot:partId  (no server; v1 links from before the accessory slots still decode) ===== */
@@ -873,6 +1157,7 @@ function decodeBuild(payload){
     const host = CAT.slots.map(s => byId[sel[s.id]]).find(p => p?.includes?.some(i => i.slot === slot && i.part === x.partId));
     spareOut[slot] = {hostId: host?.id || x.hostId, partId: x.partId};
   }
+  if (migrateIncludes(sel, incOut)) notices.push('This link was made before the gas system and buffer system slots existed. The parts that come with its complete lower, complete upper or handguard were filled in; check the warnings for anything still missing.');
   return {sel, included: incOut, spare: spareOut, notices};
 }
 function parseShareHash(){
@@ -957,10 +1242,69 @@ async function loadLive(){
 /* ========================= COMPATIBILITY ========================= */
 // Federal NFA status as of Dec 2026 (sources in refs.md). Keep this one string current.
 const NFA_NOW = 'Federal status (Dec 2026): the NFA tax on suppressors, SBRs, SBSs and AOWs is $0 since Jan 1, 2026, and on Oct 9, 2026 ATF said it will not enforce NFA registration or tax-stamp rules for them after a federal court ruling. That is an enforcement policy, not a repeal, and it could change. Dealers still run a 4473 and background check. State and local laws still apply, and some states ban these items. Check current rules for where you live before you buy or assemble.';
+/* Fit-critical parts: gas system, lower parts kit, buffer system, washers. */
+const KIND_NAME = {carbine:'carbine-length', a5:'A5-length', rifle:'rifle-length'};
+const dia = d => d.toFixed(3).replace(/^0/, '') + '"';
+function fitRules(P, add, platform){
+  const {barrel, gasblock: gb, gastube: gt, bufftube: bt, buffer: bf, bufferspring: sp, stock, suppressor, muzzle, washer, lpk, trigger, grip, handguard: hg, lower} = P;
+  const lab = id => CAT.slots.find(s => s.id === id).label.toLowerCase();
+  if (lower && !lpk)
+    add('error', 'Missing lower parts kit', 'A stripped lower has none of the small parts: magazine catch, bolt catch, pivot and takedown pins, detents and springs, trigger guard and safety. Pick a lower parts kit (with or without a fire control group and grip) or a complete lower. Without one the lower does not work.', ['lpk','lower']);
+  if (lower) {
+    const miss = ['bufftube','buffer','bufferspring','castlenut','endplate'].filter(s => !P[s]);
+    if (miss.length === 5)
+      add('error', 'No buffer system', 'The lower has no receiver extension (buffer tube), buffer, buffer spring, castle nut or end plate. The stock has nothing to mount on and the rifle cannot cycle. Pick a buffer tube kit (it covers several of these), or a complete lower that includes one.', miss);
+    else if (miss.length)
+      add('error', 'Buffer system incomplete', `Still missing: ${miss.map(lab).join(', ')}. Without ${miss.length > 1 ? 'them' : 'it'} the stock will not mount securely or the action will not cycle.`, miss);
+  }
+  if (barrel) {
+    const miss = ['gasblock','gastube'].filter(s => !P[s]);
+    if (miss.length === 2)
+      add('error', 'No gas block or gas tube', `A bare barrel has no gas system. Gas cannot reach the bolt carrier and the rifle will not cycle. Pick a ${dia(barrel.spec.journal)} gas block and a ${barrel.spec.gas}-length gas tube, or a complete upper that includes them.`, miss);
+    else if (miss.length)
+      add('error', `Missing ${lab(miss[0])}`, miss[0] === 'gasblock' ? `The barrel needs a ${dia(barrel.spec.journal)} gas block; without one the rifle will not cycle.` : `The barrel needs a ${barrel.spec.gas}-length gas tube; without one the rifle will not cycle.`, miss);
+  }
+  if (hg && !P.barrelnut)
+    add('error', 'Missing barrel nut', `The ${hg.name} does not come with a barrel nut here. Pick one that matches the handguard maker, or a handguard that includes it.`, ['barrelnut','handguard']);
+  if (P.barrelnut && !bundled('barrelnut', P.barrelnut.id) && hg && spare.barrelnut == null && hg.includes?.some(i => i.slot === 'barrelnut'))
+    add('info', 'Handguard already has a barrel nut', `The ${hg.name} comes with its own barrel nut, so the ${P.barrelnut.brand} ${P.barrelnut.name} is extra. Nuts are handguard-specific; use the one the handguard maker specifies.`, ['barrelnut','handguard']);
+  if (barrel && gb && gb.spec.dia !== barrel.spec.journal)
+    add('error', 'Gas block size mismatch', `${gb.name} is for a ${dia(gb.spec.dia)} gas journal, but the ${barrel.name} has a ${dia(barrel.spec.journal)} journal. It will not fit. Pick a ${dia(barrel.spec.journal)} gas block.`, ['gasblock','barrel']);
+  if (barrel && gt && gt.spec.gas !== barrel.spec.gas)
+    add('error', 'Gas tube length mismatch', `${gt.name} is a ${gt.spec.gas}-length tube, but the barrel uses ${barrel.spec.gas}-length gas. A wrong-length tube will not line up with the gas block and the bolt carrier key, so the rifle will not cycle.`, ['gastube','barrel']);
+  if (bt && bf && bf.spec.sys !== bt.spec.kind)
+    add('error', 'Buffer does not match the tube', `${bf.name} is a ${KIND_NAME[bf.spec.sys]} buffer, but ${bt.name} is a ${KIND_NAME[bt.spec.kind]} tube. Use a ${KIND_NAME[bt.spec.kind]} buffer${bt.spec.kind === 'a5' ? ' (A5 tubes only work with A5-style buffers)' : ''}.`, ['buffer','bufftube']);
+  if (bt && sp && !(bt.spec.kind === 'a5' ? ['a5','rifle'].includes(sp.spec.sys) : sp.spec.sys === bt.spec.kind))
+    add('error', 'Spring does not match the tube', `${sp.name} is a ${KIND_NAME[sp.spec.sys]} spring, but ${bt.name} is a ${KIND_NAME[bt.spec.kind]} tube. ${bt.spec.kind === 'a5' ? 'An A5 tube takes an A5 or rifle-length spring.' : 'Use a ' + KIND_NAME[bt.spec.kind] + ' spring.'}`, ['bufferspring','bufftube']);
+  if (stock && bt) {
+    const kinds = stock.spec.tubeKinds;
+    if (kinds && !kinds.includes(bt.spec.kind))
+      add('error', 'Buffer tube does not match the stock', `${stock.name} (${stock.spec.type}) needs a ${kinds.map(k => KIND_NAME[k]).join(' or ')} buffer tube, but you picked the ${KIND_NAME[bt.spec.kind]} ${bt.name}.`, ['stock','bufftube']);
+    else if (stock.spec.tubeStd && bt.spec.std && stock.spec.tubeStd !== bt.spec.std)
+      add('error', 'Mil-spec vs commercial tube', `${stock.name} is made for a ${stock.spec.tubeStd === 'milspec' ? 'mil-spec' : 'commercial'} tube, but ${bt.name} is ${bt.spec.std === 'milspec' ? 'mil-spec' : 'commercial'}. Commercial tubes are slightly larger around, so a mil-spec stock fits it loosely and a commercial stock will not slide onto a mil-spec tube. Match them.`, ['stock','bufftube']);
+  }
+  if (barrel && bf && barrel.spec.gas === 'carbine' && barrel.spec.length <= 12.5 && bf.spec.oz < 4.5)
+    add('info', 'Short barrel: consider a heavier buffer', `Short carbine-gas barrels (${barrel.spec.length}") run over-gassed and cycle fast. A heavier buffer (H2, about 4.7 oz or more) and an adjustable gas block are the usual fixes. You have ${bf.spec.oz} oz.`, ['buffer','gasblock']);
+  if (suppressor && gb && !gb.spec.adj)
+    add('info', 'Suppressor with a fixed gas block', `A suppressor adds back pressure, so the rifle gets more gas than it needs (harder recoil, gas in your face). A fixed gas block cannot be tuned. Pick an adjustable gas block${bf ? `, or at least a heavier buffer (H2 or up; yours is ${bf.spec.oz} oz)` : ' or a heavier buffer'}.`, ['gasblock','suppressor']);
+  if (lpk?.spec.fcg && trigger && !bundled('trigger', trigger.id))
+    add('info', 'Kit already has a trigger group', `${lpk.name} includes a fire control group, so the ${trigger.name} you picked is an upgrade and the kit's trigger goes unused. Pick a kit without a fire control group to avoid paying twice.`, ['lpk','trigger']);
+  if (lpk?.spec.grip && grip && !bundled('grip', grip.id))
+    add('info', 'Kit already has a grip', `${lpk.name} includes a grip, so the ${grip.name} you picked is an upgrade and the kit's grip goes unused.`, ['lpk','grip']);
+  if (muzzle && !washer)
+    add('warn', 'No crush washer or shims', `${muzzle.name} needs a crush washer or shims to seat against the barrel shoulder and to time it.${muzzle.spec.washer === 'none' ? ' This one does not include a washer.' : ' Some muzzle devices include one; this one is not listed as including it.'} Pick one under Muzzle device → Crush washer / shims.`, ['washer','muzzle']);
+  if (muzzle && washer && washer.spec.thread !== muzzle.spec.thread)
+    add('error', 'Washer size mismatch', `${washer.name} is for ${washer.spec.thread} threads, but ${muzzle.name} is ${muzzle.spec.thread}.`, ['washer','muzzle']);
+  if (suppressor && washer?.spec.kind === 'crush')
+    add('info', 'Shims for a suppressor mount', 'A crush washer works, but many builders use shims or a timing washer on a suppressor mount so it can be torqued and timed exactly.', ['washer','suppressor']);
+  if (platform === 'ar10' && (gt || bt || bf || lpk))
+    add('info', 'Check AR-10 sizes', 'The gas tube, buffer system and lower parts kit parts here are listed for AR-15 (the maker pages may also say AR-10, but AR-10/.308 buffers, springs and tubes differ). Confirm the maker\'s fitment for a .308 build.', ['gastube','buffer']);
+}
+
 function checkBuild() {
   const out = [], P = Object.fromEntries(CAT.slots.map(s => [s.id, part(s.id)]));
   const add = (level, title, msg, slots=[]) => out.push({level, title, msg, slots});
-  for (const s of CAT.slots) if (s.required && !P[s.id]) add('error', `Missing ${s.label.toLowerCase()}`, `Pick a ${s.label.toLowerCase()} to finish the build.`, [s.id]);
+  for (const s of CAT.slots) if (s.required && !P[s.id] && !FIT_REQ.has(s.id)) add('error', `Missing ${s.label.toLowerCase()}`, `Pick a ${s.label.toLowerCase()} to finish the build.`, [s.id]);
 
   const platform = P.lower?.spec.platform || 'ar15';
   for (const [slot, p] of Object.entries(P)) {
@@ -1026,8 +1370,7 @@ function checkBuild() {
     if (riser && riser.spec.fits.includes(optic.id))
       add('info', 'Riser height', `${om.name} raises the ${optic.name} above its ${optic.spec.height}" factory height. ${om.brand} does not list the exact added height, so the 3D view shows an estimate.`, ['mount']);
   } else if (om) add('warn', 'Mount without an optic', `${om.brand} ${om.name} needs an optic. Pick one under Optic or set the mount to None.`, ['mount','optic']);
-  if (stock?.spec.buffer === 'rifle')
-    add('info', 'Rifle buffer system', `${stock.name} needs a rifle-length receiver extension, rifle buffer and rifle spring, not the carbine kit. Budget ~$60–90 extra.`, ['stock']);
+  fitRules(P, add, platform);
   accessoryRules(P, add, platform);
   return out;
 }
@@ -1115,6 +1458,7 @@ function totalOf(selMap, inclMap, useLive){ return CAT.slots.reduce((t,s) => { c
 function total(){ return totalOf(sel, included, true); }
 function totalMsrp(){ return totalOf(sel, included, false); }
 function stockTag(e){ return e.inStock === true ? '<div class="stk in">In stock</div>' : e.inStock === false ? '<div class="stk out">Out of stock</div>' : ''; }
+const adjPill = p => p?.spec && p.spec.adj != null ? ` <span class="tag ${p.spec.adj ? 'adj' : 'fix'}">${p.spec.adj ? 'Adjustable' : 'Fixed'}</span>` : '';
 function inclTag(slot){ return bundled(slot, sel[slot]) ? `<div class="incl">Included with ${esc(hostLabel(included[slot]))}</div>` : ''; }
 function spareNote(slot){ const sp = spare[slot], p = sp && byId[sp.partId]; return p ? `<div class="spare">The included ${esc(p.brand + ' ' + p.name)} is spare and not refunded.</div>` : ''; }
 function priceHTML(o, slot){ slot = slot || o.slot;
@@ -1142,7 +1486,18 @@ function histHTML(o){
 }
 
 const MOUNT_NAMES = {socom:'SureFire SOCOM', keymo:'Dead Air KeyMo', rugged:'Rugged', hux:'HUXWRX QD', asr:'SilencerCo ASR', kac:'KAC QDC', direct:'direct thread'};
+const cap1 = x => x[0].toUpperCase() + x.slice(1);
 const ACC_SPEC = {
+  gasblock: s => [s.adj ? 'Adjustable' : 'Fixed', dia(s.dia) + ' journal', {lowpro:'low profile set-screw', 'adj-set':'set-screw', 'adj-clamp':'clamp-on', select:'tool-free 30-setting'}[s.style]],
+  gastube: s => [cap1(s.gas) + '-length', s.len ? s.len + '" long' : ''],
+  lpk: s => [s.fcg ? 'with fire control group' : 'no fire control group', s.grip ? 'with grip' : 'no grip'],
+  bufftube: s => [{carbine:'carbine', a5:'A5-length', rifle:'rifle-length (A2)'}[s.kind], s.std === 'commercial' ? 'commercial-spec' : s.std === 'milspec' ? 'mil-spec' : '', s.kit ? 'kit (see what is included)' : 'tube only'],
+  buffer: s => [s.oz + ' oz', KIND_NAME[s.sys] + ' system'],
+  bufferspring: s => [KIND_NAME[s.sys] + ' spring'],
+  castlenut: () => ['mil-spec thread'],
+  endplate: s => [s.qd ? 'QD sling socket' : 'plain'],
+  barrelnut: s => [{std:'standard mil-spec thread', atlas:'Aero ATLAS series', bar:'Aero BAR / Enhanced', proprietary:'handguard-specific'}[s.kind]],
+  washer: s => [s.kind === 'shim' ? 'shims / timing washer' : 'crush washer', s.thread],
   selector: s => [s.ambi ? 'ambidextrous' : 'single-sided', s.throw + '° throw'],
   suppressor: s => [s.cal === '.30' ? '.30 cal (also 5.56)' : '5.56 only', s.mounts.includes('direct') ? s.dt + ' direct thread' : MOUNT_NAMES[s.mounts[0]] + ' mount', s.len ? s.len + '" long' : ''],
   mount: s => s.kind === 'rings' ? [s.tubes.join('/') + 'mm rings', s.height + '" height'] : ['riser'],
@@ -1199,6 +1554,11 @@ const SORT_EXTRA = {
   trigger:    {id:'stages', label:'Stages',        key: p => p.spec?.stages},
   selector:   {id:'throw', label:'Throw',          key: p => { const t = parseFloat(p.spec?.throw); return Number.isFinite(t) ? t : null; }},
   upper:      {id:'length', label:'Length',        key: includedBarrelLen},
+  gasblock:   {id:'adjustable', label:'Adjustable first', key: p => p.spec?.adj ? 0 : 1},
+  gastube:    {id:'gas', label:'Gas length',        key: p => ({carbine:1, mid:2, rifle:3})[p.spec?.gas]},
+  lpk:        {id:'contents', label:'Most included first', key: p => -((p.spec?.fcg ? 1 : 0) + (p.spec?.grip ? 1 : 0))},
+  bufftube:   {id:'kind', label:'Tube type',      key: p => ({carbine:1, a5:2, rifle:3})[p.spec?.kind]},
+  buffer:     {id:'weight', label:'Weight',       key: p => p.spec?.oz},
   sling:      {id:'points', label:'Points',        key: p => p.spec?.points},
 };
 function discountAmt(p){
@@ -1222,7 +1582,7 @@ function sortKey(slot){
   return ids.includes(slotSort[slot]) ? slotSort[slot] : DEFAULT_SORT;
 }
 function sortedParts(slot){
-  const list = CAT.parts[slot].slice(), mode = sortKey(slot), extra = SORT_EXTRA[slot];
+  const list = CAT.parts[slot].filter(p => !p.spec?.incOnly || sel[slot] === p.id), mode = sortKey(slot), extra = SORT_EXTRA[slot];
   const byName = (a,b) => a.brand.localeCompare(b.brand, undefined, {sensitivity:'base'}) || a.name.localeCompare(b.name, undefined, {sensitivity:'base'});
   if (mode === 'featured') return list;
   list.sort((a,b) => {
@@ -1257,14 +1617,14 @@ function renderSlots(warns){
     const none = s.required ? '' : `<div class="opt ${!sel[s.id]?'on':''}" data-pick="${s.id}:"><div class="t">None</div><div class="p">$0.00</div></div>`;
     const opts = sortBar + `<button class="btn cmp" data-compare="${s.id}">Compare all ${s.label.toLowerCase()} options in 3D</button>` + none + sortedParts(s.id).map(o => `
       <div class="opt ${sel[s.id]===o.id?'on':''}" data-pick="${s.id}:${o.id}">
-        <div><div class="t">${esc(o.name)}</div><div class="s">${esc(o.brand)} · ${esc(specLine({...o, slot:s.id}))}</div></div>
+        <div><div class="t">${esc(o.name)}${s.id === 'gasblock' ? adjPill(o) : ''}</div><div class="s">${esc(o.brand)} · ${esc(specLine({...o, slot:s.id}))}</div></div>
         <div class="p">${priceHTML(o, s.id)}</div>
         ${o.note ? `<div class="pnote">${esc(o.note)}</div>` : ''}
         ${sel[s.id]===o.id ? spareNote(s.id) : ''}
         ${histHTML(o)}
         <div class="act" style="grid-column:1/3">
           <a href="${o.url}" target="_blank" rel="noopener">maker page ↗</a>
-          <button class="watch ${watch[o.id]?'on':''}" data-watch="${o.id}">${watch[o.id]?'★ Watching':'☆ Watch for sales'}</button>
+          ${o.spec?.incOnly ? '' : `<button class="watch ${watch[o.id]?'on':''}" data-watch="${o.id}">${watch[o.id]?'★ Watching':'☆ Watch for sales'}</button>`}
         </div>
       </div>`).join('');
     const hid = secTab !== 'all' && s.section !== secTab;
@@ -1272,7 +1632,7 @@ function renderSlots(warns){
       <div class="slot-h" data-toggle="${s.id}">
         <span class="swatch" style="background:${hex(s.color)}"></span>
         <span class="nm">${s.label}${flagged.has(s.id)?' <span style="color:var(--err)">●</span>':''}</span>
-        <span class="cur">${p ? esc(p.brand + ' ' + p.name) : 'None'}</span>
+        <span class="cur">${p ? esc(p.brand + ' ' + p.name) + (s.id === 'gasblock' ? adjPill(p) : '') : 'None'}</span>
         <span class="pr">${p ? (bundled(s.id, p.id) ? `$0.00 ${inclTag(s.id)}` : fmt(nowPrice(p)) + (salePct(p) ? ` <span class="sale-b">−${salePct(p)}%</span>` : '')) : ''}</span>
       </div>
       <div class="opts">${opts}</div></div>`;
@@ -1307,11 +1667,10 @@ function renderWarns(warns){
 
 function bomNote(){
   const cl = !!part('lower')?.spec.complete, cu = !!part('upper')?.spec.complete;
-  const parts = [cl ? 'The complete lower already includes the lower parts kit, buffer tube, buffer and spring.' : 'Not included with a stripped lower: lower parts kit, receiver extension/buffer/spring.',
-    cu ? 'The complete upper already includes the assembled barrel, gas block + gas tube and handguard.' : 'Not included with a stripped upper: gas block + gas tube.',
+  const parts = [cl ? 'The complete lower already includes the lower parts kit, receiver extension, buffer, spring, castle nut and end plate.' : 'A stripped lower needs a lower parts kit and a buffer system (tube, buffer, spring, castle nut, end plate); they are listed above.',
+    cu ? 'The complete upper already includes the assembled barrel, gas block + gas tube and handguard.' : 'A stripped upper needs a gas block, gas tube and barrel nut; they are listed above (the barrel nut often comes with the handguard).',
     part('optic') && !part('optic').spec.mountIncluded && part('mount')?.spec.kind !== 'rings' ? 'The optic still needs a scope mount (pick one under Optic mount / riser).' : '',
     'Optional slots left at None are hidden from this list.'].filter(Boolean);
-  if (!cl && !cu) parts.push('Plan roughly $150–250 for the small parts.');
   return parts.join(' ');
 }
 
@@ -1325,7 +1684,7 @@ function renderList(){
   function rowFor(s, p){ if (!p) return `<tr><td>${s.label}</td><td style="color:var(--mute)">None</td><td class="r">—</td>${lv ? '<td></td>' : ''}</tr>`;
     const inc = bundled(s.id, p.id) ? inclTag(s.id) : '';
     const now = bundled(s.id, p.id) ? `$0.00${inc}` : live(p.id) ? `<span class="now ${salePct(p)?'sale':''}">${fmt(nowPrice(p))}</span>${salePct(p) ? `<div><span class="sale-b">−${salePct(p)}%</span></div>` : ''}` : '<span style="color:var(--mute)">—</span>';
-    return `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a>${inc}${spareNote(s.id)}</td><td class="r">${fmt(p.price)}${p.approx?'<div class="approx">approx</div>':''}${bundled(s.id, p.id)?'<div class="msrp">covered</div>':''}</td>${lv ? `<td class="r">${now}</td>` : ''}</tr>`; }
+    return `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a>${s.id === 'gasblock' ? adjPill(p) : ''}${inc}${spareNote(s.id)}</td><td class="r">${fmt(p.price)}${p.approx?'<div class="approx">approx</div>':''}${bundled(s.id, p.id)?'<div class="msrp">covered</div>':''}</td>${lv ? `<td class="r">${now}</td>` : ''}</tr>`; }
   const approxN = CAT.slots.filter(s => part(s.id)?.approx).length;
   const nLive = CAT.slots.filter(s => part(s.id) && live(part(s.id).id)).length, nSel = CAT.slots.filter(s => part(s.id)).length;
   $('#pane-list').innerHTML = `<table><thead><tr><th>Slot</th><th>Part</th><th class="r">MSRP</th>${lv ? '<th class="r">Now</th>' : ''}</tr></thead><tbody>${rows}</tbody>
@@ -1344,7 +1703,7 @@ function renderGuide(){
   if (complete && hasInc('trigger') && hasInc('grip') && hasInc('stock'))
     steps.push(['Complete lower already assembled', `The ${n('lower')} ships with the lower parts kit, ${n('trigger')}, ${n('grip')}, ${n('stock')}, mil-spec carbine buffer tube, USGI H buffer and spring, QD endplate and a staked castle nut already installed. Skip ahead to the upper. If you later swap any of those, install the replacement; the factory part is spare and not refunded.`, 'None unless you swap a part']);
   else {
-    if (!complete) steps.push(['Lower parts kit', `Install the mag catch, bolt catch, pivot and takedown pins with their detents, and the ${P0('selector') ? n('selector') : 'safety selector'} into the ${n('lower')}. Don't install the factory trigger group if you're using an aftermarket trigger.`, 'Roll-pin punch set, bolt-catch punch, tape to protect the finish']);
+    if (!complete) steps.push(['Lower parts kit', `Install the ${n('lpk')} into the ${n('lower')}: mag catch, bolt catch, pivot and takedown pins with their detents and springs, trigger guard${P0('lpk')?.spec.fcg ? ', and its fire control group' : ''}, plus the ${P0('selector') ? n('selector') : 'safety selector'}.${P0('lpk')?.spec.fcg && !hasInc('trigger') ? ' You picked a different trigger, so leave the kit\'s trigger group out.' : ''}`, 'Roll-pin punch set, bolt-catch punch, tape to protect the finish']);
     else steps.push(['Lower parts kit', `The lower parts kit is already installed in the ${n('lower')}.`, 'None']);
     if (hasInc('trigger')) steps.push(['Trigger', `The ${n('trigger')} is already installed in the complete lower.`, 'None']);
     else steps.push(['Trigger', `Drop in the ${n('trigger')}. ${t?.spec.pin===0.170?'This is a large-pin (.170") trigger; it will not fit a mil-spec .154" lower.':'Uses standard .154" pins.'} Follow the maker's spring orientation exactly. Don't dry-fire until the upper is on or the hammer is caught by hand.${spare[ 'trigger'] ? ' The factory trigger that came in the complete lower is spare and not refunded.' : ''}`, 'Slave pin (often included)']);
@@ -1352,16 +1711,16 @@ function renderGuide(){
     else steps.push(['Grip', `Put the safety detent and spring in, then install the ${n('grip')} over them and tighten the screw (snug, ~35 in-lb).${spare.grip ? ' The factory grip that came in the complete lower is spare and not refunded.' : ''}`, 'Long hex/screwdriver']);
     if (complete && hasInc('stock')) steps.push(['Receiver extension and stock', `The carbine buffer tube, USGI H buffer, spring, QD endplate, staked castle nut and ${n('stock')} are already installed on the complete lower.`, 'None']);
     else if (complete) steps.push(['Receiver extension and stock', `The carbine buffer tube, USGI H buffer, spring, QD endplate and staked castle nut are already installed on the ${n('lower')}. Slide on the ${n('stock')}. The factory stock is spare and not refunded.`, 'None']);
-    else steps.push(['Receiver extension and stock', `Install the ${st?.spec.buffer==='rifle'?'rifle-length':'mil-spec carbine'} receiver extension with buffer retainer, end plate and castle nut (~40 ft-lb), then stake the castle nut. Insert buffer and spring, then slide on the ${n('stock')}.`, 'Armorer\'s wrench, staking tool']);
+    else steps.push(['Receiver extension and stock', `Thread the ${n('bufftube')} into the lower (the buffer retainer and its spring go in first), put the ${n('endplate')} on, and tighten the ${n('castlenut')} to about 40 ft-lb, then stake the castle nut into the end plate notch. Insert the ${n('buffer')} and ${n('bufferspring')}, then slide on the ${n('stock')}.${bundled('buffer', sel.buffer) || hasInc('castlenut') ? ' Parts that came in the buffer kit are already counted at $0.' : ''}`, 'Armorer\'s wrench, staking tool']);
   }
   const cu = !!part('upper')?.spec.complete, sp = s => spare[s] ? ' The factory part that came on the complete upper is spare and not refunded.' : '';
   if (cu) {
     const inc = ['barrel','handguard','muzzle','bcg','charging'].filter(hasInc).map(s => n(s));
     steps.push(['Complete upper already assembled', `The ${n('upper')} ships assembled: upper receiver, gas block + gas tube${inc.length ? ', ' + inc.join(', ') : ''}. Only check that the gas block set screws and handguard screws are tight. If you swapped any of those parts, use the matching step below.`, 'Torque driver']);
   } else steps.push(['Upper receiver', `Install the forward assist and ejection port door on the ${n('upper')} if they're not already in.`, 'Upper vise block']);
-  if (!cu || !hasInc('barrel')) steps.push(['Barrel and gas system', `Seat the ${n('barrel')} in the upper (index pin up). Install the ${b?.spec.gas||''}-length gas tube and a ${b?.spec.journal||'0.750'}" gas block lined up over the gas port. Thread on the ${h?esc(h.spec.nut):'barrel nut'} and torque to the handguard maker's spec (typically 30–80 ft-lb; don't exceed it to time it).${sp('barrel')}`, 'Upper vise block, torque wrench, barrel-nut wrench for the handguard']);
+  if (!cu || !hasInc('barrel')) steps.push(['Barrel and gas system', `Seat the ${n('barrel')} in the upper (index pin up). Slide the ${n('gastube')} through the gas block, then fit the ${n('gasblock')}${P0('gasblock')?.spec.adj ? ' (adjustable: start with it fully open and tune after the first range trip)' : ''} over the ${b?.spec.journal ? b.spec.journal.toFixed(3).replace(/^0/, '') + '"' : ''} gas journal, line it up with the gas port and snug it. The tube must run straight into the upper's gas hole and line up with the bolt carrier key (a gas-tube alignment tool helps), then secure the block (set screws with thread locker, or clamp). Thread on the ${n('barrelnut')} and torque to the handguard maker's spec (typically 30–80 ft-lb; don't exceed it to time it).${sp('barrel')}`, 'Upper vise block, torque wrench, barrel-nut wrench for the handguard']);
   if (!cu || !hasInc('handguard')) steps.push(['Handguard', `Slide on the ${n('handguard')}, line its top rail up with the upper's rail, and tighten its clamp/anti-rotation screws to spec with blue thread locker.${sp('handguard')}`, 'Torque driver']);
-  if (!cu || !hasInc('muzzle')) steps.push(['Muzzle device', m ? `Thread on the ${n('muzzle')} (${esc(m.spec.thread)}) with a crush washer or shims and time it so the ports point up/sideways as the maker shows.${sp('muzzle')}` : 'No muzzle device picked. Install a thread protector.', 'Crush washer or shim kit, wrench']);
+  if (!cu || !hasInc('muzzle')) steps.push(['Muzzle device', m ? `Thread on the ${n('muzzle')} (${esc(m.spec.thread)}) with the ${P0('washer') ? n('washer') : 'crush washer or shims'} and time it so the ports point up/sideways as the maker shows.${sp('muzzle')}` : 'No muzzle device picked. Install a thread protector.', 'Crush washer or shim kit, wrench']);
   if (!(cu && hasInc('bcg') && hasInc('charging'))) steps.push(['Bolt carrier group and charging handle', `Lube the ${n('bcg')} (rails, cam pin, bolt). Insert the ${n('charging')}${sp('charging')} into the upper, then the BCG. Check headspace with GO/NO-GO gauges whenever the bolt and barrel weren't sold as a pair.${sp('bcg')}`, 'Headspace gauges (5.56 or .308)']);
   steps.push(
     ['Optic', o ? `Mount the ${n('optic')} on the upper's top rail${o.spec.mountIncluded ? ` (${o.spec.height}" mount${part('mount')?.spec.kind === 'riser' ? `, with the ${n('mount')} between optic and mount` : ''})` : part('mount')?.spec.kind === 'rings' ? ` in the ${n('mount')}; level the reticle and set eye relief before torquing the ring caps` : '; it needs a scope mount (not picked)'}. Torque to the maker's spec and zero at 50 or 100 yards.` : 'No optic picked. Add back-up iron sights or an optic before shooting.', 'Torque driver, reticle leveling kit for scopes'],
@@ -1457,8 +1816,8 @@ document.addEventListener('click', e => {
   if (el.dataset.watch) { e.stopPropagation(); const id = el.dataset.watch; if (watch[id]) delete watch[id]; else watch[id] = new Date().toISOString(); save(LS.watch, watch); toast(watch[id] ? 'Watching for sales' : 'Removed from watch list'); return renderAll(); }
   if (el.dataset.toggle) { const id = el.dataset.toggle; return selectSlot(activeSlot === id ? '' : id); }
   if (el.dataset.pick !== undefined) { if (e.target.closest('a,details')) return; const [slot, id] = el.dataset.pick.split(':'); return pickPart(slot, id || ''); }
-  if (el.dataset.preset) { viewingShared = false; shareNotices = []; sel = {...CAT.presets[el.dataset.preset]}; included = {}; spare = {}; toast('Loaded ' + el.dataset.preset); return renderAll(); }
-  if (el.dataset.loadb) { viewingShared = false; shareNotices = []; const b = load(LS.builds, {})[el.dataset.loadb]; sel = {...b.sel}; included = {...(b.included || {})}; spare = {...(b.spare || {})}; sanitizeBundles(); toast('Loaded ' + el.dataset.loadb); return renderAll(); }
+  if (el.dataset.preset) { viewingShared = false; shareNotices = []; applyPreset(el.dataset.preset); toast('Loaded ' + el.dataset.preset); return renderAll(); }
+  if (el.dataset.loadb) { viewingShared = false; shareNotices = []; const b = load(LS.builds, {})[el.dataset.loadb]; sel = {...b.sel}; included = {...(b.included || {})}; spare = {...(b.spare || {})}; migrateIncludes(sel, included); sanitizeBundles(); toast('Loaded ' + el.dataset.loadb); return renderAll(); }
   if (el.dataset.delb) { const b = load(LS.builds, {}); delete b[el.dataset.delb]; save(LS.builds, b); return renderSaves(); }
   if (el.dataset.shareb) { const b = load(LS.builds, {})[el.dataset.shareb]; if (b) shareBuild({sel: b.sel, included: b.included || {}, spare: b.spare || {}}, el.dataset.shareb); return; }
   if (el.id === 'shareBtn') { shareBuild(currentBuild(), 'My AR-15 build'); return; }

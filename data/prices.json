@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T13:13:17Z",
+ "generatedAt": "2026-12-04T16:56:55Z",
  "parts": {
   "aero-11-5-gov": {
    "checkedAt": "2026-12-04T13:10:14Z",
@@ -37,6 +37,24 @@
    "status": "ok",
    "url": "https://www.aeroprecisionusa.com/a2-fixed-buttstock-black"
   },
+  "aero-accu-kit": {
+   "checkedAt": "2026-12-04T16:56:54Z",
+   "inStock": false,
+   "note": null,
+   "price": 24.99,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/12-28-accu-washer-kit"
+  },
+  "aero-agb-625": {
+   "checkedAt": "2026-12-04T16:55:28Z",
+   "inStock": true,
+   "note": null,
+   "price": 80.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/adjustable-gas-block-625-low-profile"
+  },
   "aero-ar15-upper": {
    "checkedAt": "2026-12-04T13:08:46Z",
    "inStock": false,
@@ -64,6 +82,33 @@
    "status": "ok",
    "url": "https://www.aeroprecisionusa.com/ar15-556-bolt-carrier-group"
   },
+  "aero-bn-atlas": {
+   "checkedAt": "2026-12-04T16:56:42Z",
+   "inStock": true,
+   "note": null,
+   "price": 35.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/ar15-atlas-barrel-nut-aluminum"
+  },
+  "aero-bn-bar": {
+   "checkedAt": "2026-12-04T16:56:45Z",
+   "inStock": false,
+   "note": null,
+   "price": 40.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/ar15-bar-barrel-nut"
+  },
+  "aero-bn-std": {
+   "checkedAt": "2026-12-04T16:56:39Z",
+   "inStock": true,
+   "note": null,
+   "price": 10.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/ar15-barrel-nut"
+  },
   "aero-breach-ambi": {
    "checkedAt": "2026-12-04T13:10:55Z",
    "inStock": false,
@@ -72,6 +117,42 @@
    "regular": null,
    "status": "ok",
    "url": "https://www.aeroprecisionusa.com/ar15-breach-ambi-charging-handle-w-small-lever-black"
+  },
+  "aero-bt-carbine": {
+   "checkedAt": "2026-12-04T16:55:50Z",
+   "inStock": true,
+   "note": null,
+   "price": 44.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/carbine-buffer-tube-aero"
+  },
+  "aero-buf-carbine": {
+   "checkedAt": "2026-12-04T16:56:04Z",
+   "inStock": true,
+   "note": null,
+   "price": 15.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer"
+  },
+  "aero-buf-rifle": {
+   "checkedAt": "2026-12-04T16:56:14Z",
+   "inStock": true,
+   "note": null,
+   "price": 25.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer"
+  },
+  "aero-castle": {
+   "checkedAt": "2026-12-04T16:56:27Z",
+   "inStock": true,
+   "note": null,
+   "price": 10.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/receiver-extension-lock-nut"
   },
   "aero-ch": {
    "checkedAt": "2026-12-04T13:10:50Z",
@@ -91,6 +172,24 @@
    "status": "ok",
    "url": "https://www.aeroprecisionusa.com/ar15-ambi-charging-handle"
   },
+  "aero-crush": {
+   "checkedAt": "2026-12-04T16:56:49Z",
+   "inStock": true,
+   "note": null,
+   "price": 5.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/ar15-crush-washer"
+  },
+  "aero-endplate": {
+   "checkedAt": "2026-12-04T16:56:33Z",
+   "inStock": false,
+   "note": null,
+   "price": 5.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/receiver-extension-end-plate"
+  },
   "aero-enh-15": {
    "checkedAt": "2026-12-04T13:09:08Z",
    "inStock": false,
@@ -99,6 +198,60 @@
    "regular": null,
    "status": "ok",
    "url": "https://www.aeroprecisionusa.com/ar15-enhanced-mlok-handguards"
+  },
+  "aero-enh-kit": {
+   "checkedAt": "2026-12-04T16:55:53Z",
+   "inStock": true,
+   "note": null,
+   "price": 85.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/ar15-enhanced-carbine-buffer-kit"
+  },
+  "aero-gb-750": {
+   "checkedAt": "2026-12-04T16:55:24Z",
+   "inStock": true,
+   "note": null,
+   "price": 40.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/750-low-profile-gas-block"
+  },
+  "aero-gt-carbine": {
+   "checkedAt": "2026-12-04T16:55:40Z",
+   "inStock": true,
+   "note": null,
+   "price": 19.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel"
+  },
+  "aero-gt-mid": {
+   "checkedAt": "2026-12-04T16:55:42Z",
+   "inStock": true,
+   "note": null,
+   "price": 20.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel"
+  },
+  "aero-gt-rifle": {
+   "checkedAt": "2026-12-04T16:55:43Z",
+   "inStock": true,
+   "note": null,
+   "price": 21.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel"
+  },
+  "aero-lpk-moe": {
+   "checkedAt": "2026-12-04T16:55:46Z",
+   "inStock": true,
+   "note": null,
+   "price": 65.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/ar15-moe-lower-parts-kit-minus-fcg"
   },
   "aero-m4e1-enh": {
    "checkedAt": "2026-12-04T13:08:43Z",
@@ -190,6 +343,24 @@
    "status": "ok",
    "url": "https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard"
   },
+  "aero-spring-carbine": {
+   "checkedAt": "2026-12-04T16:56:20Z",
+   "inStock": true,
+   "note": null,
+   "price": 6.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer-spring"
+  },
+  "aero-spring-rifle": {
+   "checkedAt": "2026-12-04T16:56:25Z",
+   "inStock": true,
+   "note": null,
+   "price": 6.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer-spring"
+  },
   "aero-urg-m4e1-rone": {
    "checkedAt": "2026-12-04T13:10:06Z",
    "inStock": false,
@@ -279,6 +450,15 @@
    "regular": null,
    "status": "ok",
    "url": "https://arisakadefense.com/vertical-grip-m-lok/"
+  },
+  "at3-lpk-bare": {
+   "checkedAt": "2026-12-04T16:55:45Z",
+   "inStock": true,
+   "note": null,
+   "price": 29.99,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.stngrusa.com/at3-pro-builder-ar-15-lower-parts-kit-no-grip-or-trigger-assembly/"
   },
   "ba-10-5-gov": {
    "checkedAt": "2026-12-04T13:10:17Z",
@@ -415,6 +595,33 @@
    "status": "ok",
    "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-barrel-stripped/"
   },
+  "bcm-buf-h": {
+   "checkedAt": "2026-12-04T16:56:08Z",
+   "inStock": true,
+   "note": null,
+   "price": 73.6,
+   "regular": 83.0,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/h-carbine-buffer/"
+  },
+  "bcm-buf-std": {
+   "checkedAt": "2026-12-04T16:56:07Z",
+   "inStock": true,
+   "note": null,
+   "price": 17.95,
+   "regular": 20.0,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/carbine-buffer/"
+  },
+  "bcm-castle": {
+   "checkedAt": "2026-12-04T16:56:30Z",
+   "inStock": true,
+   "note": null,
+   "price": 7.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/receiver-extension-nut-castle-nut/"
+  },
   "bcm-ch-ambi-mk2": {
    "checkedAt": "2026-12-04T13:10:58Z",
    "inStock": true,
@@ -460,6 +667,42 @@
    "status": "ok",
    "url": "https://bravocompanyusa.com/bcm-compensator-mod-4-5-56/"
   },
+  "bcm-crush-556": {
+   "checkedAt": "2026-12-04T16:56:47Z",
+   "inStock": true,
+   "note": null,
+   "price": 2.25,
+   "regular": null,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/crush-washer-5-56/"
+  },
+  "bcm-endplate": {
+   "checkedAt": "2026-12-04T16:56:35Z",
+   "inStock": true,
+   "note": null,
+   "price": 4.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/receiver-end-plate/"
+  },
+  "bcm-gb-625": {
+   "checkedAt": "2026-12-04T16:55:22Z",
+   "inStock": true,
+   "note": null,
+   "price": 44.95,
+   "regular": 50.0,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-625/"
+  },
+  "bcm-gb-750": {
+   "checkedAt": "2026-12-04T16:55:21Z",
+   "inStock": true,
+   "note": null,
+   "price": 44.95,
+   "regular": 50.0,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-750/"
+  },
   "bcm-grip-mod2": {
    "checkedAt": "2026-12-04T13:10:37Z",
    "inStock": true,
@@ -487,6 +730,42 @@
    "status": "ok",
    "url": "https://bravocompanyusa.com/bcm-grip-mod-4-black/"
   },
+  "bcm-gt-carbine": {
+   "checkedAt": "2026-12-04T16:55:36Z",
+   "inStock": true,
+   "note": null,
+   "price": 15.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/gas-tube-carbine-length/"
+  },
+  "bcm-gt-mid": {
+   "checkedAt": "2026-12-04T16:55:37Z",
+   "inStock": true,
+   "note": null,
+   "price": 15.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/gas-tube-mid-length/"
+  },
+  "bcm-gt-rifle": {
+   "checkedAt": "2026-12-04T16:55:39Z",
+   "inStock": true,
+   "note": null,
+   "price": 16.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/gas-tube-rifle-length/"
+  },
+  "bcm-hw-kit": {
+   "checkedAt": "2026-12-04T16:55:55Z",
+   "inStock": true,
+   "note": null,
+   "price": 61.95,
+   "regular": 69.0,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/bcm-milspec-carbine-stock-hardware-mounting-kit-mil-spec/"
+  },
   "bcm-jc-mod4": {
    "checkedAt": "2026-12-04T13:10:38Z",
    "inStock": true,
@@ -513,6 +792,15 @@
    "regular": null,
    "status": "ok",
    "url": "https://www.bauer-precision.com/bcm-complete-lower-receiver-group-gunfighter-stock-mod-0/"
+  },
+  "bcm-lpk-enh": {
+   "checkedAt": "2026-12-04T16:55:49Z",
+   "inStock": true,
+   "note": null,
+   "price": 119.95,
+   "regular": 130.0,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/bcm-ar-15-enhanced-lower-parts-kit-black/"
   },
   "bcm-mcmr-10": {
    "checkedAt": "2026-12-04T13:10:19Z",
@@ -559,6 +847,15 @@
    "status": "ok",
    "url": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/"
   },
+  "bcm-qd-endplate": {
+   "checkedAt": "2026-12-04T16:56:37Z",
+   "inStock": true,
+   "note": null,
+   "price": 16.95,
+   "regular": 20.0,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/bcm-qd-end-plate/"
+  },
   "bcm-raider-m13": {
    "checkedAt": "2026-12-04T13:09:03Z",
    "inStock": true,
@@ -567,6 +864,15 @@
    "regular": 265.0,
    "status": "ok",
    "url": "https://bravocompanyusa.com/bcm-raider-m13-rail-m-lok-compatible-mounting-slots/"
+  },
+  "bcm-spring-carbine": {
+   "checkedAt": "2026-12-04T16:56:22Z",
+   "inStock": true,
+   "note": null,
+   "price": 4.5,
+   "regular": null,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/carbine-action-spring/"
   },
   "bcm-stock-mod0": {
    "checkedAt": "2026-12-04T13:09:21Z",
@@ -1018,6 +1324,105 @@
    "status": "ok",
    "url": "https://www.knightarmco.com/2114/shop/accessories/mil-std-1913/11-ribbed-rail-cover-panel"
   },
+  "kak-bt-a2": {
+   "checkedAt": "2026-12-04T16:56:01Z",
+   "inStock": true,
+   "note": null,
+   "price": 34.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://kakindustry.com/a2-standard-rifle-buffer-tube"
+  },
+  "kak-bt-a5": {
+   "checkedAt": "2026-12-04T16:56:00Z",
+   "inStock": true,
+   "note": null,
+   "price": 39.95,
+   "regular": null,
+   "status": "ok",
+   "url": "https://kakindustry.com/a5-style-buffer-tube-9-position/"
+  },
+  "kak-bt-carbine": {
+   "checkedAt": "2026-12-04T16:55:57Z",
+   "inStock": true,
+   "note": null,
+   "price": 22.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://kakindustry.com/mil-spec-carbine-buffer-tube"
+  },
+  "kak-buf-h1": {
+   "checkedAt": "2026-12-04T16:56:10Z",
+   "inStock": true,
+   "note": null,
+   "price": 59.95,
+   "regular": null,
+   "status": "ok",
+   "url": "https://kakindustry.com/h1-carbine-buffer"
+  },
+  "kak-buf-h2": {
+   "checkedAt": "2026-12-04T16:56:11Z",
+   "inStock": false,
+   "note": null,
+   "price": 64.95,
+   "regular": null,
+   "status": "ok",
+   "url": "https://kakindustry.com/buffer-h2-4-7-oz-carbine-satin-gold-anodize/"
+  },
+  "kak-buf-h3": {
+   "checkedAt": "2026-12-04T16:56:13Z",
+   "inStock": false,
+   "note": null,
+   "price": 84.95,
+   "regular": null,
+   "status": "ok",
+   "url": "https://kakindustry.com/buffer-h3-5-6-oz-carbine-satin-gold-anodize/"
+  },
+  "kak-crush-half": {
+   "checkedAt": "2026-12-04T16:56:51Z",
+   "inStock": true,
+   "note": null,
+   "price": 5.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://kakindustry.com/1-2-crush-washer-stainless"
+  },
+  "kak-gb-750": {
+   "checkedAt": "2026-12-04T16:55:26Z",
+   "inStock": true,
+   "note": null,
+   "price": 22.5,
+   "regular": null,
+   "status": "ok",
+   "url": "https://kakindustry.com/steel-750-low-profile-gas-block"
+  },
+  "kak-h2-kit": {
+   "checkedAt": "2026-12-04T16:55:58Z",
+   "inStock": true,
+   "note": null,
+   "price": 119.95,
+   "regular": null,
+   "status": "ok",
+   "url": "https://kakindustry.com/milspec-h2-buffer-tube-kit/"
+  },
+  "kak-shim-half": {
+   "checkedAt": "2026-12-04T16:56:52Z",
+   "inStock": true,
+   "note": null,
+   "price": 4.24,
+   "regular": null,
+   "status": "ok",
+   "url": "https://kakindustry.com/1-2-shim-kit/"
+  },
+  "kak-spring-carbine": {
+   "checkedAt": "2026-12-04T16:56:23Z",
+   "inStock": true,
+   "note": null,
+   "price": 5.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://kakindustry.com/ar-15-carbine-buffer-spring"
+  },
   "lancer-l5awm": {
    "checkedAt": "2026-12-04T13:09:50Z",
    "inStock": null,
@@ -1026,6 +1431,15 @@
    "regular": null,
    "status": "blocked",
    "url": "https://lancer-systems.com/product/l5awm-30-magazine/"
+  },
+  "luth-commercial": {
+   "checkedAt": null,
+   "inStock": null,
+   "note": "not tracked (no single comparable product)",
+   "price": null,
+   "regular": null,
+   "status": "unavailable",
+   "url": "https://palmettostatearmory.com/luth-ar-commercial-carbine-buffer-tube-assembly.html"
   },
   "magpul-afg-mlok": {
    "checkedAt": "2026-12-04T13:12:14Z",
@@ -1333,6 +1747,15 @@
    "status": "blocked",
    "url": "https://palmettostatearmory.com/psa-stealth-lower.html"
   },
+  "psa-lpk-classic": {
+   "checkedAt": null,
+   "inStock": null,
+   "note": "not tracked (no single comparable product)",
+   "price": null,
+   "regular": null,
+   "status": "unavailable",
+   "url": "https://palmettostatearmory.com/palmetto-state-armory-classic-lpk-black-6983.html"
+  },
   "radian-raptor": {
    "checkedAt": "2026-12-04T13:09:38Z",
    "inStock": true,
@@ -1387,6 +1810,24 @@
    "status": "ok",
    "url": "https://www.ruggedsuppressors.com/razor556tm"
   },
+  "sa-agb-625": {
+   "checkedAt": "2026-12-04T16:55:30Z",
+   "inStock": true,
+   "note": null,
+   "price": 99.99,
+   "regular": null,
+   "status": "ok",
+   "url": "https://suparms.com/625-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
+  },
+  "sa-agb-750": {
+   "checkedAt": "2026-12-04T16:55:29Z",
+   "inStock": true,
+   "note": null,
+   "price": 99.99,
+   "regular": null,
+   "status": "ok",
+   "url": "https://suparms.com/750-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
+  },
   "scalarworks-peak01": {
    "checkedAt": "2026-12-04T13:11:42Z",
    "inStock": null,
@@ -1404,6 +1845,15 @@
    "regular": null,
    "status": "ok",
    "url": "https://scalarworks.com/shop/iron-sights/peak-02/"
+  },
+  "seekins-select-750": {
+   "checkedAt": "2026-12-04T16:55:31Z",
+   "inStock": true,
+   "note": null,
+   "price": 119.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://seekinsprecision.com/parts/select-gas-block"
   },
   "sf-ds-sr07": {
    "checkedAt": "2026-12-04T13:12:08Z",
@@ -1567,6 +2017,24 @@
    "status": "unavailable",
    "url": "https://www.silencershop.com/silencerco-saker-556-asr.html"
   },
+  "slr-jet-750": {
+   "checkedAt": "2026-12-04T16:55:33Z",
+   "inStock": true,
+   "note": null,
+   "price": 122.56,
+   "regular": null,
+   "status": "ok",
+   "url": "https://slrrifleworks.com/slr-jet-adjustable-gas-block/"
+  },
+  "slr-sentry7-750": {
+   "checkedAt": "2026-12-04T16:55:34Z",
+   "inStock": true,
+   "note": null,
+   "price": 157.58,
+   "regular": null,
+   "status": "ok",
+   "url": "https://slrrifleworks.com/sentry-7-clamp-on-adjustable-gas-block/"
+  },
   "steiner-dbal-i2": {
    "checkedAt": "2026-12-04T13:12:13Z",
    "inStock": null,
@@ -1647,6 +2115,51 @@
    "regular": null,
    "status": "ok",
    "url": "https://unitytactical.com/product/modbutton-lite/"
+  },
+  "vltor-a5-kit": {
+   "checkedAt": "2026-12-04T16:56:03Z",
+   "inStock": false,
+   "note": null,
+   "price": 182.9,
+   "regular": null,
+   "status": "ok",
+   "url": "https://vltor.com/products/re-a5-and-sp-a5"
+  },
+  "vltor-a5h1": {
+   "checkedAt": "2026-12-04T16:56:16Z",
+   "inStock": true,
+   "note": null,
+   "price": 64.95,
+   "regular": null,
+   "status": "ok",
+   "url": "https://vltor.com/products/a5h1"
+  },
+  "vltor-a5h2": {
+   "checkedAt": "2026-12-04T16:56:18Z",
+   "inStock": true,
+   "note": null,
+   "price": 95.95,
+   "regular": null,
+   "status": "ok",
+   "url": "https://vltor.com/products/a5h2"
+  },
+  "vltor-castle": {
+   "checkedAt": "2026-12-04T16:56:31Z",
+   "inStock": true,
+   "note": null,
+   "price": 5.95,
+   "regular": null,
+   "status": "ok",
+   "url": "https://vltor.com/products/v2-1069-m3"
+  },
+  "vltor-lockplate": {
+   "checkedAt": "2026-12-04T16:56:38Z",
+   "inStock": true,
+   "note": null,
+   "price": 5.95,
+   "regular": null,
+   "status": "ok",
+   "url": "https://vltor.com/products/v2-1069-m1"
   },
   "vortex-pec30": {
    "checkedAt": "2026-12-04T13:11:35Z",

@@ -605,6 +605,188 @@
     },
     "kac-rail-panel-11": {
       "url": "https://www.knightarmco.com/2114/shop/accessories/mil-std-1913/11-ribbed-rail-cover-panel"
+    },
+    "bcm-gb-750": {
+      "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-750/"
+    },
+    "bcm-gb-625": {
+      "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-625/"
+    },
+    "aero-gb-750": {
+      "url": "https://www.aeroprecisionusa.com/750-low-profile-gas-block"
+    },
+    "kak-gb-750": {
+      "url": "https://kakindustry.com/steel-750-low-profile-gas-block"
+    },
+    "aero-agb-625": {
+      "url": "https://www.aeroprecisionusa.com/adjustable-gas-block-625-low-profile"
+    },
+    "sa-agb-750": {
+      "url": "https://suparms.com/750-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
+    },
+    "sa-agb-625": {
+      "url": "https://suparms.com/625-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
+    },
+    "seekins-select-750": {
+      "url": "https://seekinsprecision.com/parts/select-gas-block"
+    },
+    "slr-jet-750": {
+      "url": "https://slrrifleworks.com/slr-jet-adjustable-gas-block/"
+    },
+    "slr-sentry7-750": {
+      "url": "https://slrrifleworks.com/sentry-7-clamp-on-adjustable-gas-block/"
+    },
+    "bcm-gt-carbine": {
+      "url": "https://bravocompanyusa.com/gas-tube-carbine-length/"
+    },
+    "bcm-gt-mid": {
+      "url": "https://bravocompanyusa.com/gas-tube-mid-length/"
+    },
+    "bcm-gt-rifle": {
+      "url": "https://bravocompanyusa.com/gas-tube-rifle-length/"
+    },
+    "aero-gt-carbine": {
+      "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
+      "opts": {
+        "gas_tube_length": "Carbine"
+      }
+    },
+    "aero-gt-mid": {
+      "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
+      "opts": {
+        "gas_tube_length": "Mid"
+      }
+    },
+    "aero-gt-rifle": {
+      "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
+      "opts": {
+        "gas_tube_length": "Rifle"
+      }
+    },
+    "at3-lpk-bare": {
+      "url": "https://www.stngrusa.com/at3-pro-builder-ar-15-lower-parts-kit-no-grip-or-trigger-assembly/"
+    },
+    "aero-lpk-moe": {
+      "url": "https://www.aeroprecisionusa.com/ar15-moe-lower-parts-kit-minus-fcg"
+    },
+    "bcm-lpk-enh": {
+      "url": "https://bravocompanyusa.com/bcm-ar-15-enhanced-lower-parts-kit-black/"
+    },
+    "psa-lpk-classic": {
+      "url": "https://palmettostatearmory.com/palmetto-state-armory-classic-lpk-black-6983.html",
+      "track": false
+    },
+    "aero-bt-carbine": {
+      "url": "https://www.aeroprecisionusa.com/carbine-buffer-tube-aero"
+    },
+    "aero-enh-kit": {
+      "url": "https://www.aeroprecisionusa.com/ar15-enhanced-carbine-buffer-kit"
+    },
+    "bcm-hw-kit": {
+      "url": "https://bravocompanyusa.com/bcm-milspec-carbine-stock-hardware-mounting-kit-mil-spec/"
+    },
+    "kak-bt-carbine": {
+      "url": "https://kakindustry.com/mil-spec-carbine-buffer-tube"
+    },
+    "kak-h2-kit": {
+      "url": "https://kakindustry.com/milspec-h2-buffer-tube-kit/"
+    },
+    "kak-bt-a5": {
+      "url": "https://kakindustry.com/a5-style-buffer-tube-9-position/"
+    },
+    "kak-bt-a2": {
+      "url": "https://kakindustry.com/a2-standard-rifle-buffer-tube"
+    },
+    "vltor-a5-kit": {
+      "url": "https://vltor.com/products/re-a5-and-sp-a5"
+    },
+    "luth-commercial": {
+      "url": "https://palmettostatearmory.com/luth-ar-commercial-carbine-buffer-tube-assembly.html",
+      "track": false
+    },
+    "aero-buf-carbine": {
+      "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer"
+    },
+    "bcm-buf-std": {
+      "url": "https://bravocompanyusa.com/carbine-buffer/"
+    },
+    "bcm-buf-h": {
+      "url": "https://bravocompanyusa.com/h-carbine-buffer/"
+    },
+    "kak-buf-h1": {
+      "url": "https://kakindustry.com/h1-carbine-buffer"
+    },
+    "kak-buf-h2": {
+      "url": "https://kakindustry.com/buffer-h2-4-7-oz-carbine-satin-gold-anodize/"
+    },
+    "kak-buf-h3": {
+      "url": "https://kakindustry.com/buffer-h3-5-6-oz-carbine-satin-gold-anodize/"
+    },
+    "aero-buf-rifle": {
+      "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer"
+    },
+    "vltor-a5h1": {
+      "url": "https://vltor.com/products/a5h1"
+    },
+    "vltor-a5h2": {
+      "url": "https://vltor.com/products/a5h2"
+    },
+    "aero-spring-carbine": {
+      "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer-spring"
+    },
+    "bcm-spring-carbine": {
+      "url": "https://bravocompanyusa.com/carbine-action-spring/"
+    },
+    "kak-spring-carbine": {
+      "url": "https://kakindustry.com/ar-15-carbine-buffer-spring"
+    },
+    "aero-spring-rifle": {
+      "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer-spring"
+    },
+    "aero-castle": {
+      "url": "https://www.aeroprecisionusa.com/receiver-extension-lock-nut"
+    },
+    "bcm-castle": {
+      "url": "https://bravocompanyusa.com/receiver-extension-nut-castle-nut/"
+    },
+    "vltor-castle": {
+      "url": "https://vltor.com/products/v2-1069-m3"
+    },
+    "aero-endplate": {
+      "url": "https://www.aeroprecisionusa.com/receiver-extension-end-plate"
+    },
+    "bcm-endplate": {
+      "url": "https://bravocompanyusa.com/receiver-end-plate/"
+    },
+    "bcm-qd-endplate": {
+      "url": "https://bravocompanyusa.com/bcm-qd-end-plate/"
+    },
+    "vltor-lockplate": {
+      "url": "https://vltor.com/products/v2-1069-m1"
+    },
+    "aero-bn-std": {
+      "url": "https://www.aeroprecisionusa.com/ar15-barrel-nut"
+    },
+    "aero-bn-atlas": {
+      "url": "https://www.aeroprecisionusa.com/ar15-atlas-barrel-nut-aluminum"
+    },
+    "aero-bn-bar": {
+      "url": "https://www.aeroprecisionusa.com/ar15-bar-barrel-nut"
+    },
+    "bcm-crush-556": {
+      "url": "https://bravocompanyusa.com/crush-washer-5-56/"
+    },
+    "aero-crush": {
+      "url": "https://www.aeroprecisionusa.com/ar15-crush-washer"
+    },
+    "kak-crush-half": {
+      "url": "https://kakindustry.com/1-2-crush-washer-stainless"
+    },
+    "kak-shim-half": {
+      "url": "https://kakindustry.com/1-2-shim-kit/"
+    },
+    "aero-accu-kit": {
+      "url": "https://www.aeroprecisionusa.com/12-28-accu-washer-kit"
     }
   }
 }

@@ -264,9 +264,14 @@ function buildModels(K){
     for (const [x,r] of o.body(L,gb,j)) p.push([x,r]);
     p.push([L-0.62,tr+0.06],[L-0.6,tr]); lathe(g,o.fin,[[0,0],...p,...threads(L-0.6,0.56,tr-0.03,tr,0.07),[L,tr-0.03],[L,0.11],[L-0.02,0.11],[L-0.02,0]]);
     // barrel extension (8 lug star visible behind the barrel nut) + low-profile gas block with set screws
-    rbox(g,'anoBlack',0.85,0.42+j,0.62,0.06,gb,0.21,0); cyl(g,'anoBlack',j+0.16,0.85,gb,0,0,'x',32);
-    for (const x of [gb-0.2,gb+0.2]) cyl(g,'hole',0.06,0.02,x,-j-0.16,0,'y',10);
-    cyl(g,'stainless',0.09,gb-rf-0.3,(rf+gb)/2,0.6,0,'x',12);       // gas tube
+    // (named groups: the assembler removes them when the build has its own gas block / gas tube parts)
+    const gbG = G(); gbG.name = 'gasblockB';
+    rbox(gbG,'anoBlack',0.85,0.42+j,0.62,0.06,gb,0.21,0); cyl(gbG,'anoBlack',j+0.16,0.85,gb,0,0,'x',32);
+    for (const x of [gb-0.2,gb+0.2]) cyl(gbG,'hole',0.06,0.02,x,-j-0.16,0,'y',10);
+    g.add(gbG);
+    const gtG = G(); gtG.name = 'gastubeB';
+    cyl(gtG,'stainless',0.09,gb-rf-0.3,(rf+gb)/2,0.6,0,'x',12);       // gas tube
+    g.add(gtG);
     return g; }
   const govBody = (L,gb,j) => [[gb-1.2,0.3125],[gb-0.45,0.3125],[gb-0.43,j],[gb+0.45,j],[gb+0.5,0.375],[L-1.0,0.36]];
   const m4Body  = (L,gb,j) => [[gb-1.2,0.3125],[gb-0.45,0.3125],[gb-0.43,j],[gb+0.45,j],[gb+0.5,0.3125],[gb+1.4,0.3125],[gb+1.45,0.29],[gb+1.95,0.29],[gb+2.0,0.3125],[L-1.0,0.31]]; // M203 cut
@@ -721,6 +726,68 @@ function buildModels(K){
   X['pmag20'] = () => mag({len:5.6, depth:2.5, curve:0.45, w:1.0, body:'polymer', floor:'polymer', extra:ribs(4,-3.8)});
   X['pmag10'] = () => mag({len:4.4, depth:2.5, curve:0.3, w:1.0, body:'polymer', floor:'polymer', extra:ribs(3,-2.8)});
   X['pmag-d60'] = () => d60();
+  /* ---- fit-critical parts (gas system, lower parts kit, buffer system, washers). Simple procedural shapes
+     generated from each part's spec; part ids are not needed. Units/frames: gas block origin = block centre,
+     gas tube + barrel nut/washer origins as placed by view3d; buffer parts origin = rear of the buffer tower. ---- */
+  const GB_FIN = {'sa-agb-750':'stainless','sa-agb-625':'stainless','slr-jet-750':'nitride','slr-sentry7-750':'nitride','seekins-select-750':'nitride','kak-gb-750':'phosphate'};
+  function gasBlockModel(o){ const g = G(), j = o.dia/2, f = o.fin || 'anoBlack', R = j + 0.16, L = {lowpro:0.85, 'adj-set':1.0, 'adj-clamp':1.0, select:1.2}[o.style] || 0.9;
+    cyl(g,f,R,L,0,0,0,'x',32);
+    rbox(g,f,o.style === 'lowpro' ? L : 0.55,0.34,0.4,0.05,0,0.5,0);                                    // stub the gas tube plugs into
+    if (o.style === 'lowpro') { rbox(g,f,L,0.42+j,0.62,0.06,0,0.21,0); for (const x of [-0.2,0.2]) cyl(g,'hole',0.06,0.02,x,-j-0.16,0,'y',10); }
+    else if (o.style === 'adj-set') { cyl(g,'steel',0.1,0.3,L/2+0.1,0.08,0,'x',14); cyl(g,'hole',0.05,0.02,L/2+0.26,0.08,0,'x',8); for (const x of [-0.25,0.15]) cyl(g,'hole',0.06,0.02,x,-j-0.16,0,'y',10); }
+    else if (o.style === 'adj-clamp') { rbox(g,f,0.5,0.28,0.56,0.05,0,-j-0.12,0); for (const x of [-0.15,0.15]) cyl(g,'steel',0.07,0.62,x,-j-0.12,0,'z',10); box(g,'hole',0.03,R*2,0.02,0.5,0,0,0.0); }
+    else if (o.style === 'select') { cyl(g,'knurlAlum',R+0.05,0.4,0.4,0,0,'x',36); cyl(g,'hole',0.05,0.02,L/2+0.01,0.1,0,'x',8); }
+    return g; }
+  function gasTubeModel(gas){ const g = G(), rf = 1.5, gb = rf + GASPOS[gas]; cyl(g,'stainless',0.09,gb-rf-0.3,(rf+gb)/2,0.6,0,'x',12); return g; }
+  function lpkModel(){ const g = G();   // small parts on the lower, shown highlighted when the slot is selected
+    for (const [x,y] of [[2.95,-1.2],[2.15,-1.1]]) for (const s of [-1,1]) cyl(g,'steel',0.09,0.03,x,y,s*0.45,'z',12);
+    latheAx(g,'steel',[[0,0.17],[0.06,0.17],[0.07,0.13],[0.07,0]],'z',4.68,-1.35,-0.55,18).rotation.y = PI;
+    rbox(g,'steel',0.5,0.16,0.14,0.04,3.7,-0.95,-0.5,0,0,0);                                           // bolt catch paddle
+    rbox(g,'steel',0.9,0.2,0.06,0.03,3.2,-2.55,0,0,0,0);                                               // trigger guard bar
+    return g; }
+  const TUBE_LEN = {carbine:7.1, a5:8.7, rifle:9.8}, BUF_LEN = {carbine:3.4, a5:4.8, rifle:5.2};
+  function tubeModel(kind){ const g = G(), L = TUBE_LEN[kind], r = 0.56;
+    lathe(g,'anoBlack',[[-L,0],[-L,r-0.04],[-L+0.04,r],[-0.35,r],...threads(-0.35,0.3,r-0.02,r+0.01,0.0625)],0,0,0,32);
+    if (kind !== 'rifle') { box(g,'anoBlack',L-1.1,0.12,0.3,-L/2-0.4,-r+0.02,0); }
+    return g; }
+  function bufferModel(sys, oz){ const g = G(), L = BUF_LEN[sys], r = 0.46, heavy = oz >= 4.5;
+    cyl(g,'steel',r,L,-0.35-L/2,0,0,'x',28); cyl(g,heavy ? 'anoMachined' : 'steel',r+0.005,L*0.18,-0.35-L*0.9,0,0,'x',28);
+    cyl(g,'hole',0.2,0.02,-0.35-L-0.005,0,0,'x',16); return g; }
+  function springModel(sys){ const g = G(), tl = TUBE_LEN[sys], bl = BUF_LEN[sys], x0 = -0.35-bl, x1 = -tl+0.25, n = 14, pts = [];
+    for (let i = 0; i <= n*10; i++) { const u = i/(n*10), a = u*n*PI*2; pts.push(new THREE.Vector3(x0 + (x1-x0)*u, Math.cos(a)*0.36, Math.sin(a)*0.36)); }
+    mesh(g,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n*10, 0.032, 5, false),'steel'); return g; }
+  function nutModel(){ const g = G(), r = 0.574;
+    lathe(g,'phosphate',[[-0.62,r],[-0.62,0.74],[-0.58,0.78],[-0.26,0.78],[-0.22,0.74],[-0.22,r]],0,0,0,32);
+    for (let i=0;i<8;i++) { const a = i/8*PI*2 + PI/8; box(g,'hole',0.12,0.06,0.13,-0.56,Math.cos(a)*0.76,Math.sin(a)*0.76,a); }
+    return g; }
+  function plateModel(qd){ const g = G();
+    extZ(g,'phosphate',[[-0.22,0.72],[-0.06,0.72],[-0.06,-1.0],[-0.12,-1.12],[-0.22,-1.0]],1.15,0,[circ(-0.14,-0.88,0.05)],0.02);
+    if (qd) { cyl(g,'steel',0.2,0.3,-0.14,-0.9,0.7,'z',16); cyl(g,'hole',0.1,0.02,-0.14,-0.9,0.86,'z',12); }
+    return g; }
+  function barrelNutModel(kind){ const g = G(), f = {std:'phosphate', atlas:'anoBlack2', bar:'anoBlack', proprietary:'anoBlack2'}[kind] || 'anoBlack2';
+    lathe(g,f,[[0.1,0.5],[0.1,0.78],[0.95,0.78],[0.95,0.5]],0,0,0,36);
+    for (let i = 0; i < 8; i++) { const a = i/8*PI*2; box(g,'hole',0.2,0.07,0.16,0.28,Math.cos(a)*0.78,Math.sin(a)*0.78,a); }
+    return g; }
+  function washerModel(kind){ const g = G();
+    if (kind === 'shim') for (let i = 0; i < 2; i++) lathe(g,i ? 'alum' : 'steel',[[-0.04*(i+1),0.25],[-0.04*(i+1),0.37],[-0.04*i,0.37],[-0.04*i,0.25]],0,0,0,28);
+    else lathe(g,'steel',[[-0.06,0.25],[-0.06,0.37],[0,0.37],[0,0.25]],0,0,0,28);
+    return g; }
+  OBJ.gen = (slot, p) => { const s = p.spec || {};
+    switch (slot) {
+      case 'gasblock': return gasBlockModel({dia:s.dia, style:s.style, fin:GB_FIN[p.id]});
+      case 'gastube': return gasTubeModel(s.gas);
+      case 'lpk': return lpkModel();
+      case 'bufftube': return tubeModel(s.kind);
+      case 'buffer': return bufferModel(s.sys, s.oz);
+      case 'bufferspring': return springModel(s.sys);
+      case 'castlenut': return nutModel();
+      case 'endplate': return plateModel(!!s.qd);
+      case 'barrelnut': return barrelNutModel(s.kind);
+      case 'washer': return washerModel(s.kind);
+      case 'trigger': return OBJ['bcm-pnt']();
+      case 'grip': return OBJ['bcm-grip-mod3']();
+    }
+    return null; };
   accessoryModels(X);
   Object.assign(OBJ, X);
   return OBJ;

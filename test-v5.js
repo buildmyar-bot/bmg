@@ -20,7 +20,7 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
   assert(JSON.stringify(v) === JSON.stringify(['light','lightmount','switch','laser','foregrip','qd','railcover']), 'rail sub-tab slots: ' + v);
   assert(await p.$eval('.secs:not(.sub) [data-sec="upper"]', e => e.classList.contains('on')), 'Upper stays lit while on Rail');
   await p.click('[data-sec="acc"]'); assert(JSON.stringify(await vis()) === '["sling"]', 'accessories tab');
-  await p.click('[data-sec="all"]'); assert((await vis()).length === 25, 'all tab shows every slot');
+  await p.click('[data-sec="all"]'); assert((await vis()).length === (await p.evaluate(() => CAT.slots.length)), 'all tab shows every slot');
   // clicking a part in 3D / selectSlot jumps to its section
   await p.click('[data-sec="lower"]'); await p.evaluate(() => selectSlot('laser', true)); await p.waitForTimeout(300);
   assert((await vis()).includes('laser'), 'selectSlot should switch to the Rail tab');
@@ -74,7 +74,7 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
   const p2 = await b.newPage({viewport:{width:1200,height:800}}); p2.on('pageerror', e => errs.push('p2 ' + e.message));
   await p2.goto(url.replace(/#.*$/, '') + '#b=' + v1); await p2.waitForTimeout(2500);
   const s2 = await p2.evaluate(() => ({shared: __share.viewingShared, notices: __share.notices, sel: {...sel}, total: document.querySelector('#total').textContent}));
-  assert(s2.shared && s2.notices.length === 0 && s2.sel.lower === 'bcm-lower' && s2.sel.trigger === 'geissele-ssae' && !s2.sel.suppressor, 'old v1 link: ' + JSON.stringify(s2));
+  assert(s2.shared && s2.notices.length === 1 && /gas system and buffer system/.test(s2.notices[0]) && s2.sel.bufftube === 'inc-bufftube-bcm-lower' && s2.sel.barrelnut === 'inc-barrelnut-bcm-mcmr-13' && s2.sel.lower === 'bcm-lower' && s2.sel.trigger === 'geissele-ssae' && !s2.sel.suppressor, 'old v1 link: ' + JSON.stringify(s2));
   await p2.close();
   // --- every new model builds and renders in compare view
   for (const s of ['suppressor','muzzle','selector','mount','buis','buisf','light','lightmount','switch','laser','foregrip','qd','railcover','sling']) {

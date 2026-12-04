@@ -80,7 +80,8 @@ const UPPERS = {
   const sh = await p.evaluate(() => ({url: window.__share.shareUrl(), payload: window.__share.encodeBuild(window.__share.currentBuild()), cur: window.__share.currentBuild()}));
   assert(/inc=/.test(sh.payload) && /sp=muzzle:dd-fs/.test(sh.payload), 'payload should carry inc= and sp=: ' + sh.payload);
   const round = await p.evaluate((pl) => window.__share.decodeBuild(pl), sh.payload);
-  assert(JSON.stringify(round.included) === JSON.stringify(sh.cur.included) && round.spare.muzzle?.partId === 'dd-fs', 'decode mismatch: ' + JSON.stringify(round));
+  const srt = o => JSON.stringify(Object.entries(o).sort());
+  assert(srt(round.included) === srt(sh.cur.included) && round.spare.muzzle?.partId === 'dd-fs', 'decode mismatch: ' + JSON.stringify(round));
   const p2 = await b.newPage({viewport:{width:1400,height:900}});
   p2.on('pageerror', e => errs.push('P2 PAGEERROR: '+e.message));
   await p2.goto(base); await p2.waitForTimeout(1500); await p2.evaluate(() => localStorage.clear());
