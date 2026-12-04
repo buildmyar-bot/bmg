@@ -19,6 +19,8 @@ const { chromium } = require('playwright-core');
   await shot(d, 'desktop-barrel-price.png');
   await d.selectOption('[data-sort="barrel"]', 'length');
   await shot(d, 'desktop-barrel-length.png');
+  await d.selectOption('[data-sort="barrel"]', 'discount');
+  await shot(d, 'desktop-barrel-discount.png');
   await d.evaluate(() => { secTab = 'lower'; activeSlot = 'mag'; showSection('lower'); });
   await d.selectOption('[data-sort="mag"]', 'capacity');
   await shot(d, 'desktop-mag-capacity.png');

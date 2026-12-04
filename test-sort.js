@@ -12,6 +12,16 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
   await p.evaluate(() => { localStorage.clear(); });
   await p.reload(); await p.waitForTimeout(2000);
 
+  const setSort = async (slot, mode, sec) => {
+    await p.evaluate(({slot, sec}) => {
+      secTab = sec || slotSec(slot);
+      activeSlot = slot;
+      renderAll();
+      document.querySelector(`[data-sort="${slot}"]`)?.scrollIntoView({block:'center'});
+    }, {slot, sec});
+    await p.selectOption(`[data-sort="${slot}"]`, mode, {force:true});
+  };
+
   const slots = await p.evaluate(() => CAT.slots.map(s => s.id));
   // every slot has a sort menu with the three common options
   for (const s of slots) {
@@ -19,6 +29,7 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
     assert(opts.length >= 3, s + ' missing sort menu');
     assert(opts.some(o => o.v === 'price-asc' && o.t === 'Price low to high'), s + ' missing price-asc');
     assert(opts.some(o => o.v === 'price-desc' && o.t === 'Price high to low'), s + ' missing price-desc');
+    assert(opts.some(o => o.v === 'discount' && o.t === 'Biggest discount'), s + ' missing discount');
     assert(opts.some(o => o.v === 'brand' && o.t === 'Brand A-Z'), s + ' missing brand');
     assert(opts.some(o => o.v === 'featured' && o.t === 'Featured'), s + ' missing featured');
   }
@@ -51,27 +62,52 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
   const supPrices = await p.evaluate(() => [...document.querySelectorAll('[data-slot="suppressor"] .opt')].slice(1).map(e => unitPrice(byId[e.dataset.pick.split(':')[1]])));
   assert(JSON.stringify(supPrices) === JSON.stringify(supPrices.slice().sort((a,b)=>a-b)), 'suppressor parts not price-asc after None');
 
+  // Biggest discount: largest % off first, then no-discount / no-live-price by price-asc; None stays first
+  await p.waitForFunction(() => typeof liveState !== 'undefined' && liveState !== 'loading', {timeout:15000});
+  await setSort('barrel', 'discount', 'upper');
+  const disc = await p.evaluate(() => {
+    const rows = [...document.querySelectorAll('[data-slot="barrel"] .opt')].map(e => {
+      const p = byId[e.dataset.pick.split(':')[1]];
+      return {id:p.id, amt:discountAmt(p), price:unitPrice(p), badge:salePct(p)};
+    });
+    const expected = rows.slice().sort((a,b) => (b.amt - a.amt) || (a.price - b.price));
+    const saleFirst = rows.findIndex(r => r.amt === 0);
+    const lastSale = saleFirst === -1 ? rows.length - 1 : saleFirst - 1;
+    return {rows, ok: JSON.stringify(rows.map(r => r.id)) === JSON.stringify(expected.map(r => r.id)),
+      hasSale: rows.some(r => r.amt > 0), firstAmt: rows[0]?.amt, saleFirst, lastSaleAmt: lastSale >= 0 ? rows[lastSale].amt : null};
+  });
+  assert(disc.hasSale, 'need at least one barrel on sale to test discount sort: ' + JSON.stringify(disc.rows));
+  assert(disc.ok, 'barrel discount sort failed: ' + JSON.stringify(disc.rows));
+  assert(disc.firstAmt > 0, 'first barrel should be discounted');
+
+  await setSort('suppressor', 'discount', 'upper');
+  const supDisc = await p.evaluate(() => {
+    const ids = [...document.querySelectorAll('[data-slot="suppressor"] .opt')].map(e => e.dataset.pick.split(':')[1]);
+    const rows = ids.slice(1).map(id => ({id, amt:discountAmt(byId[id]), price:unitPrice(byId[id])}));
+    const expected = rows.slice().sort((a,b) => (b.amt - a.amt) || (a.price - b.price));
+    return {none: ids[0], ok: JSON.stringify(rows.map(r => r.id)) === JSON.stringify(expected.map(r => r.id))};
+  });
+  assert(supDisc.none === '', 'None should stay first on suppressor discount sort');
+  assert(supDisc.ok, 'suppressor discount sort failed');
+
   // Brand A-Z
-  await p.evaluate(() => { secTab = 'upper'; activeSlot = 'barrel'; });
-  await p.selectOption('[data-sort="barrel"]', 'brand');
+  await setSort('barrel', 'brand', 'upper');
   const brands = await p.evaluate(() => [...document.querySelectorAll('[data-slot="barrel"] .opt .s')].map(e => e.textContent.split(' · ')[0]));
   const brandsSorted = brands.slice().sort((a,b) => a.localeCompare(b, undefined, {sensitivity:'base'}));
   assert(JSON.stringify(brands) === JSON.stringify(brandsSorted), 'barrel brand sort failed: ' + brands);
 
   // Length on barrels
-  await p.selectOption('[data-sort="barrel"]', 'length');
+  await setSort('barrel', 'length', 'upper');
   const lens = await p.evaluate(() => [...document.querySelectorAll('[data-slot="barrel"] .opt')].map(e => byId[e.dataset.pick.split(':')[1]].spec.length));
   assert(JSON.stringify(lens) === JSON.stringify(lens.slice().sort((a,b)=>a-b)), 'barrel length sort failed: ' + lens);
 
   // Capacity on mags
-  await p.evaluate(() => { secTab = 'lower'; activeSlot = 'mag'; renderAll(); });
-  await p.selectOption('[data-sort="mag"]', 'capacity');
+  await setSort('mag', 'capacity', 'lower');
   const caps = await p.evaluate(() => [...document.querySelectorAll('[data-slot="mag"] .opt')].map(e => byId[e.dataset.pick.split(':')[1]].spec.rounds));
   assert(JSON.stringify(caps) === JSON.stringify(caps.slice().sort((a,b)=>a-b)), 'mag capacity sort failed: ' + caps);
 
   // Magnification on optics: None first, then 1x dots, then 3x, then 6/8/10
-  await p.evaluate(() => { secTab = 'upper'; activeSlot = 'optic'; renderAll(); });
-  await p.selectOption('[data-sort="optic"]', 'mag');
+  await setSort('optic', 'mag', 'upper');
   const mags = await p.evaluate(() => [...document.querySelectorAll('[data-slot="optic"] .opt')].map(e => {
     const id = e.dataset.pick.split(':')[1];
     return id ? opticMag(byId[id]) : 'NONE';
@@ -82,7 +118,7 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
 
   // selected part stays highlighted after sort; sale badge and watch still render
   await p.evaluate(() => { secTab = 'upper'; activeSlot = 'barrel'; pickPart('barrel','bcm-11-5'); });
-  await p.selectOption('[data-sort="barrel"]', 'price-desc');
+  await setSort('barrel', 'price-desc', 'upper');
   assert(await p.$('[data-pick="barrel:bcm-11-5"].on'), 'selected barrel lost .on after sort');
   const hasPrice = await p.$('[data-pick="barrel:bcm-11-5"] .p');
   assert(hasPrice, 'price block missing on selected part');

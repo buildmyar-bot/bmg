@@ -1201,11 +1201,17 @@ const SORT_EXTRA = {
   upper:      {id:'length', label:'Length',        key: includedBarrelLen},
   sling:      {id:'points', label:'Points',        key: p => p.spec?.points},
 };
+function discountAmt(p){
+  const e = live(p.id);
+  if (!e || !(p.price > 0) || !(e.price < p.price * 0.99)) return 0;
+  return 1 - e.price / p.price;
+}
 function sortModes(slot){
   const extra = SORT_EXTRA[slot];
   return [
     {id:'price-asc', label:'Price low to high'},
     {id:'price-desc', label:'Price high to low'},
+    {id:'discount', label:'Biggest discount'},
     {id:'brand', label:'Brand A-Z'},
     ...(extra ? [{id:extra.id, label:extra.label}] : []),
     {id:'featured', label:'Featured'},
@@ -1222,6 +1228,11 @@ function sortedParts(slot){
   list.sort((a,b) => {
     if (mode === 'price-asc') return unitPrice(a) - unitPrice(b) || byName(a,b);
     if (mode === 'price-desc') return unitPrice(b) - unitPrice(a) || byName(a,b);
+    if (mode === 'discount') {
+      const da = discountAmt(a), db = discountAmt(b);
+      if (da !== db) return db - da;
+      return unitPrice(a) - unitPrice(b) || byName(a,b);
+    }
     if (mode === 'brand') return byName(a,b);
     if (extra && mode === extra.id) {
       const ka = extra.key(a), kb = extra.key(b);
