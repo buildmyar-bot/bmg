@@ -378,7 +378,7 @@ Notes:
 | pmag40 | 9.5" tall, more curve (approx) |
 | pmag20 | 5.6" (approx) |
 | pmag10 | 4.4" (approx) |
-| pmag-d60 | Magazine well plus a drum body (approx) |
+| pmag-d60 | Single drum, axis fore-aft (along the bore). Official specs: 7.4" overall height, 4.1" width. Short STANAG tower (~3.25") + 4.1" diameter × 4.5" long drum body, rear flush with the magwell, hangs clear of the grip. End caps with 4 bumper lugs, front loading lever, rear MagLevel window. Proportions from Magpul product photos and GIS (2026-12-04). The previous model was a single disc facing the camera (axis left-right); that is now fixed. |
 
 ## v5: section tabs, suppressors and accessories (2026-12-03)
 
@@ -490,3 +490,7 @@ Suppressors: lathe body at the listed length/diameter, mount collar, flats or fl
 | muzzle | hux-mbqd-556 | HUXWRX Muzzle Brake-QD 556 1/2x28 | $172.00 | https://huxwrx.com/muzzle-brake-qd-556-1-2x28/ |
 | muzzle | sico-asr-fh-556 | SilencerCo ASR Flash Hider 5.56 (1/2x28) | $79.00 | https://www.silencershop.com/silencerco-asr-flash-hider.html |
 | muzzle | kac-qdc-fe | Knight's Armament 5.56mm QDC 3-Prong Flash Eliminator Kit | $136.80 | https://www.knightarmco.com/12813/shop/signature-reduction/muzzle-devices/12-28/556mm-qdc-flash-eliminator-kit |
+
+## v5.1: PMAG D-60 drum orientation (2026-12-04)
+
+The first D-60 model was a single disc with its axis left-right, so the side view of the rifle showed the drum face-on like a wheel. The real MAG576 (Magpul product page and GIS, photos saved under /workspace/bmg-work/d60/) is a single cylindrical drum whose axis runs fore-aft along the bore: from the side it is a rounded rectangular body hanging under the magwell; from the front or rear you see one circular face with four bumper lugs. Official specs: Length, max 7.4 in (lips to bottom); Width, max 4.1 in. It is not a Beta C-Mag (two separate drums side by side). The model was rebuilt to those proportions and sits clear of the grip.
