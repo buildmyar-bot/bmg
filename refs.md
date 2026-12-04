@@ -494,3 +494,11 @@ Suppressors: lathe body at the listed length/diameter, mount collar, flats or fl
 ## v5.1: PMAG D-60 drum orientation (2026-12-04)
 
 The first D-60 model was a single disc with its axis left-right, so the side view of the rifle showed the drum face-on like a wheel. The real MAG576 (Magpul product page and GIS, photos saved under /workspace/bmg-work/d60/) is a single cylindrical drum whose axis runs fore-aft along the bore: from the side it is a rounded rectangular body hanging under the magwell; from the front or rear you see one circular face with four bumper lugs. Official specs: Length, max 7.4 in (lips to bottom); Width, max 4.1 in. It is not a Beta C-Mag (two separate drums side by side). The model was rebuilt to those proportions and sits clear of the grip.
+
+## v5.2: PMAG D-60 length and cant (2026-12-04)
+
+Chad's follow-up on commit 5257069: the drum was slightly too long fore-aft and not angled; the tower was straight and the drum faces were vertical. The Operation Parts MAG576-BLK side photo ("Can seat fully loaded on a closed bolt") shows a short tower that follows the normal PMAG forward curve, a drum canted with that curve (faces tilted, bottom more forward), and a drum body about the same length as the magwell or slightly longer, with its back edge under the rear of the magwell.
+
+Magpul's GIS still lists only Length, max 7.4 in (lips to bottom) and Width, max 4.1 in (left-right). It does not list a fore-aft depth, so that was measured from the Operation Parts side photo, scaled with the mil-spec 6.375 in takedown-to-pivot pin spacing (52.84 px/in). Mid-line length of the drum body including end caps and bumper lugs is 3.50 in along the axis (about 3.41–3.47 in horizontal in the photo). The loading lever adds roughly 0.3 in at the front. Cross-checked against the LC Action side view and Magpul catalog photos: the drum is slightly longer than the magwell and does not reach the trigger guard.
+
+The short feed tower uses the same forward bezier as the PMAG 30 model (curve 0.75 over 7.25 in of body). The drum is rotated 8° about z — the PMAG 30 tangent at mid-drum height (y ≈ −5.2 in) — so the faces are not vertical and the back edge sits under the rear of the magwell. Overall height is the official 7.4 in. Screenshots: `shots-d60/d60-side.png`, `d60-side-close.png`, `d60-threequarter.png`, `d60-compare-photo.png`.

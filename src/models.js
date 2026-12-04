@@ -371,54 +371,72 @@ function buildModels(K){
     extZ(g,o.floor,[[fx-d/2-0.15,fy+0.05],[fx+d/2+0.2,fy+0.12],[fx+d/2+0.25,fy-0.25],[fx-d/2-0.2,fy-0.33]],w+0.12);
     o.extra?.(g,L,d,c,w); return g; }
 
-  /* PMAG D-60 (MAG576): official specs Length 7.4" (lips to bottom), Width 4.1".
-     Single drum whose AXIS runs fore-aft (+x, along the bore). From the side it is a
-     rounded rectangle under the magwell; from the front or rear you see one circular
-     face (not a wheel facing the camera). Short straight STANAG tower. Drum sits
-     nearly flush with the rear of the magwell and hangs clear of the grip.
-     Proportions from Magpul's product photos and GIS (2026-12-04). */
+  /* PMAG D-60 (MAG576). Magpul GIS lists Length, max 7.4" (lips to bottom) and
+     Width, max 4.1" (left-right). It does not list a fore-aft depth. Depth 3.50"
+     (drum body + end caps + bumper lugs, along the drum axis) is measured from
+     the Operation Parts MAG576-BLK side photo ("Can seat fully loaded on a closed
+     bolt") using the mil-spec 6.375" takedown-to-pivot spacing as the scale
+     (52.84 px/in). The loading lever adds ~0.3" at the front. The short feed
+     tower uses the same forward bezier as the PMAG 30 model (curve 0.75 over
+     7.25"). The drum is canted 8° — the PMAG 30 tangent at mid-drum height —
+     so its front and back faces are tilted, the bottom is more forward, and the
+     back edge sits under the rear of the magwell. */
   function d60(){
-    const g = G(), tw = 0.95, td = 2.5, th = 3.25, D = 4.1, L = 4.5, r = D/2;
-    const yC = -(th + r), xRear = -td/2 - 0.08, xFront = xRear + L, xC = (xRear + xFront)/2;
-    // feed lips (STANAG) + short straight tower with PMAG-style side ribs
+    const g = G(), tw = 0.95, td = 2.5, H = 7.4, D = 4.1, L = 3.50, r = D/2;
+    const theta = 8 * PI/180, cs = Math.cos(theta), sn = Math.sin(theta);
+    const yC = -H + (L/2)*sn + r*cs, xC = 0.55;
+    const bodyL = 7.25, curve = 0.75, th = 3.55;
+    const frontC = quad([td/2,0],[td/2+curve*0.15,-bodyL*0.55],[td/2+curve,-bodyL]);
+    const rearC  = quad([-td/2,0],[-td/2+curve*0.1,-bodyL*0.5],[-td/2+curve*1.05,-bodyL]);
+    const cutAt = (pts, yEnd) => {
+      const out = [];
+      for (let i = 0; i < pts.length; i++) {
+        if (pts[i][1] >= yEnd) out.push(pts[i]);
+        else { const a = pts[i-1], b = pts[i], t = (yEnd - a[1]) / (b[1] - a[1]); out.push([a[0] + t*(b[0]-a[0]), yEnd]); break; }
+      }
+      return out;
+    };
+    const xAt = (pts, y) => { for (let i = 1; i < pts.length; i++) if (pts[i][1] <= y) { const a = pts[i-1], b = pts[i], t = (y-a[1])/(b[1]-a[1]); return a[0] + t*(b[0]-a[0]); } return pts[0][0]; };
+    const midX = y => (xAt(frontC,y) + xAt(rearC,y))/2;
+    // STANAG lips + short tower following the PMAG 30 curve
     extZ(g,'polymer',[[-td/2+0.12,0.05],[td/2-0.7,0.05],[td/2-0.9,0.35],[-td/2+0.35,0.35]],tw-0.22);
-    extZ(g,'polymer',[[-td/2,0],[td/2,0],[td/2,-th],[-td/2,-th]],tw,0,[],0.05);
+    extZ(g,'polymer',[...cutAt(frontC,-th), ...cutAt(rearC,-th).reverse()],tw,0,[],0.05);
     for (const s of [-1,1]) {
-      for (let i = 0; i < 6; i++) box(g,'polyMatte',0.5,0.09,0.04,0.05,-0.45-i*0.38,s*(tw/2+0.01));
-      box(g,'polyMatte',td+0.02,0.1,0.04,0.0,-0.22,s*(tw/2+0.01));
+      for (let i = 0; i < 6; i++) { const y = -0.45-i*0.42; if (y < -th+0.2) break; box(g,'polyMatte',0.5,0.09,0.04, midX(y), y, s*(tw/2+0.01)); }
+      box(g,'polyMatte',td+0.02,0.1,0.04, midX(-0.22), -0.22, s*(tw/2+0.01));
     }
-    decal(g, 1.5, 0.7, (c,w,h) => { c.fillStyle = 'rgba(70,72,76,.9)'; txt(c,'MAGPUL',0.08,0.22,0.16,{weight:900}); txt(c,'PMAG D-60',0.08,0.44,0.13,{weight:800}); txt(c,'GEN M3',0.08,0.58,0.1,{weight:600}); }, 0.05, -1.35, tw/2+0.02, 0, 0, 0);
-    // saddle: low collar on top of the drum around the tower
-    rbox(g,'polymer', td+0.25, 0.55, tw+0.35, 0.12, 0, -th+0.05, 0);
-    // drum body (axis +x) + slightly thicker end rims
-    cyl(g,'polymer', r, L-0.12, xC, yC, 0, 'x', 48);
-    for (const x of [xRear+0.06, xFront-0.06]) cyl(g,'polymer', r+0.03, 0.14, x, yC, 0, 'x', 48);
-    // front cap: recessed hub + compact loading lever on the top of the cap
-    cyl(g,'polyMatte', r-0.08, 0.04, xFront+0.02, yC, 0, 'x', 48);
-    cyl(g,'polymer', 0.7, 0.1, xFront+0.06, yC, 0, 'x', 32);
-    cyl(g,'polyMatte', 0.42, 0.08, xFront+0.12, yC, 0, 'x', 28);
-    rbox(g,'polymer', 0.7, 0.32, 0.55, 0.08, xFront-0.05, yC+r-0.22, 0);
-    rbox(g,'polyMatte', 0.38, 0.22, 0.42, 0.06, xFront+0.28, yC+r-0.18, 0);
+    decal(g, 1.5, 0.7, (c,w,h) => { c.fillStyle = 'rgba(70,72,76,.9)'; txt(c,'MAGPUL',0.08,0.22,0.16,{weight:900}); txt(c,'PMAG D-60',0.08,0.44,0.13,{weight:800}); txt(c,'GEN M3',0.08,0.58,0.1,{weight:600}); }, midX(-1.35), -1.35, tw/2+0.02, 0, 0, 0);
+    // drum (local frame, axis +x) then pitched to the PMAG spine
+    const d = G(), xF = L/2, xR = -L/2;
+    rbox(d,'polymer', td+0.55, 0.72, tw+0.45, 0.12, -0.04, r+0.12, 0);     // saddle / collar
+    cyl(d,'polymer', r, L-0.12, 0, 0, 0, 'x', 48);
+    for (const x of [xR+0.06, xF-0.06]) cyl(d,'polymer', r+0.03, 0.14, x, 0, 0, 'x', 48);
+    // front cap + compact loading lever on the top of the cap
+    cyl(d,'polyMatte', r-0.08, 0.04, xF+0.02, 0, 0, 'x', 48);
+    cyl(d,'polymer', 0.7, 0.1, xF+0.06, 0, 0, 'x', 32);
+    cyl(d,'polyMatte', 0.42, 0.08, xF+0.12, 0, 0, 'x', 28);
+    rbox(d,'polymer', 0.7, 0.32, 0.55, 0.08, xF-0.05, r-0.22, 0);
+    rbox(d,'polyMatte', 0.38, 0.22, 0.42, 0.06, xF+0.28, r-0.18, 0);
     // rear cap: MagLevel window, hub, paint-pen dots, wordmark
-    cyl(g,'polyMatte', r-0.08, 0.04, xRear-0.02, yC, 0, 'x', 48);
-    cyl(g,'polymer', 0.7, 0.1, xRear-0.06, yC, 0, 'x', 32);
-    rbox(g,'window', 0.08, 0.85, 0.32, 0.04, xRear-0.12, yC+r-1.05, 0);
-    rbox(g,'polyMatte', 0.05, 0.9, 0.4, 0.03, xRear-0.08, yC+r-1.05, 0);
-    decal(g, 1.6, 1.2, (c,w,h) => {
+    cyl(d,'polyMatte', r-0.08, 0.04, xR-0.02, 0, 0, 'x', 48);
+    cyl(d,'polymer', 0.7, 0.1, xR-0.06, 0, 0, 'x', 32);
+    rbox(d,'window', 0.08, 0.85, 0.32, 0.04, xR-0.12, r-1.05, 0);
+    rbox(d,'polyMatte', 0.05, 0.9, 0.4, 0.03, xR-0.08, r-1.05, 0);
+    decal(d, 1.6, 1.2, (c,w,h) => {
       c.fillStyle = 'rgba(70,72,76,.95)';
       for (let row = 0; row < 4; row++) for (let col = 0; col < 6; col++) {
         const x = 0.25+col*0.2, y = 0.7+row*0.14; c.fillRect(x,y,0.08,0.08);
       }
       txt(c,'PMAG D-60',0.8,1.08,0.14,{weight:800,align:'center'});
-    }, xRear-0.14, yC-0.7, 0, 0, -PI/2, 0);
-    // four bumper lugs on each end cap (45°)
-    for (const x of [xFront+0.02, xRear-0.02]) {
+    }, xR-0.14, -0.7, 0, 0, -PI/2, 0);
+    for (const x of [xF+0.02, xR-0.02]) {
       const side = x > 0 ? 1 : -1;
       for (let i = 0; i < 4; i++) {
         const a = PI/4 + i*PI/2;
-        rbox(g,'polyMatte', 0.22, 0.42, 0.5, 0.08, x+side*0.08, yC+Math.cos(a)*(r-0.15), Math.sin(a)*(r-0.15), 0, 0, a);
+        rbox(d,'polyMatte', 0.22, 0.42, 0.5, 0.08, x+side*0.08, Math.cos(a)*(r-0.15), Math.sin(a)*(r-0.15), 0, 0, a);
       }
     }
+    d.rotation.z = theta; d.position.set(xC, yC, 0); g.add(d);
     return g;
   }
 
