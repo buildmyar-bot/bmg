@@ -229,7 +229,7 @@ Rule: `price` in the app is the maker's list/MSRP from the product page (or a ma
 - `bcm-lower` is BCM part LRG-STK-MOD-0-BLK (UPC 812526020369), a complete lower, not a stripped receiver. Price $525 verified 2026-12-03 on Bauer Precision (JSON-LD / product:price). BCM.com does not list complete lowers. Brownells lists the same SKU at $525 (out of stock). Primary Arms listed $479.99 / $525, out of stock, but its page is not readable by the price script.
 - Ships with: BCM PNT trigger, BCM Grip Mod 4, BCM Stock Mod 0, lower parts kit, enhanced trigger guard, mil-spec carbine buffer tube, USGI H buffer and spring, QD endplate, staked castle nut. Sources: Primary Arms product description (Mod 4 grip, PNT, Mod 0 stock, H buffer, QD endplate, staked nut) and Bauer / Brownells listings, all 2026-12-03.
 - New catalog parts: `bcm-pnt` $70 MSRP (bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/, script 2026-12-03) and `bcm-grip-mod4` $20 MSRP (bravocompanyusa.com/bcm-grip-mod-4-black/, script 2026-12-03). The Mod 4 grip angle is photo-estimated at 18° (BCM describes a reduced A2-style angle).
-- Selecting a part with `includes:[{slot, part}]` auto-fills those slots at $0. The same data shape works for future complete uppers.
+- Selecting a part with `includes:[{slot, part}]` auto-fills those slots at $0. The same data shape is used by the complete uppers (see v4 below).
 
 ### Parts whose product changed to match what the maker really sells
 - `bcm-upper`: BCM sells an upper receiver assembly (with laser T-markings), not a bare stripped upper.
@@ -241,3 +241,141 @@ Rule: `price` in the app is the maker's list/MSRP from the product page (or a ma
 
 ### Price tracking
 `tools/check_prices.py` (stdlib Python) runs daily from `.github/workflows/prices.yml` and writes `data/prices.json` and `data/history.json`. It makes one request per second and one try per part, and never works around a block. Sites that refuse scripts (status `blocked`) keep showing MSRP only: palmettostatearmory.com, geissele.com, aimpoint.us, danieldefense.com (401), lancer-systems.com (JS challenge). Aero in-stock comes from the page's `is_salable` flag, because the visible stock label is filled in by JavaScript. BCM's "Your Price" runs below its MSRP on most parts, so BCM parts will often show a sale badge.
+
+## v4: more parts and complete uppers (2026-12-03)
+
+### New product links and MSRPs
+
+| id | MSRP | verified | source |
+|---|---|---|---|
+| ba-lower | $130.00 | yes (script) | https://www.ballisticadvantage.com/ar15-lower-receiver.html |
+| ba-enh-lower | $155.00 | yes (script) | https://www.ballisticadvantage.com/ba-ar-15-enhanced-lower-receiver.html |
+| ba-enh-upper | $174.99 | yes (script) | https://www.ballisticadvantage.com/ba-ar-15-enhanced-upper-receiver.html |
+| bcm-urg-16-mid-mcmr15 | $1,020.35 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-standard-16-mid-length-upper-receiver-group-w-bcm-mcmr-15-handguard/ |
+| bcm-urg-bfh-16-mid-mcmr15 | $1,103.95 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-bfh-16-mid-length-upper-receiver-group-w-mcmr-15-handguard/ |
+| bcm-urg-14-5-mid-mcmr13 | $1,009.35 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-standard-14-5-mid-length-upper-receiver-group-w-mcmr-13-handguard/ |
+| bcm-urg-11-5-mcmr10 | $998.35 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-standard-11-5-carbine-upper-receiver-group-w-bcm-mcmr-10-handguard/ |
+| aero-urg-m4e1-rone | $655.00 | yes (script) | https://www.aeroprecisionusa.com/m4e1-threaded-16in-556-mid-length-complete-upper-atlas-rone |
+| dd-urg-ddm4v7 | $1,379.00 | yes (page price via search; DD blocks the script) | https://danieldefense.com/ddm4-v7-upper-receiver-group.html |
+| bcm-14-5-mid | $350.00 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-standard-14-5-mid-length-barrel-stripped/ |
+| bcm-bfh-16-mid | $463.50 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-bfh-16-mid-length-barrel-stripped/ |
+| aero-16-mid-556 | $185.00 | yes (script) | https://www.aeroprecisionusa.com/556-16-mid-cmv-barrel |
+| aero-11-5-gov | $165.00 | yes (script) | https://www.aeroprecisionusa.com/11-5-5-56-government-profile-cmv-barrel-carbine-length |
+| ba-10-5-gov | $150.00 | yes (script) | https://www.ballisticadvantage.com/10-5-5-56-government-profile-carbine-length-ar-15-barrel-modern-series.html |
+| dd-16-gov | $394.00 | yes (page price via search; DD blocks the script) | https://danieldefense.com/16-5-56mm-1-7-gov-profile.html |
+| bcm-mcmr-15 | $250.00 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-mcmr-15-m-lok-compatible-modular-rail/ |
+| bcm-mcmr-10 | $230.00 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-mcmr-10-m-lok-compatible-modular-rail/ |
+| aero-r-one-15 | $225.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard |
+| aero-r-one-12-7 | $215.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard |
+| aero-r-one-10-3 | $205.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-10-3-atlas-r-one-m-lok-handguard-anodized-black |
+| dd-mfr-15 | $407.00 | yes (page price via search; DD blocks the script) | https://danieldefense.com/mfrtm-15-0-m-lokr-rail.html |
+| bcm-a2-fh | $8.00 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/flash-hider-a2/ |
+| bcm-comp-mod2 | $100.00 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-compensator-mod-2-5-56/ |
+| bcm-comp-mod4 | $100.00 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-compensator-mod-4-5-56/ |
+| dd-fs | $61.00 | yes (page price via search; DD blocks the script) | https://danieldefense.com/daniel-defense-flash-suppressor-assembly.html |
+| bcm-stock-mod3 | $55.00 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-stock-mod-3-black/ |
+| magpul-str | $94.95 | yes (script) | https://magpul.com/str-carbine-stock-mil-spec.html |
+| magpul-moe-sl-s | $94.95 | yes (script) | https://magpul.com/moe-sl-s-carbine-stock-mil-spec.html |
+| aero-a2-stock | $65.00 | yes (script) | https://www.aeroprecisionusa.com/a2-fixed-buttstock-black |
+| bcm-grip-mod2 | $35.00 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-grip-mod-2-modular-black/ |
+| bcm-jc-mod4 | $22.00 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-jack-carr-mod-4-pistol-grip-black/ |
+| magpul-moe-sl-grip | $21.95 | yes (script) | https://magpul.com/moeslgrip-ar15-m4.html |
+| magpul-k2-plus | $24.95 | yes (script) | https://magpul.com/moe-k2-plus-grip-ar15-m4.html |
+| geissele-g2s | $170.00 | yes (script, Aero listing; maker site blocked) | https://www.aeroprecisionusa.com/geissele-2-stage-trigger |
+| geissele-s3g | $245.00 | yes (script, Aero listing; maker site blocked) | https://www.aeroprecisionusa.com/geissele-super-3-gun-s3g-trigger |
+| alg-qms | $68.25 | yes (script, Aero listing; maker site blocked) | https://www.aeroprecisionusa.com/alg-defense-quality-mil-spec-trigger-qms |
+| bcm-ast-bcg | $264.00 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-ast-bolt-carrier-group-mpi-auto/ |
+| dd-bcg | $265.00 | yes (page price via search; DD blocks the script) | https://danieldefense.com/complete-bolt-carrier-group.html |
+| aero-ch | $24.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-charging-handle |
+| aero-ch-ambi | $105.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-ambi-charging-handle |
+| aero-breach-ambi | $94.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-breach-ambi-charging-handle-w-small-lever-black |
+| bcm-ch-ambi-mk2 | $96.00 | yes (script: BCM MSRP field) | https://bravocompanyusa.com/bcm-ambidextrous-mk2-charging-handle-medium-latch-5-56mm-223/ |
+| dd-grip-n-rip | $125.00 | yes (page price via search; DD blocks the script) | https://danieldefense.com/grip-n-rip-ar15-charging-handle.html |
+| holosun-he510c-gr | $399.99 | yes (script) | https://www.holosun.com/products/he510c-gr |
+| vortex-se18 | $559.99 | yes (script) | https://vortexoptics.com/vortex-strike-eagle-1-8x24-ar-bdc3.html |
+| vortex-pst16 | $899.99 | yes (script) | https://vortexoptics.com/vortex-viper-pst-gen-2-1-6x24-riflescope.html |
+| vortex-venom16 | $449.99 | yes (script) | https://vortexoptics.com/riflescopes-venom-1-6x24.html |
+| vortex-razor-g3 | $3,999.99 | yes (script) | https://vortexoptics.com/vortex-razor-hd-gen-iii-1-10x24-riflescope.html |
+| pmag40 | $23.95 | yes (script) | https://magpul.com/pmag-40-ar-m4-gen-m3.html |
+| pmag20 | $15.95 | yes (script) | https://magpul.com/pmag-20-ar-m4-gen-m3.html |
+| pmag10 | $15.95 | yes (script) | https://magpul.com/pmag-10-ar-m4-gen-m3.html |
+| pmag-d60 | $139.95 | yes (script) | https://magpul.com/pmag-d-60-ar-m4-gen-m3.html |
+
+Notes:
+- Price convention is unchanged: `price` is the maker's list/MSRP. BCM's pages show a lower "Your Price"; that goes in `data/prices.json` as the live price.
+- Daniel Defense (6 parts: `dd-urg-ddm4v7`, `dd-16-gov`, `dd-mfr-15`, `dd-fs`, `dd-bcg`, `dd-grip-n-rip`) blocks the checker (403/401), so those prices came from DD's page text via search (DD says "starting at" for the URG and the barrel). They are `track:false`: shown with a link, never price-checked.
+- Geissele G2S/S3G and ALG QMS use Aero Precision's listing (Geissele's own site blocks scripts). Pin size (.154) and stage count come from the makers' published specs, not the Aero page.
+- `ba-10-5-gov`: Ballistic Advantage has no 10.3" barrel page, so the 10.5" is the short one. `aero-r-one-10-3` covers the 10.3" handguard.
+- `vortex-venom16`: the page shows $449.99 now.
+- Stock status when checked: BCM 14.5/BFH barrels, BCM 11.5 URG, Aero R-ONE handguards, Aero URG, Geissele G2S/S3G, Aero charging handles, and BA enhanced lower/upper were out of stock.
+
+### Complete uppers (`includes` on the upper slot)
+| id | MSRP | includes (catalog parts) | not included |
+|---|---|---|---|
+| bcm-urg-16-mid-mcmr15 | $1,020.35 | bcm-16-mid, bcm-mcmr-15, bcm-a2-fh | BCG, charging handle |
+| bcm-urg-bfh-16-mid-mcmr15 | $1,103.95 | bcm-bfh-16-mid, bcm-mcmr-15, bcm-a2-fh | BCG, charging handle |
+| bcm-urg-14-5-mid-mcmr13 | $1,009.35 | bcm-14-5-mid, bcm-mcmr-13, bcm-a2-fh | BCG, charging handle |
+| bcm-urg-11-5-mcmr10 | $998.35 | bcm-11-5, bcm-mcmr-10, bcm-a2-fh | BCG, charging handle |
+| aero-urg-m4e1-rone | $655.00 | aero-16-mid-556, aero-r-one-15 | muzzle, BCG, charging handle |
+| dd-urg-ddm4v7 | $1,379.00 | dd-16-gov, dd-mfr-15, dd-fs, dd-bcg, dd-grip-n-rip | nothing |
+- BCM's page text does not list contents. The A2 flash hider is in the option list and Primary Arms' description of the same group says A2 included, no BCG/CH (BCM's free-BCG offer is a limited-time option defaulting to None). Gas block + tube is part of every complete upper but is not a slot, so the barrel's `gas` spec covers it.
+- All six upper models use the receiver only; the included barrel, handguard and muzzle are the separate catalog parts, so swapping them works and shows the real price.
+- Skipped: a PSA complete upper (its 13.5" LW M-LOK rail is not sold alone, so the bundled price cannot be verified, and their BCG/CH uppers do not name exact parts).
+- Build guide skips the barrel, handguard, muzzle and BCG/charging steps for included parts and shows a "Complete upper already assembled" step. A swapped part gets its normal install step plus a spare note.
+- Compatibility: SBR/NFA warning still fires for 14.5", 11.5" and 10.5" barrels; an info note appears when a complete upper has no BCG/charging handle; an info note appears when you swap an included part.
+
+### v4 model basis
+| id | Modeled features / basis |
+|---|---|
+| ba-lower | Same forged TDP outline as other forged lowers, BA roll marks |
+| ba-enh-lower | Integrated flared guard and magwell; BA roll marks. Shape photo-estimated |
+| ba-enh-upper | Angular billet-style upper (same model as the M4E1 look). Photo-estimated |
+| bcm-urg-16-mid-mcmr15 | Complete upper: receiver model only; parts shown are the included catalog parts |
+| bcm-urg-bfh-16-mid-mcmr15 | Complete upper: receiver model only; parts shown are the included catalog parts |
+| bcm-urg-14-5-mid-mcmr13 | Complete upper: receiver model only; parts shown are the included catalog parts |
+| bcm-urg-11-5-mcmr10 | Complete upper: receiver model only; parts shown are the included catalog parts |
+| aero-urg-m4e1-rone | Complete upper: receiver model only; parts shown are the included catalog parts |
+| dd-urg-ddm4v7 | Complete upper: receiver model only; parts shown are the included catalog parts |
+| bcm-14-5-mid | Gov-profile body, mid-length gas, 14.5". Length is spec; profile photo-estimated |
+| bcm-bfh-16-mid | Heavier profile than the Standard barrel. Profile photo-estimated |
+| aero-16-mid-556 | Gov-profile body, mid gas, 16" (spec); finish photo-estimated |
+| aero-11-5-gov | Gov profile, carbine gas, 11.5" (spec) |
+| ba-10-5-gov | Gov profile, carbine gas, 10.5" (spec) |
+| dd-16-gov | Gov profile, mid gas, 16" (spec) |
+| bcm-mcmr-15 | Same MCMR design as the MCMR-13 model, 15" long |
+| bcm-mcmr-10 | Same MCMR design, 10" long |
+| aero-r-one-15 | ATLAS R-ONE: round-flat profile, full top rail, taper-lock nuts. Photo-estimated |
+| aero-r-one-12-7 | Same R-ONE model, 12.7" long |
+| aero-r-one-10-3 | Same R-ONE model, 10.3" long |
+| dd-mfr-15 | Octagonal M-LOK rail, full top rail, 15" (spec). Profile photo-estimated |
+| bcm-a2-fh | A2 birdcage (5 slots) |
+| bcm-comp-mod2 | Cylinder with side and top ports. Photo-estimated |
+| bcm-comp-mod4 | Cylinder with 3 open tines and top ports. Photo-estimated |
+| dd-fs | Slotted flash suppressor, 1.875" (spec length) |
+| bcm-stock-mod3 | Mod 0 silhouette with Mod 3 mark. Photo-estimated, so the real Mod 3 differs in small details |
+| magpul-str | CTR silhouette with STR storage lid. Photo-estimated |
+| magpul-moe-sl-s | SL-K silhouette with SL-S mark. Photo-estimated |
+| aero-a2-stock | Fixed A2 outline on a rifle buffer tube. Photo-estimated |
+| bcm-grip-mod2 | Mod 3 shape plus modular backstrap block. Photo-estimated |
+| bcm-jc-mod4 | Mod 4 shape with Jack Carr mark |
+| magpul-moe-sl-grip | Same shape as the MOE grip. Photo-estimated |
+| magpul-k2-plus | K2 shape with extended beavertail. Photo-estimated |
+| geissele-g2s | Flat shoe, two-stage hammer/sear layout. Photo-estimated |
+| geissele-s3g | Curved shoe. Photo-estimated |
+| alg-qms | Single-stage mil-spec layout. Photo-estimated |
+| bcm-ast-bcg | Standard BCG model, dark finish |
+| dd-bcg | Standard BCG model, phosphate carrier and nitride bolt |
+| aero-ch | Single-latch charging handle |
+| aero-ch-ambi | Ambidextrous latches |
+| aero-breach-ambi | Ambi with small levers |
+| bcm-ch-ambi-mk2 | Ambi MK2, medium latches |
+| dd-grip-n-rip | Ambi latches with large finger wings |
+| holosun-he510c-gr | Same model as the HS510C (the green-dot version looks the same from outside) |
+| vortex-se18 | 30mm LPVO, length 10.6" is approx |
+| vortex-pst16 | 30mm LPVO, length 10.9" is approx |
+| vortex-venom16 | 30mm LPVO, length 10.4" is approx |
+| vortex-razor-g3 | 34mm-class LPVO, length 10.8" is approx |
+| pmag40 | 9.5" tall, more curve (approx) |
+| pmag20 | 5.6" (approx) |
+| pmag10 | 4.4" (approx) |
+| pmag-d60 | Magazine well plus a drum body (approx) |

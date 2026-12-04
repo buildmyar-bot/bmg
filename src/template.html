@@ -195,6 +195,12 @@ const PARTS = {
          url:'https://palmettostatearmory.com/psa-stealth-lower.html', spec:{platform:'ar15', triggerPin:0.154}},
         {id:'aero-m5-lower', brand:'Aero Precision', name:'M5 (.308) Stripped Lower Receiver – Anodized Black', price:170.00,
          url:'https://www.aeroprecisionusa.com/m5-308-stripped-lower-receiver-anodized-black', spec:{platform:'ar10', triggerPin:0.154}},
+        {id:'ba-lower', brand:'Ballistic Advantage', name:'AR15 Lower Receiver (Modern Series, stripped)', price:130.00,
+         url:'https://www.ballisticadvantage.com/ar15-lower-receiver.html',
+         spec:{platform:'ar15', triggerPin:0.154}},
+        {id:'ba-enh-lower', brand:'Ballistic Advantage', name:'AR-15 Enhanced Lower Receiver (stripped)', price:155.00,
+         url:'https://www.ballisticadvantage.com/ba-ar-15-enhanced-lower-receiver.html',
+         spec:{platform:'ar15', triggerPin:0.154}},
       ],
       upper: [
         {id:'aero-m4e1-thr', brand:'Aero Precision', name:'M4E1 Threaded Stripped Upper - Black', price:150.00,
@@ -207,6 +213,33 @@ const PARTS = {
          url:'https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/', note:'BCM\'s own upper receiver listing. BCM doesn\'t list a bare stripped upper.', spec:{platform:'ar15', hgInterface:'milspec-thread'}},
         {id:'aero-m5-upper', brand:'Aero Precision', name:'M5 (.308) Stripped Upper Receiver – Anodized Black', price:155.00,
          url:'https://www.aeroprecisionusa.com/m5-stripped-upper-receiver-anodized', spec:{platform:'ar10', hgInterface:'ar10-thread'}},
+        {id:'ba-enh-upper', brand:'Ballistic Advantage', name:'AR-15 Enhanced Upper Receiver (stripped)', price:174.99,
+         url:'https://www.ballisticadvantage.com/ba-ar-15-enhanced-upper-receiver.html',
+         spec:{platform:'ar15', hgInterface:'milspec-thread', billetStyle:true}},
+        {id:'bcm-urg-16-mid-mcmr15', brand:'BCM', name:'Standard 16" Mid-Length Complete Upper w/ MCMR-15 (A2 flash hider)', price:1020.35,
+         url:'https://bravocompanyusa.com/bcm-standard-16-mid-length-upper-receiver-group-w-bcm-mcmr-15-handguard/', note:'Complete upper receiver group: upper receiver, standard 16" mid-length barrel, gas block + tube, MCMR-15 handguard and A2 flash hider, assembled. No bolt carrier group or charging handle (BCM sells those separately).',
+         includes:[{slot:'barrel', part:'bcm-16-mid'}, {slot:'handguard', part:'bcm-mcmr-15'}, {slot:'muzzle', part:'bcm-a2-fh'}],
+         spec:{platform:'ar15', hgInterface:'milspec-thread', complete:true, gasSystem:true}},
+        {id:'bcm-urg-bfh-16-mid-mcmr15', brand:'BCM', name:'BFH 16" Mid-Length Complete Upper w/ MCMR-15 (A2 flash hider)', price:1103.95,
+         url:'https://bravocompanyusa.com/bcm-bfh-16-mid-length-upper-receiver-group-w-mcmr-15-handguard/', note:'Complete upper group with the BFH (heavier-profile) 16" mid-length barrel, MCMR-15 handguard and A2 flash hider. No BCG or charging handle.',
+         includes:[{slot:'barrel', part:'bcm-bfh-16-mid'}, {slot:'handguard', part:'bcm-mcmr-15'}, {slot:'muzzle', part:'bcm-a2-fh'}],
+         spec:{platform:'ar15', hgInterface:'milspec-thread', complete:true, gasSystem:true}},
+        {id:'bcm-urg-14-5-mid-mcmr13', brand:'BCM', name:'Standard 14.5" Mid-Length Complete Upper w/ MCMR-13 (A2 flash hider)', price:1009.35,
+         url:'https://bravocompanyusa.com/bcm-standard-14-5-mid-length-upper-receiver-group-w-mcmr-13-handguard/', note:'Complete upper group with a 14.5" mid-length barrel, MCMR-13 handguard and A2 flash hider. A 14.5" barrel is under 16" unless a muzzle device is permanently attached to reach 16", so check the NFA/SBR warning. No BCG or charging handle.',
+         includes:[{slot:'barrel', part:'bcm-14-5-mid'}, {slot:'handguard', part:'bcm-mcmr-13'}, {slot:'muzzle', part:'bcm-a2-fh'}],
+         spec:{platform:'ar15', hgInterface:'milspec-thread', complete:true, gasSystem:true}},
+        {id:'bcm-urg-11-5-mcmr10', brand:'BCM', name:'Standard 11.5" Carbine Complete Upper w/ MCMR-10 (A2 flash hider)', price:998.35,
+         url:'https://bravocompanyusa.com/bcm-standard-11-5-carbine-upper-receiver-group-w-bcm-mcmr-10-handguard/', note:'Complete upper group with an 11.5" carbine-gas barrel, MCMR-10 handguard and A2 flash hider. An 11.5" barrel is an SBR/NFA item (Form 1 or Form 4 before building). No BCG or charging handle.',
+         includes:[{slot:'barrel', part:'bcm-11-5'}, {slot:'handguard', part:'bcm-mcmr-10'}, {slot:'muzzle', part:'bcm-a2-fh'}],
+         spec:{platform:'ar15', hgInterface:'milspec-thread', complete:true, gasSystem:true}},
+        {id:'aero-urg-m4e1-rone', brand:'Aero Precision', name:'M4E1 Threaded 16" 5.56 Mid-Length Complete Upper w/ R-ONE 15" – Anodized Black', price:655.00,
+         url:'https://www.aeroprecisionusa.com/m4e1-threaded-16in-556-mid-length-complete-upper-atlas-rone', note:'Complete upper: M4E1 threaded upper, 16" 5.56 CMV mid-length barrel, low-profile gas block + mid tube and ATLAS R-ONE 15" M-LOK handguard. No muzzle device, BCG or charging handle.',
+         includes:[{slot:'barrel', part:'aero-16-mid-556'}, {slot:'handguard', part:'aero-r-one-15'}],
+         spec:{platform:'ar15', hgInterface:'milspec-thread', billetStyle:true, complete:true, gasSystem:true}},
+        {id:'dd-urg-ddm4v7', brand:'Daniel Defense', name:'DDM4 V7 Upper Receiver Group, 16" (BCG + charging handle included)', price:1379.00,
+         url:'https://danieldefense.com/ddm4-v7-upper-receiver-group.html', note:'DD lists it as \'starting at\' $1,379. Ships complete with 16" cold-hammer-forged barrel, MFR 15.0 M-LOK rail, flash suppressor, complete bolt carrier group and GRIP-N-RIP charging handle. Daniel Defense\'s site blocks automated price checks, so the price here is the page\'s listed price (not tracked live).',
+         includes:[{slot:'barrel', part:'dd-16-gov'}, {slot:'handguard', part:'dd-mfr-15'}, {slot:'muzzle', part:'dd-fs'}, {slot:'bcg', part:'dd-bcg'}, {slot:'charging', part:'dd-grip-n-rip'}],
+         spec:{platform:'ar15', hgInterface:'milspec-thread', complete:true, gasSystem:true}},
       ],
       barrel: [
         {id:'bcm-16-mid', brand:'BCM', name:'Standard 16" Mid Length Barrel, Stripped', price:350.00,
@@ -221,6 +254,24 @@ const PARTS = {
          url:'https://www.ballisticadvantage.com/18-223-wylde-spr-stainless-steel-rifle-length-ar-15-barrel-w-ops-12-premium-series.html', note:'Ballistic Advantage\'s own site lists its 18" Wylde rifle barrels under the Premium Series, so this is that listing.', spec:{platform:'ar15', caliber:'5.56', length:18, gas:'rifle', thread:'1/2x28', journal:0.750}},
         {id:'aero-m5-16', brand:'Aero Precision', name:'16" .308 CMV Mid-Length Barrel', price:240.00,
          url:'https://www.aeroprecisionusa.com/308-16-cmv-mid-barrel', spec:{platform:'ar10', caliber:'.308', length:16, gas:'mid', thread:'5/8x24', journal:0.750}},
+        {id:'bcm-14-5-mid', brand:'BCM', name:'Standard 14.5" Mid Length Barrel, Stripped', price:350.00,
+         url:'https://bravocompanyusa.com/bcm-standard-14-5-mid-length-barrel-stripped/',
+         spec:{platform:'ar15', caliber:'5.56', length:14.5, gas:'mid', thread:'1/2x28', journal:0.750}},
+        {id:'bcm-bfh-16-mid', brand:'BCM', name:'BFH 16" Mid Length Barrel, Stripped', price:463.50,
+         url:'https://bravocompanyusa.com/bcm-bfh-16-mid-length-barrel-stripped/',
+         spec:{platform:'ar15', caliber:'5.56', length:16, gas:'mid', thread:'1/2x28', journal:0.750}},
+        {id:'aero-16-mid-556', brand:'Aero Precision', name:'16" 5.56 CMV Barrel, Mid-Length', price:185.00,
+         url:'https://www.aeroprecisionusa.com/556-16-mid-cmv-barrel',
+         spec:{platform:'ar15', caliber:'5.56', length:16, gas:'mid', thread:'1/2x28', journal:0.750}},
+        {id:'aero-11-5-gov', brand:'Aero Precision', name:'11.5" 5.56 Government Profile CMV Barrel, Carbine Length', price:165.00,
+         url:'https://www.aeroprecisionusa.com/11-5-5-56-government-profile-cmv-barrel-carbine-length',
+         spec:{platform:'ar15', caliber:'5.56', length:11.5, gas:'carbine', thread:'1/2x28', journal:0.750}},
+        {id:'ba-10-5-gov', brand:'Ballistic Advantage', name:'10.5" 5.56 Government Profile Carbine-Length Barrel (Modern Series)', price:150.00,
+         url:'https://www.ballisticadvantage.com/10-5-5-56-government-profile-carbine-length-ar-15-barrel-modern-series.html', note:'Ballistic Advantage\'s own site has no 10.3" barrel page, so this 10.5" is the short option. Under 16", so it is an SBR/NFA item.',
+         spec:{platform:'ar15', caliber:'5.56', length:10.5, gas:'carbine', thread:'1/2x28', journal:0.750}},
+        {id:'dd-16-gov', brand:'Daniel Defense', name:'16" 5.56 Cold-Hammer-Forged Government Profile Barrel, Mid-Length, 1:7', price:394.00,
+         url:'https://danieldefense.com/16-5-56mm-1-7-gov-profile.html', note:'DD lists it \'starting at\' $394. Daniel Defense\'s site blocks automated price checks, so the price here is the page\'s listed price (not tracked live).',
+         spec:{platform:'ar15', caliber:'5.56', length:16, gas:'mid', thread:'1/2x28', journal:0.750}},
       ],
       handguard: [
         {id:'geissele-mk16-13', brand:'Geissele', name:'13.5" Super Modular Rail MK16 M-LOK', price:350.00,
@@ -235,6 +286,24 @@ const PARTS = {
          url:'https://www.aeroprecisionusa.com/ar15-s-one-mlok-handguard', spec:{platform:'ar15', length:15, interface:'milspec-thread', nut:'Aero barrel nut (included)'}},
         {id:'aero-enh-15', brand:'Aero Precision', name:'M4E1 Enhanced M-LOK Handguard 15" – Anodized Black', price:180.00,
          url:'https://www.aeroprecisionusa.com/ar15-enhanced-mlok-handguards', spec:{platform:'ar15', length:15, interface:'aero-enhanced', nut:'Aero Enhanced barrel nut (included)'}},
+        {id:'bcm-mcmr-15', brand:'BCM', name:'MCMR-15 Rail (M-LOK)', price:250.00,
+         url:'https://bravocompanyusa.com/bcm-mcmr-15-m-lok-compatible-modular-rail/',
+         spec:{platform:'ar15', length:15, interface:'milspec-thread', nut:'BCM steel barrel nut (included)'}},
+        {id:'bcm-mcmr-10', brand:'BCM', name:'MCMR-10 Rail (M-LOK)', price:230.00,
+         url:'https://bravocompanyusa.com/bcm-mcmr-10-m-lok-compatible-modular-rail/',
+         spec:{platform:'ar15', length:10, interface:'milspec-thread', nut:'BCM steel barrel nut (included)'}},
+        {id:'aero-r-one-15', brand:'Aero Precision', name:'ATLAS R-ONE M-LOK Handguard 15" – Anodized Black', price:225.00,
+         url:'https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard',
+         spec:{platform:'ar15', length:15, interface:'milspec-thread', nut:'Aero ATLAS barrel nut (included)'}},
+        {id:'aero-r-one-12-7', brand:'Aero Precision', name:'ATLAS R-ONE M-LOK Handguard 12.7" – Anodized Black', price:215.00,
+         url:'https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard',
+         spec:{platform:'ar15', length:12.7, interface:'milspec-thread', nut:'Aero ATLAS barrel nut (included)'}},
+        {id:'aero-r-one-10-3', brand:'Aero Precision', name:'ATLAS R-ONE M-LOK Handguard 10.3" – Anodized Black', price:205.00,
+         url:'https://www.aeroprecisionusa.com/ar15-10-3-atlas-r-one-m-lok-handguard-anodized-black',
+         spec:{platform:'ar15', length:10.3, interface:'milspec-thread', nut:'Aero ATLAS barrel nut (included)'}},
+        {id:'dd-mfr-15', brand:'Daniel Defense', name:'MFR 15.0 M-LOK Rail', price:407.00,
+         url:'https://danieldefense.com/mfrtm-15-0-m-lokr-rail.html', note:'Daniel Defense\'s site blocks automated price checks, so the price here is the page\'s listed price (not tracked live).',
+         spec:{platform:'ar15', length:15, interface:'milspec-thread', nut:'DD barrel nut (included)'}},
       ],
       muzzle: [
         {id:'sf-warcomp-556', brand:'SureFire', name:'WARCOMP 5.56 Flash Hider (1/2-28)', price:169.00,
@@ -245,6 +314,18 @@ const PARTS = {
          url:'https://www.aeroprecisionusa.com/ar15-a2-flash-hider', spec:{platform:'ar15', thread:'1/2x28', length:2.1, kind:'flash'}},
         {id:'sf-warcomp-762', brand:'SureFire', name:'WARCOMP 7.62 Flash Hider (5/8-24)', price:169.00,
          url:'https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-762-5%2F8-24', spec:{platform:'ar10', thread:'5/8x24', length:2.6, kind:'comp'}},
+        {id:'bcm-a2-fh', brand:'BCM', name:'Flash Hider A2 (1/2x28)', price:8.00,
+         url:'https://bravocompanyusa.com/flash-hider-a2/',
+         spec:{platform:'ar15', thread:'1/2x28', length:2.1, kind:'flash'}},
+        {id:'bcm-comp-mod2', brand:'BCM', name:'BCM Compensator Mod 2 (5.56)', price:100.00,
+         url:'https://bravocompanyusa.com/bcm-compensator-mod-2-5-56/',
+         spec:{platform:'ar15', thread:'1/2x28', length:1.9, kind:'comp'}},
+        {id:'bcm-comp-mod4', brand:'BCM', name:'BCM Compensator Mod 4 (5.56)', price:100.00,
+         url:'https://bravocompanyusa.com/bcm-compensator-mod-4-5-56/',
+         spec:{platform:'ar15', thread:'1/2x28', length:2.2, kind:'comp'}},
+        {id:'dd-fs', brand:'Daniel Defense', name:'Flash Suppressor Assembly (5.56, 1/2x28)', price:61.00,
+         url:'https://danieldefense.com/daniel-defense-flash-suppressor-assembly.html', note:'Daniel Defense\'s site blocks automated price checks, so the price here is the page\'s listed price (not tracked live).',
+         spec:{platform:'ar15', thread:'1/2x28', length:1.875, kind:'flash'}},
       ],
       stock: [
         {id:'magpul-moe-sl', brand:'Magpul', name:'MOE SL Carbine Stock – Mil-Spec', price:69.95,
@@ -257,6 +338,18 @@ const PARTS = {
          url:'https://bravocompanyusa.com/bcm-stock-mod-0-black/', spec:{type:'collapsible', buffer:'carbine', len:7.0}},
         {id:'magpul-prs-g3', brand:'Magpul', name:'PRS GEN3 Precision-Adjustable Stock', price:259.95,
          url:'https://magpul.com/prs-gen3-precision-adjustable-stock.html', spec:{type:'fixed', buffer:'rifle', len:10}},
+        {id:'bcm-stock-mod3', brand:'BCM', name:'BCM Stock Mod 3', price:55.00,
+         url:'https://bravocompanyusa.com/bcm-stock-mod-3-black/',
+         spec:{type:'collapsible', buffer:'carbine', len:7.0}},
+        {id:'magpul-str', brand:'Magpul', name:'STR Carbine Stock – Mil-Spec', price:94.95,
+         url:'https://magpul.com/str-carbine-stock-mil-spec.html',
+         spec:{type:'collapsible', buffer:'carbine', len:7.4}},
+        {id:'magpul-moe-sl-s', brand:'Magpul', name:'MOE SL-S Carbine Stock – Mil-Spec', price:94.95,
+         url:'https://magpul.com/moe-sl-s-carbine-stock-mil-spec.html',
+         spec:{type:'collapsible', buffer:'carbine', len:7.0}},
+        {id:'aero-a2-stock', brand:'Aero Precision', name:'A2 Fixed Buttstock – Black', price:65.00,
+         url:'https://www.aeroprecisionusa.com/a2-fixed-buttstock-black', note:'Fixed A2 stock: needs a rifle-length receiver extension and rifle buffer (not the carbine tube in the BCM complete lower).',
+         spec:{type:'fixed', buffer:'rifle', len:10}},
       ],
       grip: [
         {id:'bcm-grip-mod3', brand:'BCM', name:'BCMGUNFIGHTER Grip Mod 3', price:22.00,
@@ -269,6 +362,18 @@ const PARTS = {
          url:'https://magpul.com/moe-k2-grip-ar15-m4.html', spec:{}},
         {id:'dd-grip', brand:'Daniel Defense', name:'Pistol Grip – Black', price:40.00,
          url:'https://danieldefense.com/daniel-defense-pistol-grip-black.html', spec:{}},
+        {id:'bcm-grip-mod2', brand:'BCM', name:'BCMGUNFIGHTER Grip Mod 2 (Modular)', price:35.00,
+         url:'https://bravocompanyusa.com/bcm-grip-mod-2-modular-black/',
+         spec:{}},
+        {id:'bcm-jc-mod4', brand:'BCM', name:'Jack Carr Mod 4 Pistol Grip', price:22.00,
+         url:'https://bravocompanyusa.com/bcm-jack-carr-mod-4-pistol-grip-black/',
+         spec:{}},
+        {id:'magpul-moe-sl-grip', brand:'Magpul', name:'MOE SL Grip – AR15/M4', price:21.95,
+         url:'https://magpul.com/moeslgrip-ar15-m4.html',
+         spec:{}},
+        {id:'magpul-k2-plus', brand:'Magpul', name:'MOE-K2+ Grip – AR15/M4', price:24.95,
+         url:'https://magpul.com/moe-k2-plus-grip-ar15-m4.html',
+         spec:{}},
       ],
       trigger: [
         {id:'bcm-pnt', brand:'BCM', name:'PNT Trigger Assembly', price:70.00,
@@ -281,6 +386,15 @@ const PARTS = {
          url:'https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger-large-pin.html', spec:{pin:0.170, stages:2}},
         {id:'alg-act', brand:'ALG Defense', name:'Advanced Combat Trigger (ACT)', price:88.00,
          url:'https://geissele.com/alg-combat-trigger-act.html', note:'ALG Defense\'s trigger is now sold through Geissele\'s site.', spec:{pin:0.154, stages:1}},
+        {id:'geissele-g2s', brand:'Geissele', name:'2 Stage (G2S) Trigger (Aero listing)', price:170.00,
+         url:'https://www.aeroprecisionusa.com/geissele-2-stage-trigger', note:'Geissele\'s own site blocks the price checker, so this uses Aero Precision\'s listing. Pin size and stages are Geissele\'s published specs (not stated on the Aero page).',
+         spec:{pin:0.154, stages:2}},
+        {id:'geissele-s3g', brand:'Geissele', name:'Super 3 Gun (S3G) Trigger (Aero listing)', price:245.00,
+         url:'https://www.aeroprecisionusa.com/geissele-super-3-gun-s3g-trigger', note:'Aero Precision\'s listing price. Pin size and stages are Geissele\'s published specs (not stated on the Aero page).',
+         spec:{pin:0.154, stages:2}},
+        {id:'alg-qms', brand:'ALG Defense', name:'Quality Mil-Spec Trigger (QMS) (Aero listing)', price:68.25,
+         url:'https://www.aeroprecisionusa.com/alg-defense-quality-mil-spec-trigger-qms', note:'Aero Precision\'s listing price; ALG\'s own site now redirects to Geissele. Pin size and stages are the maker\'s published specs.',
+         spec:{pin:0.154, stages:1}},
       ],
       bcg: [
         {id:'bcm-bcg', brand:'BCM', name:'BCM Bolt Carrier Group (MPI) – Auto', price:214.00,
@@ -291,6 +405,12 @@ const PARTS = {
          url:'https://dirtybirdusa.com/products/toolcraft-223-5-56-300-blk-m16-profile-bolt-carrier-group-black-nitride/', note:'Toolcraft sells to OEMs, not direct, so there\'s no maker MSRP. This is Dirty Bird\'s retail price, kept as approx.', spec:{platform:'ar15'}},
         {id:'aero-m5-bcg', brand:'Aero Precision', name:'.308 / 7.62 Bolt Carrier Group, Complete – Black Nitride', price:260.00,
          url:'https://www.aeroprecisionusa.com/308-bcg-black-nitride', spec:{platform:'ar10'}},
+        {id:'bcm-ast-bcg', brand:'BCM', name:'AST Bolt Carrier Group (MPI) – Auto', price:264.00,
+         url:'https://bravocompanyusa.com/bcm-ast-bolt-carrier-group-mpi-auto/',
+         spec:{platform:'ar15'}},
+        {id:'dd-bcg', brand:'Daniel Defense', name:'Complete Bolt Carrier Group 5.56', price:265.00,
+         url:'https://danieldefense.com/complete-bolt-carrier-group.html', note:'Listed out of stock on DD\'s page when checked. Daniel Defense\'s site blocks automated price checks, so the price here is the page\'s listed price (not tracked live).',
+         spec:{platform:'ar15'}},
       ],
       charging: [
         {id:'radian-raptor', brand:'Radian', name:'Raptor Ambidextrous Charging Handle 5.56', price:104.95,
@@ -301,6 +421,21 @@ const PARTS = {
          url:'https://bravocompanyusa.com/bcm-asymmetric-mk2-charging-handle-medium-latch-5-56mm-223/', note:'BCM\'s current listing for this style is the MK2 charging handle.', spec:{platform:'ar15'}},
         {id:'geissele-ach', brand:'Geissele', name:'Airborne Charging Handle (ACH) 5.56', price:110.00,
          url:'https://geissele.com/airborne-charging-handle-ach.html', spec:{platform:'ar15'}},
+        {id:'aero-ch', brand:'Aero Precision', name:'AR15/M4 5.56 Charging Handle', price:24.00,
+         url:'https://www.aeroprecisionusa.com/ar15-charging-handle',
+         spec:{platform:'ar15'}},
+        {id:'aero-ch-ambi', brand:'Aero Precision', name:'AR15/M4 5.56 Ambidextrous Charging Handle', price:105.00,
+         url:'https://www.aeroprecisionusa.com/ar15-ambi-charging-handle',
+         spec:{platform:'ar15'}},
+        {id:'aero-breach-ambi', brand:'Aero Precision', name:'AR15 BREACH Ambi Charging Handle w/ Small Lever', price:94.00,
+         url:'https://www.aeroprecisionusa.com/ar15-breach-ambi-charging-handle-w-small-lever-black',
+         spec:{platform:'ar15'}},
+        {id:'bcm-ch-ambi-mk2', brand:'BCM', name:'Ambidextrous MK2 Charging Handle – Medium Latch', price:96.00,
+         url:'https://bravocompanyusa.com/bcm-ambidextrous-mk2-charging-handle-medium-latch-5-56mm-223/',
+         spec:{platform:'ar15'}},
+        {id:'dd-grip-n-rip', brand:'Daniel Defense', name:'GRIP-N-RIP AR-15 Charging Handle', price:125.00,
+         url:'https://danieldefense.com/grip-n-rip-ar15-charging-handle.html', note:'Daniel Defense\'s site blocks automated price checks, so the price here is the page\'s listed price (not tracked live).',
+         spec:{platform:'ar15'}},
       ],
       optic: [
         {id:'aimpoint-pro-lrp', brand:'Aimpoint', name:'Patrol Rifle Optic (PRO) – LRP Mount', price:512.00,
@@ -313,6 +448,21 @@ const PARTS = {
          url:'https://vortexoptics.com/vortex-strike-eagle-1-6x24-ar-bdc3.html', spec:{type:'lpvo', height:1.54, mountIncluded:false}},
         {id:'vortex-spitfire3', brand:'Vortex', name:'Spitfire HD Gen II 3x Prism Scope', price:579.99,
          url:'https://vortexoptics.com/spitfire-hd-gen-ii-3x-prism-scope.html', spec:{type:'prism', height:1.6, mountIncluded:true}},
+        {id:'holosun-he510c-gr', brand:'Holosun', name:'HE510C-GR Green Dot Open Reflex (QD mount)', price:399.99,
+         url:'https://www.holosun.com/products/he510c-gr',
+         spec:{type:'reflex', height:1.41, mountIncluded:true}},
+        {id:'vortex-se18', brand:'Vortex', name:'Strike Eagle 1-8x24 AR-BDC3 LPVO', price:559.99,
+         url:'https://vortexoptics.com/vortex-strike-eagle-1-8x24-ar-bdc3.html',
+         spec:{type:'lpvo', height:1.54, mountIncluded:false}},
+        {id:'vortex-pst16', brand:'Vortex', name:'Viper PST Gen II 1-6x24 LPVO', price:899.99,
+         url:'https://vortexoptics.com/vortex-viper-pst-gen-2-1-6x24-riflescope.html',
+         spec:{type:'lpvo', height:1.54, mountIncluded:false}},
+        {id:'vortex-venom16', brand:'Vortex', name:'Venom 1-6x24 SFP AR-BDC3 LPVO', price:449.99,
+         url:'https://vortexoptics.com/riflescopes-venom-1-6x24.html',
+         spec:{type:'lpvo', height:1.54, mountIncluded:false}},
+        {id:'vortex-razor-g3', brand:'Vortex', name:'Razor HD Gen III 1-10x24 FFP LPVO', price:3999.99,
+         url:'https://vortexoptics.com/vortex-razor-hd-gen-iii-1-10x24-riflescope.html',
+         spec:{type:'lpvo', height:1.62, mountIncluded:false}},
       ],
       mag: [
         {id:'pmag30-window', brand:'Magpul', name:'PMAG 30 AR/M4 GEN M3 Window', price:18.95,
@@ -323,6 +473,18 @@ const PARTS = {
          url:'https://lancer-systems.com/product/l5awm-30-magazine/', spec:{platform:'ar15', rounds:30}},
         {id:'pmag20-lr', brand:'Magpul', name:'PMAG 20 LR/SR GEN M3 (.308)', price:23.95,
          url:'https://magpul.com/pmag-20-lr-sr-gen-m3.html', spec:{platform:'ar10', rounds:20}},
+        {id:'pmag40', brand:'Magpul', name:'PMAG 40 AR/M4 GEN M3', price:23.95,
+         url:'https://magpul.com/pmag-40-ar-m4-gen-m3.html',
+         spec:{platform:'ar15', rounds:40}},
+        {id:'pmag20', brand:'Magpul', name:'PMAG 20 AR/M4 GEN M3', price:15.95,
+         url:'https://magpul.com/pmag-20-ar-m4-gen-m3.html',
+         spec:{platform:'ar15', rounds:20}},
+        {id:'pmag10', brand:'Magpul', name:'PMAG 10 AR/M4 GEN M3', price:15.95,
+         url:'https://magpul.com/pmag-10-ar-m4-gen-m3.html',
+         spec:{platform:'ar15', rounds:10}},
+        {id:'pmag-d60', brand:'Magpul', name:'PMAG D-60 AR/M4 GEN M3 (60-round drum)', price:139.95,
+         url:'https://magpul.com/pmag-d-60-ar-m4-gen-m3.html',
+         spec:{platform:'ar15', rounds:60}},
       ],
     },
     presets: {
@@ -576,6 +738,14 @@ function checkBuild() {
     if (barrel.spec.gas === 'carbine' && barrel.spec.length >= 16)
       add('info', 'Carbine gas on a 16" barrel', 'Works (classic M4 clone setup), but recoils harder than mid-length. A heavier H2 buffer is a common tune.', ['barrel']);
   }
+  if (upper?.spec.complete) {
+    const missing = ['bcg','charging'].filter(s => !bundled(s, sel[s]));
+    if (missing.length)
+      add('info', 'Complete upper: not included', `The ${upper.brand} ${upper.name} does not include ${missing.map(s => s==='bcg' ? 'a bolt carrier group' : 'a charging handle').join(' or ')}. Pick ${missing.length>1?'them':'one'} below; ${missing.length>1?'they are':'it is'} counted in the total.`, missing);
+    const swappedOut = ['barrel','handguard','muzzle','bcg','charging'].filter(s => spare[s] && byId[spare[s].hostId]?.slot === 'upper');
+    if (swappedOut.length)
+      add('info', 'Swapped a part of the complete upper', `You replaced the factory ${swappedOut.join(', ')} that came on the complete upper. The factory part is spare and still paid for (not refunded). Barrel and handguard swaps need an armorer's wrench, a torque wrench and a vise block.`, swappedOut);
+  }
   if (barrel && hg) {
     const gb = GAS_BLOCK_POS[barrel.spec.gas];
     if (hg.spec.length < gb + 0.8)
@@ -645,6 +815,7 @@ function specLine(p){
   if (s.height) b.push(`${s.type} · ${s.height}" height${s.mountIncluded ? '' : ' · no mount'}`);
   if (s.buffer) b.push(`${s.type} · ${s.buffer} buffer`);
   if (s.rounds) b.push(`${s.rounds} rd`);
+  if (p.includes && s.complete && p.slot === 'upper') b.push('complete upper · includes ' + p.includes.map(i => i.slot).join(', ').replace('charging','charging handle').replace('bcg','BCG'));
   return b.join(' · ');
 }
 
@@ -684,6 +855,15 @@ function renderWarns(warns){
   b.textContent = e ? `${e} error${e>1?'s':''}` : wn ? `${wn} warning${wn>1?'s':''}` : 'Fits';
 }
 
+function bomNote(){
+  const cl = !!part('lower')?.spec.complete, cu = !!part('upper')?.spec.complete;
+  const parts = [cl ? 'The complete lower already includes the lower parts kit, buffer tube, buffer and spring.' : 'Not included with a stripped lower: lower parts kit, receiver extension/buffer/spring.',
+    cu ? 'The complete upper already includes the assembled barrel, gas block + gas tube and handguard.' : 'Not included with a stripped upper: gas block + gas tube.',
+    'An optic mount is still needed where the optic does not include one.'];
+  if (!cl && !cu) parts.push('Plan roughly $150–250 for the small parts.');
+  return parts.join(' ');
+}
+
 function renderList(){
   const lv = liveState === 'ok';
   const rows = CAT.slots.map(s => { const p = part(s.id); if (!p) return `<tr><td>${s.label}</td><td style="color:var(--mute)">None</td><td class="r">—</td>${lv ? '<td></td>' : ''}</tr>`;
@@ -695,7 +875,7 @@ function renderList(){
   $('#pane-list').innerHTML = `<table><thead><tr><th>Slot</th><th>Part</th><th class="r">MSRP</th>${lv ? '<th class="r">Now</th>' : ''}</tr></thead><tbody>${rows}</tbody>
     <tfoot><tr><td colspan="2">Total</td><td class="r">${fmt(totalMsrp())}</td>${lv ? `<td class="r">${fmt(total())}</td>` : ''}</tr></tfoot></table>
     ${lv ? `<p class="note">"Now" is the retailer's current price where we could read it (${nLive} of ${nSel} selected parts); the rest use MSRP in the Now total. Last checked ${LIVE.generatedAt ? ctTime(LIVE.generatedAt) : 'unknown'}.</p>` : `<p class="note">${liveState === 'loading' ? 'Loading live prices…' : 'Live prices unavailable here (offline or opened as a file), so MSRP is shown.'}</p>`}
-    <p class="note">${approxN} price${approxN===1?'':'s'} marked approx (not verified on a maker or retailer page). ${part('lower')?.spec.complete ? 'The complete lower already includes the lower parts kit, buffer tube, buffer and spring. Still not included: gas block + gas tube, and an optic mount where needed.' : 'Not included: lower parts kit, gas block + gas tube, receiver extension/buffer/spring, optic mount where needed. Plan roughly $150–250 for those.'}</p>`;
+    <p class="note">${approxN} price${approxN===1?'':'s'} marked approx (not verified on a maker or retailer page). ${bomNote()}</p>`;
 }
 
 function renderGuide(){
@@ -718,12 +898,16 @@ function renderGuide(){
     else if (complete) steps.push(['Receiver extension and stock', `The carbine buffer tube, USGI H buffer, spring, QD endplate and staked castle nut are already installed on the ${n('lower')}. Slide on the ${n('stock')}. The factory stock is spare and not refunded.`, 'None']);
     else steps.push(['Receiver extension and stock', `Install the ${st?.spec.buffer==='rifle'?'rifle-length':'mil-spec carbine'} receiver extension with buffer retainer, end plate and castle nut (~40 ft-lb), then stake the castle nut. Insert buffer and spring, then slide on the ${n('stock')}.`, 'Armorer\'s wrench, staking tool']);
   }
+  const cu = !!part('upper')?.spec.complete, sp = s => spare[s] ? ' The factory part that came on the complete upper is spare and not refunded.' : '';
+  if (cu) {
+    const inc = ['barrel','handguard','muzzle','bcg','charging'].filter(hasInc).map(s => n(s));
+    steps.push(['Complete upper already assembled', `The ${n('upper')} ships assembled: upper receiver, gas block + gas tube${inc.length ? ', ' + inc.join(', ') : ''}. Only check that the gas block set screws and handguard screws are tight. If you swapped any of those parts, use the matching step below.`, 'Torque driver']);
+  } else steps.push(['Upper receiver', `Install the forward assist and ejection port door on the ${n('upper')} if they're not already in.`, 'Upper vise block']);
+  if (!cu || !hasInc('barrel')) steps.push(['Barrel and gas system', `Seat the ${n('barrel')} in the upper (index pin up). Install the ${b?.spec.gas||''}-length gas tube and a ${b?.spec.journal||'0.750'}" gas block lined up over the gas port. Thread on the ${h?esc(h.spec.nut):'barrel nut'} and torque to the handguard maker's spec (typically 30–80 ft-lb; don't exceed it to time it).${sp('barrel')}`, 'Upper vise block, torque wrench, barrel-nut wrench for the handguard']);
+  if (!cu || !hasInc('handguard')) steps.push(['Handguard', `Slide on the ${n('handguard')}, line its top rail up with the upper's rail, and tighten its clamp/anti-rotation screws to spec with blue thread locker.${sp('handguard')}`, 'Torque driver']);
+  if (!cu || !hasInc('muzzle')) steps.push(['Muzzle device', m ? `Thread on the ${n('muzzle')} (${esc(m.spec.thread)}) with a crush washer or shims and time it so the ports point up/sideways as the maker shows.${sp('muzzle')}` : 'No muzzle device picked. Install a thread protector.', 'Crush washer or shim kit, wrench']);
+  if (!(cu && hasInc('bcg') && hasInc('charging'))) steps.push(['Bolt carrier group and charging handle', `Lube the ${n('bcg')} (rails, cam pin, bolt). Insert the ${n('charging')}${sp('charging')} into the upper, then the BCG. Check headspace with GO/NO-GO gauges whenever the bolt and barrel weren't sold as a pair.${sp('bcg')}`, 'Headspace gauges (5.56 or .308)']);
   steps.push(
-    ['Upper receiver', `Install the forward assist and ejection port door on the ${n('upper')} if they're not already in.`, 'Upper vise block'],
-    ['Barrel and gas system', `Seat the ${n('barrel')} in the upper (index pin up). Install the ${b?.spec.gas||''}-length gas tube and a ${b?.spec.journal||'0.750'}" gas block lined up over the gas port. Thread on the ${h?esc(h.spec.nut):'barrel nut'} and torque to the handguard maker's spec (typically 30–80 ft-lb; don't exceed it to time it).`, 'Upper vise block, torque wrench, barrel-nut wrench for the handguard'],
-    ['Handguard', `Slide on the ${n('handguard')}, line its top rail up with the upper's rail, and tighten its clamp/anti-rotation screws to spec with blue thread locker.`, 'Torque driver'],
-    ['Muzzle device', m ? `Thread on the ${n('muzzle')} (${esc(m.spec.thread)}) with a crush washer or shims and time it so the ports point up/sideways as the maker shows.` : 'No muzzle device picked. Install a thread protector.', 'Crush washer or shim kit, wrench'],
-    ['Bolt carrier group and charging handle', `Lube the ${n('bcg')} (rails, cam pin, bolt). Insert the ${n('charging')} into the upper, then the BCG. Check headspace with GO/NO-GO gauges whenever the bolt and barrel weren't sold as a pair.`, 'Headspace gauges (5.56 or .308)'],
     ['Optic', o ? `Mount the ${n('optic')} on the upper's top rail${o.spec.mountIncluded?` (${o.spec.height}" mount)`:'; buy a 30mm AR mount first (not included)'}. Torque the mount to the maker's spec and zero at 50 or 100 yards.` : 'No optic picked. Add back-up iron sights or an optic before shooting.', 'Torque driver'],
     ['Function check (UNLOADED)', `Pin the upper to the lower. With no ammo in the room: (1) SAFE: pull the trigger; the hammer must not fall. (2) FIRE: pull; hammer falls. (3) Hold the trigger back, cycle the charging handle, release slowly; you should hear and feel the reset. (4) Seat an empty ${n('mag')} and make sure the bolt locks back. If any step fails, don't fire it.`, 'Snap caps (optional)'],
   );

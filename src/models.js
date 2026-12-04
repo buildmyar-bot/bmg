@@ -373,7 +373,7 @@ function buildModels(K){
 
   /* ===================== MODELS keyed by product id ===================== */
   const darkMark = (lines) => (c,w,h) => { c.fillStyle = 'rgba(70,72,76,.9)'; lines.forEach(([s,x,y,sz,wt]) => txt(c,s,x,y,sz,{weight:wt||800})); };
-  return {
+  const OBJ = {
     // ---- Lowers (left side carries the roll marks; compare view shows the left side)
     'aero-m4e1-lower': () => lower({fin:'anoBlack', guard:'integrated', flare:true, cuts:true, threadedCatch:true, marks:rollAero('M4E1')}),
     'bcm-lower':       () => lower({fin:'anoBlack', guard:'pin', marks:rollBCM}),
@@ -559,6 +559,118 @@ function buildModels(K){
     'pmag20-lr': () => mag({len:5.9, depth:2.95, curve:0.05, w:1.15, body:'polymer', floor:'polymer',
         extra:(g,L,d,c,w)=>{ box(g,'polyMatte',d+0.05,0.12,w+0.04,0,-1.2,0); for (let i=0;i<4;i++) box(g,'polyMatte',0.55,0.08,w+0.05,0.1,-4.3-i*0.25,0); }}),
   };
+
+  /* ---- v4 additions: more parts + complete uppers (derived from the base models above where the real parts share a shape) ---- */
+  const X = {};
+  // Lowers / uppers
+  X['ba-lower']     = () => lower({fin:'anoBlack2', guard:'pin', marks:rollBA});
+  X['ba-enh-lower'] = () => lower({fin:'anoBlack', guard:'integrated', flare:true, marks:rollBA});
+  X['ba-enh-upper'] = () => upper({fin:'anoBlack', angular:true, fa:true, deflector:true, dcFin:'anoBlack2'});
+  // Complete uppers: the receiver model; the barrel, handguard, muzzle etc. are the separate included parts
+  for (const id of ['bcm-urg-16-mid-mcmr15','bcm-urg-bfh-16-mid-mcmr15','bcm-urg-14-5-mid-mcmr13','bcm-urg-11-5-mcmr10'])
+    X[id] = () => upper({fin:'anoBlack2', fa:true, deflector:true});
+  X['aero-urg-m4e1-rone'] = () => upper({fin:'anoBlack', angular:true, fa:true, deflector:true, dcFin:'anoBlack2'});
+  X['dd-urg-ddm4v7']      = () => upper({fin:'anoBlack', fa:true, deflector:true});
+  // Barrels
+  const bfhBody = (L,gb,j) => [[gb-1.2,0.34],[gb-0.45,0.34],[gb-0.43,j],[gb+0.45,j],[gb+0.5,0.43],[L-1.0,0.42]];
+  X['bcm-14-5-mid']    = () => barrel({len:14.5, gas:'mid', journal:0.75, thread:'1/2x28', fin:'phosphate', body:govBody, step:0.34});
+  X['bcm-bfh-16-mid']  = () => barrel({len:16, gas:'mid', journal:0.75, thread:'1/2x28', fin:'phosphate', body:bfhBody, step:0.34});
+  X['aero-16-mid-556'] = () => barrel({len:16, gas:'mid', journal:0.75, thread:'1/2x28', fin:'nitride', body:govBody, step:0.34});
+  X['aero-11-5-gov']   = () => barrel({len:11.5, gas:'carbine', journal:0.75, thread:'1/2x28', fin:'nitride', body:govBody, step:0.34});
+  X['ba-10-5-gov']     = () => barrel({len:10.5, gas:'carbine', journal:0.75, thread:'1/2x28', fin:'nitride', body:govBody, step:0.34});
+  X['dd-16-gov']       = () => barrel({len:16, gas:'mid', journal:0.75, thread:'1/2x28', fin:'phosphate', body:govBody, step:0.34});
+  // Handguards
+  X['bcm-mcmr-15']     = () => mcmr(15.4, 'MCMR-15');
+  X['bcm-mcmr-10']     = () => mcmr(10.4, 'MCMR-10');
+  X['aero-r-one-15']   = () => rone(15);
+  X['aero-r-one-12-7'] = () => rone(12.7);
+  X['aero-r-one-10-3'] = () => rone(10.3);
+  X['dd-mfr-15'] = () => handguard({len:15.3, id:1.45, rear:1.0, fin:'anoBlack', rail:'full', prof:octo(1.62,0.6,-1.0,0.4), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
+      mark:hgMark('DD','MFR 15.0'), markY:-0.2,
+      extra:(g,L) => { for (const s of [-1,1]) cyl(g,'hole',0.15,0.04,L-0.5,-0.3,s*0.82,'z',16); lathe(g,'anoBlack',[[L-0.3,0.72],[L,0.84],[L,0.6]],0,-0.2); }});
+  // Muzzle devices
+  X['bcm-a2-fh'] = () => { const g = G(); lathe(g,'phosphate',[[0,0],[0,0.36],[0.25,0.43],[1.8,0.43],[1.8,0.2],[1.8,0]]);
+      slotsAround(g,1.15,1.0,0.43,[0,PI/3+PI/10,-PI/3-PI/10,PI*0.62,-PI*0.62],0.11); return g; };
+  X['dd-fs'] = () => { const g = G(); lathe(g,'nitride',[[0,0],[0,0.36],[0.2,0.43],[1.875,0.43],[1.875,0.2],[1.875,0]]);
+      slotsAround(g,1.1,0.95,0.43,[PI/5,-PI/5,PI*0.6,-PI*0.6,PI],0.1); return g; };
+  X['bcm-comp-mod2'] = () => { const g = G(); lathe(g,'nitride',[[0,0],[0,0.4],[0.3,0.44],[1.9,0.44],[1.9,0.18],[1.9,0]]);
+      for (const z of [-1,1]) for (const x of [0.8,1.2,1.6]) box(g,'hole',0.2,0.36,0.05,x,0.05,z*0.43);
+      for (const x of [0.8,1.2,1.6]) box(g,'hole',0.14,0.04,0.34,x,0.43,0); return g; };
+  X['bcm-comp-mod4'] = () => { const g = G(); lathe(g,'nitride',[[0,0],[0,0.4],[0.3,0.44],[1.2,0.44],[2.2,0.44],[2.2,0.2],[2.2,0]]);
+      slotsAround(g,1.65,1.1,0.44,[PI*2/3,PI,PI*4/3],0.12); for (const x of [0.8,1.1]) box(g,'hole',0.16,0.04,0.36,x,0.44,0); return g; };
+  // Stocks
+  X['bcm-stock-mod3'] = () => { const g = OBJ['bcm-stock-mod0'](); decal(g,1.0,0.25,darkMark([['MOD 3',0,0.12,0.14,800]]),-5.2,0.62,0.8,0,0,0); rbox(g,'polyMatte',0.9,0.14,1.0,0.04,-6.4,0.5,0); return g; };
+  X['magpul-str'] = () => { const g = OBJ['magpul-ctr'](); decal(g,1.0,0.25,darkMark([['MAGPUL STR',0,0.12,0.12,800]]),-4.4,0.35,0.78,0,0,0); rbox(g,'polyMatte',1.0,0.1,1.2,0.04,-6.6,0.78,0); return g; };
+  X['magpul-moe-sl-s'] = () => { const g = OBJ['magpul-sl-k'](); decal(g,1.0,0.25,darkMark([['MOE SL-S',0,0.12,0.12,800]]),-3.2,0.3,0.76,0,0,0); return g; };
+  X['aero-a2-stock'] = () => { const g = G(); bufferTube(g,true);
+      extZ(g,'polymer',[[0.0,0.62],[-9.2,0.58],[-9.8,0.45],[-9.8,-3.5],[-9.35,-3.78],[-8.5,-3.55],[-5.6,-1.35],[-2.2,-0.98],[0.0,-0.9]],1.35,0,[],0.1);
+      extZ(g,'rubber',[[-9.8,0.4],[-10.3,0.35],[-10.32,-3.5],[-10.15,-3.75],[-9.8,-3.5]],1.5,0,[],0.08);
+      rbox(g,'polyMatte',0.6,0.5,1.0,0.05,-9.0,-3.0,0); return g; };
+  // Grips (same published shapes as their siblings, with their own markings)
+  X['bcm-grip-mod2']   = () => { const g = OBJ['bcm-grip-mod3'](); rbox(g,'polyMatte',0.5,1.6,1.1,0.05,-0.95,-2.4,0,0,0,0.25); return g; };
+  X['bcm-jc-mod4']     = () => { const g = OBJ['bcm-grip-mod4'](); decal(g,0.9,0.22,darkMark([['JACK CARR',0.0,0.11,0.1,800]]),-0.2,-1.0,0.63,0,0,0); return g; };
+  X['magpul-moe-sl-grip'] = () => OBJ['magpul-moe-grip']();
+  X['magpul-k2-plus']  = () => { const g = OBJ['magpul-k2'](); rbox(g,'polymer',0.5,0.12,1.0,0.04,-1.35,0.32,0,0,0,0.2); return g; };
+  // Triggers
+  X['geissele-g2s'] = () => trigger({curved:false, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true});
+  X['geissele-s3g'] = () => trigger({curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true});
+  X['alg-qms']      = () => trigger({curved:true, shoe:'steel', body:'phosphate', hammer:'phosphate', pin:0.154});
+  // BCGs
+  X['bcm-ast-bcg'] = () => bcg({fin:'nitride', boltFin:'nitride', keyFin:'steel'});
+  X['dd-bcg']      = () => bcg({fin:'phosphate', boltFin:'nitride', keyFin:'steel'});
+  // Charging handles
+  X['aero-ch'] = () => { const g = G(); chBase(g,'anoBlack');
+      extY(g,'anoBlack',[[0.0,-0.3],[0.0,-0.9],[-0.3,-0.98],[-0.58,-0.88],[-0.6,0],[-0.5,0.62],[-0.2,0.66],[0,0.3]],0.28,0.14); return g; };
+  X['aero-ch-ambi'] = () => { const g = G(); chBase(g,'anoBlack');
+      extY(g,'anoBlack',[[0.02,-0.3],[0.02,-1.0],[-0.18,-1.1],[-0.5,-1.02],[-0.54,0],[-0.5,1.02],[-0.18,1.1],[0.02,1.0],[0.02,0.3]],0.26,0.13);
+      for (const s of [-1,1]) box(g,'anoBlack',0.35,0.22,0.12,-0.3,-0.05,s*1.0,0,0,0); return g; };
+  X['aero-breach-ambi'] = () => { const g = G(); chBase(g,'anoBlack');
+      extY(g,'anoBlack',[[0.05,-0.3],[0.05,-1.0],[-0.2,-1.1],[-0.55,-1.0],[-0.5,0],[-0.55,1.0],[-0.2,1.1],[0.05,1.0],[0.05,0.3]],0.28,0.14,[K.circ(-0.2,-0.7,0.1),K.circ(-0.2,0.7,0.1)]);
+      for (let i=0;i<3;i++) for (const s of [-1,1]) box(g,'hole',0.04,0.04,0.3,-0.2-i*0.1,0.16,s*0.9); return g; };
+  X['bcm-ch-ambi-mk2'] = () => { const g = G(); chBase(g,'anoBlack');
+      extY(g,'anoBlack',[[0.0,-0.3],[0.0,-1.0],[-0.3,-1.08],[-0.55,-0.98],[-0.58,0],[-0.55,0.98],[-0.3,1.08],[0.0,1.0],[0.0,0.3]],0.28,0.14);
+      for (let i=0;i<4;i++) for (const s of [-1,1]) box(g,'hole',0.04,0.04,0.3,-0.12-i*0.11,0.155,s*0.82); return g; };
+  X['dd-grip-n-rip'] = () => { const g = G(); chBase(g,'anoBlack');
+      extY(g,'anoBlack',[[0.05,-0.3],[0.05,-1.35],[-0.3,-1.5],[-0.7,-1.4],[-0.62,0],[-0.7,1.4],[-0.3,1.5],[0.05,1.35],[0.05,0.3]],0.3,0.15);
+      for (const s of [-1,1]) for (let i=0;i<5;i++) box(g,'hole',0.04,0.04,0.55,-0.15-i*0.1,0.17,s*1.05); return g; };
+  // Optics
+  X['holosun-he510c-gr'] = () => OBJ['holosun-510c']();
+  X['vortex-se18']   = () => lpvo({len:10.6, h:1.54, rs:1.0});
+  X['vortex-pst16']  = () => lpvo({len:10.9, h:1.54, rs:1.0});
+  X['vortex-venom16']= () => lpvo({len:10.4, h:1.54, rs:1.0});
+  X['vortex-razor-g3'] = () => lpvo({len:10.8, h:1.62, rs:1.1, fin:'anoBlack'});
+  // Magazines
+  const ribs = (n, y0) => (g,L,d,c,w) => { box(g,'polyMatte',d+0.05,0.12,w+0.04,0.1,-1.3,0); for (let i=0;i<n;i++) box(g,'polyMatte',0.5,0.08,w+0.05,c*0.7+0.1,y0-i*0.25,0); };
+  X['pmag40'] = () => mag({len:9.5, depth:2.5, curve:0.95, w:1.0, body:'polymer', floor:'polymer', extra:ribs(5,-8.2)});
+  X['pmag20'] = () => mag({len:5.6, depth:2.5, curve:0.45, w:1.0, body:'polymer', floor:'polymer', extra:ribs(4,-3.8)});
+  X['pmag10'] = () => mag({len:4.4, depth:2.5, curve:0.3, w:1.0, body:'polymer', floor:'polymer', extra:ribs(3,-2.8)});
+  X['pmag-d60'] = () => mag({len:3.4, depth:2.5, curve:0.1, w:1.0, body:'polymer', floor:'polymer', extra:(g,L,d,c,w) => {
+      cyl(g,'polymer',2.35,1.9,0.15,-L-1.55,0,'z',48); cyl(g,'polyMatte',1.0,1.95,0.15,-L-1.55,0,'z',32);
+      for (let i=0;i<8;i++){ const a = i/8*PI*2; box(g,'polyMatte',0.35,0.05,1.95,0.15+Math.cos(a)*1.65,-L-1.55+Math.sin(a)*1.65,0,0,0,a); } }});
+  Object.assign(OBJ, X);
+  return OBJ;
+
+  function rollBA(c,w,h){ txt(c,'BALLISTIC',0.22,0.3,0.15,{weight:900}); txt(c,'ADVANTAGE',0.22,0.48,0.15,{weight:900});
+    txt(c,'AR-15',0.22,0.78,0.2,{weight:900}); txt(c,'MULTI CAL',0.22,1.0,0.09); txt(c,'MODERN SERIES',0.22,1.13,0.08,{weight:500}); }
+  function mcmr(L, name){ return handguard({len:L, id:1.3, fin:'anoBlack', rail:'full', prof:roundFlats(0.75,-0.05,0.6,[RIGHT,LR45,BOTTOM,LL45,LEFT]), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
+      mark:hgMark('BCM',name), markY:-0.05,
+      extra:(g,L) => { lathe(g,'anoBlack',[[0,0.7],[0,0.84],[0.32,0.82],[0.42,0.77]],0,-0.05); rbox(g,'anoBlack',0.35,0.2,0.3,0.04,-0.12,0.72,0);
+        for (const s of [-1,1]) cyl(g,'hole',0.16,0.04,L-0.55,-0.05,s*0.78,'z',16); }}); }
+  function rone(L){ return handguard({len:L, id:1.3, fin:'anoBlack', rail:'full', prof:roundFlats(0.75,-0.05,0.6,[RIGHT,LR45,BOTTOM,LL45,LEFT]), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
+      mark:hgMark('AERO','ATLAS R-ONE'), markY:-0.05,
+      extra:(g,L) => { for (const [z,y] of [[0.76,-0.05],[-0.76,-0.05],[0,-0.81]]) cyl(g,'hole',0.18,0.04,L-0.45,y,z,z?'z':'y',16);
+        for (const z of [-0.22,0.22]) cyl(g,'steel',0.16,0.45,0.45,-0.82,z,'z',16); }}); }
+  /* generic 30/34 mm LPVO: same body as the Strike Eagle 1-6 profile, stretched to the scope's length */
+  function lpvo(o){ const g = G(), h = o.h, s = o.len/10.5, r = o.rs, fin = o.fin || 'anoBlack';
+    const P = [[5.25,0],[5.25,0.62],[5.15,0.64],[4.55,0.64],[4.4,0.59],[2.35,0.59],[2.2,0.72],[0.3,0.72],[0.15,0.59],[-1.35,0.59],[-1.9,0.82],[-3.55,0.82],[-3.6,0.78],[-4.15,0.78],[-4.2,0.85],[-4.7,0.85],[-4.75,0.82],[-5.25,0.82],[-5.25,0]].map(([x,y]) => [x*s, y*r]);
+    lathe(g,fin,P,0,h);
+    cyl(g,'lensCoat',0.56*r,0.02,5.24*s,h,0,'x'); cyl(g,'glass',0.74*r,0.03,-5.24*s,h,0,'x');
+    cyl(g,'serrBlack',0.9*r,0.5,-3.88*s,h,0,'x',40); rbox(g,fin,0.22,0.55,0.18,0.04,-3.88*s,h+1.1*r,0);
+    cyl(g,'rubber',0.86*r,0.4,-5.0*s,h,0,'x',36);
+    rbox(g,fin,1.55,0.9,1.25,0.15,1.25*s,h,0);
+    latheAx(g,'knurlBlack',[[0,0.42],[0.45,0.42],[0.5,0.38],[0.5,0]],'y',1.25*s,h+0.42*r+0.05,0,28); latheAx(g,'knurlBlack',[[0,0.42],[0.45,0.42],[0.5,0.38],[0.5,0]],'z',1.25*s,h,0.6,28);
+    latheAx(g,'serrBlack',[[0,0.5],[0.42,0.5],[0.48,0.44],[0.48,0]],'z',1.25*s,h,-0.6,28).rotation.y = PI;
+    ghostMount(g,h,6.0); return g; }
 
   /* Geissele SMR MK16: 1.59" wide, 2.39" tall incl. rail, 1.26" ID; M-LOK at 3/6/9 and the lower 45s; anti-rotation tabs on the upper rail */
   function mk16(L){ return handguard({len:L, id:1.26, rear:1.0, fin:'anoBlack', rail:'full', prof:octo(1.59,0.6,-1.42,0.36), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
