@@ -27,22 +27,65 @@ function init3D(){
 
   function tag(obj, slot, id){ obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; meshes.push(o); } }); }
   function dispose(group){ group.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); group.clear(); }
-  function frame(k){ return {front:7.1*k, boltFace:5.6*k, railTop:0.97*k, rear:-0.6*k, grip:[1.5*k,-1.9*k], trig:[2.95*k,-1.2*k], mag:[5.5*k,-0.62*k], chY:0.42*k, optX:3.0*k}; }
+  function frame(k){ return {front:7.1*k, boltFace:5.6*k, railTop:0.97*k, rear:-0.6*k, grip:[1.5*k,-1.9*k], trig:[2.95*k,-1.2*k], mag:[5.5*k,-0.62*k], chY:0.42*k, optX:3.0*k, sel:[1.55*k,-0.95*k]}; }
+  // Handguard envelope (filled in rebuild after the handguard is placed) so rail accessories sit on its real faces
+  let HG = null;
+  const PI = Math.PI;
+  const LIGHT_AT = {inline:[0, 0.62], offset:[0.55, 0.42]};   // light axis relative to the mount's side face (y, z)
   function place(slot, p, F){
     const m = MODELS[p.id]?.(); if (!m) return null;
+    const mount = part('mount'), optic = part('optic');
+    const bl = part('barrel')?.spec.length ?? 16, muzzleX = F.boltFace + bl - 0.6,   // thread shoulder: devices and direct-thread cans cover the 0.6" of threads
+      H = HG || {end:F.front + 13, z:0.8, bot:-0.8, top:F.railTop};
     const pos = {lower:[0,0], upper:[0,0], barrel:[F.boltFace,0], bcg:[F.boltFace,0], handguard:[F.front,0], stock:[F.rear,0],
-      grip:F.grip, trigger:F.trig, charging:[0,F.chY], optic:[F.optX,F.railTop], mag:F.mag,
-      muzzle:[F.boltFace + (part('barrel')?.spec.length ?? 16), 0]}[slot];
-    m.position.set(pos[0], pos[1], 0);
+      grip:F.grip, trigger:F.trig, charging:[0,F.chY], optic:[F.optX,F.railTop], mag:F.mag, muzzle:[muzzleX, 0], selector:F.sel, mount:[F.optX,F.railTop]}[slot];
+    if (pos) m.position.set(pos[0], pos[1], 0);
     if (slot === 'mag') m.rotation.z = -0.04;
+    if (slot === 'optic') {
+      if (mount?.spec.kind === 'rings' && optic.spec.tube) { m.traverse(o => { if (o.name === 'ghost') o.visible = false; }); m.position.y += mount.spec.height - optic.spec.height; }
+      if (mount?.spec.kind === 'riser' && mount.spec.fits.includes(optic.id)) m.position.y += mount.spec.adds;
+    }
+    if (slot === 'suppressor') { const dt = p.spec.mounts.includes('direct'), mz = part('muzzle'); m.position.set(muzzleX + (dt || !mz ? 0 : 0.3), 0, 0); }
+    if (slot === 'buis') { m.position.set(0.55, F.railTop, 0); const fr = m.getObjectByName('front'); if (fr) fr.position.x = H.end - 0.7 - 0.55; }
+    if (slot === 'buisf') m.position.set(H.end - 0.7, H.top, 0);
+    const lm = part('lightmount'), light = part('light'), lightX = H.end - (light?.spec.len ?? 6) - 0.35;
+    if (slot === 'light') { const at = LIGHT_AT[lm?.spec.style] || [0, 0.62]; m.position.set(lightX, -0.05 + at[0], H.z + at[1]); }
+    if (slot === 'lightmount') m.position.set(lightX + (light?.spec.len ?? 6)*0.42, -0.05, H.z);
+    if (slot === 'switch') m.position.set(F.front + 2.4, 0.18, H.z);
+    if (slot === 'laser') { const L = {s:2.3, l:3.3}[p.spec.size] || 3; m.position.set(H.end - L/2 - 0.25, H.top, 0); }
+    if (slot === 'foregrip') m.position.set(F.front + Math.min(4.2, (H.end - F.front)*0.45), H.bot, 0);
+    if (slot === 'qd') { if (p.spec.iface === 'endplate') m.position.set(F.rear + 0.05, -0.15, 0.55); else m.position.set(F.front + 1.1, -0.3, H.z); }
+    if (slot === 'railcover') m.position.set(F.front + 4.9, -0.3, H.z);
     return m; }
+  // Pieces that depend on several parts: switch cable, sling strap, extra rail-cover panels
+  function extras(F){
+    const out = [], sw = part('switch'), light = part('light'), sl = part('sling'), rc = part('railcover'), H = HG;
+    if (sw && light && H) { const lx = H.end - light.spec.len - 0.35, at = LIGHT_AT[part('lightmount')?.spec.style] || [0, 0.62];
+      const c = new THREE.CatmullRomCurve3([new THREE.Vector3(F.front + 3.1, 0.18, H.z + 0.2), new THREE.Vector3(F.front + 4.0, 0.0, H.z + 0.12), new THREE.Vector3(lx - 0.6, -0.05 + at[0], H.z + at[1] - 0.3), new THREE.Vector3(lx - 0.15, -0.05 + at[0], H.z + at[1])]);
+      out.push(['switch', sw.id, new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.06, 8, false), new THREE.MeshStandardMaterial({color:0x111111, roughness:0.8}))]); }
+    if (rc && rc.spec.kind !== 'kac' && H) { const m = MODELS[rc.id](); m.position.set(F.front + 7.4, -0.3, H.z); out.push(['railcover', rc.id, m]);
+      const b = MODELS[rc.id](); b.rotation.x = PI/2; b.position.set(F.front + 7.0, H.bot, 0); out.push(['railcover', rc.id, b]); }
+    if (sl && H) { const q = part('qd'), zc = 1.5, front = q && q.spec.iface === 'endplate' ? new THREE.Vector2(H.end - 1.5, H.bot) : new THREE.Vector2(F.front + 1.1, -0.3);
+      const rearPt = q?.spec.iface === 'endplate' ? new THREE.Vector2(F.rear + 0.05, -0.15) : new THREE.Vector2(F.rear - 7.4, -1.0);
+      const curve = new THREE.SplineCurve([front, new THREE.Vector2(front.x - 3, -3.6), new THREE.Vector2((front.x + rearPt.x)/2, -5.2), new THREE.Vector2(rearPt.x + 3, -3.4), rearPt]);
+      const n = 120, w = 1.25, pos = [], idx = [];   // flat 1.25" strap, broad face toward the viewer
+      for (let i = 0; i <= n; i++) { const u = i/n, p0 = curve.getPoint(u), tg = curve.getTangent(u), nx = -tg.y*w/2, ny = tg.x*w/2;
+        pos.push(p0.x + nx, p0.y + ny, zc, p0.x - nx, p0.y - ny, zc); if (i < n) { const k = i*2; idx.push(k, k+1, k+2, k+1, k+3, k+2); } }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+      out.push(['sling', sl.id, new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:sl.brand === 'Blue Force Gear' ? 0x2e302c : 0x1f2022, roughness:0.95, side:THREE.DoubleSide}))]);
+      for (const [pt, x] of [[front, 0], [rearPt, 1]]) { const m = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.07, 8, 20), new THREE.MeshStandardMaterial({color:0x151618, metalness:0.6, roughness:0.4})); m.position.set(pt.x, pt.y, zc - 0.4); out.push(['sling', sl.id, m]); } }
+    return out; }
 
   function rebuild(){
     meshes = []; dispose(gun); dispose(show);
     if (compareSlot) return buildCompare();
     gun.visible = true; grid.visible = true;
     const F = frame(part('lower')?.spec.platform === 'ar10' ? 1.12 : 1);
-    for (const s of CAT.slots) { const p = part(s.id); if (!p) continue; const m = place(s.id, p, F); if (m) { tag(m, s.id, p.id); gun.add(m); } }
+    HG = null;
+    for (const s of CAT.slots) { const p = part(s.id); if (!p || s.id === 'sling') continue; const m = place(s.id, p, F); if (!m) continue;
+      tag(m, s.id, p.id); gun.add(m);
+      if (s.id === 'handguard') { m.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(m); HG = {end:b.max.x, z:b.max.z, bot:b.min.y, top:b.max.y}; } }
+    for (const [slot, id, m] of extras(F)) { tag(m, slot, id); gun.add(m); }
     highlight();
   }
 
@@ -55,7 +98,7 @@ function init3D(){
   function buildCompare(){
     gun.visible = false; grid.visible = false;
     const list = CAT.parts[compareSlot], items = [];
-    const pose = {charging:[1.2,0,0], muzzle:[0.45,-0.5,0], optic:[0.15,-0.55,0], mag:[0,0.45,0], trigger:[0,0.3,0], grip:[0,0.35,0], bcg:[0.3,-0.3,0], lower:[0.1,Math.PI-0.3,0], upper:[0.2,0.3,0]}[compareSlot] || [0.12,0,0];
+    const pose = {charging:[1.2,0,0], muzzle:[0.45,-0.5,0], optic:[0.15,-0.55,0], mag:[0,0.45,0], trigger:[0,0.3,0], grip:[0,0.35,0], bcg:[0.3,-0.3,0], lower:[0.1,Math.PI-0.3,0], upper:[0.2,0.3,0], suppressor:[0.35,-0.45,0], selector:[0.2,-0.4,0], light:[0.3,-0.5,0], laser:[0.2,-0.5,0], switch:[0.3,-0.3,0], qd:[0.3,-0.5,0], railcover:[0.3,-0.2,0], lightmount:[0.25,-0.6,0], buis:[0.15,-0.5,0], buisf:[0.15,-0.5,0], mount:[0.15,-0.5,0], foregrip:[0.1,-0.4,0], sling:[0.2,0,0]}[compareSlot] || [0.12,0,0];
     for (const p of list) { const m = MODELS[p.id]?.(); if (!m) continue; tag(m, compareSlot, p.id); m.rotation.set(...pose); m.updateMatrixWorld(true);
       const b = new THREE.Box3().setFromObject(m); items.push({p, m, b}); }
     const maxL = Math.max(...items.map(i => i.b.max.x - i.b.min.x)), maxH = Math.max(...items.map(i => i.b.max.y - i.b.min.y));

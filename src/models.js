@@ -357,7 +357,7 @@ function buildModels(K){
     for (const [x,f,ry] of [[2.2,'rubber',0.3],[-2.2,'amberLens',0.3]]) { cyl(g,'rubber',0.99,0.18,x,h,0,'x',36);
       const c = G(); g.add(c); c.position.set(x + Math.sign(x)*0.12, h+0.98, 0); c.rotation.z = Math.sign(x)*-ry;
       cyl(c,f,0.9,0.1,Math.sign(x)*0.08,0.9,0,'x',32); rbox(c,'rubber',0.12,0.25,0.4,0.03,Math.sign(x)*0.1,1.85,0); } }
-  function ghostMount(g,h,len){ box(g,'ghost',len,h-0.55,1.2,0,(h-0.55)/2,0); }
+  function ghostMount(g,h,len){ box(g,'ghost',len,h-0.55,1.2,0,(h-0.55)/2,0).name = 'ghost'; }   // stand-in mount; removed when a real mount is picked
   // Picatinny clamp base (spans slots), with recoil lug
   function clampBase(g,f,len,hgt=0.3,w=1.15){ rbox(g,f,len,hgt,w,0.05,0,hgt/2-0.02,0); box(g,f,0.18,0.1,0.84,0,-0.04,0); }
 
@@ -647,6 +647,7 @@ function buildModels(K){
   X['pmag-d60'] = () => mag({len:3.4, depth:2.5, curve:0.1, w:1.0, body:'polymer', floor:'polymer', extra:(g,L,d,c,w) => {
       cyl(g,'polymer',2.35,1.9,0.15,-L-1.55,0,'z',48); cyl(g,'polyMatte',1.0,1.95,0.15,-L-1.55,0,'z',32);
       for (let i=0;i<8;i++){ const a = i/8*PI*2; box(g,'polyMatte',0.35,0.05,1.95,0.15+Math.cos(a)*1.65,-L-1.55+Math.sin(a)*1.65,0,0,0,a); } }});
+  accessoryModels(X);
   Object.assign(OBJ, X);
   return OBJ;
 
@@ -678,4 +679,204 @@ function buildModels(K){
     extra:(g,L) => { for (const z of [-0.36,0.36]) rbox(g,'anoBlack',0.55,0.3,0.1,0.03,-0.2,0.72,z);
       for (const z of [-0.2,0.2]) cyl(g,'hole',0.07,0.05,0.5,-1.43,z,'y',10);
       rbox(g,'anoBlack2',0.3,0.5,1.45,0.05,L-0.15,-1.05,0); }}); }
+
+  /* ================= v5 ACCESSORIES =================
+     Shapes are procedural approximations of each product's real silhouette (proportions from maker specs where listed).
+     Origins:  suppressor: rear (mount) face on the bore, +x forward      muzzle: barrel shoulder
+               selector: selector axis on the lower                        mount: rail top, optic center (ring height = arg h)
+               buis/buisf: rail top, sight base center                     light: tail end on the light's axis, +x forward
+               lightmount/switch/qd/railcover: handguard side surface, +z outward     laser: rail top, +y up
+               foregrip: handguard bottom surface, -y down                 sling: shown as a coil for compare; draped in view3d */
+  function accessoryModels(X){
+    const mk = (lines, col) => (c,w,h) => { c.fillStyle = col || 'rgba(205,208,214,.9)'; for (const [s,x,y,sz,wt] of lines) txt(c,s,x,y,sz,{weight:wt||800}); };
+    // ---------- suppressors ----------
+    function can(o){ const g = G(), L = o.len, R = o.dia/2, f = o.fin || 'anoBlack', rr = o.rear ?? R*0.78;
+      lathe(g,f,[[0,0],[0,rr],[0.25,rr],[0.55,R],[L-0.3,R],[L-0.1,R*0.86],[L,R*0.6],[L,0.21]],0,0,0,48);
+      lathe(g,'hole',[[L-0.02,0],[L-0.02,0.2],[L+0.004,0.2],[L+0.004,0]],0,0,0,20);
+      if (o.collar) lathe(g,o.collarFin || 'knurlBlack',[[o.collar[0],R*0.99],[o.collar[0],R*1.03],[o.collar[1],R*1.03],[o.collar[1],R*0.99]],0,0,0,48);
+      if (o.flutes) for (let i = 0; i < o.flutes; i++) { const a = i/o.flutes*PI*2 + 0.2; box(g,'hole',o.fluteLen || L*0.45,0.05,0.16,o.fluteX || L*0.6,Math.cos(a)*(R+0.003),Math.sin(a)*(R+0.003),a,0,0); }
+      if (o.rings) for (const x of o.rings) lathe(g,o.ringFin || f,[[x-0.04,R],[x-0.02,R+0.025],[x+0.02,R+0.025],[x+0.04,R]],0,0,0,48);
+      if (o.flats) for (const s of [-1,1]) box(g,f,0.5,R*0.9,0.06,L-0.45,0,s*(R*0.93));
+      if (o.logo) decal(g, Math.min(L*0.62, 3.4), 0.42, mk(o.logo, o.logoCol), (o.logoX ?? L*0.5), 0, R+0.012, 0, 0, 0);
+      return g; }
+    const sfLogo = m => [['SUREFIRE',0.06,0.15,0.16,900],[m,0.06,0.33,0.11,700]];
+    X['sf-socom556-rc2']   = () => can({len:6.6, dia:1.5, fin:'anoBlack2', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-RC2')});
+    X['sf-socom556-mini2'] = () => can({len:5.0, dia:1.5, fin:'anoBlack2', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-MINI2')});
+    X['sf-socom556-sb2']   = () => can({len:5.9, dia:1.5, fin:'anoBlack2', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-SB2')});
+    X['sf-socom556-rc4']   = () => can({len:6.3, dia:1.5, fin:'cerakoteGrey', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-RC4'), logoCol:'rgba(40,42,46,.9)'});
+    const daLogo = m => [['DEAD AIR',0.06,0.15,0.16,900],[m,0.06,0.33,0.12,800]];
+    X['deadair-sandman-s'] = () => can({len:6.9, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.15,0.75], collarFin:'serrBlack', rings:[5.6], logo:daLogo('SANDMAN-S')});
+    X['deadair-sandman-l'] = () => can({len:9.0, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.15,0.75], collarFin:'serrBlack', rings:[7.6], logo:daLogo('SANDMAN-L')});
+    X['rugged-razor556']   = () => can({len:5.4, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.15,0.6], rings:[3.6,4.3], logo:[['RUGGED',0.06,0.15,0.16,900],['RAZOR556',0.06,0.33,0.12,800]]});
+    X['hux-flow556ti']     = () => can({len:6.8, dia:1.8, fin:'titanium', rear:0.66, collar:[0.2,0.7], collarFin:'knurlBlack', flutes:10, fluteLen:2.8, fluteX:4.9, logo:[['HUXWRX',0.06,0.15,0.16,900],['FLOW 556 TI',0.06,0.33,0.11,700]], logoX:2.2, logoCol:'rgba(30,30,32,.9)'});
+    X['sico-omega300']     = () => can({len:6.98, dia:1.57, fin:'anoBlack', rear:0.66, rings:[0.9], logo:[['SILENCERCO',0.06,0.15,0.15,900],['OMEGA 300',0.06,0.33,0.12,800]]});
+    X['sico-saker556-asr'] = () => can({len:6.8, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.1,0.95], collarFin:'knurlBlack', logo:[['SILENCERCO',0.06,0.15,0.15,900],['SAKER 556',0.06,0.33,0.12,800]]});
+    X['cgs-hyperion']      = () => can({len:9.5, dia:1.75, fin:'titanium', rear:0.66, rings:[1.2,1.8,2.4,3.0,3.6,4.2,4.8,5.4,6.0,6.6,7.2,7.8,8.4], ringFin:'titanium', logo:[['CGS',0.06,0.15,0.17,900],['HYPERION',0.06,0.33,0.12,800]], logoX:4.6, logoCol:'rgba(30,30,32,.9)'});
+    X['kac-mcq1']          = () => can({len:4.43, dia:1.5, fin:'anoBlack2', rear:0.66, collar:[0.1,0.55], logo:[['KAC',0.06,0.15,0.17,900],['MCQ-1',0.06,0.33,0.12,800]]});
+    // ---------- muzzle devices (suppressor mounts) ----------
+    function fh(o){ const g = G(), L = o.len, R = o.r, f = o.fin || 'nitride', c = o.collar;
+      lathe(g,f,[[0,0],[0,R*0.82],[0.12,R*0.82],[0.16,R],[c,R],[c+0.06,R*0.86],[L,R*0.86],[L,0.24]]);
+      if (o.teeth) for (let i = 0; i < 12; i++) { const a = i/12*PI*2; box(g,f,0.12,0.05,0.07,c-0.1,Math.cos(a)*(R+0.02),Math.sin(a)*(R+0.02),a,0,0); }
+      if (o.taper) lathe(g,f,[[c-0.35,R],[c-0.35,R*1.04],[c-0.05,R*1.04],[c-0.05,R]]);
+      for (const s of [-1,1]) box(g,f,0.32,0.36,0.04,0.36,0,s*R*0.86);
+      slotsAround(g,c+(L-c)/2+0.06,L-c-0.12,R*0.88,o.prongs || [PI*2/3,PI,PI*4/3],0.11);
+      return g; }
+    function brake(o){ const g = G(), L = o.len, R = o.r, f = o.fin || 'nitride', c = o.collar;
+      lathe(g,f,[[0,0],[0,R*0.82],[0.12,R*0.82],[0.16,R],[c,R],[c+0.05,R*0.9],[L,R*0.9],[L,0.24]]);
+      for (const s of [-1,1]) { box(g,f,0.32,0.36,0.04,0.36,0,s*R*0.86); for (let i = 0; i < o.ports; i++) cyl(g,'hole',0.1,0.06,c+0.25+i*(L-c-0.45)/Math.max(1,o.ports-1),0,s*R*0.9,'z',14); }
+      return g; }
+    X['sf-socom-3prong']   = () => fh({len:2.3, r:0.46, collar:0.95, teeth:true, fin:'dlc'});
+    X['deadair-keymo-gov'] = () => fh({len:2.2, r:0.46, collar:0.8, taper:true, fin:'nitride', prongs:[0,PI/2,PI,PI*3/2]});
+    X['rugged-m2']         = () => brake({len:1.9, r:0.46, collar:0.6, ports:3, fin:'nitride'});
+    X['rugged-r3']         = () => fh({len:2.0, r:0.46, collar:0.6, fin:'nitride', prongs:[0,PI/2,PI,PI*3/2]});
+    X['hux-fhqd-556']      = () => fh({len:2.3, r:0.47, collar:0.85, taper:true, fin:'nitride'});
+    X['hux-mbqd-556']      = () => brake({len:2.2, r:0.47, collar:0.85, ports:3, fin:'nitride'});
+    X['sico-asr-fh-556']   = () => fh({len:2.1, r:0.45, collar:0.75, teeth:true, fin:'nitride'});
+    X['kac-qdc-fe']        = () => fh({len:2.4, r:0.45, collar:0.9, teeth:true, fin:'phosphate'});
+    // ---------- safety selectors ----------
+    function selector(o){ const g = G(), f = o.fin || 'anoBlack2';
+      const lever = (s, len, w, ang) => { const l = G(); g.add(l); l.position.z = s*0.5; l.rotation.z = ang;
+        latheAx(l,f,[[0,0.24],[0.08,0.24],[0.1,0.2],[0.1,0]],'z',0,0,0,24).rotation.y = s < 0 ? PI : 0;
+        rbox(l,f,len,w,0.08,0.035,len/2-0.05,0,s*0.04); if (o.grip) for (let i = 0; i < 3; i++) box(l,'hole',0.03,w*0.7,0.01,len-0.2-i*0.08,0,s*0.085); };
+      lever(-1, o.left, o.w || 0.2, 0); if (o.right) lever(1, o.right, (o.w || 0.2)*0.9, 0);
+      return g; }
+    X['radian-talon']   = () => selector({left:0.72, right:0.5, w:0.22, grip:true, fin:'anoBlack2'});
+    X['bad-elite-ambi'] = () => selector({left:0.78, right:0.55, w:0.2, grip:true, fin:'anoBlack'});
+    X['fcd-sf50q']      = () => selector({left:0.65, w:0.24, grip:true, fin:'anoBlack'});
+    X['fcd-sf90']       = () => selector({left:0.7, w:0.2, fin:'anoBlack'});
+    // ---------- optic mounts / risers ----------
+    function ringMount(o, h){ h = h ?? o.h; const g = G(), f = o.fin || 'anoBlack', r = o.tube/25.4/2, xs = o.rings || [-0.6, 3.1];
+      const b0 = xs[0] - 0.6, b1 = o.cant ? xs[0] + 1.9 : xs[1] + 0.6;
+      rbox(g,f,b1-b0,0.32,1.1,0.05,(b0+b1)/2,0.14,0); box(g,f,0.18,0.1,0.84,(b0+b1)/2,-0.04,0);
+      for (const x of [b0+0.5, b1-0.5]) { rbox(g,'anoBlack2',0.35,0.22,0.12,0.03,x,0.12,0.6); cyl(g,'steel',0.07,0.1,x,0.12,0.68,'z',12); }
+      if (o.cant) rbox(g,f,xs[1]-xs[0]+0.4,0.3,0.7,0.06,(xs[0]+xs[1])/2,h-r-0.18,0);
+      for (const x of xs) { lathe(g,f,[[x-0.28,r],[x-0.28,r+0.2],[x+0.28,r+0.2],[x+0.28,r]],0,h,0,40);
+        const up = h - r - 0.25; if (up > 0.05) extZ(g,f,[[x-0.34,0.28],[x+0.34,0.28],[x+0.24,0.28+up],[x-0.24,0.28+up]],o.skel ? 0.5 : 0.75,0,[],0.03);
+        for (const z of [-1,1]) cyl(g,'steel',0.06,0.16,x,h+0.08,z*(r+0.12),'y',10); }
+      if (o.logo) decal(g,1.5,0.22,mk(o.logo),(b0+b1)/2,0.14,0.556,0,0,0);
+      return g; }
+    X['unity-fast-lpvo'] = (h) => ringMount({tube:30, h:2.05, skel:true, cant:true, fin:'anoBlack', logo:[['UNITY FAST',0.05,0.11,0.11,900]]}, h);
+    X['kac-30mm-mount']  = (h) => ringMount({tube:30, h:1.5, fin:'anoBlack', logo:[['KAC',0.05,0.11,0.12,900]]}, h);
+    X['kac-34mm-mount']  = (h) => ringMount({tube:34, h:1.5, fin:'anoBlack', logo:[['KAC',0.05,0.11,0.12,900]]}, h);
+    X['vortex-pec30']    = (h) => ringMount({tube:30, h:1.574, cant:true, fin:'anoBlack', logo:[['VORTEX',0.05,0.11,0.12,900]]}, h);
+    X['vortex-pec34']    = (h) => ringMount({tube:34, h:1.574, cant:true, fin:'anoBlack', logo:[['VORTEX',0.05,0.11,0.12,900]]}, h);
+    X['holosun-510c-spacer'] = () => { const g = G(); rbox(g,'anoBlack',3.2,0.25,1.25,0.04,0,0.125,0); for (const x of [-1.2,1.2]) cyl(g,'hole',0.08,0.26,x,0.13,0,'y',12); return g; };
+    // ---------- back-up sights ----------
+    function rearSight(g,f,up,style){ rbox(g,f,1.3,0.3,0.92,0.05,0,0.15,0); box(g,f,0.16,0.1,0.84,0,-0.04,0);
+      const t = G(); g.add(t); t.position.set(-0.35,0.28,0); t.rotation.z = up ? 0 : -PI/2 + 0.08;
+      extZ(t,f,[[-0.12,0],[0.12,0],[0.12,0.75],[0.05,1.0],[-0.05,1.0],[-0.12,0.75]],0.8,0,[],0.03);
+      latheAx(t,f,[[0,0.2],[0.12,0.2],[0.12,0]],'x',0,0.9,0,20); cyl(t,'hole',0.045,0.3,0,0.9,0,'x',12);
+      latheAx(g,'knurlBlack',[[0,0.16],[0.12,0.16],[0.14,0.12],[0.14,0]],'z',0.3,0.35,0.46,18);
+      if (style === 'polymer') box(g,f,0.5,0.12,0.94,0.35,0.3,0); }
+    function frontSight(g,f,up){ rbox(g,f,1.1,0.3,0.92,0.05,0,0.15,0); box(g,f,0.16,0.1,0.84,0,-0.04,0);
+      const t = G(); g.add(t); t.position.set(0.3,0.28,0); t.rotation.z = up ? 0 : PI/2 - 0.08;
+      extZ(t,f,[[-0.14,0],[0.14,0],[0.14,0.8],[0.3,1.25],[-0.3,1.25],[-0.14,0.8]],0.75,0,[[[-0.18,0.95],[0.18,0.95],[0.2,1.18],[-0.2,1.18]]],0.03);
+      cyl(t,'steel',0.035,0.32,0,1.05,0,'y',10); }
+    function sightSet(o){ const g = G(), f = o.fin || 'anoBlack', fr = G(); fr.name = 'front';
+      if (o.offset) { const r = G(); r.rotation.x = PI/4; r.position.z = 0.25; g.add(r); rearSight(r,f,true); const fo = G(); fo.rotation.x = PI/4; fo.position.z = 0.25; fr.add(fo); frontSight(fo,f,true); }
+      else { rearSight(g,f,o.up,o.style); frontSight(fr,f,o.up); }
+      fr.position.x = 6; g.add(fr); return g; }
+    X['magpul-mbus3-rear']   = () => { const g = G(); rearSight(g,'polymer',true,'polymer'); return g; };
+    X['magpul-mbuspro-rear'] = () => { const g = G(); rearSight(g,'anoBlack',true,'steel'); return g; };
+    X['magpul-mbus3-front']  = () => { const g = G(); frontSight(g,'polymer',true); return g; };
+    X['magpul-mbuspro-front']= () => { const g = G(); frontSight(g,'anoBlack',true); return g; };
+    X['scalarworks-peak01']  = () => sightSet({up:true, fin:'anoBlack'});
+    X['scalarworks-peak02']  = () => sightSet({up:true, fin:'anoBlack2'});
+    X['kac-45-offset']       = () => sightSet({offset:true, fin:'anoBlack'});
+    // ---------- weapon lights ----------
+    function wlight(o){ const g = G(), L = o.len, hr = o.head/2, br = o.body ?? 0.5, f = o.fin || 'anoBlack';
+      lathe(g,f,[[0,0],[0,br*0.8],[0.08,br],[0.9,br],[0.95,br*0.92],[L-1.3,br*0.92],[L-0.95,hr],[L-0.02,hr],[L,hr*0.94],[L,0]],0,0,0,40);
+      lathe(g,'knurlBlack',[[0.15,br+0.005],[0.75,br+0.005]],0,0,0,40); lathe(g,'knurlBlack',[[1.3,br*0.93],[2.2,br*0.93]],0,0,0,40);
+      lathe(g,'rubber',[[-0.12,0],[-0.12,br*0.55],[0,br*0.6],[0,0]],0,0,0,24);
+      cyl(g,'glass',hr*0.88,0.02,L+0.005,0,0,'x',36); lathe(g,'steel',[[L-0.35,0.08],[L-0.05,hr*0.82],[L-0.04,hr*0.82]],0,0,0,36);
+      if (o.flats) for (const s of [-1,1]) box(g,f,L-1.4,0.06,br*1.2,(L-0.4)/2+0.3,s*br*0.95,0);
+      if (o.clamp) { rbox(g,f,1.4,0.42,0.75,0.05,L*0.55,0,-br-0.18); rbox(g,'anoBlack2',0.5,0.3,0.25,0.04,L*0.55,0,-br-0.5); cyl(g,'knurlBlack',0.18,0.22,L*0.55,0,-br-0.72,'z',16); }
+      if (o.logo) decal(g,Math.min(2.4,L-2.6),0.32,mk(o.logo),L*0.48,0,br*0.92+0.012,0,0,0);
+      return g; }
+    X['sf-m600df']      = () => wlight({len:6.2, head:1.25, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M600DF',0.05,0.26,0.09,700]]});
+    X['sf-m640dft-pro'] = () => wlight({len:6.3, head:1.6, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M640DFT-PRO',0.05,0.26,0.09,700]]});
+    X['sf-m300c']       = () => wlight({len:5.0, head:1.0, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M300C',0.05,0.26,0.09,700]]});
+    X['streamlight-hlx']= () => wlight({len:5.7, head:1.25, flats:true, clamp:true, logo:[['STREAMLIGHT',0.05,0.12,0.12,900],['PROTAC HL-X',0.05,0.26,0.09,700]]});
+    X['cloud-rein2']    = () => wlight({len:6.0, head:1.4, clamp:true, logo:[['CLOUD DEFENSIVE',0.05,0.12,0.11,900],['REIN 2.0',0.05,0.26,0.09,700]]});
+    X['modlite-okw']    = () => wlight({len:6.7, head:1.6, logo:[['MODLITE',0.05,0.12,0.13,900],['OKW-18650',0.05,0.26,0.09,700]]});
+    // ---------- light mounts (origin = handguard side surface; light axis at LIGHT_AT[style]) ----------
+    function scoutMount(o){ const g = G(), f = o.fin || 'anoBlack', [ly, lz] = o.style === 'offset' ? [0.55, 0.42] : [0, 0.62];
+      rbox(g,f,1.35,0.62,0.16,0.04,0,0,0.08); if (o.iface === 'pic') rbox(g,f,1.35,0.85,0.3,0.05,0,0,0.2);
+      extX(g,f,[[0.1,-0.25],[0.1,0.25],[lz-0.25,ly+0.32],[lz-0.25,ly-0.32]],1.0,-0.5);
+      lathe(g,f,[[-0.45,0.52],[-0.45,0.66],[0.45,0.66],[0.45,0.52]],0,ly,lz,36);
+      cyl(g,'steel',0.07,0.4,0,ly+0.62,lz,'y',10); return g; }
+    X['arisaka-inline-mlok']  = () => scoutMount({style:'inline', iface:'mlok'});
+    X['arisaka-offset-mlok']  = () => scoutMount({style:'offset', iface:'mlok'});
+    X['arisaka-inline-pic']   = () => scoutMount({style:'inline', iface:'pic'});
+    X['sf-m-mlok-s']          = () => scoutMount({style:'inline', iface:'mlok', fin:'anoBlack2'});
+    X['sf-m-1913-s']          = () => scoutMount({style:'inline', iface:'pic', fin:'anoBlack2'});
+    X['kac-mlok-scout']       = () => scoutMount({style:'offset', iface:'mlok', fin:'anoBlack2'});
+    // ---------- pressure switches (origin = handguard side surface, +z out) ----------
+    function pad(o){ const g = G(); rbox(g,'anoBlack',o.l+0.2,o.h+0.12,0.12,0.04,0,0,0.06); rbox(g,'rubber',o.l,o.h,o.t || 0.2,0.06,0,0,0.12+(o.t || 0.2)/2);
+      if (o.buttons) for (const x of o.buttons) cyl(g,'rubber',0.16,0.12,x,0,0.38,'z',18);
+      if (o.round) { cyl(g,'anoBlack',0.42,0.16,0,0,0.12,'z',28); cyl(g,'rubber',0.34,0.14,0,0,0.26,'z',28); }
+      return g; }
+    X['unity-axon']          = () => pad({l:1.3, h:0.5, buttons:[-0.3,0.3]});
+    X['unity-axon-sl']       = () => pad({l:1.0, h:0.45, buttons:[0]});
+    X['unity-axon-xl']       = () => pad({l:1.6, h:0.55, buttons:[-0.45,0,0.45]});
+    X['unity-modbutton-lite']= () => pad({l:0.8, h:0.4});
+    X['unity-hot-button']    = () => pad({l:0.1, h:0.1, t:0.02, round:true});
+    X['sf-st07']             = () => pad({l:2.3, h:0.45, t:0.14});
+    X['sf-xm07']             = () => pad({l:1.4, h:0.5, buttons:[0]});
+    X['sf-ds-sr07']          = () => pad({l:1.6, h:0.5, buttons:[-0.35,0.35]});
+    // ---------- lasers / IR (origin = rail top, +y up) ----------
+    function laserBox(o){ const g = G(), L = o.l, H = o.h, W = o.w, f = o.fin || 'anoBlack', y = 0.3 + H/2;
+      box(g,f,L*0.7,0.32,0.95,0,0.14,0); box(g,f,0.18,0.1,0.84,0,-0.04,0);
+      rbox(g,f,L,H,W,0.1,0,y,0);
+      const ap = o.apertures || [[0,0.22,0.2],[0,-0.22,0.2]];
+      for (const [z,dy,r] of ap) { cyl(g,'hole',r+0.04,0.06,L/2+0.01,y+dy,z,'x',24); cyl(g,o.lens || 'lensCoat',r,0.02,L/2+0.03,y+dy,z,'x',24); }
+      for (const [x,yy,z,r,ax] of (o.knobs || [[-L*0.2,y+H/2,0,0.2,'y'],[-L*0.2,y,W/2,0.2,'z']])) latheAx(g,'knurlBlack',[[0,r],[0.12,r],[0.14,r*0.8],[0.14,0]],ax,x,yy,z,20);
+      rbox(g,'rubber',0.5,0.3,0.12,0.04,-L*0.35,y,W/2+0.04);
+      if (o.logo) decal(g,L*0.45,0.24,mk(o.logo),L*0.12,y-H*0.18,W/2+0.012,0,0,0);
+      return g; }
+    X['holosun-le321-gr'] = () => laserBox({l:3.1, h:1.0, w:1.35, apertures:[[0,0.2,0.17],[-0.3,-0.2,0.17],[0.3,-0.2,0.17]], logo:[['HOLOSUN',0.04,0.12,0.11,900]]});
+    X['holosun-le221-gr'] = () => laserBox({l:2.3, h:0.75, w:1.0, fin:'titanium', apertures:[[-0.2,0,0.15],[0.2,0,0.15]], logo:[['HOLOSUN',0.04,0.12,0.1,900]]});
+    X['holosun-le420-gr'] = () => laserBox({l:3.4, h:1.15, w:1.45, apertures:[[0,0.22,0.3],[-0.35,-0.25,0.15],[0.35,-0.25,0.15]], logo:[['HOLOSUN',0.04,0.12,0.11,900]]});
+    X['steiner-dbal-i2']  = () => laserBox({l:3.6, h:1.2, w:1.5, fin:'anoBlack2', apertures:[[0,0.25,0.22],[-0.35,-0.25,0.14],[0.35,-0.25,0.14]], logo:[['STEINER',0.04,0.12,0.11,900],['DBAL-I2',0.6,0.12,0.09,700]]});
+    // ---------- foregrips / hand stops (origin = handguard bottom, -y down) ----------
+    function grip2(o){ const g = G(), f = o.fin || 'polymer';
+      extZ(g,'anoBlack2',[[-o.base/2,0],[o.base/2,0],[o.base/2,-0.12],[-o.base/2,-0.12]],0.5,0,[],0.02);
+      extZ(g,f,o.prof,o.w || 0.85,0,[],0.08);
+      if (o.ribs) for (let i = 0; i < o.ribs; i++) box(g,'polyMatte',0.06,0.04,(o.w || 0.85)+0.02,o.ribX + i*0.18,o.ribY - i*0.04,0);
+      return g; }
+    X['magpul-afg-mlok']      = () => grip2({base:2.6, prof:[[-1.6,-0.08],[1.4,-0.08],[0.9,-0.5],[-0.4,-1.05],[-1.6,-0.4]], w:1.05, ribs:5, ribX:-0.9, ribY:-0.75});
+    X['magpul-mvg-mlok']      = () => grip2({base:1.6, prof:[[-0.6,-0.08],[0.6,-0.08],[0.55,-1.0],[0.62,-3.0],[0.45,-3.3],[-0.5,-3.3],[-0.62,-3.0],[-0.5,-1.0]], w:1.1});
+    X['magpul-handstop-mlok'] = () => grip2({base:1.7, prof:[[-0.8,-0.08],[0.8,-0.08],[0.7,-0.7],[0.45,-0.8],[-0.75,-0.25]], w:0.9});
+    X['bcm-vg-mod3-mlok']     = () => grip2({base:1.5, prof:[[-0.6,-0.08],[0.6,-0.08],[0.5,-2.0],[0.3,-2.2],[-0.45,-2.2],[-0.55,-2.0]], w:1.0});
+    X['bcm-kag-mlok']         = () => grip2({base:2.2, prof:[[-1.2,-0.08],[1.1,-0.08],[0.9,-0.55],[0.6,-0.75],[-1.15,-0.3]], w:0.95});
+    X['arisaka-handstop-mlok']= () => grip2({base:1.4, fin:'anoBlack', prof:[[-0.7,-0.08],[0.7,-0.08],[0.62,-0.62],[0.4,-0.72],[-0.68,-0.22]], w:0.75});
+    X['arisaka-vg-mlok']      = () => grip2({base:1.4, fin:'anoBlack', prof:[[-0.55,-0.08],[0.55,-0.08],[0.48,-1.8],[0.3,-1.95],[-0.4,-1.95],[-0.5,-1.8]], w:0.85});
+    X['kac-fwd-grip']         = () => grip2({base:1.8, prof:[[-0.8,-0.08],[0.8,-0.08],[0.5,-1.0],[0.3,-3.2],[-0.2,-3.35],[-0.75,-3.1],[-0.55,-1.0]], w:1.05, ribs:4, ribX:0.25, ribY:-1.5});
+    // ---------- QD sling mounts (origin = handguard side surface, +z out) ----------
+    function qdMount(o){ const g = G(), f = o.fin || 'anoBlack';
+      rbox(g,f,o.l || 1.35,0.62,0.14,0.04,0,0,0.07); lathe(g,f,[[0,0.34],[0.32,0.34],[0.32,0.2],[0,0.2]],0,0,0,28).rotation.y = -PI/2;
+      latheAx(g,f,[[0,0.36],[0.32,0.36],[0.34,0.3],[0.34,0]],'z',0,0,0.1,28); cyl(g,'hole',0.18,0.05,0,0,0.45,'z',20); return g; }
+    X['magpul-mlok-qd'] = () => qdMount({});
+    X['bcm-mcmr-sm']    = () => qdMount({l:1.2});
+    X['kac-mlok-qd']    = () => qdMount({l:1.5, fin:'anoBlack2'});
+    X['magpul-asap-qd'] = () => { const g = G(); rbox(g,'anoBlack',0.2,1.5,1.7,0.05,0,0,0); latheAx(g,'anoBlack',[[0,0.36],[0.3,0.36],[0.32,0.3],[0.32,0]],'z',0,-0.4,0.75,24); cyl(g,'hole',0.18,0.05,0,-0.4,1.08,'z',20); return g; };
+    // ---------- rail covers (origin = handguard side surface, +z out; one panel) ----------
+    X['magpul-mlok-cover-t1'] = () => { const g = G(); rbox(g,'polymer',2.9,0.5,0.1,0.04,0,0,0.05); for (let i = 0; i < 8; i++) box(g,'polyMatte',0.08,0.42,0.03,-1.15+i*0.33,0,0.11); return g; };
+    X['magpul-mlok-cover-t2'] = () => { const g = G(); rbox(g,'polymer',1.45,0.42,0.07,0.03,0,0,0.035); return g; };
+    X['kac-rail-panel-11']    = () => { const g = G(); rbox(g,'polymer',4.3,0.78,0.12,0.03,0,0,0.06); for (let i = 0; i < 11; i++) box(g,'polyMatte',0.18,0.72,0.08,-1.97+i*0.394,0,0.15); return g; };
+    // ---------- slings (compare view: coiled; on the rifle view3d drapes a strap) ----------
+    function slingCoil(o){ const g = G(), f = o.fin || 'polyMatte';
+      const pts = []; for (let i = 0; i <= 64; i++) { const a = i/64*PI*2; pts.push(new THREE.Vector3(Math.cos(a)*3.2, Math.sin(a)*1.6, (i/64)*0.6)); }
+      const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.5, 4, false); geo.scale(1,1,0.12); mesh(g,geo,f);
+      for (const x of [-1.5, 1.5]) rbox(g,'polymer',0.6,1.3,0.25,0.06,x,-1.6,0.04);
+      if (o.qd) for (const x of [-2.6, 2.6]) { latheAx(g,'nitride',[[0,0.26],[0.12,0.26],[0.14,0.2],[0.14,0]],'z',x,-1.0,0.1,20); }
+      if (o.padded) rbox(g,'polyMatte',2.4,0.7,0.3,0.15,0,1.6,0);
+      return g; }
+    X['magpul-ms1']        = () => slingCoil({});
+    X['magpul-ms1-qdm']    = () => slingCoil({qd:true});
+    X['magpul-ms3-gen2']   = () => slingCoil({});
+    X['magpul-ms4-qd']     = () => slingCoil({qd:true});
+    X['bfg-vickers']       = () => slingCoil({fin:'polymer'});
+    X['bfg-vickers-padded']= () => slingCoil({fin:'polymer', padded:true});
+  }
 }

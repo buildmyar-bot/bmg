@@ -21,7 +21,7 @@ const UPPERS = {
   await p.reload(); await p.waitForTimeout(3500);
   await p.click('[data-tab="build"]');
   const st = () => p.evaluate(() => ({sel: JSON.parse(localStorage.getItem('ar15.selection')), incl: JSON.parse(localStorage.getItem('ar15.included')||'{}'), spare: JSON.parse(localStorage.getItem('ar15.spare')||'{}'),
-    total: document.querySelector('#total').textContent, badge: document.querySelector('#warnBadge').textContent, warns: document.querySelector('#warns').innerText,
+    total: document.querySelector('#total').textContent, badge: document.querySelector('#warnBadge').textContent, warns: document.querySelector('#warns').textContent,   // textContent: info notes are folded <details>
     tags: [...document.querySelectorAll('.incl')].map(e => e.textContent), glFail: getComputedStyle(document.querySelector('#glFail')).display}));
   const out = {};
   for (const [id, exp] of Object.entries(UPPERS)) {
@@ -43,7 +43,7 @@ const UPPERS = {
   }
   // Shot: BCM complete upper auto-filled
   await p.evaluate(() => pickPart('upper','bcm-urg-16-mid-mcmr15')); await p.waitForTimeout(1200);
-  await p.click('[data-toggle="handguard"]').catch(()=>{});
+  await p.evaluate(s => { secTab = slotSec(s); renderAll(); }, 'handguard').then(() => p.click('[data-toggle="handguard"]')).catch(()=>{});
   await p.screenshot({path:'shots-upper/bcm-complete-upper.png'});
   // Switching complete uppers clears the old host's parts
   await p.evaluate(() => pickPart('upper','aero-urg-m4e1-rone')); await p.waitForTimeout(400);

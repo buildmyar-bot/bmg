@@ -54,6 +54,23 @@
   .w.warn{background:#ffb6481a;border-color:var(--warn)}
   .w.info{background:#59a8ff14;border-color:var(--info)}
   .w b{display:block;margin-bottom:2px}
+  details.w{padding:5px 9px}
+  details.w summary{cursor:pointer;list-style:none}
+  details.w summary::-webkit-details-marker{display:none}
+  details.w summary b{display:inline;margin:0}
+  details.w summary::after{content:' ›';color:var(--mute)}
+  details.w[open] summary{margin-bottom:3px}
+  .secs{display:flex;gap:6px;margin:0 0 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .secs::-webkit-scrollbar{display:none}
+  .secs button{flex:none;padding:6px 12px;border-radius:16px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;white-space:nowrap;font-size:13px}
+  .secs button.on{background:var(--acc);border-color:var(--acc);color:#000;font-weight:600}
+  .secs.sub button{padding:4px 10px;font-size:12px}
+  .secs.sub button.on{background:#f0a83026;color:var(--acc)}
+  .secs .cnt{opacity:.7;font-weight:400;margin-left:4px}
+  .secs .dot{color:var(--err);margin-left:3px}
+  .slot.hid{display:none}
+  .sechint{color:var(--mute);font-size:12px;margin:-2px 0 8px}
+  tr.sech td{background:var(--panel2);font-weight:700;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
   .slot{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:var(--panel2)}
   .slot.sel{border-color:var(--acc)}
   .slot-h{display:flex;align-items:center;gap:8px;padding:9px 10px;cursor:pointer}
@@ -143,7 +160,7 @@
       <button data-tab="guide">Build guide</button>
       <button data-tab="saves">Save / Watch</button>
     </nav>
-    <div class="pane on" id="pane-build"><div class="pbar" id="pbar"></div><div class="warns" id="warns"></div><div id="slots"></div></div>
+    <div class="pane on" id="pane-build"><div class="pbar" id="pbar"></div><div id="secbar"></div><div class="warns" id="warns"></div><div id="slots"></div></div>
     <div class="pane" id="pane-list"></div>
     <div class="pane" id="pane-guide"></div>
     <div class="pane" id="pane-saves"></div>
@@ -168,19 +185,33 @@
 const PARTS = {
   ar15: {
     name: 'AR-15',
+    // section: which Build tab the slot lives in (lower | upper | rail | acc). Order here = order in lists and share links.
     slots: [
-      {id:'lower',    label:'Lower',          color:0x6b7a8f, required:true},
-      {id:'upper',    label:'Upper',          color:0x8899aa, required:true},
-      {id:'barrel',   label:'Barrel',         color:0x555a60, required:true},
-      {id:'handguard',label:'Handguard',      color:0x3f6f4f, required:true},
-      {id:'muzzle',   label:'Muzzle device',  color:0xb0603a, required:false},
-      {id:'stock',    label:'Stock',          color:0x8a6d3b, required:true},
-      {id:'grip',     label:'Grip',           color:0x9c4f7a, required:true},
-      {id:'trigger',  label:'Trigger',        color:0xe0c040, required:true, internal:true},
-      {id:'bcg',      label:'Bolt carrier',   color:0x40a0c0, required:true, internal:true},
-      {id:'charging', label:'Charging handle',color:0xd06060, required:true},
-      {id:'optic',    label:'Optic',          color:0x3a7bd5, required:false},
-      {id:'mag',      label:'Magazine',       color:0x777777, required:true},
+      {id:'lower',    label:'Lower',          color:0x6b7a8f, required:true,  section:'lower'},
+      {id:'trigger',  label:'Trigger',        color:0xe0c040, required:true,  section:'lower', internal:true},
+      {id:'grip',     label:'Grip',           color:0x9c4f7a, required:true,  section:'lower'},
+      {id:'selector', label:'Safety selector',color:0xc98a3a, required:false, section:'lower'},
+      {id:'stock',    label:'Stock',          color:0x8a6d3b, required:true,  section:'lower'},
+      {id:'mag',      label:'Magazine',       color:0x777777, required:true,  section:'lower'},
+      {id:'upper',    label:'Upper',          color:0x8899aa, required:true,  section:'upper'},
+      {id:'barrel',   label:'Barrel',         color:0x555a60, required:true,  section:'upper'},
+      {id:'handguard',label:'Handguard',      color:0x3f6f4f, required:true,  section:'upper'},
+      {id:'muzzle',   label:'Muzzle device',  color:0xb0603a, required:false, section:'upper'},
+      {id:'suppressor',label:'Suppressor',    color:0x8f8f9f, required:false, section:'upper'},
+      {id:'bcg',      label:'Bolt carrier',   color:0x40a0c0, required:true,  section:'upper', internal:true},
+      {id:'charging', label:'Charging handle',color:0xd06060, required:true,  section:'upper'},
+      {id:'optic',    label:'Optic',          color:0x3a7bd5, required:false, section:'upper'},
+      {id:'mount',    label:'Optic mount / riser', color:0x5a8fe0, required:false, section:'upper'},
+      {id:'buis',     label:'Rear sight / BUIS set', color:0x7aa2c8, required:false, section:'upper'},
+      {id:'buisf',    label:'Front sight',    color:0x6c94ba, required:false, section:'upper'},
+      {id:'light',    label:'Weapon light',   color:0xf2e15b, required:false, section:'rail'},
+      {id:'lightmount',label:'Light mount',   color:0xc8b84a, required:false, section:'rail'},
+      {id:'switch',   label:'Pressure switch',color:0xe07b39, required:false, section:'rail'},
+      {id:'laser',    label:'Laser / IR',     color:0x48c774, required:false, section:'rail'},
+      {id:'foregrip', label:'Foregrip / stop',color:0xa06cd5, required:false, section:'rail'},
+      {id:'qd',       label:'Sling mount',    color:0x9aa3ad, required:false, section:'rail'},
+      {id:'railcover',label:'Rail covers',    color:0x6d7a5d, required:false, section:'rail'},
+      {id:'sling',    label:'Sling',          color:0x8b7d5a, required:false, section:'acc'},
     ],
     parts: {
       lower: [
@@ -307,7 +338,7 @@ const PARTS = {
       ],
       muzzle: [
         {id:'sf-warcomp-556', brand:'SureFire', name:'WARCOMP 5.56 Flash Hider (1/2-28)', price:169.00,
-         url:'https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-556-1%2F2-28', spec:{platform:'ar15', thread:'1/2x28', length:2.7, kind:'comp'}},
+         url:'https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-556-1%2F2-28', spec:{platform:'ar15', thread:'1/2x28', length:2.7, kind:'comp', mount:'socom'}},
         {id:'bcm-comp-mod0', brand:'BCM', name:'BCM Compensator Mod 0 (5.56)', price:100.00,
          url:'https://bravocompanyusa.com/bcm-compensator-mod-0-5-56/', spec:{platform:'ar15', thread:'1/2x28', length:2.0, kind:'comp'}},
         {id:'aero-a2', brand:'Aero Precision', name:'AR15 A2 Birdcage Flash Hider (1/2x28)', price:10.00,
@@ -326,6 +357,22 @@ const PARTS = {
         {id:'dd-fs', brand:'Daniel Defense', name:'Flash Suppressor Assembly (5.56, 1/2x28)', price:61.00,
          url:'https://danieldefense.com/daniel-defense-flash-suppressor-assembly.html', note:'Daniel Defense\'s site blocks automated price checks, so the price here is the page\'s listed price (not tracked live).',
          spec:{platform:'ar15', thread:'1/2x28', length:1.875, kind:'flash'}},
+        {id:'sf-socom-3prong', brand:'SureFire', name:'SOCOM 3-Prong Flash Hider (SOCOM mount)', price:169.00,
+         url:'https://www.surefire.com/socom-3-prong-flash-hider/', spec:{platform:'ar15', thread:'1/2x28', length:2.3, kind:'flash', mount:'socom'}},
+        {id:'deadair-keymo-gov', brand:'Dead Air', name:'KeyMo GOV Flash Hider (KeyMo mount)', price:99.00,
+         url:'https://deadairsilencers.com/keymo-gov-flash-hider/', note:'Check thread pitch when ordering; this builder assumes the 1/2x28 version for 5.56 barrels.', spec:{platform:'ar15', thread:'1/2x28', length:2.2, kind:'flash', mount:'keymo'}},
+        {id:'rugged-m2', brand:'Rugged Suppressors', name:'M2 Brake (Rugged mount)', price:102.00,
+         url:'https://www.ruggedsuppressors.com/m2-brake', note:'Comes with the Razor556. Check thread pitch when ordering separately.', spec:{platform:'ar15', thread:'1/2x28', length:1.9, kind:'brake', mount:'rugged'}},
+        {id:'rugged-r3', brand:'Rugged Suppressors', name:'R3 Flash Mitigation System – 1/2x28 (5.56)', price:102.00,
+         url:'https://www.ruggedsuppressors.com/5-56-r3-flash-mitigation-system', spec:{platform:'ar15', thread:'1/2x28', length:2.0, kind:'flash', mount:'rugged'}},
+        {id:'hux-fhqd-556', brand:'HUXWRX', name:'Flash Hider-QD 556 1/2x28', price:159.00,
+         url:'https://huxwrx.com/flash-hider-qd-556-1-2x28/', spec:{platform:'ar15', thread:'1/2x28', length:2.3, kind:'flash', mount:'hux'}},
+        {id:'hux-mbqd-556', brand:'HUXWRX', name:'Muzzle Brake-QD 556 1/2x28', price:172.00,
+         url:'https://huxwrx.com/muzzle-brake-qd-556-1-2x28/', spec:{platform:'ar15', thread:'1/2x28', length:2.2, kind:'brake', mount:'hux'}},
+        {id:'sico-asr-fh-556', brand:'SilencerCo', name:'ASR Flash Hider 5.56 (1/2x28)', price:79.00,
+         url:'https://www.silencershop.com/silencerco-asr-flash-hider.html', note:'Silencer Shop price (dealer), SKU AC141.', spec:{platform:'ar15', thread:'1/2x28', length:2.1, kind:'flash', mount:'asr'}},
+        {id:'kac-qdc-fe', brand:'Knight\'s Armament', name:'5.56mm QDC 3-Prong Flash Eliminator Kit', price:136.80,
+         url:'https://www.knightarmco.com/12813/shop/signature-reduction/muzzle-devices/12-28/556mm-qdc-flash-eliminator-kit', spec:{platform:'ar15', thread:'1/2x28', length:2.4, kind:'flash', mount:'kac'}},
       ],
       stock: [
         {id:'magpul-moe-sl', brand:'Magpul', name:'MOE SL Carbine Stock – Mil-Spec', price:69.95,
@@ -445,7 +492,7 @@ const PARTS = {
         {id:'holosun-510c', brand:'Holosun', name:'HS510C Open Reflex (QD mount)', price:364.69,
          url:'https://www.holosun.com/products/hs510c', spec:{type:'reflex', height:1.41, mountIncluded:true}},
         {id:'vortex-se16', brand:'Vortex', name:'Strike Eagle 1-6x24 LPVO', price:499.99,
-         url:'https://vortexoptics.com/vortex-strike-eagle-1-6x24-ar-bdc3.html', spec:{type:'lpvo', height:1.54, mountIncluded:false}},
+         url:'https://vortexoptics.com/vortex-strike-eagle-1-6x24-ar-bdc3.html', spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
         {id:'vortex-spitfire3', brand:'Vortex', name:'Spitfire HD Gen II 3x Prism Scope', price:579.99,
          url:'https://vortexoptics.com/spitfire-hd-gen-ii-3x-prism-scope.html', spec:{type:'prism', height:1.6, mountIncluded:true}},
         {id:'holosun-he510c-gr', brand:'Holosun', name:'HE510C-GR Green Dot Open Reflex (QD mount)', price:399.99,
@@ -453,16 +500,196 @@ const PARTS = {
          spec:{type:'reflex', height:1.41, mountIncluded:true}},
         {id:'vortex-se18', brand:'Vortex', name:'Strike Eagle 1-8x24 AR-BDC3 LPVO', price:559.99,
          url:'https://vortexoptics.com/vortex-strike-eagle-1-8x24-ar-bdc3.html',
-         spec:{type:'lpvo', height:1.54, mountIncluded:false}},
+         spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
         {id:'vortex-pst16', brand:'Vortex', name:'Viper PST Gen II 1-6x24 LPVO', price:899.99,
          url:'https://vortexoptics.com/vortex-viper-pst-gen-2-1-6x24-riflescope.html',
-         spec:{type:'lpvo', height:1.54, mountIncluded:false}},
+         spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
         {id:'vortex-venom16', brand:'Vortex', name:'Venom 1-6x24 SFP AR-BDC3 LPVO', price:449.99,
          url:'https://vortexoptics.com/riflescopes-venom-1-6x24.html',
-         spec:{type:'lpvo', height:1.54, mountIncluded:false}},
+         spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
         {id:'vortex-razor-g3', brand:'Vortex', name:'Razor HD Gen III 1-10x24 FFP LPVO', price:3999.99,
          url:'https://vortexoptics.com/vortex-razor-hd-gen-iii-1-10x24-riflescope.html',
-         spec:{type:'lpvo', height:1.62, mountIncluded:false}},
+         spec:{type:'lpvo', height:1.62, mountIncluded:false, tube:34}},
+      ],
+      selector: [
+        {id:'radian-talon', brand:'Radian Weapons', name:'Talon 45/90 Ambidextrous Safety Selector – 2 Lever Kit', price:64.95,
+         url:'https://radianweapons.com/product/talon-4590-2-lever-kit', spec:{ambi:true, throw:'45/90'}},
+        {id:'bad-elite-ambi', brand:'Battle Arms Development', name:'BAD-ASS ELITE Ambidextrous Safety Selector Kit', price:84.95,
+         url:'https://battlearmsdevelopment.com/shop/bad-ass-elite-bad-ass-elite-ambidextrous-safety-selector-kit-lightweight-billet-aluminum-standard-and-short-levers-reversible-9060-degrees-with-fiber-optic-channel-299', spec:{ambi:true, throw:'90/60'}},
+        {id:'fcd-sf50q', brand:'Forward Controls Design', name:'SF-50Q 50° Single-Sided Semi-Auto Safety (offset lever)', price:67.50,
+         url:'https://www.forwardcontrolsdesign.com/SF-50Q-50-degree-single-sided-semi-auto-safety-Q-offset-lever_p_659.html', spec:{ambi:false, throw:'50'}},
+        {id:'fcd-sf90', brand:'Forward Controls Design', name:'SF-90 Single-Sided Semi-Auto Safety (non-offset lever)', price:67.50,
+         url:'https://www.forwardcontrolsdesign.com/SF-90-single-sided-semi-auto-safety-non-offset-lever_p_660.html', spec:{ambi:false, throw:'90'}},
+      ],
+      suppressor: [
+        {id:'sf-socom556-rc2', brand:'SureFire', name:'SOCOM556-RC2 Suppressor', price:1329.00,
+         url:'https://www.surefire.com/socom556-rc2/', spec:{cal:'5.56', mounts:['socom'], m:{len:6.6, dia:1.5}}},
+        {id:'sf-socom556-mini2', brand:'SureFire', name:'SOCOM556-MINI2 Suppressor', price:1329.00,
+         url:'https://www.surefire.com/socom556-mini2/', spec:{cal:'5.56', mounts:['socom'], m:{len:5.0, dia:1.5}}},
+        {id:'sf-socom556-sb2', brand:'SureFire', name:'SOCOM556-SB2 Suppressor', price:1349.00,
+         url:'https://www.surefire.com/socom556-sb2/', spec:{cal:'5.56', mounts:['socom'], m:{len:5.9, dia:1.5}}},
+        {id:'sf-socom556-rc4', brand:'SureFire', name:'SOCOM556-RC4 Suppressor', price:1549.00,
+         url:'https://www.surefire.com/socom556-rc4/', spec:{cal:'5.56', mounts:['socom'], m:{len:6.3, dia:1.5}}},
+        {id:'deadair-sandman-s', brand:'Dead Air', name:'Sandman-S Suppressor (7.62, KeyMo)', price:999.00,
+         url:'https://deadairsilencers.com/silencers/sandman-s/', spec:{cal:'.30', mounts:['keymo'], m:{len:6.9, dia:1.5}}},
+        {id:'deadair-sandman-l', brand:'Dead Air', name:'Sandman-L Suppressor (7.62, KeyMo)', price:1099.00,
+         url:'https://deadairsilencers.com/silencers/sandman-l/', spec:{cal:'.30', mounts:['keymo'], m:{len:9.0, dia:1.5}}},
+        {id:'rugged-razor556', brand:'Rugged Suppressors', name:'Razor556 Suppressor (includes M2 brake)', price:836.00,
+         url:'https://www.ruggedsuppressors.com/razor556tm', note:'Ships with a 5.56 M2 Muzzle Brake (1/2x28) and front cap (per Rugged).',
+         includes:[{slot:'muzzle', part:'rugged-m2'}], spec:{cal:'5.56', mounts:['rugged'], m:{len:5.4, dia:1.5}}},
+        {id:'hux-flow556ti', brand:'HUXWRX', name:'FLOW 556 Ti Suppressor Kit (includes Flash Hider-QD 1/2x28)', price:1624.00,
+         url:'https://huxwrx.com/flow-556-ti', note:'HUXWRX lists the MSRP for the kit with one Flash Hider-QD 556 1/2x28. 6.8" long, 1.8" diameter, 11.4 oz.',
+         includes:[{slot:'muzzle', part:'hux-fhqd-556'}], spec:{cal:'5.56', mounts:['hux'], len:6.8, m:{len:6.8, dia:1.8}}},
+        {id:'sico-omega300', brand:'SilencerCo', name:'Omega 300 Suppressor (direct thread)', price:699.00,
+         url:'https://silencerco.com/silencers/omega-300/', note:'SilencerCo blocks automated price checks; price from SilencerCo\'s listing via search (not tracked live). Ships with a 5/8x24 Bravo direct-thread mount and a .30 Bravo Anchor Brake. 6.98" long, 1.57" dia.',
+         spec:{cal:'.30', mounts:['direct'], dt:'5/8x24', len:6.98, m:{len:6.98, dia:1.57}}},
+        {id:'sico-saker556-asr', brand:'SilencerCo', name:'Saker 556 ASR Suppressor', price:797.00,
+         url:'https://www.silencershop.com/silencerco-saker-556-asr.html', note:'Silencer Shop price (a dealer, not SilencerCo MSRP). Mounts on SilencerCo ASR muzzle devices.',
+         spec:{cal:'5.56', mounts:['asr'], m:{len:6.8, dia:1.5}}},
+        {id:'cgs-hyperion', brand:'CGS Group', name:'Hyperion Suppressor (titanium, 5/8x24 direct thread)', price:1999.00,
+         url:'https://cgsgroup.com/product/hyperion/', note:'CGS lists 9.5" overall, 15.1 oz, 1.75" dia, 5/8x24.',
+         spec:{cal:'.30', mounts:['direct'], dt:'5/8x24', len:9.5, m:{len:9.5, dia:1.75}}},
+        {id:'kac-mcq1', brand:'Knight\'s Armament', name:'5.56mm MCQ-1 Suppressor', price:1275.00,
+         url:'https://www.knightarmco.com/36001/shop/signature-reduction/rifle-suppressors/5-56mm/5-56mm-mcq1', note:'KAC lists 4.43" overall, adds 3.85", 13.9 oz. Fits KAC 5.56 QDC muzzle devices.',
+         spec:{cal:'5.56', mounts:['kac'], m:{len:4.43, dia:1.5}}},
+      ],
+      mount: [
+        {id:'unity-fast-lpvo', brand:'Unity Tactical', name:'FAST LPVO Scope Mount (30mm or 34mm rings)', price:369.00,
+         url:'https://unitytactical.com/product/fast-lpvo/', note:'2.05" optical centerline. Order the 30mm or 34mm ring size to match your scope.', spec:{kind:'rings', tubes:[30,34], height:2.05}},
+        {id:'kac-30mm-mount', brand:'Knight\'s Armament', name:'30mm 1-Piece Scope Mount', price:408.99,
+         url:'https://www.knightarmco.com/1949/shop/sighting/optic-mounts/30mm/30-mm-mount-2', spec:{kind:'rings', tubes:[30], height:1.5}},
+        {id:'kac-34mm-mount', brand:'Knight\'s Armament', name:'34mm 1-Piece Scope Mount', price:481.14,
+         url:'https://www.knightarmco.com/1947/shop/sighting/optic-mounts/34mm/34mm-mount-k', spec:{kind:'rings', tubes:[34], height:1.5}},
+        {id:'vortex-pec30', brand:'Vortex', name:'Precision Extended Cantilever 30mm Mount', price:349.99,
+         url:'https://vortexoptics.com/precision-extended-cantilever-mount-30-mm-2022.html', spec:{kind:'rings', tubes:[30], height:1.574}},
+        {id:'vortex-pec34', brand:'Vortex', name:'Precision Extended Cantilever 34mm Mount', price:349.99,
+         url:'https://vortexoptics.com/precision-extended-cantilever-mount-34-mm-2022.html', spec:{kind:'rings', tubes:[34], height:1.574}},
+        {id:'holosun-510c-spacer', brand:'Holosun', name:'510C Spacer Riser Plate', price:23.52,
+         url:'https://www.holosun.com/products/510c-spacer', note:'Fits only the HS510C family; goes between the optic and its factory mount. Holosun does not list the added height.', spec:{kind:'riser', fits:['holosun-510c','holosun-he510c-gr'], adds:0.25}},
+      ],
+      buis: [
+        {id:'magpul-mbus3-rear', brand:'Magpul', name:'MBUS 3 Sight – Rear', price:59.95,
+         url:'https://magpul.com/mbus-3-sight-rear.html', spec:{kind:'rear', style:'polymer'}},
+        {id:'magpul-mbuspro-rear', brand:'Magpul', name:'MBUS Pro Sight – Rear', price:124.95,
+         url:'https://magpul.com/mbus-pro-sight-rear.html', spec:{kind:'rear', style:'steel'}},
+        {id:'scalarworks-peak01', brand:'Scalarworks', name:'PEAK/01 Fixed Iron Sights (front + rear)', price:129.00,
+         url:'https://scalarworks.com/shop/iron-sights/peak-01/', spec:{kind:'set', style:'fixed'}},
+        {id:'scalarworks-peak02', brand:'Scalarworks', name:'PEAK/02 Folding Iron Sights (front + rear)', price:129.00,
+         url:'https://scalarworks.com/shop/iron-sights/peak-02/', spec:{kind:'set', style:'folding'}},
+        {id:'kac-45-offset', brand:'Knight\'s Armament', name:'45° Offset Folding Micro Sights, 200-600 m (kit)', price:350.83,
+         url:'https://www.knightarmco.com/12642/shop/sighting/buis/offset/45-offset-folding-micro-sights', spec:{kind:'set', style:'offset'}},
+      ],
+      buisf: [
+        {id:'magpul-mbus3-front', brand:'Magpul', name:'MBUS 3 Sight – Front', price:39.95,
+         url:'https://magpul.com/mbus-3-sight-front.html', spec:{kind:'front', style:'polymer'}},
+        {id:'magpul-mbuspro-front', brand:'Magpul', name:'MBUS Pro Sight – Front', price:104.95,
+         url:'https://magpul.com/mbus-pro-sight-front.html', spec:{kind:'front', style:'steel'}},
+      ],
+      light: [
+        {id:'sf-m600df', brand:'SureFire', name:'M600DF Scout Light (M75 Picatinny mount)', price:399.00,
+         url:'https://www.surefire.com/m600df-scout-light-weaponlight/', spec:{body:'scout', tail:'surefire', mountIncl:'pic', len:6.2, head:1.25}},
+        {id:'sf-m640dft-pro', brand:'SureFire', name:'M640DFT-PRO Turbo Scout Light Pro', price:419.00,
+         url:'https://www.surefire.com/m640dft-pro-turbo-scout-light-pro/', note:'Low-profile mount with Picatinny and M-LOK cleats included (per SureFire).', spec:{body:'scout-pro', tail:'surefire', mountIncl:'both', len:6.3, head:1.6}},
+        {id:'sf-m300c', brand:'SureFire', name:'M300C Mini Scout Light (M75 Picatinny mount)', price:499.00,
+         url:'https://www.surefire.com/m300c/', spec:{body:'scout', tail:'surefire', mountIncl:'pic', len:5.0, head:1.0}},
+        {id:'streamlight-hlx', brand:'Streamlight', name:'ProTac Rail Mount HL-X', price:264.28, approx:true,
+         url:'https://www.streamlight.com/products/detail/protac-rail-mount-hl-x', note:'Streamlight\'s page loads prices by script; MSRP from dealer listings (not tracked live). Integral Picatinny clamp; ships with a remote and a push-button tail.', spec:{body:'integral', tail:'streamlight', mountIncl:'pic', len:5.7, head:1.25}},
+        {id:'cloud-rein2', brand:'Cloud Defensive', name:'REIN 2.0 Complete Kit (Picatinny mount + switch)', price:379.99,
+         url:'https://www.bauer-precision.com/cloud-defensive-rein-gen-2-complete-kit-od-green/', note:'Cloud Defensive blocks automated checks, so this is a dealer page (Bauer Precision, OD Green). Kit includes the light, remote switch/tail, 18650 battery and a Picatinny mount.', spec:{body:'integral', tail:'cloud', mountIncl:'pic', switchIncl:true, len:6.0, head:1.4}},
+        {id:'modlite-okw', brand:'Modlite', name:'OKW-18650 Light Package', price:309.00, approx:true,
+         url:'https://modlite.com/products/modlite-okw-18650-rifle-light-packages', note:'Modlite blocks automated checks; price from search results (not tracked live). Light head, body, tail, battery and charger; no mount.', spec:{body:'scout', tail:'modlite', mountIncl:'none', len:6.7, head:1.6}},
+      ],
+      lightmount: [
+        {id:'arisaka-inline-mlok', brand:'Arisaka Defense', name:'Inline Scout Mount M-LOK', price:45.00,
+         url:'https://arisakadefense.com/inline-scout-mount-m-lok/', spec:{iface:'mlok', fits:['scout','scout-pro'], style:'inline'}},
+        {id:'arisaka-offset-mlok', brand:'Arisaka Defense', name:'Offset Scout Mount M-LOK', price:50.00,
+         url:'https://arisakadefense.com/offset-scout-mount-m-lok/', spec:{iface:'mlok', fits:['scout','scout-pro'], style:'offset'}},
+        {id:'arisaka-inline-pic', brand:'Arisaka Defense', name:'Inline Scout Mount Picatinny', price:50.00,
+         url:'https://arisakadefense.com/inline-scout-mount-picatinny/', spec:{iface:'pic', fits:['scout','scout-pro'], style:'inline'}},
+        {id:'sf-m-mlok-s', brand:'SureFire', name:'M-MLOK-S Scout Light Pro M-LOK Mount', price:70.00,
+         url:'https://www.surefire.com/m-mlok-s-scout-light-pro-m-lok-mount/', spec:{iface:'mlok', fits:['scout-pro'], style:'inline'}},
+        {id:'sf-m-1913-s', brand:'SureFire', name:'M-1913-S-BK Scout Light Pro Picatinny Mount', price:70.00,
+         url:'https://www.surefire.com/m-1913-s-bk-scout-light-pro-picatinny-mount/', spec:{iface:'pic', fits:['scout-pro'], style:'inline'}},
+        {id:'kac-mlok-scout', brand:'Knight\'s Armament', name:'M-LOK Scout Light Mount', price:68.61,
+         url:'https://www.knightarmco.com/12402/shop/accessories/control-accessories-m-lok/m-lok-scout-light-mount', spec:{iface:'mlok', fits:['scout','scout-pro'], style:'offset'}},
+      ],
+      switch: [
+        {id:'unity-axon', brand:'Unity Tactical', name:'AXON Light Switch', price:154.00,
+         url:'https://unitytactical.com/product/axon/', note:'Order the version for your light; check Unity\'s fit list.', spec:{fits:['surefire','modlite','cloud']}},
+        {id:'unity-axon-sl', brand:'Unity Tactical', name:'AXON SL Light Switch', price:114.00,
+         url:'https://unitytactical.com/product/axon-sl/', note:'Order the version for your light; check Unity\'s fit list.', spec:{fits:['surefire','modlite','cloud']}},
+        {id:'unity-axon-xl', brand:'Unity Tactical', name:'AXON XL Light + Laser Switch', price:349.00,
+         url:'https://unitytactical.com/product/axon-xl/', note:'Runs a light and a laser from one pad. Check Unity\'s fit list for your light and laser.', spec:{fits:['surefire','modlite','cloud'], laser:true}},
+        {id:'unity-modbutton-lite', brand:'Unity Tactical', name:'MODBUTTON LITE', price:86.00,
+         url:'https://unitytactical.com/product/modbutton-lite/', note:'Check Unity\'s fit list for your light.', spec:{fits:['surefire','modlite']}},
+        {id:'unity-hot-button', brand:'Unity Tactical', name:'Hot Button Rail Mount (remote switch)', price:108.00,
+         url:'https://arisakadefense.com/products/unity-hot-button-rail-mount.html', note:'Arisaka Defense price (dealer). Check Unity\'s fit list for your light.', spec:{fits:['surefire','modlite','cloud']}},
+        {id:'sf-st07', brand:'SureFire', name:'ST07 Tape Switch', price:74.00,
+         url:'https://www.surefire.com/st07/', spec:{fits:['surefire']}},
+        {id:'sf-xm07', brand:'SureFire', name:'XM07 Remote Switch', price:185.00,
+         url:'https://www.surefire.com/xm07/', spec:{fits:['surefire']}},
+        {id:'sf-ds-sr07', brand:'SureFire', name:'DS-SR07 Dual Switch', price:223.00,
+         url:'https://www.surefire.com/ds-sr07/', spec:{fits:['surefire']}},
+      ],
+      laser: [
+        {id:'holosun-le321-gr', brand:'Holosun', name:'LE321-GR Green + IR Laser & IR Illuminator', price:1235.28,
+         url:'https://www.holosun.com/products/le321-gr', note:'Visible green laser, Class 1 IR laser and IR illuminator; Picatinny mount (per Holosun).', spec:{beams:'green + IR', mount:'pic', size:'l'}},
+        {id:'holosun-le221-gr', brand:'Holosun', name:'LE221-GR Dual Laser Green + IR (titanium)', price:858.81,
+         url:'https://www.holosun.com/products/le221-gr', spec:{beams:'green + IR', mount:'pic', size:'s'}},
+        {id:'holosun-le420-gr', brand:'Holosun', name:'LE420-GR Green/IR Laser, IR Illuminator + White Light', price:1411.75,
+         url:'https://www.holosun.com/products/le420-gr', note:'Has its own white light, so a separate weapon light is optional.', spec:{beams:'green + IR + white light', mount:'pic', size:'l', light:true}},
+        {id:'steiner-dbal-i2', brand:'Steiner', name:'DBAL-I2 Visible + IR Laser / IR Illuminator', price:2010.99,
+         url:'https://www.steiner-optics.com/products/dbal-i2', spec:{beams:'visible + IR', mount:'pic', size:'l'}},
+      ],
+      foregrip: [
+        {id:'magpul-afg-mlok', brand:'Magpul', name:'M-LOK AFG Angled Fore Grip', price:26.95,
+         url:'https://magpul.com/m-lok-afg-angled-fore-grip.html', spec:{iface:'mlok', kind:'angled'}},
+        {id:'magpul-mvg-mlok', brand:'Magpul', name:'M-LOK MVG Vertical Grip', price:22.95,
+         url:'https://magpul.com/m-lok-mvg-vertical-grip.html', spec:{iface:'mlok', kind:'vertical'}},
+        {id:'magpul-handstop-mlok', brand:'Magpul', name:'M-LOK Hand Stop Kit', price:24.95,
+         url:'https://magpul.com/m-lok-handstop-kit.html', spec:{iface:'mlok', kind:'stop'}},
+        {id:'bcm-vg-mod3-mlok', brand:'BCM', name:'BCMGUNFIGHTER Vertical Grip Mod 3 (M-LOK)', price:21.00,
+         url:'https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/', spec:{iface:'mlok', kind:'vertical-short'}},
+        {id:'bcm-kag-mlok', brand:'BCM', name:'BCMGUNFIGHTER KAG Kinesthetic Angled Grip (M-LOK)', price:21.00,
+         url:'https://bravocompanyusa.com/bcm-kag-black-m-lok-compatible/', spec:{iface:'mlok', kind:'kag'}},
+        {id:'arisaka-handstop-mlok', brand:'Arisaka Defense', name:'Hand Stop M-LOK', price:35.00,
+         url:'https://arisakadefense.com/hand-stop-m-lok/', spec:{iface:'mlok', kind:'stop'}},
+        {id:'arisaka-vg-mlok', brand:'Arisaka Defense', name:'Vertical Grip M-LOK', price:35.00,
+         url:'https://arisakadefense.com/vertical-grip-m-lok/', spec:{iface:'mlok', kind:'vertical-short'}},
+        {id:'kac-fwd-grip', brand:'Knight\'s Armament', name:'Forward Pistol Grip (Picatinny)', price:84.24,
+         url:'https://www.knightarmco.com/2009/shop/accessories/mil-std-1913/forward-pistol-grip-k', spec:{iface:'pic', kind:'vertical'}},
+      ],
+      qd: [
+        {id:'magpul-mlok-qd', brand:'Magpul', name:'M-LOK QD Sling Mount', price:20.95,
+         url:'https://magpul.com/m-lok-qd-sling-mount.html', spec:{iface:'mlok'}},
+        {id:'bcm-mcmr-sm', brand:'BCM', name:'MCMR-SM QD Sling Mount (M-LOK)', price:20.00,
+         url:'https://bravocompanyusa.com/bcm-mcmr-sm-quick-detachable-sling-mount-m-lok-compatible/', spec:{iface:'mlok'}},
+        {id:'kac-mlok-qd', brand:'Knight\'s Armament', name:'M-LOK QD Sling Mount', price:94.97,
+         url:'https://www.knightarmco.com/12411/shop/accessories/control-accessories-m-lok/m-lok-sling-mount', spec:{iface:'mlok'}},
+        {id:'magpul-asap-qd', brand:'Magpul', name:'ASAP QD Ambidextrous Sling Attachment Point (receiver end plate)', price:29.95,
+         url:'https://magpul.com/asap-qd-ambidextrous-sling-attachment-point.html', note:'Replaces the receiver end plate at the back of the lower (not on the handguard).', spec:{iface:'endplate'}},
+      ],
+      railcover: [
+        {id:'magpul-mlok-cover-t1', brand:'Magpul', name:'M-LOK Rail Covers, Type 1', price:16.95,
+         url:'https://magpul.com/m-lok-rail-covers-type1.html', spec:{iface:'mlok', kind:'t1'}},
+        {id:'magpul-mlok-cover-t2', brand:'Magpul', name:'M-LOK Rail Covers, Type 2', price:15.95,
+         url:'https://magpul.com/m-lok-rail-covers-type2.html', spec:{iface:'mlok', kind:'t2'}},
+        {id:'kac-rail-panel-11', brand:'Knight\'s Armament', name:'11 Rib Rail Panel (Picatinny), Black', price:28.15,
+         url:'https://www.knightarmco.com/2114/shop/accessories/mil-std-1913/11-ribbed-rail-cover-panel', spec:{iface:'pic', kind:'kac'}},
+      ],
+      sling: [
+        {id:'magpul-ms1', brand:'Magpul', name:'MS1 Sling', price:42.95,
+         url:'https://magpul.com/ms1-sling.html', spec:{points:2, attach:'loop'}},
+        {id:'magpul-ms1-qdm', brand:'Magpul', name:'MS1 QDM Sling', price:89.95,
+         url:'https://magpul.com/ms1-qdm-sling.html', spec:{points:2, attach:'qd'}},
+        {id:'magpul-ms3-gen2', brand:'Magpul', name:'MS3 Sling GEN2', price:59.95,
+         url:'https://magpul.com/ms3-sling-gen-2.html', spec:{points:'1/2', attach:'loop'}},
+        {id:'magpul-ms4-qd', brand:'Magpul', name:'MS4 Dual QD Sling GEN2', price:79.95,
+         url:'https://magpul.com/ms4-dual-qd-sling-gen-2.html', spec:{points:'1/2', attach:'qd'}},
+        {id:'bfg-vickers', brand:'Blue Force Gear', name:'Vickers Sling', price:49.95,
+         url:'https://blueforcegear.com/vickers-sling', spec:{points:2, attach:'loop'}},
+        {id:'bfg-vickers-padded', brand:'Blue Force Gear', name:'Padded Vickers Sling', price:49.95,
+         url:'https://blueforcegear.com/padded-vickers-sling', spec:{points:2, attach:'loop', padded:true}},
       ],
       mag: [
         {id:'pmag30-window', brand:'Magpul', name:'PMAG 30 AR/M4 GEN M3 Window', price:18.95,
@@ -491,6 +718,10 @@ const PARTS = {
       'Starter build': {lower:'aero-m4e1-lower', upper:'aero-m4e1-thr', barrel:'bcm-16-mid', handguard:'bcm-mcmr-13',
         muzzle:'aero-a2', stock:'magpul-moe-sl', grip:'bcm-grip-mod3', trigger:'alg-act', bcg:'bcm-bcg',
         charging:'bcm-ch-mod4', optic:'holosun-510c', mag:'pmag30-window'},
+      'Suppressed kit': {lower:'aero-m4e1-lower', upper:'aero-m4e1-thr', barrel:'bcm-16-mid', handguard:'bcm-mcmr-13',
+        muzzle:'sf-socom-3prong', suppressor:'sf-socom556-rc2', stock:'magpul-moe-sl', grip:'bcm-grip-mod3', trigger:'alg-act', selector:'radian-talon', bcg:'bcm-bcg',
+        charging:'bcm-ch-mod4', optic:'vortex-se16', mount:'unity-fast-lpvo', buis:'kac-45-offset', mag:'pmag30-window',
+        light:'sf-m640dft-pro', switch:'unity-axon', laser:'holosun-le221-gr', foregrip:'magpul-handstop-mlok', qd:'magpul-mlok-qd', railcover:'magpul-mlok-cover-t1', sling:'magpul-ms4-qd'},
     },
   },
 };
@@ -518,6 +749,12 @@ let watch = load(LS.watch, {});
 let included = load(LS.incl, {}) || {};
 let spare = load(LS.spare, {}) || {};
 let activeSlot = 'barrel';
+/* Build-pane section tabs: Lower | Upper (sub-tabs: Upper parts | Rail) | Accessories | All */
+const SECTIONS = [['lower','Lower'],['upper','Upper'],['acc','Accessories'],['all','All']];
+const SUBSECTIONS = [['upper','Upper parts'],['rail','Rail']];
+const SEC_HINT = {lower:'Lower receiver, fire controls, stock and magazine.', upper:'Upper, barrel, muzzle, suppressor, BCG, optic and sights.', rail:'Things that bolt onto the handguard: light, switch, laser, grip, sling mount, covers.', acc:'Gear that goes with the rifle.', all:'Every slot on one page.'};
+const slotSec = id => CAT.slots.find(s => s.id === id)?.section || 'upper';
+let secTab = slotSec(activeSlot);
 const part = slot => sel[slot] ? byId[sel[slot]] : null;
 
 /* Bundled / "included with" parts: any catalog part may declare includes:[{slot, part}].
@@ -564,11 +801,11 @@ function pickPart(slot, id){
 
 sanitizeBundles();
 
-/* ===== share links: #b=v1;slot=partId;inc=slot,slot;sp=slot:partId  (no server) ===== */
+/* ===== share links: #b=v2;slot=partId;inc=slot,slot;sp=slot:partId  (no server; v1 links from before the accessory slots still decode) ===== */
 let viewingShared = false, shareNotices = [];
 function currentBuild(){ return {sel: {...sel}, included: {...included}, spare: {...spare}}; }
 function encodeBuild(b){
-  const bits = ['v1'];
+  const bits = ['v2'];   // v2 = v1 format plus the accessory slots; v1 links still load
   for (const s of CAT.slots) { const id = b.sel[s.id]; if (id && byId[id]) bits.push(s.id + '=' + id); }
   const inc = CAT.slots.map(s => s.id).filter(slot => {
     const hostId = b.included?.[slot];
@@ -591,7 +828,7 @@ function decodeBuild(payload){
   const notices = [];
   let raw = String(payload || '');
   try { raw = decodeURIComponent(raw); } catch {}
-  if (!raw || !/^(v1)([;,]|$)/.test(raw)) return {error: 'invalid', notices: ['This share link isn\'t valid.']};
+  if (!raw || !/^(v1|v2)([;,]|$)/.test(raw)) return {error: 'invalid', notices: ['This share link isn\'t valid.']};
   const sel = {}, included = {}, spare = {};
   for (const bit of raw.split(';').slice(1)) {
     if (!bit) continue;
@@ -710,6 +947,8 @@ async function loadLive(){
 }
 
 /* ========================= COMPATIBILITY ========================= */
+// Federal NFA status as of Dec 2026 (sources in refs.md). Keep this one string current.
+const NFA_NOW = 'Federal status (Dec 2026): the NFA tax on suppressors, SBRs, SBSs and AOWs is $0 since Jan 1, 2026, and on Oct 9, 2026 ATF said it will not enforce NFA registration or tax-stamp rules for them after a federal court ruling. That is an enforcement policy, not a repeal, and it could change. Dealers still run a 4473 and background check. State and local laws still apply, and some states ban these items. Check current rules for where you live before you buy or assemble.';
 function checkBuild() {
   const out = [], P = Object.fromEntries(CAT.slots.map(s => [s.id, part(s.id)]));
   const add = (level, title, msg, slots=[]) => out.push({level, title, msg, slots});
@@ -731,7 +970,7 @@ function checkBuild() {
   }
   if (barrel) {
     if (barrel.spec.length < 16)
-      add('warn', 'Short-barreled rifle (NFA)', `${barrel.spec.length}" barrel on a rifle with a stock is an SBR under federal law. It needs an approved ATF Form 1 and tax stamp BEFORE you assemble it. Building it first is a felony. Alternative: pin-and-weld a muzzle device to reach 16".`, ['barrel']);
+      add('warn', 'Short-barreled rifle (NFA)', `${barrel.spec.length}" barrel on a rifle with a stock is a short-barreled rifle (SBR), an NFA item. ${NFA_NOW} Alternative: pin-and-weld a muzzle device to reach 16".`, ['barrel']);
     const [lo, hi] = GAS_OK[barrel.spec.gas];
     if (barrel.spec.length < lo || barrel.spec.length > hi)
       add('info', 'Unusual gas length', `${barrel.spec.gas} gas is normally used on ${lo}–${Math.floor(hi)}" barrels. Expect tuning (buffer/gas block).`, ['barrel']);
@@ -759,17 +998,106 @@ function checkBuild() {
     add('info', 'Bare threads', 'No muzzle device picked. Put a thread protector on the barrel.', ['muzzle']);
   if (trigger && lower && trigger.spec.pin !== lower.spec.triggerPin)
     add('error', 'Trigger pin size', `${trigger.name} uses ${trigger.spec.pin}" pins; the ${lower.name} is drilled for ${lower.spec.triggerPin}" (mil-spec small pin).`, ['trigger','lower']);
+  const om = P.mount, riser = om?.spec.kind === 'riser' ? om : null, rings = om?.spec.kind === 'rings' ? om : null;
   if (optic) {
-    if (!optic.spec.mountIncluded)
-      add('warn', 'Optic needs a mount', `${optic.name} ships without a mount. Add a 30mm cantilever AR mount (about 1.5"–1.54" height). It is not counted in the total.`, ['optic']);
-    if (optic.spec.height < 1.4)
+    if (!optic.spec.mountIncluded && !rings)
+      add('warn', 'Optic needs a mount', `${optic.name} ships without a mount. Pick a ${optic.spec.tube || 30}mm scope mount under Upper → Optic mount / riser.`, ['optic','mount']);
+    if (rings && optic.spec.mountIncluded)
+      add('warn', 'Optic already has a mount', `${optic.name} comes on its own mount, so the ${om.brand} ${om.name} (a scope-ring mount) isn't needed.`, ['mount','optic']);
+    else if (rings && optic.spec.tube && !rings.spec.tubes.includes(optic.spec.tube))
+      add('error', 'Ring size mismatch', `${optic.name} has a ${optic.spec.tube}mm tube, but the ${om.brand} ${om.name} has ${rings.spec.tubes.join('/')}mm rings.`, ['mount','optic']);
+    else if (rings && !optic.spec.tube)
+      add('error', 'Mount does not fit this optic', `${om.brand} ${om.name} holds a scope tube; ${optic.name} is not a tube scope.`, ['mount','optic']);
+    if (riser && !riser.spec.fits.includes(optic.id))
+      add('error', 'Riser does not fit this optic', `${om.name} only fits ${riser.spec.fits.map(i => byId[i]?.name || i).join(' and ')}.`, ['mount','optic']);
+    const h = rings && optic.spec.tube ? rings.spec.height : optic.spec.height;
+    if (h < 1.4)
       add('warn', 'Optic too low', 'Under ~1.41" you have to crush your cheek on an AR-15 stock.', ['optic']);
-    if (optic.spec.height > 2.0)
-      add('info', 'Tall optic mount', `${optic.spec.height}" mount: heads-up posture and more offset between sight and bore up close (hold over at 5–10 yds).`, ['optic']);
-  }
+    if (h > 2.0)
+      add('info', 'Tall optic mount', `${h}" optical height: heads-up posture and more offset between sight and bore up close (hold over at 5–10 yds).`, ['optic','mount']);
+    if (riser && riser.spec.fits.includes(optic.id))
+      add('info', 'Riser height', `${om.name} raises the ${optic.name} above its ${optic.spec.height}" factory height. ${om.brand} does not list the exact added height, so the 3D view shows an estimate.`, ['mount']);
+  } else if (om) add('warn', 'Mount without an optic', `${om.brand} ${om.name} needs an optic. Pick one under Optic or set the mount to None.`, ['mount','optic']);
   if (stock?.spec.buffer === 'rifle')
     add('info', 'Rifle buffer system', `${stock.name} needs a rifle-length receiver extension, rifle buffer and rifle spring, not the carbine kit. Budget ~$60–90 extra.`, ['stock']);
+  accessoryRules(P, add, platform);
   return out;
+}
+function accessoryRules(P, add, platform){
+  const {barrel, handguard: hg, muzzle, lower, optic, suppressor: can, buis, buisf, light, lightmount: lm, switch: sw, laser, foregrip: fg, qd, railcover: rc, sling, selector} = P;
+  const mlokHg = !!hg;   // every handguard in this catalog is M-LOK with a Picatinny top rail only
+  const picOnly = (p, slot, what) => { if (mlokHg && p?.spec.iface === 'pic')
+    add('warn', 'Picatinny part on an M-LOK handguard', `${p.brand} ${p.name} clamps to a Picatinny rail, but the ${hg.brand} ${hg.name} has M-LOK slots on the sides and bottom. Add a short M-LOK Picatinny rail section (not in this catalog yet) or use ${what}.`, [slot,'handguard']); };
+  // Suppressor
+  if (can) {
+    const mname = m => MOUNT_NAMES[m] || m;
+    add('info', 'Suppressor: check the law', 'Suppressors are NFA items. ' + NFA_NOW, ['suppressor']);
+    if (can.spec.cal === '5.56' && (platform === 'ar10' || (barrel && barrel.spec.caliber !== '5.56')))
+      add('error', 'Suppressor caliber', `${can.name} is rated for 5.56 only. Do not use it on a .308 / AR-10. Pick a .30-cal can.`, ['suppressor','barrel']);
+    if (can.spec.mounts.includes('direct')) {
+      if (barrel && barrel.spec.thread !== can.spec.dt)
+        add('warn', 'Suppressor thread', `${can.name} ships set up for ${can.spec.dt} threads, but the barrel is ${barrel.spec.thread}. You need the maker's ${barrel.spec.thread} direct-thread mount (sold separately, not in the total).`, ['suppressor','barrel']);
+      if (muzzle)
+        add('warn', 'Remove the muzzle device', `${can.name} is a direct-thread can: it screws onto the barrel threads, so the ${muzzle.brand} ${muzzle.name} has to come off. Set Muzzle device to None (or use the maker's matching muzzle-device mount).`, ['suppressor','muzzle']);
+    } else {
+      const need = can.spec.mounts.map(mname).join(' or ');
+      const fits = CAT.parts.muzzle.filter(m => can.spec.mounts.includes(m.spec.mount)).map(m => m.brand + ' ' + m.name);
+      if (!muzzle)
+        add('error', 'Suppressor has nothing to lock onto', `${can.name} attaches to a ${need} muzzle device. Pick one under Muzzle device${fits.length ? ': ' + fits.join(', ') : ''}.`, ['suppressor','muzzle']);
+      else if (!can.spec.mounts.includes(muzzle.spec.mount))
+        add('error', 'Suppressor will not mount', `${can.name} needs a ${need} muzzle device. The ${muzzle.brand} ${muzzle.name} ${muzzle.spec.mount ? 'is a ' + mname(muzzle.spec.mount) + ' mount' : 'is not a suppressor mount'}.${fits.length ? ' Fits: ' + fits.join(', ') + '.' : ''}`, ['suppressor','muzzle']);
+    }
+    add('info', 'Running suppressed', 'A can adds back-pressure: more gas to the face and faster, harder cycling. Many suppressed builds add an adjustable gas block or a heavier buffer.', ['suppressor']);
+  }
+  // Sights
+  if (buis?.spec.kind === 'set' && buisf)
+    add('warn', 'Two front sights', `${buis.name} already includes a front sight, so the ${buisf.name} is extra.`, ['buis','buisf']);
+  else if (buis?.spec.kind === 'rear' && !buisf)
+    add('info', 'Rear sight only', `Add a front sight to go with the ${buis.name}.`, ['buisf']);
+  else if (buisf && !buis)
+    add('info', 'Front sight only', `Add a rear sight to go with the ${buisf.name}.`, ['buis']);
+  if ((buis || buisf) && optic?.spec.type === 'lpvo' && buis?.spec.style !== 'offset')
+    add('info', 'Irons behind an LPVO', 'Folding irons stay folded under a variable scope and the scope blocks the rear sight. 45° offset sights let you use them without removing the scope.', ['buis','optic']);
+  // Light, mount, switch
+  if (light) {
+    if (light.spec.mountIncl === 'none' && !lm)
+      add('warn', 'Light needs a mount', `${light.name} doesn't include a mount. Pick one under Rail → Light mount.`, ['light','lightmount']);
+    else if (light.spec.mountIncl === 'pic' && !lm && mlokHg)
+      add('info', 'Light mount', `${light.name} comes with a Picatinny clamp. On the M-LOK ${hg.name} it can go on the top rail, or add an M-LOK scout mount (Rail → Light mount) to put it on the side.`, ['light','lightmount']);
+  }
+  if (lm && !light) add('info', 'Light mount with no light', `${lm.name} is picked but no light is.`, ['lightmount','light']);
+  if (lm && light) {
+    if (light.spec.body === 'integral')
+      add('warn', 'Mount not needed', `${light.name} has its own rail clamp and doesn't fit a scout-body mount like the ${lm.name}.`, ['lightmount','light']);
+    else if (!lm.spec.fits.includes(light.spec.body))
+      add('warn', 'Check light-mount fit', `${lm.brand} makes the ${lm.name} for Scout Light Pro bodies. Check that it fits the ${light.name}.`, ['lightmount','light']);
+    picOnly(lm, 'lightmount', 'an M-LOK version of the mount');
+  }
+  if (sw && !light && !(sw.spec.laser && laser))
+    add('warn', 'Switch with no light', `${sw.name} runs a weapon light. Pick a light under Rail → Weapon light.`, ['switch','light']);
+  if (sw && light) {
+    if (light.spec.switchIncl) add('info', 'Switch already in the kit', `The ${light.name} kit already includes a remote switch; the ${sw.name} is optional.`, ['switch']);
+    if (!sw.spec.fits.includes(light.spec.tail))
+      add('warn', 'Switch may not fit this light', `${sw.brand} ${sw.name} is made for ${sw.spec.fits.map(f => ({surefire:'SureFire', modlite:'Modlite', cloud:'Cloud Defensive'}[f])).join(' / ')} lights; the ${light.brand} ${light.name} uses ${light.brand}'s own switch interface. Check the maker's fit list.`, ['switch','light']);
+  }
+  if (sw?.spec.laser && !laser) add('info', 'Laser switch', `${sw.name} can also run a laser; none is picked.`, ['switch','laser']);
+  // Laser
+  if (laser) {
+    if (mlokHg) add('info', 'Laser placement', `${laser.name} clamps to Picatinny: mount it on the top rail in front of the optic (shown in 3D), or on an M-LOK Picatinny section. Zero it to your optic before use.`, ['laser']);
+    if (laser.spec.light && light) add('info', 'Two white lights', `${laser.name} has its own white light, so the ${light.name} is optional.`, ['laser','light']);
+    add('info', 'Laser safety', 'Never point a visible or IR laser at people, vehicles or aircraft. IR lasers are invisible without night vision. Check local rules on IR use.', ['laser']);
+  }
+  // Grips, sling mounts, covers, sling, selector
+  picOnly(fg, 'foregrip', 'an M-LOK grip');
+  picOnly(rc, 'railcover', 'M-LOK slot covers');
+  if (qd?.spec.iface === 'endplate' && lower?.spec.complete)
+    add('info', 'Already has a QD end plate', `The ${lower.name} already comes with a QD end plate. The ${qd.name} replaces it.`, ['qd']);
+  if (sling?.spec.attach === 'qd' && !qd && !lower?.spec.complete)
+    add('warn', 'QD sling needs QD sockets', `${sling.name} uses push-button QD swivels. Add a QD sling mount (Rail → Sling mount) or a QD end plate.`, ['sling','qd']);
+  if (sling && !qd && sling.spec.attach === 'loop')
+    add('info', 'Sling attachment', `${sling.name} has loop ends. Thread them through sling loops on the stock and handguard, or add a sling mount (Rail → Sling mount) with a loop or QD swivel.`, ['sling','qd']);
+  if (selector && lower?.spec.complete)
+    add('info', 'Selector swap', `The ${lower.name} already has a selector. The ${selector.name} replaces it; the factory one becomes a spare.`, ['selector']);
 }
 
 /* ============================ UI ============================ */
@@ -796,7 +1124,7 @@ function histHTML(o){
   if (liveState !== 'ok') return '';
   const st = LIVE.parts[o.id]; if (!st) return '';
   const src = `<a href="${esc(st.url || o.url)}" target="_blank" rel="noopener">source ↗</a>`;
-  if (st.status !== 'ok') return `<details><summary>Price tracking</summary><div class="note">${st.status === 'blocked' ? 'This retailer blocks automated price checks, so only the MSRP is shown.' : st.note && /not tracked/.test(st.note) ? 'Not tracked: there is no single comparable product page.' : 'No live price could be read from this page.'} ${src}</div></details>`;
+  if (st.status !== 'ok') return `<details><summary>Price tracking</summary><div class="note">${st.status === 'blocked' ? 'This retailer blocks automated price checks, so only the MSRP is shown.' : st.note && /not tracked/.test(st.note) ? 'Not tracked live: no single product page the checker can read (see the note on this part).' : 'No live price could be read from this page.'} ${src}</div></details>`;
   const h = HIST[o.id], days = h?.days || [];
   return `<details><summary>Price history${h?.low ? ' · low ' + fmt(h.low.price) : ''}</summary>
     <div class="hist">${days.length >= 2 ? sparkSVG(days) : ''}<div>
@@ -805,14 +1133,31 @@ function histHTML(o){
       Checked ${ctTime(st.checkedAt)} · ${src}</div></div></details>`;
 }
 
+const MOUNT_NAMES = {socom:'SureFire SOCOM', keymo:'Dead Air KeyMo', rugged:'Rugged', hux:'HUXWRX QD', asr:'SilencerCo ASR', kac:'KAC QDC', direct:'direct thread'};
+const ACC_SPEC = {
+  selector: s => [s.ambi ? 'ambidextrous' : 'single-sided', s.throw + '° throw'],
+  suppressor: s => [s.cal === '.30' ? '.30 cal (also 5.56)' : '5.56 only', s.mounts.includes('direct') ? s.dt + ' direct thread' : MOUNT_NAMES[s.mounts[0]] + ' mount', s.len ? s.len + '" long' : ''],
+  mount: s => s.kind === 'rings' ? [s.tubes.join('/') + 'mm rings', s.height + '" height'] : ['riser'],
+  buis: s => [s.kind === 'set' ? 'front + rear set' : 'rear only', s.style],
+  buisf: s => ['front only', s.style],
+  light: s => [s.body === 'integral' ? 'built-in rail clamp' : s.body === 'scout-pro' ? 'Scout Light Pro body' : 'scout-style body', {pic:'Picatinny mount included', both:'Picatinny + M-LOK mount included', none:'no mount'}[s.mountIncl]],
+  lightmount: s => [s.iface === 'mlok' ? 'M-LOK' : 'Picatinny', s.style],
+  switch: s => ['fits ' + s.fits.map(f => ({surefire:'SureFire', modlite:'Modlite', cloud:'Cloud'}[f])).join(' / ') + (s.laser ? ' + laser' : '')],
+  laser: s => [s.beams, 'Picatinny'],
+  foregrip: s => [s.iface === 'mlok' ? 'M-LOK' : 'Picatinny', {angled:'angled grip', vertical:'vertical grip', 'vertical-short':'short vertical grip', stop:'hand stop', kag:'angled grip'}[s.kind]],
+  qd: s => [s.iface === 'mlok' ? 'M-LOK QD socket' : 'QD end plate'],
+  railcover: s => [s.iface === 'mlok' ? 'M-LOK' : 'Picatinny'],
+  sling: s => [s.points + '-point', s.attach === 'qd' ? 'QD swivels' : 'loop ends', s.padded ? 'padded' : ''],
+};
 function specLine(p){
   const s = p.spec, b = [];
+  if (ACC_SPEC[p.slot]) return ACC_SPEC[p.slot](s).filter(Boolean).join(' · ');
   if (s.platform) b.push(s.platform === 'ar10' ? 'AR-10 / .308' : 'AR-15');
   if (s.length && p.slot === 'barrel') b.push(`${s.length}" · ${s.gas} gas · ${s.thread}`);
   else if (s.length && p.slot === 'handguard') b.push(`${s.length}" · ${s.nut}`);
-  else if (s.thread) b.push(s.thread);
+  else if (s.thread) b.push(s.thread + (s.mount ? ' · ' + MOUNT_NAMES[s.mount] + ' can mount' : ''));
   if (s.pin) b.push(`${s.pin}" pins · ${s.stages}-stage`);
-  if (s.height) b.push(`${s.type} · ${s.height}" height${s.mountIncluded ? '' : ' · no mount'}`);
+  if (s.height) b.push(`${s.type} · ${s.height}" height${s.mountIncluded ? '' : ' · no mount'}${s.tube ? ' · ' + s.tube + 'mm tube' : ''}`);
   if (s.buffer) b.push(`${s.type} · ${s.buffer} buffer`);
   if (s.rounds) b.push(`${s.rounds} rd`);
   if (p.includes && s.complete && p.slot === 'upper') b.push('complete upper · includes ' + p.includes.map(i => i.slot).join(', ').replace('charging','charging handle').replace('bcg','BCG'));
@@ -821,6 +1166,7 @@ function specLine(p){
 
 function renderSlots(warns){
   const flagged = new Set(warns.filter(w => w.level !== 'info').flatMap(w => w.slots));
+  renderSecBar(flagged);
   $('#slots').innerHTML = CAT.slots.map(s => {
     const p = part(s.id);
     const opts = `<button class="btn cmp" data-compare="${s.id}">Compare all ${s.label.toLowerCase()} options in 3D</button>` + CAT.parts[s.id].map(o => `
@@ -835,7 +1181,8 @@ function renderSlots(warns){
           <button class="watch ${watch[o.id]?'on':''}" data-watch="${o.id}">${watch[o.id]?'★ Watching':'☆ Watch for sales'}</button>
         </div>
       </div>`).join('') + (s.required ? '' : `<div class="opt ${!sel[s.id]?'on':''}" data-pick="${s.id}:"><div class="t">None</div><div class="p">$0.00</div></div>`);
-    return `<div class="slot ${activeSlot===s.id?'sel':''}" data-slot="${s.id}">
+    const hid = secTab !== 'all' && s.section !== secTab;
+    return `<div class="slot ${activeSlot===s.id?'sel':''} ${hid?'hid':''}" data-slot="${s.id}" data-section="${s.section}">
       <div class="slot-h" data-toggle="${s.id}">
         <span class="swatch" style="background:${hex(s.color)}"></span>
         <span class="nm">${s.label}${flagged.has(s.id)?' <span style="color:var(--err)">●</span>':''}</span>
@@ -846,8 +1193,25 @@ function renderSlots(warns){
   }).join('');
 }
 
+function renderSecBar(flagged){
+  const inSec = sec => CAT.slots.filter(s => sec === 'all' || s.section === sec || (sec === 'upper' && s.section === 'rail'));
+  const btn = ([id, label], on, sub) => { const ss = sub ? CAT.slots.filter(s => s.section === id) : inSec(id);
+    const n = ss.filter(s => part(s.id)).length, bad = ss.some(s => flagged.has(s.id));
+    return `<button type="button" data-sec="${id}" class="${on ? 'on' : ''}">${label}<span class="cnt">${n}</span>${bad ? '<span class="dot">●</span>' : ''}</button>`; };
+  const top = secTab === 'rail' ? 'upper' : secTab;
+  $('#secbar').innerHTML = `<nav class="secs" aria-label="Build sections">${SECTIONS.map(s => btn(s, s[0] === top)).join('')}</nav>`
+    + (top === 'upper' ? `<nav class="secs sub" aria-label="Upper sub-sections">${SUBSECTIONS.map(s => btn(s, s[0] === secTab, true)).join('')}</nav>` : '')
+    + `<div class="sechint">${SEC_HINT[secTab]}</div>`;
+}
+function showSection(sec){
+  secTab = sec;
+  if (sec !== 'all' && slotSec(activeSlot) !== sec) activeSlot = CAT.slots.find(s => s.section === sec)?.id || activeSlot;
+  renderAll(); scene3d?.highlight();
+}
+
 function renderWarns(warns){
-  $('#warns').innerHTML = warns.length ? warns.map(w => `<div class="w ${w.level}"><b>${w.level==='error'?'✖':w.level==='warn'?'⚠':'ℹ'} ${esc(w.title)}</b>${esc(w.msg)}</div>`).join('')
+  // errors and warnings show in full; info notes fold to one line (tap to read) so the section tabs and parts stay in view on phones
+  $('#warns').innerHTML = warns.length ? warns.map(w => w.level === 'info' ? `<details class="w info"><summary><b>ℹ ${esc(w.title)}</b></summary>${esc(w.msg)}</details>` : `<div class="w ${w.level}"><b>${w.level==='error'?'✖':'⚠'} ${esc(w.title)}</b>${esc(w.msg)}</div>`).join('')
     : '<div class="w info"><b>✓ No fit problems found</b>All selected parts are compatible.</div>';
   const e = warns.filter(w=>w.level==='error').length, wn = warns.filter(w=>w.level==='warn').length;
   const b = $('#warnBadge');
@@ -859,17 +1223,23 @@ function bomNote(){
   const cl = !!part('lower')?.spec.complete, cu = !!part('upper')?.spec.complete;
   const parts = [cl ? 'The complete lower already includes the lower parts kit, buffer tube, buffer and spring.' : 'Not included with a stripped lower: lower parts kit, receiver extension/buffer/spring.',
     cu ? 'The complete upper already includes the assembled barrel, gas block + gas tube and handguard.' : 'Not included with a stripped upper: gas block + gas tube.',
-    'An optic mount is still needed where the optic does not include one.'];
+    part('optic') && !part('optic').spec.mountIncluded && part('mount')?.spec.kind !== 'rings' ? 'The optic still needs a scope mount (pick one under Optic mount / riser).' : '',
+    'Optional slots left at None are hidden from this list.'].filter(Boolean);
   if (!cl && !cu) parts.push('Plan roughly $150–250 for the small parts.');
   return parts.join(' ');
 }
 
 function renderList(){
   const lv = liveState === 'ok';
-  const rows = CAT.slots.map(s => { const p = part(s.id); if (!p) return `<tr><td>${s.label}</td><td style="color:var(--mute)">None</td><td class="r">—</td>${lv ? '<td></td>' : ''}</tr>`;
+  const SEC_LABEL = {lower:'Lower', upper:'Upper', rail:'Rail', acc:'Accessories'};
+  let lastSec = '';
+  const rows = CAT.slots.map(s => { const p = part(s.id); if (!p && !s.required) return '';
+    const head = s.section !== lastSec ? `<tr class="sech"><td colspan="${lv ? 4 : 3}">${SEC_LABEL[s.section]}</td></tr>` : ''; lastSec = s.section;
+    return head + rowFor(s, p); }).join('');
+  function rowFor(s, p){ if (!p) return `<tr><td>${s.label}</td><td style="color:var(--mute)">None</td><td class="r">—</td>${lv ? '<td></td>' : ''}</tr>`;
     const inc = bundled(s.id, p.id) ? inclTag(s.id) : '';
     const now = bundled(s.id, p.id) ? `$0.00${inc}` : live(p.id) ? `<span class="now ${salePct(p)?'sale':''}">${fmt(nowPrice(p))}</span>${salePct(p) ? `<div><span class="sale-b">−${salePct(p)}%</span></div>` : ''}` : '<span style="color:var(--mute)">—</span>';
-    return `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a>${inc}${spareNote(s.id)}</td><td class="r">${fmt(p.price)}${p.approx?'<div class="approx">approx</div>':''}${bundled(s.id, p.id)?'<div class="msrp">covered</div>':''}</td>${lv ? `<td class="r">${now}</td>` : ''}</tr>`; }).join('');
+    return `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a>${inc}${spareNote(s.id)}</td><td class="r">${fmt(p.price)}${p.approx?'<div class="approx">approx</div>':''}${bundled(s.id, p.id)?'<div class="msrp">covered</div>':''}</td>${lv ? `<td class="r">${now}</td>` : ''}</tr>`; }
   const approxN = CAT.slots.filter(s => part(s.id)?.approx).length;
   const nLive = CAT.slots.filter(s => part(s.id) && live(part(s.id).id)).length, nSel = CAT.slots.filter(s => part(s.id)).length;
   $('#pane-list').innerHTML = `<table><thead><tr><th>Slot</th><th>Part</th><th class="r">MSRP</th>${lv ? '<th class="r">Now</th>' : ''}</tr></thead><tbody>${rows}</tbody>
@@ -879,7 +1249,7 @@ function renderList(){
 }
 
 function renderGuide(){
-  const n = s => { const p = part(s); return p ? `<b>${esc(p.brand)} ${esc(p.name)}</b>` : `<i>(no ${s} picked)</i>`; };
+  const n = s => { const p = part(s); return p ? `<b>${esc(p.brand)} ${esc(p.name)}</b>` : `<i>(no ${s} picked)</i>`; }, P0 = part;
   const b = part('barrel'), h = part('handguard'), st = part('stock'), o = part('optic'), m = part('muzzle'), t = part('trigger');
   const complete = !!part('lower')?.spec.complete, hasInc = slot => bundled(slot, sel[slot]);
   const steps = [
@@ -888,7 +1258,7 @@ function renderGuide(){
   if (complete && hasInc('trigger') && hasInc('grip') && hasInc('stock'))
     steps.push(['Complete lower already assembled', `The ${n('lower')} ships with the lower parts kit, ${n('trigger')}, ${n('grip')}, ${n('stock')}, mil-spec carbine buffer tube, USGI H buffer and spring, QD endplate and a staked castle nut already installed. Skip ahead to the upper. If you later swap any of those, install the replacement; the factory part is spare and not refunded.`, 'None unless you swap a part']);
   else {
-    if (!complete) steps.push(['Lower parts kit', `Install the mag catch, bolt catch, pivot and takedown pins with their detents, and the safety selector into the ${n('lower')}. Don't install the factory trigger group if you're using an aftermarket trigger.`, 'Roll-pin punch set, bolt-catch punch, tape to protect the finish']);
+    if (!complete) steps.push(['Lower parts kit', `Install the mag catch, bolt catch, pivot and takedown pins with their detents, and the ${P0('selector') ? n('selector') : 'safety selector'} into the ${n('lower')}. Don't install the factory trigger group if you're using an aftermarket trigger.`, 'Roll-pin punch set, bolt-catch punch, tape to protect the finish']);
     else steps.push(['Lower parts kit', `The lower parts kit is already installed in the ${n('lower')}.`, 'None']);
     if (hasInc('trigger')) steps.push(['Trigger', `The ${n('trigger')} is already installed in the complete lower.`, 'None']);
     else steps.push(['Trigger', `Drop in the ${n('trigger')}. ${t?.spec.pin===0.170?'This is a large-pin (.170") trigger; it will not fit a mil-spec .154" lower.':'Uses standard .154" pins.'} Follow the maker's spring orientation exactly. Don't dry-fire until the upper is on or the hammer is caught by hand.${spare[ 'trigger'] ? ' The factory trigger that came in the complete lower is spare and not refunded.' : ''}`, 'Slave pin (often included)']);
@@ -908,11 +1278,30 @@ function renderGuide(){
   if (!cu || !hasInc('muzzle')) steps.push(['Muzzle device', m ? `Thread on the ${n('muzzle')} (${esc(m.spec.thread)}) with a crush washer or shims and time it so the ports point up/sideways as the maker shows.${sp('muzzle')}` : 'No muzzle device picked. Install a thread protector.', 'Crush washer or shim kit, wrench']);
   if (!(cu && hasInc('bcg') && hasInc('charging'))) steps.push(['Bolt carrier group and charging handle', `Lube the ${n('bcg')} (rails, cam pin, bolt). Insert the ${n('charging')}${sp('charging')} into the upper, then the BCG. Check headspace with GO/NO-GO gauges whenever the bolt and barrel weren't sold as a pair.${sp('bcg')}`, 'Headspace gauges (5.56 or .308)']);
   steps.push(
-    ['Optic', o ? `Mount the ${n('optic')} on the upper's top rail${o.spec.mountIncluded?` (${o.spec.height}" mount)`:'; buy a 30mm AR mount first (not included)'}. Torque the mount to the maker's spec and zero at 50 or 100 yards.` : 'No optic picked. Add back-up iron sights or an optic before shooting.', 'Torque driver'],
+    ['Optic', o ? `Mount the ${n('optic')} on the upper's top rail${o.spec.mountIncluded ? ` (${o.spec.height}" mount${part('mount')?.spec.kind === 'riser' ? `, with the ${n('mount')} between optic and mount` : ''})` : part('mount')?.spec.kind === 'rings' ? ` in the ${n('mount')}; level the reticle and set eye relief before torquing the ring caps` : '; it needs a scope mount (not picked)'}. Torque to the maker's spec and zero at 50 or 100 yards.` : 'No optic picked. Add back-up iron sights or an optic before shooting.', 'Torque driver, reticle leveling kit for scopes'],
+    ...accessorySteps(n),
     ['Function check (UNLOADED)', `Pin the upper to the lower. With no ammo in the room: (1) SAFE: pull the trigger; the hammer must not fall. (2) FIRE: pull; hammer falls. (3) Hold the trigger back, cycle the charging handle, release slowly; you should hear and feel the reset. (4) Seat an empty ${n('mag')} and make sure the bolt locks back. If any step fails, don't fire it.`, 'Snap caps (optional)'],
   );
   $('#pane-guide').innerHTML = `<div class="safety"><b>Safety:</b> This is a general order of operations, not a replacement for each maker's instructions. If you're not sure about a step, have a gunsmith check the build before live fire. Wear eye and ear protection on your first range trip.</div>
     <ol class="guide">${steps.map(([t,d,tool]) => `<li><b>${t}</b><br>${d}<div class="tool">Tools: ${tool}</div></li>`).join('')}</ol>`;
+}
+
+function accessorySteps(n){
+  const P = s => part(s), out = [];
+  if (P('buis') || P('buisf')) out.push(['Back-up iron sights', `Install ${[P('buis') && n('buis'), P('buisf') && n('buisf')].filter(Boolean).join(' and ')}: rear sight at the back of the upper rail, front sight at the front of the handguard rail. ${P('buis')?.spec.style === 'offset' ? 'Offset sights go on at 45° to your shooting-hand side.' : 'Make sure they fold under the optic.'} Zero irons at the same distance as the optic.`, 'Hex/Torx driver']);
+  if (P('suppressor')) { const c = P('suppressor'), dt = c.spec.mounts.includes('direct');
+    out.push(['Suppressor', `${dt ? `Thread the ${n('suppressor')} straight onto the barrel (use the mount that matches your barrel threads).` : `Install the ${n('muzzle')} with the maker's shims/thread locker and torque (suppressor mounts need full torque, not just hand-tight), then lock the ${n('suppressor')} on it.`} Check alignment with a bore alignment rod before the first shot. Never fire with the can partly seated. Check the current federal, state and local law first.`, 'Bore alignment rod, torque wrench, muzzle-device wrench']); }
+  const rail = ['light','lightmount','switch','laser','foregrip','qd','railcover'].filter(s => P(s));
+  if (rail.length) out.push(['Rail accessories', [
+      P('light') && `Mount the ${n('light')}${P('lightmount') ? ` in the ${n('lightmount')}` : ''} near the front of the handguard where your support thumb can reach the tail.`,
+      P('switch') && `Put the ${n('switch')} where your support hand lands, and route its cable tight along the rail (no loops to snag).`,
+      P('laser') && `Clamp the ${n('laser')} on the top rail in front of the optic and zero it to the optic.`,
+      P('foregrip') && `Install the ${n('foregrip')} on the bottom M-LOK slots at a comfortable reach.`,
+      P('qd') && `Install the ${n('qd')}${P('qd').spec.iface === 'endplate' ? ' at the receiver end plate (under the castle nut)' : ' on a side M-LOK slot'}.`,
+      P('railcover') && `Cover the open slots you grab with the ${n('railcover')}.`,
+    ].filter(Boolean).join(' ') + ' Use blue thread locker on M-LOK screws and torque to the maker\'s spec.', 'Hex/Torx drivers, blue thread locker, torque driver']);
+  if (P('sling')) out.push(['Sling', `Attach the ${n('sling')} and adjust it so the rifle hangs muzzle-down and you can shoulder it without the sling pulling.`, 'None']);
+  return out;
 }
 
 function renderSaves(){
@@ -953,6 +1342,7 @@ function renderAll(){
 
 function selectSlot(id, scroll){
   activeSlot = id;
+  if (id && secTab !== 'all' && slotSec(id) !== secTab) { secTab = slotSec(id); renderSlots(checkBuild()); }
   document.querySelectorAll('.slot').forEach(e => e.classList.toggle('sel', e.dataset.slot === id));
   const sl = CAT.slots.find(s => s.id === id), p = part(id);
   $('#viewSel').innerHTML = sl ? `<span style="color:${hex(sl.color)}">■</span> ${sl.label}: ${p ? esc(p.name) : 'None'}` : ''; $('#viewSel').style.display = sl ? '' : 'none';
@@ -965,8 +1355,9 @@ function showTab(t){
 }
 
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-compare],#exitCompare,[data-tab],[data-toggle],[data-pick],[data-watch],[data-preset],[data-loadb],[data-delb],[data-shareb],#saveBuild,#exportWatch,#copyWatch,#shareBtn,#saveShared,#backToMine');
+  const el = e.target.closest('[data-sec],[data-compare],#exitCompare,[data-tab],[data-toggle],[data-pick],[data-watch],[data-preset],[data-loadb],[data-delb],[data-shareb],#saveBuild,#exportWatch,#copyWatch,#shareBtn,#saveShared,#backToMine');
   if (!el) return;
+  if (el.dataset.sec) return showSection(el.dataset.sec);
   if (el.dataset.compare) { selectSlot(el.dataset.compare); return scene3d?.compare(el.dataset.compare); }
   if (el.id === 'exitCompare') return scene3d?.exitCompare();
   if (el.dataset.tab) return showTab(el.dataset.tab);

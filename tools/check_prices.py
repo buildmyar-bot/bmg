@@ -185,13 +185,31 @@ def parse_radian(h):
     return r
 
 
+def parse_woo(h):
+    """WooCommerce: first main <p class="price"> amount (sale = <ins>, list = <del>)."""
+    m = re.search(r'<p class="price[^"]*">(.*?)</p>', h, re.S)
+    if not m: return None
+    amts = [num(x) for x in re.findall(r'woocommerce-Price-amount[^>]*>.*?</span>\s*([\d,]+\.?\d*)', m.group(1), re.S)]
+    if not amts: return None
+    sale = re.search(r'<ins', m.group(1))
+    st = re.search(r'class="stock (in-stock|out-of-stock)', h)
+    return {'price': amts[-1] if sale else amts[0], 'regular': amts[0] if sale and len(amts) > 1 else None,
+            'in_stock': None if not st else st.group(1) == 'in-stock'}
+
+
+def parse_msrp_text(h):
+    """Maker pages with no cart that print 'MSRP: $1234' in the product copy."""
+    m = re.search(r'MSRP:?\s*(?:<[^>]+>\s*)*\$\s?([\d,]+(?:\.\d\d)?)', h)
+    return {'price': num(m.group(1)), 'regular': None, 'in_stock': None} if m else None
+
+
 def parse(url, h, opts):
     host = urlparse(url).hostname or ''
     if 'aeroprecisionusa.com' in host: r = parse_aero(h, opts)
     elif 'radianweapons.com' in host: r = parse_radian(h)
     elif 'bravocompanyusa.com' in host or 'surefire.com' in host: r = parse_bigcommerce(h, url)
     elif any(x in host for x in ('magpul.com', 'ballisticadvantage.com', 'vortexoptics.com')): r = parse_magento(h)
-    else: r = parse_jsonld(h) or parse_magento(h)
+    else: r = parse_jsonld(h) or parse_magento(h) or parse_woo(h) or parse_msrp_text(h)
     if r and r['regular'] and abs(r['regular'] - r['price']) < 0.005: r['regular'] = None
     return r
 

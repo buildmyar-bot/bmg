@@ -354,6 +354,257 @@
     },
     "pmag-d60": {
       "url": "https://magpul.com/pmag-d-60-ar-m4-gen-m3.html"
+    },
+    "sf-socom-3prong": {
+      "url": "https://www.surefire.com/socom-3-prong-flash-hider/"
+    },
+    "deadair-keymo-gov": {
+      "url": "https://deadairsilencers.com/keymo-gov-flash-hider/"
+    },
+    "rugged-m2": {
+      "url": "https://www.ruggedsuppressors.com/m2-brake"
+    },
+    "rugged-r3": {
+      "url": "https://www.ruggedsuppressors.com/5-56-r3-flash-mitigation-system"
+    },
+    "hux-fhqd-556": {
+      "url": "https://huxwrx.com/flash-hider-qd-556-1-2x28/"
+    },
+    "hux-mbqd-556": {
+      "url": "https://huxwrx.com/muzzle-brake-qd-556-1-2x28/"
+    },
+    "sico-asr-fh-556": {
+      "url": "https://www.silencershop.com/silencerco-asr-flash-hider.html",
+      "track": false
+    },
+    "radian-talon": {
+      "url": "https://radianweapons.com/product/talon-4590-2-lever-kit"
+    },
+    "bad-elite-ambi": {
+      "url": "https://battlearmsdevelopment.com/shop/bad-ass-elite-bad-ass-elite-ambidextrous-safety-selector-kit-lightweight-billet-aluminum-standard-and-short-levers-reversible-9060-degrees-with-fiber-optic-channel-299"
+    },
+    "fcd-sf50q": {
+      "url": "https://www.forwardcontrolsdesign.com/SF-50Q-50-degree-single-sided-semi-auto-safety-Q-offset-lever_p_659.html"
+    },
+    "fcd-sf90": {
+      "url": "https://www.forwardcontrolsdesign.com/SF-90-single-sided-semi-auto-safety-non-offset-lever_p_660.html"
+    },
+    "sf-socom556-rc2": {
+      "url": "https://www.surefire.com/socom556-rc2/"
+    },
+    "sf-socom556-mini2": {
+      "url": "https://www.surefire.com/socom556-mini2/"
+    },
+    "sf-socom556-sb2": {
+      "url": "https://www.surefire.com/socom556-sb2/"
+    },
+    "sf-socom556-rc4": {
+      "url": "https://www.surefire.com/socom556-rc4/"
+    },
+    "deadair-sandman-s": {
+      "url": "https://deadairsilencers.com/silencers/sandman-s/"
+    },
+    "deadair-sandman-l": {
+      "url": "https://deadairsilencers.com/silencers/sandman-l/"
+    },
+    "rugged-razor556": {
+      "url": "https://www.ruggedsuppressors.com/razor556tm"
+    },
+    "hux-flow556ti": {
+      "url": "https://huxwrx.com/flow-556-ti"
+    },
+    "sico-omega300": {
+      "url": "https://silencerco.com/silencers/omega-300/",
+      "track": false
+    },
+    "sico-saker556-asr": {
+      "url": "https://www.silencershop.com/silencerco-saker-556-asr.html",
+      "track": false
+    },
+    "cgs-hyperion": {
+      "url": "https://cgsgroup.com/product/hyperion/"
+    },
+    "unity-fast-lpvo": {
+      "url": "https://unitytactical.com/product/fast-lpvo/"
+    },
+    "vortex-pec30": {
+      "url": "https://vortexoptics.com/precision-extended-cantilever-mount-30-mm-2022.html"
+    },
+    "vortex-pec34": {
+      "url": "https://vortexoptics.com/precision-extended-cantilever-mount-34-mm-2022.html"
+    },
+    "holosun-510c-spacer": {
+      "url": "https://www.holosun.com/products/510c-spacer"
+    },
+    "magpul-mbus3-rear": {
+      "url": "https://magpul.com/mbus-3-sight-rear.html"
+    },
+    "magpul-mbuspro-rear": {
+      "url": "https://magpul.com/mbus-pro-sight-rear.html"
+    },
+    "scalarworks-peak01": {
+      "url": "https://scalarworks.com/shop/iron-sights/peak-01/"
+    },
+    "scalarworks-peak02": {
+      "url": "https://scalarworks.com/shop/iron-sights/peak-02/"
+    },
+    "magpul-mbus3-front": {
+      "url": "https://magpul.com/mbus-3-sight-front.html"
+    },
+    "magpul-mbuspro-front": {
+      "url": "https://magpul.com/mbus-pro-sight-front.html"
+    },
+    "sf-m600df": {
+      "url": "https://www.surefire.com/m600df-scout-light-weaponlight/"
+    },
+    "sf-m640dft-pro": {
+      "url": "https://www.surefire.com/m640dft-pro-turbo-scout-light-pro/"
+    },
+    "sf-m300c": {
+      "url": "https://www.surefire.com/m300c/"
+    },
+    "streamlight-hlx": {
+      "url": "https://www.streamlight.com/products/detail/protac-rail-mount-hl-x",
+      "track": false
+    },
+    "cloud-rein2": {
+      "url": "https://www.bauer-precision.com/cloud-defensive-rein-gen-2-complete-kit-od-green/"
+    },
+    "modlite-okw": {
+      "url": "https://modlite.com/products/modlite-okw-18650-rifle-light-packages",
+      "track": false
+    },
+    "arisaka-inline-mlok": {
+      "url": "https://arisakadefense.com/inline-scout-mount-m-lok/"
+    },
+    "arisaka-offset-mlok": {
+      "url": "https://arisakadefense.com/offset-scout-mount-m-lok/"
+    },
+    "arisaka-inline-pic": {
+      "url": "https://arisakadefense.com/inline-scout-mount-picatinny/"
+    },
+    "sf-m-mlok-s": {
+      "url": "https://www.surefire.com/m-mlok-s-scout-light-pro-m-lok-mount/"
+    },
+    "sf-m-1913-s": {
+      "url": "https://www.surefire.com/m-1913-s-bk-scout-light-pro-picatinny-mount/"
+    },
+    "unity-axon": {
+      "url": "https://unitytactical.com/product/axon/"
+    },
+    "unity-axon-sl": {
+      "url": "https://unitytactical.com/product/axon-sl/"
+    },
+    "unity-axon-xl": {
+      "url": "https://unitytactical.com/product/axon-xl/"
+    },
+    "unity-modbutton-lite": {
+      "url": "https://unitytactical.com/product/modbutton-lite/"
+    },
+    "unity-hot-button": {
+      "url": "https://arisakadefense.com/products/unity-hot-button-rail-mount.html"
+    },
+    "sf-st07": {
+      "url": "https://www.surefire.com/st07/"
+    },
+    "sf-xm07": {
+      "url": "https://www.surefire.com/xm07/"
+    },
+    "sf-ds-sr07": {
+      "url": "https://www.surefire.com/ds-sr07/"
+    },
+    "holosun-le321-gr": {
+      "url": "https://www.holosun.com/products/le321-gr"
+    },
+    "holosun-le221-gr": {
+      "url": "https://www.holosun.com/products/le221-gr"
+    },
+    "holosun-le420-gr": {
+      "url": "https://www.holosun.com/products/le420-gr"
+    },
+    "steiner-dbal-i2": {
+      "url": "https://www.steiner-optics.com/products/dbal-i2"
+    },
+    "magpul-afg-mlok": {
+      "url": "https://magpul.com/m-lok-afg-angled-fore-grip.html"
+    },
+    "magpul-mvg-mlok": {
+      "url": "https://magpul.com/m-lok-mvg-vertical-grip.html"
+    },
+    "magpul-handstop-mlok": {
+      "url": "https://magpul.com/m-lok-handstop-kit.html"
+    },
+    "bcm-vg-mod3-mlok": {
+      "url": "https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/"
+    },
+    "bcm-kag-mlok": {
+      "url": "https://bravocompanyusa.com/bcm-kag-black-m-lok-compatible/"
+    },
+    "arisaka-handstop-mlok": {
+      "url": "https://arisakadefense.com/hand-stop-m-lok/"
+    },
+    "arisaka-vg-mlok": {
+      "url": "https://arisakadefense.com/vertical-grip-m-lok/"
+    },
+    "magpul-mlok-qd": {
+      "url": "https://magpul.com/m-lok-qd-sling-mount.html"
+    },
+    "bcm-mcmr-sm": {
+      "url": "https://bravocompanyusa.com/bcm-mcmr-sm-quick-detachable-sling-mount-m-lok-compatible/"
+    },
+    "magpul-asap-qd": {
+      "url": "https://magpul.com/asap-qd-ambidextrous-sling-attachment-point.html"
+    },
+    "magpul-mlok-cover-t1": {
+      "url": "https://magpul.com/m-lok-rail-covers-type1.html"
+    },
+    "magpul-mlok-cover-t2": {
+      "url": "https://magpul.com/m-lok-rail-covers-type2.html"
+    },
+    "magpul-ms1": {
+      "url": "https://magpul.com/ms1-sling.html"
+    },
+    "magpul-ms1-qdm": {
+      "url": "https://magpul.com/ms1-qdm-sling.html"
+    },
+    "magpul-ms3-gen2": {
+      "url": "https://magpul.com/ms3-sling-gen-2.html"
+    },
+    "magpul-ms4-qd": {
+      "url": "https://magpul.com/ms4-dual-qd-sling-gen-2.html"
+    },
+    "bfg-vickers": {
+      "url": "https://blueforcegear.com/vickers-sling"
+    },
+    "bfg-vickers-padded": {
+      "url": "https://blueforcegear.com/padded-vickers-sling"
+    },
+    "kac-qdc-fe": {
+      "url": "https://www.knightarmco.com/12813/shop/signature-reduction/muzzle-devices/12-28/556mm-qdc-flash-eliminator-kit"
+    },
+    "kac-mcq1": {
+      "url": "https://www.knightarmco.com/36001/shop/signature-reduction/rifle-suppressors/5-56mm/5-56mm-mcq1"
+    },
+    "kac-30mm-mount": {
+      "url": "https://www.knightarmco.com/1949/shop/sighting/optic-mounts/30mm/30-mm-mount-2"
+    },
+    "kac-34mm-mount": {
+      "url": "https://www.knightarmco.com/1947/shop/sighting/optic-mounts/34mm/34mm-mount-k"
+    },
+    "kac-45-offset": {
+      "url": "https://www.knightarmco.com/12642/shop/sighting/buis/offset/45-offset-folding-micro-sights"
+    },
+    "kac-mlok-scout": {
+      "url": "https://www.knightarmco.com/12402/shop/accessories/control-accessories-m-lok/m-lok-scout-light-mount"
+    },
+    "kac-fwd-grip": {
+      "url": "https://www.knightarmco.com/2009/shop/accessories/mil-std-1913/forward-pistol-grip-k"
+    },
+    "kac-mlok-qd": {
+      "url": "https://www.knightarmco.com/12411/shop/accessories/control-accessories-m-lok/m-lok-sling-mount"
+    },
+    "kac-rail-panel-11": {
+      "url": "https://www.knightarmco.com/2114/shop/accessories/mil-std-1913/11-ribbed-rail-cover-panel"
     }
   }
 }

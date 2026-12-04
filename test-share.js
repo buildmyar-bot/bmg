@@ -63,8 +63,8 @@ const same = (a, b) => canon(a) === canon(b);
   assert(built.spare.trigger && built.spare.trigger.partId === 'bcm-pnt', 'spare PNT missing: ' + JSON.stringify(built.spare));
   assert(!built.viewing, 'builder should not be in shared-view while composing');
   assert(same(built.lsSel, built.sel), 'composing a build should still persist to localStorage');
-  assert(built.payload.startsWith('v1;') && built.payload.includes('lower=bcm-lower') && built.payload.includes('inc=') && built.payload.includes('sp=trigger:bcm-pnt'), 'payload ' + built.payload);
-  assert(built.url.includes('#b=v1;'), 'share url should use #b=: ' + built.url);
+  assert(built.payload.startsWith('v2;') && built.payload.includes('lower=bcm-lower') && built.payload.includes('inc=') && built.payload.includes('sp=trigger:bcm-pnt'), 'payload ' + built.payload);
+  assert(built.url.includes('#b=v2;'), 'share url should use #b=v2: ' + built.url);
   assert(built.url.length < 1500, 'share url too long: ' + built.url.length + ' ' + built.url);
 
   // Encode/decode in-page is lossless
@@ -86,7 +86,7 @@ const same = (a, b) => canon(a) === canon(b);
   assert(/Link copied/i.test(toastText) || /Link copied/i.test(await p.locator('body').innerText()), 'expected Link copied toast, got: ' + toastText);
 
   const clip = await p.evaluate(() => navigator.clipboard.readText());
-  assert(clip.includes('#b=v1;') && clip.includes('lower=bcm-lower') && clip.includes('sp=trigger:bcm-pnt'), 'clipboard: ' + clip);
+  assert(clip.includes('#b=v2;') && clip.includes('lower=bcm-lower') && clip.includes('sp=trigger:bcm-pnt'), 'clipboard: ' + clip);
 
   // Save this build and share from the saved-row button
   await p.evaluate(() => { document.querySelector('#buildName').value = 'Share test build'; });

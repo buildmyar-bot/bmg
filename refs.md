@@ -379,3 +379,114 @@ Notes:
 | pmag20 | 5.6" (approx) |
 | pmag10 | 4.4" (approx) |
 | pmag-d60 | Magazine well plus a drum body (approx) |
+
+## v5: section tabs, suppressors and accessories (2026-12-03)
+
+Build pane now has section tabs: **Lower** (lower, trigger, grip, safety selector, stock, magazine), **Upper** with sub-tabs **Upper parts** (upper, barrel, handguard, muzzle device, suppressor, BCG, charging handle, optic, optic mount/riser, rear sight/BUIS set, front sight) and **Rail** (weapon light, light mount, pressure switch, laser/IR, foregrip/hand stop, sling mount, rail covers), **Accessories** (sling) and **All**. Share links are now `#b=v2;...` (same format plus the new slots); `v1` links still load.
+
+### Price sources and caveats
+- Prices read from the maker's page on 2026-12-03 unless noted. Sale prices were not used: Radian Talon ($64.95 list, $55.21 sale), Vortex Precision Extended Cantilever ($349.99 MSRP, $234.99 sale), BCM grips/QD ($21/$20 list, sale lower).
+- Dealer prices (maker blocks checks or has no price): SilencerCo Saker 556 ASR and ASR Flash Hider (Silencer Shop, SKU AC141), Cloud Defensive REIN 2.0 (Bauer Precision, OD Green page), Unity Hot Button (Arisaka Defense).
+- Not tracked live (`track:false`): SilencerCo Omega 300 ($699 from SilencerCo's listing via search; silencerco.com returns 403), Streamlight HL-X ($264.28 approx, MSRP from dealer listings; Streamlight loads prices by script), Modlite OKW-18650 package ($309 approx, search result; modlite.com 403), Saker 556 ASR and ASR flash hider (Silencer Shop pages are not parseable by the checker).
+- HUXWRX FLOW 556 Ti: MSRP $1,624 is for the kit with one Flash Hider-QD 556 1/2x28 (so the builder marks that hider as included). Rugged Razor556 ships with the 5.56 M2 brake (1/2x28) per Rugged, also marked included.
+- KAC MCQ-1 page: 4.43" OAL, adds 3.85", 13.9 oz. CGS Hyperion: 9.5", 15.1 oz, 1.75" dia, 5/8x24. HUX FLOW: 6.8", 1.8" dia, 11.4 oz. Omega 300: 6.98", 1.57" (search).
+- Mount heights from maker pages: Unity FAST LPVO 2.05" (30 or 34mm rings), KAC 30mm and 34mm 1.5", Vortex PEC 1.574". Holosun 510C spacer: height not listed (3D uses a 0.25" estimate, and the builder says so).
+- SureFire M600DF and M300C ship with the M75 thumbscrew Picatinny mount; M640DFT-PRO ships with a low-profile mount with Picatinny and M-LOK cleats (SureFire pages).
+- Skipped: Wilcox RAID Xe (no public price), Steiner DBAL-D2 (left out as likely restricted), Daniel Defense and Geissele accessories (sites block checks), Troy BUIS (site did not respond), Scalarworks LEAP and Unity FAST Micro/risers (they fit micro red dots this catalog doesn't carry yet).
+
+### Suppressor mounting rules used
+SureFire SOCOM cans fit SOCOM devices (WARCOMP, SOCOM 3-Prong). Dead Air Sandman fits KeyMo. Rugged fits Rugged devices (M2, R3). HUXWRX fits HUX QD devices. Saker ASR fits SilencerCo ASR devices. KAC MCQ-1 fits KAC QDC devices. Omega 300 and Hyperion are direct thread (5/8x24 as shipped). 5.56-only cans are blocked on AR-10/.308.
+
+### NFA status text (Dec 2026)
+- One Big Beautiful Bill Act (signed July 4, 2025): $0 NFA tax for suppressors, SBRs, SBSs and AOWs from Jan 1, 2026.
+- After a federal court ruling (N.D. Tex., Aug 2026), ATF said on Oct 9, 2026 it will not enforce NFA registration/tax-stamp requirements for those items. Enforcement policy, not repeal. Dealers still use a 4473 + NICS; state and local law still applies.
+- Sources: hookandbarrel.com (Oct 19, 2026 article), help.silencershop.com tax-stamp article. The builder's SBR warning and the suppressor note share one string (`NFA_NOW` in template.html); update it if the law changes.
+
+### 3D models (procedural)
+Suppressors: lathe body at the listed length/diameter, mount collar, flats or flutes, brand + model printed on the right side; the can sits over the muzzle device (QD) or on the threads (direct thread). Muzzle mounts: 3- or 4-prong hiders or ported brakes with a mount collar. Lights: tail cap, knurled body, head at the listed diameter, lens; HL-X and REIN get an integral clamp. Mounts: Picatinny base with ring uprights at the mount's listed height; LPVO models drop their blue stand-in mount when a real mount is picked and sit at the mount height. BUIS: folding towers, front sight placed at the handguard's front; KAC offset set rotated 45°. Laser boxes with 2–3 apertures on the top rail front. Foregrips/hand stops from side profiles. QD sockets, rail cover panels, and a flat 1.25" sling strap draped from the front sling mount to the stock. Shapes are photo-estimated; dimensions are maker figures where listed above.
+
+### v5 parts (82 new)
+| Slot | id | Part | MSRP | Link |
+|---|---|---|---|---|
+| selector | radian-talon | Radian Weapons Talon 45/90 Ambidextrous Safety Selector – 2 Lever Kit | $64.95 | https://radianweapons.com/product/talon-4590-2-lever-kit |
+| selector | bad-elite-ambi | Battle Arms Development BAD-ASS ELITE Ambidextrous Safety Selector Kit | $84.95 | https://battlearmsdevelopment.com/shop/bad-ass-elite-bad-ass-elite-ambidextrous-safety-selector-kit-lightweight-billet-aluminum-standard-and-short-levers-reversible-9060-degrees-with-fiber-optic-channel-299 |
+| selector | fcd-sf50q | Forward Controls Design SF-50Q 50° Single-Sided Semi-Auto Safety (offset lever) | $67.50 | https://www.forwardcontrolsdesign.com/SF-50Q-50-degree-single-sided-semi-auto-safety-Q-offset-lever_p_659.html |
+| selector | fcd-sf90 | Forward Controls Design SF-90 Single-Sided Semi-Auto Safety (non-offset lever) | $67.50 | https://www.forwardcontrolsdesign.com/SF-90-single-sided-semi-auto-safety-non-offset-lever_p_660.html |
+| suppressor | sf-socom556-rc2 | SureFire SOCOM556-RC2 Suppressor | $1,329.00 | https://www.surefire.com/socom556-rc2/ |
+| suppressor | sf-socom556-mini2 | SureFire SOCOM556-MINI2 Suppressor | $1,329.00 | https://www.surefire.com/socom556-mini2/ |
+| suppressor | sf-socom556-sb2 | SureFire SOCOM556-SB2 Suppressor | $1,349.00 | https://www.surefire.com/socom556-sb2/ |
+| suppressor | sf-socom556-rc4 | SureFire SOCOM556-RC4 Suppressor | $1,549.00 | https://www.surefire.com/socom556-rc4/ |
+| suppressor | deadair-sandman-s | Dead Air Sandman-S Suppressor (7.62, KeyMo) | $999.00 | https://deadairsilencers.com/silencers/sandman-s/ |
+| suppressor | deadair-sandman-l | Dead Air Sandman-L Suppressor (7.62, KeyMo) | $1,099.00 | https://deadairsilencers.com/silencers/sandman-l/ |
+| suppressor | rugged-razor556 | Rugged Suppressors Razor556 Suppressor (includes M2 brake) | $836.00 | https://www.ruggedsuppressors.com/razor556tm |
+| suppressor | hux-flow556ti | HUXWRX FLOW 556 Ti Suppressor Kit (includes Flash Hider-QD 1/2x28) | $1,624.00 | https://huxwrx.com/flow-556-ti |
+| suppressor | sico-omega300 | SilencerCo Omega 300 Suppressor (direct thread) | $699.00 | https://silencerco.com/silencers/omega-300/ |
+| suppressor | sico-saker556-asr | SilencerCo Saker 556 ASR Suppressor | $797.00 | https://www.silencershop.com/silencerco-saker-556-asr.html |
+| suppressor | cgs-hyperion | CGS Group Hyperion Suppressor (titanium, 5/8x24 direct thread) | $1,999.00 | https://cgsgroup.com/product/hyperion/ |
+| suppressor | kac-mcq1 | Knight's Armament 5.56mm MCQ-1 Suppressor | $1,275.00 | https://www.knightarmco.com/36001/shop/signature-reduction/rifle-suppressors/5-56mm/5-56mm-mcq1 |
+| mount | unity-fast-lpvo | Unity Tactical FAST LPVO Scope Mount (30mm or 34mm rings) | $369.00 | https://unitytactical.com/product/fast-lpvo/ |
+| mount | kac-30mm-mount | Knight's Armament 30mm 1-Piece Scope Mount | $408.99 | https://www.knightarmco.com/1949/shop/sighting/optic-mounts/30mm/30-mm-mount-2 |
+| mount | kac-34mm-mount | Knight's Armament 34mm 1-Piece Scope Mount | $481.14 | https://www.knightarmco.com/1947/shop/sighting/optic-mounts/34mm/34mm-mount-k |
+| mount | vortex-pec30 | Vortex Precision Extended Cantilever 30mm Mount | $349.99 | https://vortexoptics.com/precision-extended-cantilever-mount-30-mm-2022.html |
+| mount | vortex-pec34 | Vortex Precision Extended Cantilever 34mm Mount | $349.99 | https://vortexoptics.com/precision-extended-cantilever-mount-34-mm-2022.html |
+| mount | holosun-510c-spacer | Holosun 510C Spacer Riser Plate | $23.52 | https://www.holosun.com/products/510c-spacer |
+| buis | magpul-mbus3-rear | Magpul MBUS 3 Sight – Rear | $59.95 | https://magpul.com/mbus-3-sight-rear.html |
+| buis | magpul-mbuspro-rear | Magpul MBUS Pro Sight – Rear | $124.95 | https://magpul.com/mbus-pro-sight-rear.html |
+| buis | scalarworks-peak01 | Scalarworks PEAK/01 Fixed Iron Sights (front + rear) | $129.00 | https://scalarworks.com/shop/iron-sights/peak-01/ |
+| buis | scalarworks-peak02 | Scalarworks PEAK/02 Folding Iron Sights (front + rear) | $129.00 | https://scalarworks.com/shop/iron-sights/peak-02/ |
+| buis | kac-45-offset | Knight's Armament 45° Offset Folding Micro Sights, 200-600 m (kit) | $350.83 | https://www.knightarmco.com/12642/shop/sighting/buis/offset/45-offset-folding-micro-sights |
+| buisf | magpul-mbus3-front | Magpul MBUS 3 Sight – Front | $39.95 | https://magpul.com/mbus-3-sight-front.html |
+| buisf | magpul-mbuspro-front | Magpul MBUS Pro Sight – Front | $104.95 | https://magpul.com/mbus-pro-sight-front.html |
+| light | sf-m600df | SureFire M600DF Scout Light (M75 Picatinny mount) | $399.00 | https://www.surefire.com/m600df-scout-light-weaponlight/ |
+| light | sf-m640dft-pro | SureFire M640DFT-PRO Turbo Scout Light Pro | $419.00 | https://www.surefire.com/m640dft-pro-turbo-scout-light-pro/ |
+| light | sf-m300c | SureFire M300C Mini Scout Light (M75 Picatinny mount) | $499.00 | https://www.surefire.com/m300c/ |
+| light | streamlight-hlx | Streamlight ProTac Rail Mount HL-X | $264.28 approx | https://www.streamlight.com/products/detail/protac-rail-mount-hl-x |
+| light | cloud-rein2 | Cloud Defensive REIN 2.0 Complete Kit (Picatinny mount + switch) | $379.99 | https://www.bauer-precision.com/cloud-defensive-rein-gen-2-complete-kit-od-green/ |
+| light | modlite-okw | Modlite OKW-18650 Light Package | $309.00 approx | https://modlite.com/products/modlite-okw-18650-rifle-light-packages |
+| lightmount | arisaka-inline-mlok | Arisaka Defense Inline Scout Mount M-LOK | $45.00 | https://arisakadefense.com/inline-scout-mount-m-lok/ |
+| lightmount | arisaka-offset-mlok | Arisaka Defense Offset Scout Mount M-LOK | $50.00 | https://arisakadefense.com/offset-scout-mount-m-lok/ |
+| lightmount | arisaka-inline-pic | Arisaka Defense Inline Scout Mount Picatinny | $50.00 | https://arisakadefense.com/inline-scout-mount-picatinny/ |
+| lightmount | sf-m-mlok-s | SureFire M-MLOK-S Scout Light Pro M-LOK Mount | $70.00 | https://www.surefire.com/m-mlok-s-scout-light-pro-m-lok-mount/ |
+| lightmount | sf-m-1913-s | SureFire M-1913-S-BK Scout Light Pro Picatinny Mount | $70.00 | https://www.surefire.com/m-1913-s-bk-scout-light-pro-picatinny-mount/ |
+| lightmount | kac-mlok-scout | Knight's Armament M-LOK Scout Light Mount | $68.61 | https://www.knightarmco.com/12402/shop/accessories/control-accessories-m-lok/m-lok-scout-light-mount |
+| switch | unity-axon | Unity Tactical AXON Light Switch | $154.00 | https://unitytactical.com/product/axon/ |
+| switch | unity-axon-sl | Unity Tactical AXON SL Light Switch | $114.00 | https://unitytactical.com/product/axon-sl/ |
+| switch | unity-axon-xl | Unity Tactical AXON XL Light + Laser Switch | $349.00 | https://unitytactical.com/product/axon-xl/ |
+| switch | unity-modbutton-lite | Unity Tactical MODBUTTON LITE | $86.00 | https://unitytactical.com/product/modbutton-lite/ |
+| switch | unity-hot-button | Unity Tactical Hot Button Rail Mount (remote switch) | $108.00 | https://arisakadefense.com/products/unity-hot-button-rail-mount.html |
+| switch | sf-st07 | SureFire ST07 Tape Switch | $74.00 | https://www.surefire.com/st07/ |
+| switch | sf-xm07 | SureFire XM07 Remote Switch | $185.00 | https://www.surefire.com/xm07/ |
+| switch | sf-ds-sr07 | SureFire DS-SR07 Dual Switch | $223.00 | https://www.surefire.com/ds-sr07/ |
+| laser | holosun-le321-gr | Holosun LE321-GR Green + IR Laser & IR Illuminator | $1,235.28 | https://www.holosun.com/products/le321-gr |
+| laser | holosun-le221-gr | Holosun LE221-GR Dual Laser Green + IR (titanium) | $858.81 | https://www.holosun.com/products/le221-gr |
+| laser | holosun-le420-gr | Holosun LE420-GR Green/IR Laser, IR Illuminator + White Light | $1,411.75 | https://www.holosun.com/products/le420-gr |
+| laser | steiner-dbal-i2 | Steiner DBAL-I2 Visible + IR Laser / IR Illuminator | $2,010.99 | https://www.steiner-optics.com/products/dbal-i2 |
+| foregrip | magpul-afg-mlok | Magpul M-LOK AFG Angled Fore Grip | $26.95 | https://magpul.com/m-lok-afg-angled-fore-grip.html |
+| foregrip | magpul-mvg-mlok | Magpul M-LOK MVG Vertical Grip | $22.95 | https://magpul.com/m-lok-mvg-vertical-grip.html |
+| foregrip | magpul-handstop-mlok | Magpul M-LOK Hand Stop Kit | $24.95 | https://magpul.com/m-lok-handstop-kit.html |
+| foregrip | bcm-vg-mod3-mlok | BCM BCMGUNFIGHTER Vertical Grip Mod 3 (M-LOK) | $21.00 | https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/ |
+| foregrip | bcm-kag-mlok | BCM BCMGUNFIGHTER KAG Kinesthetic Angled Grip (M-LOK) | $21.00 | https://bravocompanyusa.com/bcm-kag-black-m-lok-compatible/ |
+| foregrip | arisaka-handstop-mlok | Arisaka Defense Hand Stop M-LOK | $35.00 | https://arisakadefense.com/hand-stop-m-lok/ |
+| foregrip | arisaka-vg-mlok | Arisaka Defense Vertical Grip M-LOK | $35.00 | https://arisakadefense.com/vertical-grip-m-lok/ |
+| foregrip | kac-fwd-grip | Knight's Armament Forward Pistol Grip (Picatinny) | $84.24 | https://www.knightarmco.com/2009/shop/accessories/mil-std-1913/forward-pistol-grip-k |
+| qd | magpul-mlok-qd | Magpul M-LOK QD Sling Mount | $20.95 | https://magpul.com/m-lok-qd-sling-mount.html |
+| qd | bcm-mcmr-sm | BCM MCMR-SM QD Sling Mount (M-LOK) | $20.00 | https://bravocompanyusa.com/bcm-mcmr-sm-quick-detachable-sling-mount-m-lok-compatible/ |
+| qd | kac-mlok-qd | Knight's Armament M-LOK QD Sling Mount | $94.97 | https://www.knightarmco.com/12411/shop/accessories/control-accessories-m-lok/m-lok-sling-mount |
+| qd | magpul-asap-qd | Magpul ASAP QD Ambidextrous Sling Attachment Point (receiver end plate) | $29.95 | https://magpul.com/asap-qd-ambidextrous-sling-attachment-point.html |
+| railcover | magpul-mlok-cover-t1 | Magpul M-LOK Rail Covers, Type 1 | $16.95 | https://magpul.com/m-lok-rail-covers-type1.html |
+| railcover | magpul-mlok-cover-t2 | Magpul M-LOK Rail Covers, Type 2 | $15.95 | https://magpul.com/m-lok-rail-covers-type2.html |
+| railcover | kac-rail-panel-11 | Knight's Armament 11 Rib Rail Panel (Picatinny), Black | $28.15 | https://www.knightarmco.com/2114/shop/accessories/mil-std-1913/11-ribbed-rail-cover-panel |
+| sling | magpul-ms1 | Magpul MS1 Sling | $42.95 | https://magpul.com/ms1-sling.html |
+| sling | magpul-ms1-qdm | Magpul MS1 QDM Sling | $89.95 | https://magpul.com/ms1-qdm-sling.html |
+| sling | magpul-ms3-gen2 | Magpul MS3 Sling GEN2 | $59.95 | https://magpul.com/ms3-sling-gen-2.html |
+| sling | magpul-ms4-qd | Magpul MS4 Dual QD Sling GEN2 | $79.95 | https://magpul.com/ms4-dual-qd-sling-gen-2.html |
+| sling | bfg-vickers | Blue Force Gear Vickers Sling | $49.95 | https://blueforcegear.com/vickers-sling |
+| sling | bfg-vickers-padded | Blue Force Gear Padded Vickers Sling | $49.95 | https://blueforcegear.com/padded-vickers-sling |
+| muzzle | sf-socom-3prong | SureFire SOCOM 3-Prong Flash Hider (SOCOM mount) | $169.00 | https://www.surefire.com/socom-3-prong-flash-hider/ |
+| muzzle | deadair-keymo-gov | Dead Air KeyMo GOV Flash Hider (KeyMo mount) | $99.00 | https://deadairsilencers.com/keymo-gov-flash-hider/ |
+| muzzle | rugged-m2 | Rugged Suppressors M2 Brake (Rugged mount) | $102.00 | https://www.ruggedsuppressors.com/m2-brake |
+| muzzle | rugged-r3 | Rugged Suppressors R3 Flash Mitigation System – 1/2x28 (5.56) | $102.00 | https://www.ruggedsuppressors.com/5-56-r3-flash-mitigation-system |
+| muzzle | hux-fhqd-556 | HUXWRX Flash Hider-QD 556 1/2x28 | $159.00 | https://huxwrx.com/flash-hider-qd-556-1-2x28/ |
+| muzzle | hux-mbqd-556 | HUXWRX Muzzle Brake-QD 556 1/2x28 | $172.00 | https://huxwrx.com/muzzle-brake-qd-556-1-2x28/ |
+| muzzle | sico-asr-fh-556 | SilencerCo ASR Flash Hider 5.56 (1/2x28) | $79.00 | https://www.silencershop.com/silencerco-asr-flash-hider.html |
+| muzzle | kac-qdc-fe | Knight's Armament 5.56mm QDC 3-Prong Flash Eliminator Kit | $136.80 | https://www.knightarmco.com/12813/shop/signature-reduction/muzzle-devices/12-28/556mm-qdc-flash-eliminator-kit |
