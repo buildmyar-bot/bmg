@@ -16,13 +16,13 @@ const base = process.argv[2] || 'http://localhost:8123/index.html';
   out.saleBadgesInList = await p.$$eval('.sale-b', e => e.length);
   // open the barrel slot and a details block
   await p.click('.slot.sel .opt[data-pick="barrel:bcm-16-mid"] summary').catch(e => out.detailsErr = String(e).slice(0,80));
-  await p.screenshot({path:'shots-live/build-barrel-sales.png'});
+  await p.screenshot({path:'shots-live/'+(process.argv[3]||'build')+'-barrel-sales.png'});
   out.barrelStillSelected = await p.evaluate(() => JSON.parse(localStorage.getItem('ar15.selection')).barrel);
   // watch two parts then view watch tab
   for (const id of ['bcm-16-mid','bcm-mcmr-13','geissele-ssae','magpul-prs-g3']) await p.evaluate(id => document.querySelector(`[data-watch="${id}"]`)?.click() , id).catch(()=>{});
   await p.click('[data-tab="saves"]'); await p.waitForTimeout(300);
   out.watching = await p.$$eval('.saved.hot', e => e.length);
-  await p.screenshot({path:'shots-live/watch-tab.png'});
+  await p.screenshot({path:'shots-live/'+(process.argv[3]||'build')+'-watch-tab.png'});
   await p.click('[data-tab="list"]'); await p.waitForTimeout(300);
   out.listCols = await p.$$eval('#pane-list thead th', e => e.map(x => x.textContent));
   await p.screenshot({path:'shots-live/parts-list.png'});
