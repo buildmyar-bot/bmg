@@ -14,7 +14,7 @@ We never try to get around a block. Blocked parts keep showing their MSRP on the
 
 Usage: python3 tools/check_prices.py [--only id1,id2] [--no-write] [--delay 1.0]
 """
-import json, re, sys, time, html, argparse, datetime, urllib.request, urllib.error
+import json, re, sys, time, html, argparse, datetime, http.client, urllib.request, urllib.error
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
@@ -44,6 +44,8 @@ def fetch(url):
         if e.code in (401, 403, 407, 429) or e.code >= 500:
             raise Blocked(f'HTTP {e.code}')
         raise Unavailable(f'HTTP {e.code}')
+    except (http.client.RemoteDisconnected, ConnectionResetError) as e:
+        raise Blocked(f'connection refused by site: {type(e).__name__}')
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         raise Unavailable(f'network error: {e}')
 
