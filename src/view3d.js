@@ -61,23 +61,35 @@ function init3D(){
     obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (CLIP_SLOTS[slot]) clipToLower(o.material, k);
       o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; meshes.push(o); } }); }
   function dispose(group){ group.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); group.clear(); }
-  function frame(k){ return {front:7.1*k, boltFace:5.6*k, railTop:0.97*k, rear:-0.6*k, grip:[1.5*k,-1.9*k], trig:[2.95*k,-1.2*k], mag:[5.62*k,-0.62*k], chY:0.42*k, optX:3.0*k, sel:[1.55*k,-0.95*k]}; }
+  function frame(k){ return {front:7.1*k, boltFace:5.6*k, railTop:0.97*k, rear:-0.62*k, grip:[1.5*k,-1.95*k], trig:[2.95*k,-1.2*k], mag:[5.62*k,-0.62*k], chY:0.84*k, optX:3.0*k, sel:[1.55*k,-0.95*k]}; }
   // Handguard envelope (filled in rebuild after the handguard is placed) so rail accessories sit on its real faces
   let HG = null;
   const PI = Math.PI;
   const LIGHT_AT = {inline:[0, 0.62], offset:[0.55, 0.42]};   // light axis relative to the mount's side face (y, z)
   // Parts with no model of their own (the included-only parts, new fit-critical slots) come from MODELS.gen(slot, part)
   const modelOf = (slot, p) => MODELS[p.id]?.() || MODELS.gen?.(slot, p) || null;
+  // A light head wider than the mount's 0.62" axis height would dip into the handguard: lift light + mount (+ switch cable) out by the difference
+  const HEADR = {};
+  const SWHALF = {}, SWX = 3.2;   // pressure switch sits 3.2" behind the handguard front: clear of a front QD/sling mount
+  function lightPosX(F, H, len){   // light sits just behind the handguard end; short handguards let it overhang so it clears the pressure switch
+    const base = H.end - len - 0.35, sw = part('switch'); if (!sw) return base;
+    if (SWHALF[sw.id] === undefined) { const t = modelOf('switch', sw); if (!t) return base; const b = new THREE.Box3().setFromObject(t); SWHALF[sw.id] = (b.max.x - b.min.x)/2; t.traverse(o => o.geometry?.dispose()); }
+    return Math.max(base, F.front + SWX + SWHALF[sw.id] + 0.35); }
+  function lightLift(){ const lp = part('light'); if (!lp) return 0;
+    if (HEADR[lp.id] === undefined) { MODELS.__lift = 0; const t = modelOf('light', lp); if (!t) return 0; const b = new THREE.Box3().setFromObject(t); HEADR[lp.id] = (b.max.y - b.min.y)/2; t.traverse(o => o.geometry?.dispose()); }
+    return Math.max(0, HEADR[lp.id] + 0.05 - (LIGHT_AT[part('lightmount')?.spec.style] || [0, 0.62])[1]); }
   // Small internal parts are only drawn when their slot is selected (the stock, lower and handguard fade so you can see them)
   const IDLE_HIDDEN = {lpk:1, bufftube:1, buffer:1, bufferspring:1, castlenut:1, endplate:1, barrelnut:1};
   const FADE_FOR = {bufftube:['stock','lower'], buffer:['stock','lower'], bufferspring:['stock','lower'], castlenut:['stock'], endplate:['stock'],
     gasblock:['handguard','upper'], gastube:['handguard','upper'], barrelnut:['handguard','upper']};
   const GASPOS = {carbine:6.0, mid:8.0, rifle:12.0};
   function place(slot, p, F){
-    const m = modelOf(slot, p); if (!m) return null;
+    const LIFT = lightLift(); MODELS.__lift = (slot === 'light' || slot === 'lightmount') ? LIFT : 0;
+    const m = modelOf(slot, p); MODELS.__lift = 0; if (!m) return null;
     const mount = part('mount'), optic = part('optic');
-    const bl = part('barrel')?.spec.length ?? 16, muzzleX = F.boltFace + bl - 0.6,   // thread shoulder: devices and direct-thread cans cover the 0.6" of threads
-      H = HG || {end:F.front + 13, z:0.8, bot:-0.8, top:F.railTop};
+    const bl = part('barrel')?.spec.length ?? 16, muzzleX0 = F.boltFace + bl - 0.6,   // thread shoulder: devices and direct-thread cans cover the 0.6" of threads
+      H = HG || {end:F.front + 13, z:0.8, bot:-0.8, top:F.railTop},
+      muzzleX = HG ? Math.max(muzzleX0, HG.end + 0.03) : muzzleX0;   // a handguard that runs past the thread shoulder pushes the device out beyond its end
     const pos = {lower:[0,0], upper:[0,0], barrel:[F.boltFace,0], bcg:[F.boltFace,0], handguard:[F.front,0], stock:[F.rear,0],
       grip:F.grip, trigger:F.trig, charging:[0,F.chY], optic:[F.optX,F.railTop], mag:F.mag, muzzle:[muzzleX, 0], selector:F.sel, mount:[F.optX,F.railTop],
       gasblock:[F.boltFace + 1.5 + GASPOS[part('barrel')?.spec.gas || 'mid'], 0], gastube:[F.boltFace, 0], barrelnut:[F.front, 0],
@@ -90,27 +102,28 @@ function init3D(){
       if (mount?.spec.kind === 'riser' && mount.spec.fits.includes(optic.id)) m.position.y += mount.spec.adds;
     }
     if (slot === 'suppressor') { const dt = p.spec.mounts.includes('direct'), mz = part('muzzle'); m.position.set(muzzleX + (dt || !mz ? 0 : 0.3), 0, 0); }
-    if (slot === 'buis') { m.position.set(0.55, F.railTop, 0); const fr = m.getObjectByName('front'); if (fr) fr.position.x = H.end - 0.7 - 0.55; }
+    if (slot === 'buis') { m.position.set(0.8, F.railTop, 0); const fr = m.getObjectByName('front'); if (fr) fr.position.x = H.end - 0.7 - 0.8; }   // rear sight starts just ahead of the charging-handle latch
     if (slot === 'buisf') m.position.set(H.end - 0.7, H.top, 0);
-    const lm = part('lightmount'), light = part('light'), lightX = H.end - (light?.spec.len ?? 6) - 0.35;
-    if (slot === 'light') { const at = LIGHT_AT[lm?.spec.style] || [0, 0.62]; m.position.set(lightX, -0.05 + at[0], H.z + at[1]); }
+    const lm = part('lightmount'), light = part('light'), lightX = lightPosX(F, H, light?.spec.len ?? 6);
+    if (slot === 'light') { const at = LIGHT_AT[lm?.spec.style] || [0, 0.62]; m.position.set(lightX, -0.05 + at[0], H.z + at[1] + LIFT); }
     if (slot === 'lightmount') m.position.set(lightX + (light?.spec.len ?? 6)*0.42, -0.05, H.z);
-    if (slot === 'switch') m.position.set(F.front + 2.4, 0.18, H.z);
-    if (slot === 'laser') { const L = {s:2.3, l:3.3}[p.spec.size] || 3; m.position.set(H.end - L/2 - 0.25, H.top, 0); }
+    if (slot === 'switch') m.position.set(F.front + SWX, 0.18, H.z);
+    if (slot === 'laser') { const L = {s:2.3, l:3.3}[p.spec.size] || 3; m.position.set(H.end - L/2 - (part('buis') || part('buisf') ? 1.5 : 0.25), H.top, 0); }   // leave the front-sight base its spot
     if (slot === 'foregrip') m.position.set(F.front + Math.min(4.2, (H.end - F.front)*0.45), H.bot, 0);
-    if (slot === 'qd') { if (p.spec.iface === 'endplate') m.position.set(F.rear + 0.05, -0.15, 0.55); else m.position.set(F.front + 1.1, -0.3, H.z); }
-    if (slot === 'railcover') m.position.set(F.front + 4.9, -0.3, H.z);
+    if (slot === 'qd') { if (p.spec.iface === 'endplate') m.position.set(F.rear - 0.12, -0.15, 0.55); else m.position.set(F.front + 1.1, -0.3, H.z); }
+    if (slot === 'railcover') m.position.set(F.front + (part('switch') ? 6.1 : 4.9), -0.3, H.z);   // clear of the pressure switch
     return m; }
   // Pieces that depend on several parts: switch cable, sling strap, extra rail-cover panels
   function extras(F){
     const out = [], sw = part('switch'), light = part('light'), sl = part('sling'), rc = part('railcover'), H = HG;
-    if (sw && light && H) { const lx = H.end - light.spec.len - 0.35, at = LIGHT_AT[part('lightmount')?.spec.style] || [0, 0.62];
-      const c = new THREE.CatmullRomCurve3([new THREE.Vector3(F.front + 3.1, 0.18, H.z + 0.2), new THREE.Vector3(F.front + 4.0, 0.0, H.z + 0.12), new THREE.Vector3(lx - 0.6, -0.05 + at[0], H.z + at[1] - 0.3), new THREE.Vector3(lx - 0.15, -0.05 + at[0], H.z + at[1])]);
+    if (sw && light && H) { const lx = lightPosX(F, H, light.spec.len), at = LIGHT_AT[part('lightmount')?.spec.style] || [0, 0.62];
+      const c = new THREE.CatmullRomCurve3([new THREE.Vector3(F.front + SWX + 0.7, 0.18, H.z + 0.2), new THREE.Vector3(F.front + SWX + 1.6, 0.0, H.z + 0.12), new THREE.Vector3(lx - 0.6, -0.05 + at[0], H.z + at[1] + lightLift() - 0.3), new THREE.Vector3(lx - 0.15, -0.05 + at[0], H.z + at[1] + lightLift())]);
       out.push(['switch', sw.id, new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.06, 8, false), new THREE.MeshStandardMaterial({color:0x111111, roughness:0.8}))]); }
-    if (rc && rc.spec.kind !== 'kac' && H) { const m = MODELS[rc.id](); m.position.set(F.front + 7.4, -0.3, H.z); out.push(['railcover', rc.id, m]);
+    if (rc && rc.spec.kind !== 'kac' && H) { if (!light) { const m = MODELS[rc.id](); m.position.set(F.front + 7.4, -0.3, H.z); out.push(['railcover', rc.id, m]); }   // the light and its mount own this stretch of the side rail
+     
       const b = MODELS[rc.id](); b.rotation.x = PI/2; b.position.set(F.front + 7.0, H.bot, 0); out.push(['railcover', rc.id, b]); }
     if (sl && H) { const q = part('qd'), zc = 1.5, front = q && q.spec.iface === 'endplate' ? new THREE.Vector2(H.end - 1.5, H.bot) : new THREE.Vector2(F.front + 1.1, -0.3);
-      const rearPt = q?.spec.iface === 'endplate' ? new THREE.Vector2(F.rear + 0.05, -0.15) : new THREE.Vector2(F.rear - 7.4, -1.0);
+      const rearPt = q?.spec.iface === 'endplate' ? new THREE.Vector2(F.rear - 0.12, -0.15) : new THREE.Vector2(F.rear - 7.4, -1.0);
       const curve = new THREE.SplineCurve([front, new THREE.Vector2(front.x - 3, -3.6), new THREE.Vector2((front.x + rearPt.x)/2, -5.2), new THREE.Vector2(rearPt.x + 3, -3.4), rearPt]);
       const n = 120, w = 1.25, pos = [], idx = [];   // flat 1.25" strap, broad face toward the viewer
       for (let i = 0; i <= n; i++) { const u = i/n, p0 = curve.getPoint(u), tg = curve.getTangent(u), nx = -tg.y*w/2, ny = tg.x*w/2;

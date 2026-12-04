@@ -212,7 +212,7 @@ function buildModels(K){
     // roll marks on the left side of the magwell (o.marks: lines)
     if (o.marks) decal(g,2.1,1.35,(c,w,h)=>{ o.marks(c,w,h); },5.62,-1.82,o.cuts?-0.553:-0.548,0,PI,0);
     // grip tang hole + rear takedown detent
-    cyl(g,'hole',0.11,0.02,1.5,-1.96,0,'y',12);
+    cyl(g,'hole',0.11,0.02,1.5,-1.945,0,'y',12);
     if (o.scale) g.scale.setScalar(o.scale); return g; }
   const rollAero = (model) => (c,w,h) => { c.lineWidth = 0.035; c.beginPath(); c.moveTo(0.25,0.5); c.lineTo(0.42,0.22); c.lineTo(0.59,0.5); c.stroke();   // simple wing mark
     txt(c,'AERO',0.72,0.3,0.2,{weight:900}); txt(c,'PRECISION',0.72,0.5,0.12,{weight:700,spacing:0.01});
@@ -230,7 +230,7 @@ function buildModels(K){
                            : [[-0.4,0.6],[0.4,0.6],[0.47,0.5],[0.48,0.0],...Array.from({length:11},(_,i)=>{const t=(i+1)/12*PI; return [0.48*Math.cos(t), -0.5*Math.sin(t)];}),[-0.48,0.0],[-0.47,0.5]];
     extX(g,f,prof,7.1,0,[],0.025);
     rail(g,f,7.0,0.05,0.6,0,true);
-    box(g,'hole',0.03,0.24,0.4,-0.01,0.42,0);                                              // charging-handle channel (rear face)
+    box(g,'hole',0.03,0.24,0.4,0.04,0.83,0);                                              // charging-handle channel (rear face)
     // ejection port (dark gap visible around the closed dust cover)
     rbox(g,'hole',2.5,0.64,0.04,0.04,4.25,0.13,0.49);
     const dc = G(); g.add(dc); dc.position.set(4.25,-0.19,0.515);                          // dust cover hinged at the bottom edge
@@ -324,9 +324,15 @@ function buildModels(K){
 
   /* ---------------- GRIPS (origin = grip screw boss) ----------------
      Built with a level top (it bears on the receiver tang) and the body sheared back by the grip angle. */
+  /* Common grip mount frame: origin = grip screw boss (world x 1.5, tang bottom at y = -1.95). The top of every grip is a level
+     pad that bears on the lower's tang pad. The front of the top stays behind the trigger guard's rear ears (local x <= 0.40 at the
+     top, following the grip angle down the front strap), and the top slice is narrowed to 1.0" so it stays inside the lower's width. */
+  const GRIP_FRONT = 0.40, GRIP_TOP_W = 1.0;
   function grip(o){ const g = G(), k = Math.tan(o.angle*PI/180), sh = p => p.map(([x,y]) => [x + Math.min(y,0)*k, y]);
-    const w = o.w, taper = (x,y) => 1 - Math.min(0.18, Math.max(0, -y-3.2)*0.15);
-    extZ(g,o.fin,sh(o.pts),w,0,[],0.13,taper);
+    const w = o.w, topT = Math.min(1, GRIP_TOP_W/w);
+    const taper = (x,y) => (1 - Math.min(0.18, Math.max(0, -y-3.2)*0.15)) * (y > -0.45 ? topT + (1-topT)*Math.min(1, Math.max(0,-y)/0.45) : 1);
+    const seat = pts => pts.map(([x,y]) => [y > -0.5 ? Math.min(x, GRIP_FRONT - Math.min(y,0)*k) : x, y]);
+    extZ(g,o.fin,sh(seat(o.pts)),w,0,[],0.13,taper);
     for (const p of o.panels||[]) extZ(g,p.fin,sh(p.pts),w+0.03,0,[],0.05,taper);
     if (o.core) { const [cx,cy] = sh([o.core])[0]; mesh(g,new THREE.CircleGeometry(0.3,20).scale(1.3,0.75,1).rotateX(PI/2),'hole',cx,cy-0.006,0); }
     o.extra?.(g,sh,k);
@@ -560,7 +566,7 @@ function buildModels(K){
         panels:[{fin:'gripTex', pts:[[0.4,-0.9],...quad([0.52,-1.8],[0.58,-2.8],[0.42,-3.65],4),[-0.75,-3.65],[-0.78,-1.7],[-0.65,-0.95]]}],
         extra:(g,sh,k)=>{ for (let i=0;i<6;i++) { const y = -1.3-i*0.38, [x] = sh([[-1.0,y]])[0]; rbox(g,'polyMatte',0.08,0.06,0.9,0.025,x+0.01,y,0,0,0,0); } }}),   // ridged backstrap
     'dd-grip':         () => grip({fin:'polymer', w:1.22, angle:18,
-        pts:[[0.6,0],[0.6,-0.2],...quad([0.6,-0.2],[0.72,-0.9],[0.56,-1.4],4),...quad([0.56,-1.4],[0.78,-2.6],[0.62,-3.85],6),[0.5,-4.05],[-0.9,-4.05],[-1.0,-3.9],...quad([-1.0,-3.9],[-1.0,-1.8],[-0.85,-0.6],8),...quad([-0.85,-0.6],[-0.92,-0.05],[-1.12,0.1],4),[-1.08,0.26],[-0.7,0.05]],
+        pts:[[0.6,0],[0.6,-0.2],...quad([0.6,-0.2],[0.72,-0.9],[0.56,-1.4],4),...quad([0.56,-1.4],[0.78,-2.6],[0.62,-3.85],6),[0.5,-4.05],[-0.9,-4.05],[-1.0,-3.9],...quad([-1.0,-3.9],[-1.0,-1.8],[-0.85,-0.6],8),...quad([-0.85,-0.6],[-0.92,-0.05],[-1.12,0.1],4),[-1.08,0.26],[-0.7,0.0]],
         panels:[{fin:'softTouch', pts:[[0.48,-0.45],...quad([0.52,-1.0],[0.62,-2.6],[0.5,-3.8],6),[-0.85,-3.8],[-0.88,-1.8],[-0.75,-0.45]]}]}),
     // ---- Triggers
     'geissele-ssae':    () => trigger({curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true}),
@@ -931,7 +937,8 @@ function buildModels(K){
       lathe(g,'rubber',[[-0.12,0],[-0.12,br*0.55],[0,br*0.6],[0,0]],0,0,0,24);
       cyl(g,'glass',hr*0.88,0.02,L+0.005,0,0,'x',36); lathe(g,'steel',[[L-0.35,0.08],[L-0.05,hr*0.82],[L-0.04,hr*0.82]],0,0,0,36);
       if (o.flats) for (const s of [-1,1]) box(g,f,L-1.4,0.06,br*1.2,(L-0.4)/2+0.3,s*br*0.95,0);
-      if (o.clamp) { rbox(g,f,1.4,0.42,0.75,0.05,L*0.55,0,-br-0.18); rbox(g,'anoBlack2',0.5,0.3,0.25,0.04,L*0.55,0,-br-0.5); cyl(g,'knurlBlack',0.18,0.22,L*0.55,0,-br-0.72,'z',16); }
+      if (o.clamp) { const lf = OBJ.__lift || 0;   // the handguard face is 0.62"+lift below the axis: the clamp bridges exactly that gap (no post into the handguard)
+        rbox(g,f,1.4,0.42,0.75+lf,0.05,L*0.55,0,-0.245-lf/2); cyl(g,'knurlBlack',0.18,0.22,L*0.55+0.8,0,-0.3,'x',16); }
       if (o.logo) decal(g,Math.min(2.4,L-2.6),0.32,mk(o.logo),L*0.48,0,br*0.92+0.012,0,0,0);
       return g; }
     X['sf-m600df']      = () => wlight({len:6.2, head:1.25, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M600DF',0.05,0.26,0.09,700]]});
@@ -941,7 +948,7 @@ function buildModels(K){
     X['cloud-rein2']    = () => wlight({len:6.0, head:1.4, clamp:true, logo:[['CLOUD DEFENSIVE',0.05,0.12,0.11,900],['REIN 2.0',0.05,0.26,0.09,700]]});
     X['modlite-okw']    = () => wlight({len:6.7, head:1.6, logo:[['MODLITE',0.05,0.12,0.13,900],['OKW-18650',0.05,0.26,0.09,700]]});
     // ---------- light mounts (origin = handguard side surface; light axis at LIGHT_AT[style]) ----------
-    function scoutMount(o){ const g = G(), f = o.fin || 'anoBlack', [ly, lz] = o.style === 'offset' ? [0.55, 0.42] : [0, 0.62];
+    function scoutMount(o){ const g = G(), f = o.fin || 'anoBlack', [ly, lz0] = o.style === 'offset' ? [0.55, 0.42] : [0, 0.62], lz = lz0 + (OBJ.__lift || 0);   // lift: big-headed lights ride higher (view3d sets OBJ.__lift)
       rbox(g,f,1.35,0.62,0.16,0.04,0,0,0.08); if (o.iface === 'pic') rbox(g,f,1.35,0.85,0.3,0.05,0,0,0.2);
       extX(g,f,[[0.1,-0.25],[0.1,0.25],[lz-0.25,ly+0.32],[lz-0.25,ly-0.32]],1.0,-0.5);
       lathe(g,f,[[-0.45,0.52],[-0.45,0.66],[0.45,0.66],[0.45,0.52]],0,ly,lz,36);
