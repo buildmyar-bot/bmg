@@ -466,6 +466,11 @@ function buildModels(K){
         panels:[{fin:'gripTex', pts:[[0.42,-0.75],...quad([0.5,-1.5],[0.6,-2.6],[0.45,-3.55],4),[-0.72,-3.55],[-0.78,-2.0],[-0.66,-0.8]]}],
         extra:(g,sh)=>{ const [bx,by] = sh([[-0.22,-4.12]])[0]; rbox(g,'polyMatte',1.05,0.05,0.8,0.02,bx,by-0.02,0,0,0,0);                  // trap door
           decal(g,0.9,0.25,darkMark([['BCM',0.05,0.12,0.17,900]]),-0.25,-0.5,0.63,0,0,0); }}),
+    'bcm-grip-mod4':   () => grip({fin:'polymer', w:1.22, angle:18,
+        pts:[[0.72,0],[0.7,-0.22],[0.58,-0.38],...quad([0.6,-0.5],[0.78,-2.0],[0.6,-3.8],8),[0.5,-4.02],[0.36,-4.12],[-0.86,-4.12],[-0.98,-4.0],...quad([-1.0,-3.8],[-1.02,-2.0],[-0.82,-0.7],8),[-0.78,-0.2],[-0.78,0]],
+        panels:[{fin:'gripTex', pts:[[0.4,-0.7],...quad([0.52,-1.6],[0.62,-2.7],[0.46,-3.6],4),[-0.74,-3.6],[-0.8,-2.0],[-0.64,-0.75]]}],
+        extra:(g,sh)=>{ const [bx,by] = sh([[-0.22,-4.12]])[0]; rbox(g,'polyMatte',1.08,0.05,0.82,0.02,bx,by-0.02,0,0,0,0);
+          decal(g,0.9,0.22,darkMark([['BCM',0.05,0.11,0.16,900],['MOD 4',0.48,0.11,0.09,700]]),-0.2,-0.48,0.63,0,0,0); }}),
     'magpul-moe-grip': () => grip({fin:'polymer', w:1.18, angle:25, core:[-0.2,-4.05],
         pts:[[0.6,0],[0.6,-0.2],...quad([0.6,-0.2],[0.74,-2.0],[0.62,-3.85],8),[0.5,-4.05],[-0.9,-4.05],[-1.0,-3.9],...quad([-1.0,-3.9],[-0.96,-1.8],[-0.76,-0.4],8),[-0.72,0]],
         panels:[{fin:'gripTex', pts:[[0.38,-1.0],...quad([0.48,-1.8],[0.55,-2.8],[0.4,-3.6],4),[-0.75,-3.6],[-0.74,-1.6],[-0.6,-0.9]]}]}),
@@ -480,6 +485,7 @@ function buildModels(K){
     'geissele-ssae':    () => trigger({curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true}),
     'geissele-ssa':     () => trigger({curved:true, shoe:'phosphate', body:'phosphate', hammer:'phosphate', pin:0.154, springs:true}),
     'geissele-ssae-lp': () => trigger({curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.170, springs:true}),
+    'bcm-pnt':          () => trigger({curved:true, shoe:'stainless', body:'stainless', hammer:'steel', pin:0.154, springs:true}),
     'alg-act':          () => trigger({curved:true, shoe:'steel', body:'stainless', hammer:'stainless', pin:0.154}),
     // ---- Bolt carrier groups
     'bcm-bcg':       () => bcg({fin:'phosphate', boltFin:'phosphate', keyFin:'steel'}),

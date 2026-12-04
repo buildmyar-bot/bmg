@@ -63,7 +63,8 @@ function init3D(){
     for (let c = 1; c <= items.length; c++) { const r = Math.ceil(items.length / c), sc = Math.min(camera.aspect / (c*gapX), 1 / (r*gapY)); if (sc > best) { best = sc; cols = c; } }
     items.forEach((it, i) => { const c = i % cols, r = Math.floor(i / cols), cx = (it.b.min.x + it.b.max.x)/2, cy = (it.b.min.y + it.b.max.y)/2;
       it.m.position.set((c - (cols-1)/2)*gapX - cx, -r*gapY - cy, -(it.b.min.z + it.b.max.z)/2); show.add(it.m);
-      const lb = label((it.p.id === sel[compareSlot] ? '✓ ' : '') + it.p.brand, it.p.name.replace(/^(BCMGUNFIGHTER|Aero Precision) /,'').slice(0,30)); const s = Math.max(2.4, Math.min(5, maxL*0.55));
+      const inc = bundled(compareSlot, it.p.id) ? ' · included' : '';
+      const lb = label((it.p.id === sel[compareSlot] ? '✓ ' : '') + it.p.brand, (it.p.name.replace(/^(BCMGUNFIGHTER|Aero Precision) /,'').slice(0,24)) + inc); const s = Math.max(2.4, Math.min(5, maxL*0.55));
       lb.scale.set(s, s/4, 1); lb.position.set((c - (cols-1)/2)*gapX, -r*gapY + maxH/2 + 0.7 + s/8, 0); show.add(lb); });
     const box = new THREE.Box3().setFromObject(show), ctr = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
     fit(ctr, Math.max(size.x / camera.aspect, size.y) * 0.56, 0.05);
@@ -100,7 +101,7 @@ function init3D(){
     ray.setFromCamera(ptr, camera);
     const hit = ray.intersectObjects(meshes, false).find(h => h.object.visible);
     if (!hit) return;
-    if (compareSlot) { sel[compareSlot] = hit.object.userData.id; activeSlot = compareSlot; renderAll(); }
+    if (compareSlot) { pickPart(compareSlot, hit.object.userData.id); }
     else selectSlot(hit.object.userData.slot, true);
   });
   let framed = false;

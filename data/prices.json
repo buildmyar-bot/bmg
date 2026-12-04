@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T02:02:45Z",
+ "generatedAt": "2026-12-04T02:17:48Z",
  "parts": {
   "aero-a2": {
    "checkedAt": "2026-12-04T02:02:08Z",
@@ -217,14 +217,23 @@
    "status": "ok",
    "url": "https://bravocompanyusa.com/bcm-grip-mod-3-black/"
   },
+  "bcm-grip-mod4": {
+   "checkedAt": "2026-12-04T02:17:48Z",
+   "inStock": true,
+   "note": null,
+   "price": 17.95,
+   "regular": 20.0,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/bcm-grip-mod-4-black/"
+  },
   "bcm-lower": {
-   "checkedAt": null,
-   "inStock": null,
-   "note": "not tracked (no single comparable product)",
-   "price": null,
+   "checkedAt": "2026-12-04T02:17:45Z",
+   "inStock": true,
+   "note": null,
+   "price": 525.0,
    "regular": null,
-   "status": "unavailable",
-   "url": "https://www.primaryarms.com/bravo-company-complete-ar-15-lower-mod-0-stock-complete-lower"
+   "status": "ok",
+   "url": "https://www.bauer-precision.com/bcm-complete-lower-receiver-group-gunfighter-stock-mod-0/"
   },
   "bcm-mcmr-13": {
    "checkedAt": "2026-12-04T02:02:01Z",
@@ -234,6 +243,15 @@
    "regular": 240.0,
    "status": "ok",
    "url": "https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/"
+  },
+  "bcm-pnt": {
+   "checkedAt": "2026-12-04T02:17:46Z",
+   "inStock": true,
+   "note": null,
+   "price": 65.95,
+   "regular": 70.0,
+   "status": "ok",
+   "url": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/"
   },
   "bcm-raider-m13": {
    "checkedAt": "2026-12-04T02:01:59Z",

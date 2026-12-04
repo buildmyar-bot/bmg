@@ -12,7 +12,7 @@ Finishes come from the maker's listings where stated. Most AR parts are black, s
 | id | Modeled features | Basis |
 |---|---|---|
 | aero-m4e1-lower | Billet-look side panels, integrated flared trigger guard, flared magwell, anodized black | Photo est. (Aero M4E1 product photos). Aero sells it in several colors; black was chosen. |
-| bcm-lower | Forged mil-spec silhouette, separate pinned trigger guard | Photo est. Forged lowers follow the same TDP outline, so the differences are only markings. |
+| bcm-lower | Forged mil-spec silhouette, separate pinned trigger guard. This is a complete lower; the installed trigger, grip and stock are separate models. | Photo est. Forged lowers follow the same TDP outline, so the differences are only markings. |
 | psa-lower | Forged mil-spec silhouette, pinned guard, slightly lighter black anodize | Photo est. Same TDP outline as above. |
 | aero-m5-lower | Same layout scaled 1.12× for .308 (AR-10/SR-25 magwell), integrated guard | Photo est. |
 
@@ -72,6 +72,8 @@ Rake angles are photo estimates.
 | id | Modeled features | Basis |
 |---|---|---|
 | bcm-grip-mod3 | Near-vertical (~15°), slim front with no finger groove, slight beavertail, textured side panel | Photo est. |
+| bcm-grip-mod4 | Reduced A2-style angle (~18°), no beavertail, textured side panel, Mod 4 mark | Photo est. BCM describes a reduced A2-style angle; 18° is estimated. |
+| bcm-grip-mod4 | $20.00 | yes (script, BCM page 2026-12-03) | https://bravocompanyusa.com/bcm-grip-mod-4-black/ |
 | magpul-moe-grip | ~22° A2-like angle, finger relief, open storage-core bottom, textured panel | Photo est. |
 | magpul-k2 | More vertical (~17°), pronounced beavertail at the top rear, storage core | Photo est. |
 | dd-grip | ~20°, soft-touch overmold side panels | Photo est. |
@@ -84,6 +86,8 @@ These are internal parts, so selecting one fades the receivers to show it.
 | geissele-ssae | Curved bow, black finish, hammer and disconnector, .154" pins | Spec: curved bow, .154" pins, black finish (Primary Arms copy). Externally it's nearly identical to the SSA. |
 | geissele-ssa | Same layout, gray phosphate | Photo est. |
 | geissele-ssae-lp | Same as the SSA-E with .170" pins | Spec: geissele.com lists a Large Pin version. |
+| bcm-pnt | $70.00 | yes (script, BCM page 2026-12-03) | https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/ |
+| bcm-pnt | Single stage, curved mil-spec style bow, nickel-Teflon (stainless/steel) | Photo est. Finish approximated as stainless. |
 | alg-act | Single stage, curved mil-spec style bow, bright steel | Photo est. The finish is unverified. |
 
 ## Bolt carrier groups
@@ -162,7 +166,7 @@ Rule: `price` in the app is the maker's list/MSRP from the product page (or a ma
 | id | MSRP | verified | source |
 |---|---|---|---|
 | aero-m4e1-lower | $155.00 | yes (script) | https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black |
-| bcm-lower | $185.00 | **approx** (NOT VERIFIED: BCM sells no stripped lower, so $185 is an estimate) | https://www.primaryarms.com/bravo-company-complete-ar-15-lower-mod-0-stock-complete-lower |
+| bcm-lower | $525.00 | yes (Bauer Precision product page, 2026-12-03; BCM does not list this itself. Brownells and Primary Arms also list $525. Primary Arms showed a $479.99 sale price, out of stock.) | https://www.bauer-precision.com/bcm-complete-lower-receiver-group-gunfighter-stock-mod-0/ |
 | psa-lower | $79.99 | yes (PSA page snapshot via search (PSA blocks scripts): $79.99, in stock online) | https://palmettostatearmory.com/psa-stealth-lower.html |
 | aero-m5-lower | $170.00 | yes (script) | https://www.aeroprecisionusa.com/m5-308-stripped-lower-receiver-anodized-black |
 | aero-m4e1-thr | $150.00 | yes (script) | https://www.aeroprecisionusa.com/m4e1-threaded-stripped-upper-receiver-anodized-black |
@@ -198,6 +202,7 @@ Rule: `price` in the app is the maker's list/MSRP from the product page (or a ma
 | geissele-ssae | $250.00 | yes (WebFetch of page: $250.00) | https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger.html |
 | geissele-ssa | $250.00 | yes (WebFetch of page: $250.00) | https://geissele.com/super-semi-automatic-ssar-trigger.html |
 | geissele-ssae-lp | $310.00 | yes (WebFetch of page: $310.00 (out of stock)) | https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger-large-pin.html |
+| bcm-pnt | $70.00 | yes (script, BCM page 2026-12-03) | https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/ |
 | alg-act | $88.00 | yes (WebFetch of Geissele page: $88.00 (out of stock); algdefense.com itself refuses all requests) | https://geissele.com/alg-combat-trigger-act.html |
 | bcm-bcg | $214.00 | yes (script) | https://bravocompanyusa.com/bcm-bolt-carrier-group-mpi-auto/ |
 | aero-bcg | $165.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-556-bolt-carrier-group |
@@ -218,8 +223,13 @@ Rule: `price` in the app is the maker's list/MSRP from the product page (or a ma
 | pmag20-lr | $23.95 | yes (script) | https://magpul.com/pmag-20-lr-sr-gen-m3.html |
 
 ### Not verified / still approx
-- `bcm-lower` ($185): BCM does not sell a stripped lower, only complete lowers through dealers. The link goes to a Primary Arms complete BCM lower; it is not price-tracked.
 - `toolcraft-bcg` ($119.95): Toolcraft sells to OEMs, so there is no maker MSRP. This is Dirty Bird's retail price.
+
+### Complete lowers (bundled parts)
+- `bcm-lower` is BCM part LRG-STK-MOD-0-BLK (UPC 812526020369), a complete lower, not a stripped receiver. Price $525 verified 2026-12-03 on Bauer Precision (JSON-LD / product:price). BCM.com does not list complete lowers. Brownells lists the same SKU at $525 (out of stock). Primary Arms listed $479.99 / $525, out of stock, but its page is not readable by the price script.
+- Ships with: BCM PNT trigger, BCM Grip Mod 4, BCM Stock Mod 0, lower parts kit, enhanced trigger guard, mil-spec carbine buffer tube, USGI H buffer and spring, QD endplate, staked castle nut. Sources: Primary Arms product description (Mod 4 grip, PNT, Mod 0 stock, H buffer, QD endplate, staked nut) and Bauer / Brownells listings, all 2026-12-03.
+- New catalog parts: `bcm-pnt` $70 MSRP (bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/, script 2026-12-03) and `bcm-grip-mod4` $20 MSRP (bravocompanyusa.com/bcm-grip-mod-4-black/, script 2026-12-03). The Mod 4 grip angle is photo-estimated at 18° (BCM describes a reduced A2-style angle).
+- Selecting a part with `includes:[{slot, part}]` auto-fills those slots at $0. The same data shape works for future complete uppers.
 
 ### Parts whose product changed to match what the maker really sells
 - `bcm-upper`: BCM sells an upper receiver assembly (with laser T-markings), not a bare stripped upper.

@@ -63,6 +63,8 @@
   .opt .hist{margin-top:4px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   .opt .hist svg{background:var(--bg);border:1px solid var(--line);border-radius:4px}
   .opt .pnote{font-size:12px;color:var(--mute);grid-column:1/3}
+  .incl{display:inline-block;background:var(--info);color:#041018;border-radius:8px;padding:0 6px;font-size:11px;font-weight:700}
+  .spare{font-size:12px;color:var(--mute);margin:4px 0 0;grid-column:1/3}
   .saved.hot{border-left:3px solid var(--ok);padding-left:8px;background:#4cc38a14}
   .opt a{color:var(--info);font-size:12px}
   .watch{background:none;border:1px solid var(--line);border-radius:12px;padding:1px 8px;font-size:12px;cursor:pointer;color:var(--mute)}
@@ -3849,8 +3851,11 @@ const PARTS = {
       lower: [
         {id:'aero-m4e1-lower', brand:'Aero Precision', name:'M4E1 Stripped Lower Receiver – Anodized Black', price:155.00,
          url:'https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black', spec:{platform:'ar15', triggerPin:0.154}},
-        {id:'bcm-lower', brand:'BCM', name:'BCM Stripped Lower Receiver', price:185.00, approx:true,
-         url:'https://www.primaryarms.com/bravo-company-complete-ar-15-lower-mod-0-stock-complete-lower', note:'BCM doesn\'t sell a stripped lower, only complete lowers through dealers, so this price can\'t be verified. Link goes to a dealer\'s complete BCM lower.', spec:{platform:'ar15', triggerPin:0.154}},
+        {id:'bcm-lower', brand:'BCM', name:'Complete Lower Receiver Group w/ Mod 0 Stock', price:525.00,
+         url:'https://www.bauer-precision.com/bcm-complete-lower-receiver-group-gunfighter-stock-mod-0/',
+         note:'BCM part LRG-STK-MOD-0-BLK. BCM does not sell stripped lowers; this complete lower is sold by dealers. It also ships with a lower parts kit, enhanced trigger guard, mil-spec carbine buffer tube, USGI H buffer and spring, QD endplate and a staked castle nut (this builder has no slots for those).',
+         includes:[{slot:'trigger', part:'bcm-pnt'},{slot:'grip', part:'bcm-grip-mod4'},{slot:'stock', part:'bcm-stock-mod0'}],
+         spec:{platform:'ar15', triggerPin:0.154, complete:true}},
         {id:'psa-lower', brand:'Palmetto State Armory', name:'PSA AR-15 "Stealth" Stripped Lower Receiver', price:79.99,
          url:'https://palmettostatearmory.com/psa-stealth-lower.html', spec:{platform:'ar15', triggerPin:0.154}},
         {id:'aero-m5-lower', brand:'Aero Precision', name:'M5 (.308) Stripped Lower Receiver – Anodized Black', price:170.00,
@@ -3921,6 +3926,8 @@ const PARTS = {
       grip: [
         {id:'bcm-grip-mod3', brand:'BCM', name:'BCMGUNFIGHTER Grip Mod 3', price:22.00,
          url:'https://bravocompanyusa.com/bcm-grip-mod-3-black/', spec:{}},
+        {id:'bcm-grip-mod4', brand:'BCM', name:'BCMGUNFIGHTER Grip Mod 4', price:20.00,
+         url:'https://bravocompanyusa.com/bcm-grip-mod-4-black/', spec:{}},
         {id:'magpul-moe-grip', brand:'Magpul', name:'MOE Grip – AR15/M4', price:21.95,
          url:'https://magpul.com/moe-grip-ar15-m4.html', spec:{}},
         {id:'magpul-k2', brand:'Magpul', name:'MOE-K2 Grip – AR15/M4', price:21.95,
@@ -3929,6 +3936,8 @@ const PARTS = {
          url:'https://danieldefense.com/daniel-defense-pistol-grip-black.html', spec:{}},
       ],
       trigger: [
+        {id:'bcm-pnt', brand:'BCM', name:'PNT Trigger Assembly', price:70.00,
+         url:'https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/', spec:{pin:0.154, stages:1}},
         {id:'geissele-ssae', brand:'Geissele', name:'Super Semi-Automatic Enhanced (SSA-E) Trigger', price:250.00,
          url:'https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger.html', spec:{pin:0.154, stages:2}},
         {id:'geissele-ssa', brand:'Geissele', name:'Super Semi-Automatic (SSA) Trigger', price:250.00,
@@ -3992,7 +4001,7 @@ const PARTS = {
 const CAT = PARTS.ar15;
 const GAS_BLOCK_POS = {carbine:6.0, mid:8.0, rifle:12.0}; // approx inches from receiver face to gas block
 const GAS_OK = {carbine:[10.3,16.1], mid:[14.5,18.1], rifle:[18,24]}; // barrel lengths where each gas system is typical
-const LS = {sel:'ar15.selection', watch:'ar15.watch', builds:'ar15.builds'};
+const LS = {sel:'ar15.selection', watch:'ar15.watch', builds:'ar15.builds', incl:'ar15.included', spare:'ar15.spare'};
 
 /* ============================ STATE ============================ */
 const $ = s => document.querySelector(s);
@@ -4009,15 +4018,61 @@ const save = (k, v) => { try { store.setItem(k, JSON.stringify(v)); } catch {} }
 
 let sel = load(LS.sel, null) || {...CAT.presets['Starter build']};
 let watch = load(LS.watch, {});
+let included = load(LS.incl, {}) || {};
+let spare = load(LS.spare, {}) || {};
 let activeSlot = 'barrel';
 const part = slot => sel[slot] ? byId[sel[slot]] : null;
+
+/* Bundled / "included with" parts: any catalog part may declare includes:[{slot, part}].
+   Selecting that host fills those slots at $0 with an "Included with …" tag.
+   The user can swap a bundled part (it then costs its own price; the factory part is spare).
+   Switching to a different host clears only the slots still tagged as included. */
+function hostLabel(hostId){ const h = byId[hostId]; if (!h) return ''; const sl = CAT.slots.find(s => s.id === h.slot)?.label || h.slot; return h.brand + ' ' + sl.toLowerCase(); }
+function bundled(slot, id){
+  const hostId = included[slot]; if (!hostId || !id) return false;
+  const host = byId[hostId];
+  return sel[host?.slot] === hostId && sel[slot] === id && !!host.includes?.some(i => i.slot === slot && i.part === id);
+}
+function sanitizeBundles(){
+  for (const [slot, hostId] of Object.entries({...included})) {
+    const host = byId[hostId], inc = host?.includes?.find(i => i.slot === slot);
+    if (!inc || sel[host.slot] !== hostId || sel[slot] !== inc.part) delete included[slot];
+  }
+  for (const [slot, sp] of Object.entries({...spare})) {
+    if (!byId[sp?.partId] || bundled(slot, sel[slot])) delete spare[slot];
+  }
+}
+function clearIncludesOf(hostId){
+  for (const [slot, hid] of Object.entries({...included})) if (hid === hostId) { delete sel[slot]; delete included[slot]; delete spare[slot]; }
+}
+function applyIncludes(hostId){
+  const host = byId[hostId]; if (!host?.includes) return;
+  for (const inc of host.includes) { if (!byId[inc.part]) continue; sel[inc.slot] = inc.part; included[inc.slot] = hostId; delete spare[inc.slot]; }
+}
+function pickPart(slot, id){
+  const prevId = sel[slot];
+  if (prevId && prevId !== id && byId[prevId]?.includes) clearIncludesOf(prevId);
+  if (id) sel[slot] = id; else delete sel[slot];
+  const was = included[slot], inc = was ? byId[was]?.includes?.find(i => i.slot === slot) : null;
+  if (was && (!id || (inc && id !== inc.part))) {
+    if (inc && prevId === inc.part) spare[slot] = {hostId: was, partId: inc.part};
+    delete included[slot];
+  } else if (id) {
+    for (const s of CAT.slots) { const host = part(s.id); if (host?.includes?.some(i => i.slot === slot && i.part === id)) { included[slot] = host.id; delete spare[slot]; break; } }
+  }
+  if (id && byId[id]?.includes && id !== prevId) applyIncludes(id);
+  activeSlot = slot;
+  renderAll();
+}
+sanitizeBundles();
 
 /* ===== live prices: data/prices.json + data/history.json, written daily by tools/check_prices.py =====
    Falls back to the built-in MSRPs when the files can't be loaded (offline, file://). */
 let LIVE = {generatedAt:null, parts:{}}, HIST = {}, liveState = 'loading';
 const live = id => { const e = LIVE.parts[id]; return e && e.status === 'ok' && e.price > 0 ? e : null; };
-const nowPrice = p => live(p.id)?.price ?? p.price;
-const salePct = p => { const e = live(p.id); return e && e.price < p.price * 0.99 ? Math.round((1 - e.price / p.price) * 100) : 0; };
+const unitPrice = p => live(p.id)?.price ?? p.price;
+const nowPrice = (p, slot) => bundled(slot || p.slot, p.id) ? 0 : unitPrice(p);
+const salePct = (p, slot) => { if (bundled(slot || p.slot, p.id)) return 0; const e = live(p.id); return e && e.price < p.price * 0.99 ? Math.round((1 - e.price / p.price) * 100) : 0; };
 const ctTime = iso => new Date(iso).toLocaleString('en-US', {timeZone:'America/Chicago', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) + ' CT';
 const ctDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {timeZone:'UTC', month:'short', day:'numeric'});
 async function loadLive(){
@@ -4088,10 +4143,14 @@ function checkBuild() {
 /* ============================ UI ============================ */
 function hex(c){ return '#' + c.toString(16).padStart(6,'0'); }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function total(){ return CAT.slots.reduce((t,s) => t + (part(s.id) ? nowPrice(part(s.id)) : 0), 0); }
-function totalMsrp(){ return CAT.slots.reduce((t,s) => t + (part(s.id)?.price || 0), 0); }
+function totalOf(selMap, inclMap, useLive){ return CAT.slots.reduce((t,s) => { const id = selMap[s.id], p = id && byId[id]; if (!p) return t; const bundledHere = inclMap?.[s.id] && byId[inclMap[s.id]]?.includes?.some(i => i.slot === s.id && i.part === id); if (bundledHere) return t; return t + (useLive ? (live(id)?.price ?? p.price) : p.price); }, 0); }
+function total(){ return totalOf(sel, included, true); }
+function totalMsrp(){ return totalOf(sel, included, false); }
 function stockTag(e){ return e.inStock === true ? '<div class="stk in">In stock</div>' : e.inStock === false ? '<div class="stk out">Out of stock</div>' : ''; }
-function priceHTML(o){
+function inclTag(slot){ return bundled(slot, sel[slot]) ? `<div class="incl">Included with ${esc(hostLabel(included[slot]))}</div>` : ''; }
+function spareNote(slot){ const sp = spare[slot], p = sp && byId[sp.partId]; return p ? `<div class="spare">The included ${esc(p.brand + ' ' + p.name)} is spare and not refunded.</div>` : ''; }
+function priceHTML(o, slot){ slot = slot || o.slot;
+  if (bundled(slot, o.id)) return `$0.00${inclTag(slot)}<div class="msrp">covered (MSRP ${fmt(o.price)})</div>`;
   const e = live(o.id), pct = salePct(o), ap = o.approx ? '<div class="approx">approx</div>' : '';
   if (!e) return fmt(o.price) + ap;
   return `<span class="now ${pct?'sale':''}">${fmt(e.price)}</span>` + (pct ? `<div class="msrp"><s>${fmt(o.price)}</s> <span class="sale-b">−${pct}%</span></div>` : `<div class="msrp">MSRP ${fmt(o.price)}</div>`) + (o.approx ? ap : '') + stockTag(e);
@@ -4134,8 +4193,9 @@ function renderSlots(warns){
     const opts = `<button class="btn cmp" data-compare="${s.id}">Compare all ${s.label.toLowerCase()} options in 3D</button>` + CAT.parts[s.id].map(o => `
       <div class="opt ${sel[s.id]===o.id?'on':''}" data-pick="${s.id}:${o.id}">
         <div><div class="t">${esc(o.name)}</div><div class="s">${esc(o.brand)} · ${esc(specLine({...o, slot:s.id}))}</div></div>
-        <div class="p">${priceHTML(o)}</div>
+        <div class="p">${priceHTML(o, s.id)}</div>
         ${o.note ? `<div class="pnote">${esc(o.note)}</div>` : ''}
+        ${sel[s.id]===o.id ? spareNote(s.id) : ''}
         ${histHTML(o)}
         <div class="act" style="grid-column:1/3">
           <a href="${o.url}" target="_blank" rel="noopener">maker page ↗</a>
@@ -4147,7 +4207,7 @@ function renderSlots(warns){
         <span class="swatch" style="background:${hex(s.color)}"></span>
         <span class="nm">${s.label}${flagged.has(s.id)?' <span style="color:var(--err)">●</span>':''}</span>
         <span class="cur">${p ? esc(p.brand + ' ' + p.name) : 'None'}</span>
-        <span class="pr">${p ? fmt(nowPrice(p)) + (salePct(p) ? ` <span class="sale-b">−${salePct(p)}%</span>` : '') : ''}</span>
+        <span class="pr">${p ? (bundled(s.id, p.id) ? `$0.00 ${inclTag(s.id)}` : fmt(nowPrice(p)) + (salePct(p) ? ` <span class="sale-b">−${salePct(p)}%</span>` : '')) : ''}</span>
       </div>
       <div class="opts">${opts}</div></div>`;
   }).join('');
@@ -4164,24 +4224,39 @@ function renderWarns(warns){
 
 function renderList(){
   const lv = liveState === 'ok';
-  const rows = CAT.slots.map(s => { const p = part(s.id); return p ? `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a></td><td class="r">${fmt(p.price)}${p.approx?'<div class="approx">approx</div>':''}</td>${lv ? `<td class="r">${live(p.id) ? `<span class="now ${salePct(p)?'sale':''}">${fmt(nowPrice(p))}</span>${salePct(p) ? `<div><span class="sale-b">−${salePct(p)}%</span></div>` : ''}` : '<span style="color:var(--mute)">—</span>'}</td>` : ''}</tr>` : `<tr><td>${s.label}</td><td style="color:var(--mute)">None</td><td class="r">—</td>${lv ? '<td></td>' : ''}</tr>`; }).join('');
+  const rows = CAT.slots.map(s => { const p = part(s.id); if (!p) return `<tr><td>${s.label}</td><td style="color:var(--mute)">None</td><td class="r">—</td>${lv ? '<td></td>' : ''}</tr>`;
+    const inc = bundled(s.id, p.id) ? inclTag(s.id) : '';
+    const now = bundled(s.id, p.id) ? `$0.00${inc}` : live(p.id) ? `<span class="now ${salePct(p)?'sale':''}">${fmt(nowPrice(p))}</span>${salePct(p) ? `<div><span class="sale-b">−${salePct(p)}%</span></div>` : ''}` : '<span style="color:var(--mute)">—</span>';
+    return `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a>${inc}${spareNote(s.id)}</td><td class="r">${fmt(p.price)}${p.approx?'<div class="approx">approx</div>':''}${bundled(s.id, p.id)?'<div class="msrp">covered</div>':''}</td>${lv ? `<td class="r">${now}</td>` : ''}</tr>`; }).join('');
   const approxN = CAT.slots.filter(s => part(s.id)?.approx).length;
   const nLive = CAT.slots.filter(s => part(s.id) && live(part(s.id).id)).length, nSel = CAT.slots.filter(s => part(s.id)).length;
   $('#pane-list').innerHTML = `<table><thead><tr><th>Slot</th><th>Part</th><th class="r">MSRP</th>${lv ? '<th class="r">Now</th>' : ''}</tr></thead><tbody>${rows}</tbody>
     <tfoot><tr><td colspan="2">Total</td><td class="r">${fmt(totalMsrp())}</td>${lv ? `<td class="r">${fmt(total())}</td>` : ''}</tr></tfoot></table>
     ${lv ? `<p class="note">"Now" is the retailer's current price where we could read it (${nLive} of ${nSel} selected parts); the rest use MSRP in the Now total. Last checked ${LIVE.generatedAt ? ctTime(LIVE.generatedAt) : 'unknown'}.</p>` : `<p class="note">${liveState === 'loading' ? 'Loading live prices…' : 'Live prices unavailable here (offline or opened as a file), so MSRP is shown.'}</p>`}
-    <p class="note">${approxN} price${approxN===1?'':'s'} marked approx (not verified on a maker or retailer page). Not included: lower parts kit, gas block + gas tube, receiver extension/buffer/spring, optic mount where needed. Plan roughly $150–250 for those.</p>`;
+    <p class="note">${approxN} price${approxN===1?'':'s'} marked approx (not verified on a maker or retailer page). ${part('lower')?.spec.complete ? 'The complete lower already includes the lower parts kit, buffer tube, buffer and spring. Still not included: gas block + gas tube, and an optic mount where needed.' : 'Not included: lower parts kit, gas block + gas tube, receiver extension/buffer/spring, optic mount where needed. Plan roughly $150–250 for those.'}</p>`;
 }
 
 function renderGuide(){
   const n = s => { const p = part(s); return p ? `<b>${esc(p.brand)} ${esc(p.name)}</b>` : `<i>(no ${s} picked)</i>`; };
   const b = part('barrel'), h = part('handguard'), st = part('stock'), o = part('optic'), m = part('muzzle'), t = part('trigger');
+  const complete = !!part('lower')?.spec.complete, hasInc = slot => bundled(slot, sel[slot]);
   const steps = [
     ['Set up a safe bench', 'No ammunition anywhere in the work area. Wear eye protection: detent springs launch. Check your state and local laws on configuration before you buy.', 'Vise + upper/lower vise blocks, roll-pin punches, small hammer, AR armorer\'s wrench, torque wrench'],
-    ['Lower parts kit', `Install the mag catch, bolt catch, pivot and takedown pins with their detents, and the safety selector into the ${n('lower')}. Don't install the factory trigger group. You're using an aftermarket trigger.`, 'Roll-pin punch set, bolt-catch punch, tape to protect the finish'],
-    ['Trigger', `Drop in the ${n('trigger')}. ${t?.spec.pin===0.170?'This is a large-pin (.170") trigger; it will not fit a mil-spec .154" lower.':'Uses standard .154" pins.'} Follow the maker's spring orientation exactly. Don't dry-fire until the upper is on or the hammer is caught by hand.`, 'Slave pin (often included)'],
-    ['Grip', `Put the safety detent and spring in, then install the ${n('grip')} over them and tighten the screw (snug, ~35 in-lb).`, 'Long hex/screwdriver'],
-    ['Receiver extension and stock', `Install the ${st?.spec.buffer==='rifle'?'rifle-length':'mil-spec carbine'} receiver extension with buffer retainer, end plate and castle nut (~40 ft-lb), then stake the castle nut. Insert buffer and spring, then slide on the ${n('stock')}.`, 'Armorer\'s wrench, staking tool'],
+  ];
+  if (complete && hasInc('trigger') && hasInc('grip') && hasInc('stock'))
+    steps.push(['Complete lower already assembled', `The ${n('lower')} ships with the lower parts kit, ${n('trigger')}, ${n('grip')}, ${n('stock')}, mil-spec carbine buffer tube, USGI H buffer and spring, QD endplate and a staked castle nut already installed. Skip ahead to the upper. If you later swap any of those, install the replacement; the factory part is spare and not refunded.`, 'None unless you swap a part']);
+  else {
+    if (!complete) steps.push(['Lower parts kit', `Install the mag catch, bolt catch, pivot and takedown pins with their detents, and the safety selector into the ${n('lower')}. Don't install the factory trigger group if you're using an aftermarket trigger.`, 'Roll-pin punch set, bolt-catch punch, tape to protect the finish']);
+    else steps.push(['Lower parts kit', `The lower parts kit is already installed in the ${n('lower')}.`, 'None']);
+    if (hasInc('trigger')) steps.push(['Trigger', `The ${n('trigger')} is already installed in the complete lower.`, 'None']);
+    else steps.push(['Trigger', `Drop in the ${n('trigger')}. ${t?.spec.pin===0.170?'This is a large-pin (.170") trigger; it will not fit a mil-spec .154" lower.':'Uses standard .154" pins.'} Follow the maker's spring orientation exactly. Don't dry-fire until the upper is on or the hammer is caught by hand.${spare[ 'trigger'] ? ' The factory trigger that came in the complete lower is spare and not refunded.' : ''}`, 'Slave pin (often included)']);
+    if (hasInc('grip')) steps.push(['Grip', `The ${n('grip')} is already installed on the complete lower.`, 'None']);
+    else steps.push(['Grip', `Put the safety detent and spring in, then install the ${n('grip')} over them and tighten the screw (snug, ~35 in-lb).${spare.grip ? ' The factory grip that came in the complete lower is spare and not refunded.' : ''}`, 'Long hex/screwdriver']);
+    if (complete && hasInc('stock')) steps.push(['Receiver extension and stock', `The carbine buffer tube, USGI H buffer, spring, QD endplate, staked castle nut and ${n('stock')} are already installed on the complete lower.`, 'None']);
+    else if (complete) steps.push(['Receiver extension and stock', `The carbine buffer tube, USGI H buffer, spring, QD endplate and staked castle nut are already installed on the ${n('lower')}. Slide on the ${n('stock')}. The factory stock is spare and not refunded.`, 'None']);
+    else steps.push(['Receiver extension and stock', `Install the ${st?.spec.buffer==='rifle'?'rifle-length':'mil-spec carbine'} receiver extension with buffer retainer, end plate and castle nut (~40 ft-lb), then stake the castle nut. Insert buffer and spring, then slide on the ${n('stock')}.`, 'Armorer\'s wrench, staking tool']);
+  }
+  steps.push(
     ['Upper receiver', `Install the forward assist and ejection port door on the ${n('upper')} if they're not already in.`, 'Upper vise block'],
     ['Barrel and gas system', `Seat the ${n('barrel')} in the upper (index pin up). Install the ${b?.spec.gas||''}-length gas tube and a ${b?.spec.journal||'0.750'}" gas block lined up over the gas port. Thread on the ${h?esc(h.spec.nut):'barrel nut'} and torque to the handguard maker's spec (typically 30–80 ft-lb; don't exceed it to time it).`, 'Upper vise block, torque wrench, barrel-nut wrench for the handguard'],
     ['Handguard', `Slide on the ${n('handguard')}, line its top rail up with the upper's rail, and tighten its clamp/anti-rotation screws to spec with blue thread locker.`, 'Torque driver'],
@@ -4189,7 +4264,7 @@ function renderGuide(){
     ['Bolt carrier group and charging handle', `Lube the ${n('bcg')} (rails, cam pin, bolt). Insert the ${n('charging')} into the upper, then the BCG. Check headspace with GO/NO-GO gauges whenever the bolt and barrel weren't sold as a pair.`, 'Headspace gauges (5.56 or .308)'],
     ['Optic', o ? `Mount the ${n('optic')} on the upper's top rail${o.spec.mountIncluded?` (${o.spec.height}" mount)`:'; buy a 30mm AR mount first (not included)'}. Torque the mount to the maker's spec and zero at 50 or 100 yards.` : 'No optic picked. Add back-up iron sights or an optic before shooting.', 'Torque driver'],
     ['Function check (UNLOADED)', `Pin the upper to the lower. With no ammo in the room: (1) SAFE: pull the trigger; the hammer must not fall. (2) FIRE: pull; hammer falls. (3) Hold the trigger back, cycle the charging handle, release slowly; you should hear and feel the reset. (4) Seat an empty ${n('mag')} and make sure the bolt locks back. If any step fails, don't fire it.`, 'Snap caps (optional)'],
-  ];
+  );
   $('#pane-guide').innerHTML = `<div class="safety"><b>Safety:</b> This is a general order of operations, not a replacement for each maker's instructions. If you're not sure about a step, have a gunsmith check the build before live fire. Wear eye and ear protection on your first range trip.</div>
     <ol class="guide">${steps.map(([t,d,tool]) => `<li><b>${t}</b><br>${d}<div class="tool">Tools: ${tool}</div></li>`).join('')}</ol>`;
 }
@@ -4202,7 +4277,7 @@ function renderSaves(){
     <h3 style="margin:4px 0">Builds</h3>
     <div class="row"><input type="text" id="buildName" placeholder="Build name"><button class="btn pri" id="saveBuild">Save current</button></div>
     <div class="row">${Object.keys(CAT.presets).map(k => `<button class="btn" data-preset="${esc(k)}">Load preset: ${esc(k)}</button>`).join('')}</div>
-    ${Object.entries(builds).map(([k,v]) => `<div class="saved"><span>${esc(k)} <span class="note">· ${fmt(Object.values(v.sel).reduce((t,id)=>t+(byId[id]?.price||0),0))} · ${new Date(v.at).toLocaleDateString()}</span></span><button class="btn" data-loadb="${esc(k)}">Load</button><button class="btn" data-delb="${esc(k)}">✕</button></div>`).join('') || '<p class="note">No saved builds yet.</p>'}
+    ${Object.entries(builds).map(([k,v]) => `<div class="saved"><span>${esc(k)} <span class="note">· ${fmt(totalOf(v.sel, v.included || {}, true))} · ${new Date(v.at).toLocaleDateString()}</span></span><button class="btn" data-loadb="${esc(k)}">Load</button><button class="btn" data-delb="${esc(k)}">✕</button></div>`).join('') || '<p class="note">No saved builds yet.</p>'}
     <h3 style="margin:18px 0 4px">Watching for sales (${watched.length})${hot ? ` · <span style="color:var(--ok)">${hot} on sale now</span>` : ''}</h3>
     ${watched.map(id => { const b = byId[id], pc = salePct(b), e = live(id); return `<div class="saved ${pc?'hot':''}"><span>${pc ? `<span class="sale-b">SALE −${pc}%</span> ` : ''}${esc(b.brand)} ${esc(b.name)} <span class="note">· MSRP ${fmt(b.price)}${e ? ` · now <b style="color:${pc?'var(--ok)':'inherit'}">${fmt(e.price)}</b>${e.inStock === false ? ' (out of stock)' : ''}` : (LIVE.parts[id]?.status === 'blocked' ? ' · retailer blocks price checks' : '')}</span></span><button class="btn" data-watch="${id}">Remove</button></div>`; }).join('') || '<p class="note">Tap "Watch for sales" on any part to tag it.</p>'}
     <div class="row"><button class="btn pri" id="exportWatch">Download JSON</button><button class="btn" id="copyWatch">Copy JSON</button></div>
@@ -4224,8 +4299,8 @@ function renderAll(){
   $('#pbar').innerHTML = liveState === 'ok' ? `Live prices checked ${LIVE.generatedAt ? ctTime(LIVE.generatedAt) : 'recently'} · ${nSelLive} of ${CAT.slots.filter(s => part(s.id)).length} picked parts have a live price${onSale ? ` · <span style="color:var(--ok)">${onSale} on sale</span>` : ''}` : liveState === 'loading' ? 'Loading live prices…' : 'Showing MSRP only (live prices need the website and a connection).';
   renderWarns(warns); renderSlots(warns); renderList(); renderGuide(); renderSaves();
   const sl = CAT.slots.find(s => s.id === activeSlot), p = part(activeSlot);
-  $('#viewSel').innerHTML = `<span style="color:${hex(sl.color)}">■</span> ${sl.label}: ${p ? esc(p.name) : 'None'}`;
-  save(LS.sel, sel);
+  $('#viewSel').innerHTML = sl ? `<span style="color:${hex(sl.color)}">■</span> ${sl.label}: ${p ? esc(p.name) : 'None'}` : ''; $('#viewSel').style.display = sl ? '' : 'none';
+  save(LS.sel, sel); save(LS.incl, included); save(LS.spare, spare);
   scene3d?.rebuild();
 }
 
@@ -4233,7 +4308,7 @@ function selectSlot(id, scroll){
   activeSlot = id;
   document.querySelectorAll('.slot').forEach(e => e.classList.toggle('sel', e.dataset.slot === id));
   const sl = CAT.slots.find(s => s.id === id), p = part(id);
-  $('#viewSel').innerHTML = `<span style="color:${hex(sl.color)}">■</span> ${sl.label}: ${p ? esc(p.name) : 'None'}`;
+  $('#viewSel').innerHTML = sl ? `<span style="color:${hex(sl.color)}">■</span> ${sl.label}: ${p ? esc(p.name) : 'None'}` : ''; $('#viewSel').style.display = sl ? '' : 'none';
   scene3d?.highlight();
   if (scroll) { showTab('build'); document.querySelector(`.slot[data-slot="${id}"]`)?.scrollIntoView({behavior:'smooth', block:'nearest'}); }
 }
@@ -4250,11 +4325,11 @@ document.addEventListener('click', e => {
   if (el.dataset.tab) return showTab(el.dataset.tab);
   if (el.dataset.watch) { e.stopPropagation(); const id = el.dataset.watch; if (watch[id]) delete watch[id]; else watch[id] = new Date().toISOString(); save(LS.watch, watch); toast(watch[id] ? 'Watching for sales' : 'Removed from watch list'); return renderAll(); }
   if (el.dataset.toggle) { const id = el.dataset.toggle; return selectSlot(activeSlot === id ? '' : id); }
-  if (el.dataset.pick !== undefined) { if (e.target.closest('a,details')) return; const [slot, id] = el.dataset.pick.split(':'); if (id) sel[slot] = id; else delete sel[slot]; activeSlot = slot; return renderAll(); }
-  if (el.dataset.preset) { sel = {...CAT.presets[el.dataset.preset]}; toast('Loaded ' + el.dataset.preset); return renderAll(); }
-  if (el.dataset.loadb) { sel = {...load(LS.builds, {})[el.dataset.loadb].sel}; toast('Loaded ' + el.dataset.loadb); return renderAll(); }
+  if (el.dataset.pick !== undefined) { if (e.target.closest('a,details')) return; const [slot, id] = el.dataset.pick.split(':'); return pickPart(slot, id || ''); }
+  if (el.dataset.preset) { sel = {...CAT.presets[el.dataset.preset]}; included = {}; spare = {}; toast('Loaded ' + el.dataset.preset); return renderAll(); }
+  if (el.dataset.loadb) { const b = load(LS.builds, {})[el.dataset.loadb]; sel = {...b.sel}; included = {...(b.included || {})}; spare = {...(b.spare || {})}; sanitizeBundles(); toast('Loaded ' + el.dataset.loadb); return renderAll(); }
   if (el.dataset.delb) { const b = load(LS.builds, {}); delete b[el.dataset.delb]; save(LS.builds, b); return renderSaves(); }
-  if (el.id === 'saveBuild') { const name = $('#buildName').value.trim() || `Build ${new Date().toLocaleString()}`; const b = load(LS.builds, {}); b[name] = {sel: {...sel}, at: Date.now()}; save(LS.builds, b); toast('Saved'); return renderSaves(); }
+  if (el.id === 'saveBuild') { const name = $('#buildName').value.trim() || `Build ${new Date().toLocaleString()}`; const b = load(LS.builds, {}); b[name] = {sel: {...sel}, included: {...included}, spare: {...spare}, at: Date.now()}; save(LS.builds, b); toast('Saved'); return renderSaves(); }
   if (el.id === 'exportWatch') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([watchJSON()], {type:'application/json'})); a.download = 'ar15-watchlist.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return; }
   if (el.id === 'copyWatch') { (navigator.clipboard?.writeText(watchJSON()) || Promise.reject()).then(() => toast('Copied'), () => toast('Copy blocked; use Download')); }
 });
@@ -4727,6 +4802,11 @@ function buildModels(K){
         panels:[{fin:'gripTex', pts:[[0.42,-0.75],...quad([0.5,-1.5],[0.6,-2.6],[0.45,-3.55],4),[-0.72,-3.55],[-0.78,-2.0],[-0.66,-0.8]]}],
         extra:(g,sh)=>{ const [bx,by] = sh([[-0.22,-4.12]])[0]; rbox(g,'polyMatte',1.05,0.05,0.8,0.02,bx,by-0.02,0,0,0,0);                  // trap door
           decal(g,0.9,0.25,darkMark([['BCM',0.05,0.12,0.17,900]]),-0.25,-0.5,0.63,0,0,0); }}),
+    'bcm-grip-mod4':   () => grip({fin:'polymer', w:1.22, angle:18,
+        pts:[[0.72,0],[0.7,-0.22],[0.58,-0.38],...quad([0.6,-0.5],[0.78,-2.0],[0.6,-3.8],8),[0.5,-4.02],[0.36,-4.12],[-0.86,-4.12],[-0.98,-4.0],...quad([-1.0,-3.8],[-1.02,-2.0],[-0.82,-0.7],8),[-0.78,-0.2],[-0.78,0]],
+        panels:[{fin:'gripTex', pts:[[0.4,-0.7],...quad([0.52,-1.6],[0.62,-2.7],[0.46,-3.6],4),[-0.74,-3.6],[-0.8,-2.0],[-0.64,-0.75]]}],
+        extra:(g,sh)=>{ const [bx,by] = sh([[-0.22,-4.12]])[0]; rbox(g,'polyMatte',1.08,0.05,0.82,0.02,bx,by-0.02,0,0,0,0);
+          decal(g,0.9,0.22,darkMark([['BCM',0.05,0.11,0.16,900],['MOD 4',0.48,0.11,0.09,700]]),-0.2,-0.48,0.63,0,0,0); }}),
     'magpul-moe-grip': () => grip({fin:'polymer', w:1.18, angle:25, core:[-0.2,-4.05],
         pts:[[0.6,0],[0.6,-0.2],...quad([0.6,-0.2],[0.74,-2.0],[0.62,-3.85],8),[0.5,-4.05],[-0.9,-4.05],[-1.0,-3.9],...quad([-1.0,-3.9],[-0.96,-1.8],[-0.76,-0.4],8),[-0.72,0]],
         panels:[{fin:'gripTex', pts:[[0.38,-1.0],...quad([0.48,-1.8],[0.55,-2.8],[0.4,-3.6],4),[-0.75,-3.6],[-0.74,-1.6],[-0.6,-0.9]]}]}),
@@ -4741,6 +4821,7 @@ function buildModels(K){
     'geissele-ssae':    () => trigger({curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true}),
     'geissele-ssa':     () => trigger({curved:true, shoe:'phosphate', body:'phosphate', hammer:'phosphate', pin:0.154, springs:true}),
     'geissele-ssae-lp': () => trigger({curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.170, springs:true}),
+    'bcm-pnt':          () => trigger({curved:true, shoe:'stainless', body:'stainless', hammer:'steel', pin:0.154, springs:true}),
     'alg-act':          () => trigger({curved:true, shoe:'steel', body:'stainless', hammer:'stainless', pin:0.154}),
     // ---- Bolt carrier groups
     'bcm-bcg':       () => bcg({fin:'phosphate', boltFin:'phosphate', keyFin:'steel'}),
@@ -4888,7 +4969,8 @@ function init3D(){
     for (let c = 1; c <= items.length; c++) { const r = Math.ceil(items.length / c), sc = Math.min(camera.aspect / (c*gapX), 1 / (r*gapY)); if (sc > best) { best = sc; cols = c; } }
     items.forEach((it, i) => { const c = i % cols, r = Math.floor(i / cols), cx = (it.b.min.x + it.b.max.x)/2, cy = (it.b.min.y + it.b.max.y)/2;
       it.m.position.set((c - (cols-1)/2)*gapX - cx, -r*gapY - cy, -(it.b.min.z + it.b.max.z)/2); show.add(it.m);
-      const lb = label((it.p.id === sel[compareSlot] ? '✓ ' : '') + it.p.brand, it.p.name.replace(/^(BCMGUNFIGHTER|Aero Precision) /,'').slice(0,30)); const s = Math.max(2.4, Math.min(5, maxL*0.55));
+      const inc = bundled(compareSlot, it.p.id) ? ' · included' : '';
+      const lb = label((it.p.id === sel[compareSlot] ? '✓ ' : '') + it.p.brand, (it.p.name.replace(/^(BCMGUNFIGHTER|Aero Precision) /,'').slice(0,24)) + inc); const s = Math.max(2.4, Math.min(5, maxL*0.55));
       lb.scale.set(s, s/4, 1); lb.position.set((c - (cols-1)/2)*gapX, -r*gapY + maxH/2 + 0.7 + s/8, 0); show.add(lb); });
     const box = new THREE.Box3().setFromObject(show), ctr = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
     fit(ctr, Math.max(size.x / camera.aspect, size.y) * 0.56, 0.05);
@@ -4925,7 +5007,7 @@ function init3D(){
     ray.setFromCamera(ptr, camera);
     const hit = ray.intersectObjects(meshes, false).find(h => h.object.visible);
     if (!hit) return;
-    if (compareSlot) { sel[compareSlot] = hit.object.userData.id; activeSlot = compareSlot; renderAll(); }
+    if (compareSlot) { pickPart(compareSlot, hit.object.userData.id); }
     else selectSlot(hit.object.userData.slot, true);
   });
   let framed = false;
