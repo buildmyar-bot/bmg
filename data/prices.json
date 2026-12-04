@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-04T06:19:39Z",
+ "generatedAt": "2026-12-04T13:13:17Z",
  "parts": {
   "aero-11-5-gov": {
-   "checkedAt": "2026-12-04T06:16:09Z",
+   "checkedAt": "2026-12-04T13:10:14Z",
    "inStock": true,
    "note": null,
    "price": 165.0,
@@ -11,7 +11,7 @@
    "url": "https://www.aeroprecisionusa.com/11-5-5-56-government-profile-cmv-barrel-carbine-length"
   },
   "aero-16-mid-556": {
-   "checkedAt": "2026-12-04T06:16:08Z",
+   "checkedAt": "2026-12-04T13:10:12Z",
    "inStock": true,
    "note": null,
    "price": 185.0,
@@ -20,7 +20,7 @@
    "url": "https://www.aeroprecisionusa.com/556-16-mid-cmv-barrel"
   },
   "aero-a2": {
-   "checkedAt": "2026-12-04T06:14:41Z",
+   "checkedAt": "2026-12-04T13:09:12Z",
    "inStock": true,
    "note": null,
    "price": 10.0,
@@ -29,7 +29,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-a2-flash-hider"
   },
   "aero-a2-stock": {
-   "checkedAt": "2026-12-04T06:16:29Z",
+   "checkedAt": "2026-12-04T13:10:35Z",
    "inStock": true,
    "note": null,
    "price": 65.0,
@@ -38,7 +38,7 @@
    "url": "https://www.aeroprecisionusa.com/a2-fixed-buttstock-black"
   },
   "aero-ar15-upper": {
-   "checkedAt": "2026-12-04T06:14:13Z",
+   "checkedAt": "2026-12-04T13:08:46Z",
    "inStock": false,
    "note": null,
    "price": 115.0,
@@ -47,7 +47,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-stripped-upper-receiver-anodized-black"
   },
   "aero-atlas-s1-15": {
-   "checkedAt": "2026-12-04T06:14:34Z",
+   "checkedAt": "2026-12-04T13:09:06Z",
    "inStock": false,
    "note": null,
    "price": 225.0,
@@ -56,7 +56,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-s-one-mlok-handguard"
   },
   "aero-bcg": {
-   "checkedAt": "2026-12-04T06:15:01Z",
+   "checkedAt": "2026-12-04T13:09:33Z",
    "inStock": false,
    "note": null,
    "price": 165.0,
@@ -65,7 +65,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-556-bolt-carrier-group"
   },
   "aero-breach-ambi": {
-   "checkedAt": "2026-12-04T06:16:48Z",
+   "checkedAt": "2026-12-04T13:10:55Z",
    "inStock": false,
    "note": null,
    "price": 94.0,
@@ -74,7 +74,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-breach-ambi-charging-handle-w-small-lever-black"
   },
   "aero-ch": {
-   "checkedAt": "2026-12-04T06:16:44Z",
+   "checkedAt": "2026-12-04T13:10:50Z",
    "inStock": false,
    "note": null,
    "price": 24.0,
@@ -83,7 +83,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-charging-handle"
   },
   "aero-ch-ambi": {
-   "checkedAt": "2026-12-04T06:16:46Z",
+   "checkedAt": "2026-12-04T13:10:53Z",
    "inStock": false,
    "note": null,
    "price": 105.0,
@@ -92,7 +92,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-ambi-charging-handle"
   },
   "aero-enh-15": {
-   "checkedAt": "2026-12-04T06:14:37Z",
+   "checkedAt": "2026-12-04T13:09:08Z",
    "inStock": false,
    "note": null,
    "price": 180.0,
@@ -101,7 +101,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-enhanced-mlok-handguards"
   },
   "aero-m4e1-enh": {
-   "checkedAt": "2026-12-04T06:14:11Z",
+   "checkedAt": "2026-12-04T13:08:43Z",
    "inStock": false,
    "note": null,
    "price": 194.99,
@@ -110,7 +110,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-m4e1-enhanced-upper-receiver-stripped"
   },
   "aero-m4e1-lower": {
-   "checkedAt": "2026-12-04T06:14:01Z",
+   "checkedAt": "2026-12-04T13:08:35Z",
    "inStock": false,
    "note": null,
    "price": 155.0,
@@ -119,7 +119,7 @@
    "url": "https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black"
   },
   "aero-m4e1-thr": {
-   "checkedAt": "2026-12-04T06:14:08Z",
+   "checkedAt": "2026-12-04T13:08:41Z",
    "inStock": false,
    "note": null,
    "price": 150.0,
@@ -128,7 +128,7 @@
    "url": "https://www.aeroprecisionusa.com/m4e1-threaded-stripped-upper-receiver-anodized-black"
   },
   "aero-m5-16": {
-   "checkedAt": "2026-12-04T06:14:27Z",
+   "checkedAt": "2026-12-04T13:08:58Z",
    "inStock": true,
    "note": null,
    "price": 240.0,
@@ -137,7 +137,7 @@
    "url": "https://www.aeroprecisionusa.com/308-16-cmv-mid-barrel"
   },
   "aero-m5-bcg": {
-   "checkedAt": "2026-12-04T06:15:07Z",
+   "checkedAt": "2026-12-04T13:09:36Z",
    "inStock": false,
    "note": null,
    "price": 260.0,
@@ -146,7 +146,7 @@
    "url": "https://www.aeroprecisionusa.com/308-bcg-black-nitride"
   },
   "aero-m5-lower": {
-   "checkedAt": "2026-12-04T06:14:05Z",
+   "checkedAt": "2026-12-04T13:08:38Z",
    "inStock": false,
    "note": null,
    "price": 170.0,
@@ -155,7 +155,7 @@
    "url": "https://www.aeroprecisionusa.com/m5-308-stripped-lower-receiver-anodized-black"
   },
   "aero-m5-upper": {
-   "checkedAt": "2026-12-04T06:14:18Z",
+   "checkedAt": "2026-12-04T13:08:48Z",
    "inStock": false,
    "note": null,
    "price": 155.0,
@@ -164,7 +164,7 @@
    "url": "https://www.aeroprecisionusa.com/m5-stripped-upper-receiver-anodized"
   },
   "aero-r-one-10-3": {
-   "checkedAt": "2026-12-04T06:16:18Z",
+   "checkedAt": "2026-12-04T13:10:24Z",
    "inStock": false,
    "note": null,
    "price": 205.0,
@@ -173,7 +173,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-10-3-atlas-r-one-m-lok-handguard-anodized-black"
   },
   "aero-r-one-12-7": {
-   "checkedAt": "2026-12-04T06:16:17Z",
+   "checkedAt": "2026-12-04T13:10:23Z",
    "inStock": false,
    "note": null,
    "price": 215.0,
@@ -182,7 +182,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard"
   },
   "aero-r-one-15": {
-   "checkedAt": "2026-12-04T06:16:16Z",
+   "checkedAt": "2026-12-04T13:10:21Z",
    "inStock": false,
    "note": null,
    "price": 225.0,
@@ -191,7 +191,7 @@
    "url": "https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard"
   },
   "aero-urg-m4e1-rone": {
-   "checkedAt": "2026-12-04T06:16:03Z",
+   "checkedAt": "2026-12-04T13:10:06Z",
    "inStock": false,
    "note": null,
    "price": 655.0,
@@ -200,7 +200,7 @@
    "url": "https://www.aeroprecisionusa.com/m4e1-threaded-16in-556-mid-length-complete-upper-atlas-rone"
   },
   "aimpoint-pro-fast": {
-   "checkedAt": "2026-12-04T06:15:15Z",
+   "checkedAt": "2026-12-04T13:09:44Z",
    "inStock": null,
    "note": "HTTP 403",
    "price": null,
@@ -209,7 +209,7 @@
    "url": "https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/"
   },
   "aimpoint-pro-lrp": {
-   "checkedAt": "2026-12-04T06:15:14Z",
+   "checkedAt": "2026-12-04T13:09:43Z",
    "inStock": null,
    "note": "HTTP 403",
    "price": null,
@@ -218,7 +218,7 @@
    "url": "https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-lrp-mount/"
   },
   "alg-act": {
-   "checkedAt": "2026-12-04T06:14:58Z",
+   "checkedAt": "2026-12-04T13:09:31Z",
    "inStock": null,
    "note": "HTTP 403",
    "price": null,
@@ -227,7 +227,7 @@
    "url": "https://geissele.com/alg-combat-trigger-act.html"
   },
   "alg-qms": {
-   "checkedAt": "2026-12-04T06:16:41Z",
+   "checkedAt": "2026-12-04T13:10:47Z",
    "inStock": true,
    "note": null,
    "price": 68.25,
@@ -236,7 +236,7 @@
    "url": "https://www.aeroprecisionusa.com/alg-defense-quality-mil-spec-trigger-qms"
   },
   "arisaka-handstop-mlok": {
-   "checkedAt": "2026-12-04T06:19:03Z",
+   "checkedAt": "2026-12-04T13:12:20Z",
    "inStock": null,
    "note": null,
    "price": 35.0,
@@ -245,7 +245,7 @@
    "url": "https://arisakadefense.com/hand-stop-m-lok/"
   },
   "arisaka-inline-mlok": {
-   "checkedAt": "2026-12-04T06:18:34Z",
+   "checkedAt": "2026-12-04T13:11:52Z",
    "inStock": null,
    "note": null,
    "price": 45.0,
@@ -254,7 +254,7 @@
    "url": "https://arisakadefense.com/inline-scout-mount-m-lok/"
   },
   "arisaka-inline-pic": {
-   "checkedAt": "2026-12-04T06:18:37Z",
+   "checkedAt": "2026-12-04T13:11:55Z",
    "inStock": null,
    "note": null,
    "price": 50.0,
@@ -263,7 +263,7 @@
    "url": "https://arisakadefense.com/inline-scout-mount-picatinny/"
   },
   "arisaka-offset-mlok": {
-   "checkedAt": "2026-12-04T06:18:35Z",
+   "checkedAt": "2026-12-04T13:11:54Z",
    "inStock": null,
    "note": null,
    "price": 50.0,
@@ -272,7 +272,7 @@
    "url": "https://arisakadefense.com/offset-scout-mount-m-lok/"
   },
   "arisaka-vg-mlok": {
-   "checkedAt": "2026-12-04T06:19:04Z",
+   "checkedAt": "2026-12-04T13:12:22Z",
    "inStock": null,
    "note": null,
    "price": 35.0,
@@ -281,7 +281,7 @@
    "url": "https://arisakadefense.com/vertical-grip-m-lok/"
   },
   "ba-10-5-gov": {
-   "checkedAt": "2026-12-04T06:16:12Z",
+   "checkedAt": "2026-12-04T13:10:17Z",
    "inStock": true,
    "note": null,
    "price": 150.0,
@@ -290,7 +290,7 @@
    "url": "https://www.ballisticadvantage.com/10-5-5-56-government-profile-carbine-length-ar-15-barrel-modern-series.html"
   },
   "ba-18-rifle": {
-   "checkedAt": "2026-12-04T06:14:26Z",
+   "checkedAt": "2026-12-04T13:08:57Z",
    "inStock": true,
    "note": null,
    "price": 220.0,
@@ -299,7 +299,7 @@
    "url": "https://www.ballisticadvantage.com/18-223-wylde-spr-stainless-steel-rifle-length-ar-15-barrel-w-ops-12-premium-series.html"
   },
   "ba-enh-lower": {
-   "checkedAt": "2026-12-04T06:15:54Z",
+   "checkedAt": "2026-12-04T13:09:56Z",
    "inStock": false,
    "note": null,
    "price": 155.0,
@@ -308,7 +308,7 @@
    "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-lower-receiver.html"
   },
   "ba-enh-upper": {
-   "checkedAt": "2026-12-04T06:15:55Z",
+   "checkedAt": "2026-12-04T13:09:58Z",
    "inStock": false,
    "note": null,
    "price": 174.99,
@@ -317,7 +317,7 @@
    "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-upper-receiver.html"
   },
   "ba-lower": {
-   "checkedAt": "2026-12-04T06:15:52Z",
+   "checkedAt": "2026-12-04T13:09:55Z",
    "inStock": true,
    "note": null,
    "price": 130.0,
@@ -326,7 +326,7 @@
    "url": "https://www.ballisticadvantage.com/ar15-lower-receiver.html"
   },
   "bad-elite-ambi": {
-   "checkedAt": "2026-12-04T06:17:35Z",
+   "checkedAt": "2026-12-04T13:11:18Z",
    "inStock": true,
    "note": null,
    "price": 84.95,
@@ -335,7 +335,7 @@
    "url": "https://battlearmsdevelopment.com/shop/bad-ass-elite-bad-ass-elite-ambidextrous-safety-selector-kit-lightweight-billet-aluminum-standard-and-short-levers-reversible-9060-degrees-with-fiber-optic-channel-299"
   },
   "bcm-11-5": {
-   "checkedAt": "2026-12-04T06:14:24Z",
+   "checkedAt": "2026-12-04T13:08:55Z",
    "inStock": false,
    "note": null,
    "price": 279.0,
@@ -344,7 +344,7 @@
    "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-barrel-stripped-nfa/"
   },
   "bcm-14-5-mid": {
-   "checkedAt": "2026-12-04T06:16:05Z",
+   "checkedAt": "2026-12-04T13:10:09Z",
    "inStock": false,
    "note": null,
    "price": 279.0,
@@ -353,7 +353,7 @@
    "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-barrel-stripped/"
   },
   "bcm-16-m4": {
-   "checkedAt": "2026-12-04T06:14:23Z",
+   "checkedAt": "2026-12-04T13:08:54Z",
    "inStock": false,
    "note": null,
    "price": 279.0,
@@ -362,7 +362,7 @@
    "url": "https://bravocompanyusa.com/bcm-standard-16-m4-barrel-stripped/"
   },
   "bcm-16-mid": {
-   "checkedAt": "2026-12-04T06:14:20Z",
+   "checkedAt": "2026-12-04T13:08:51Z",
    "inStock": false,
    "note": null,
    "price": 279.0,
@@ -371,7 +371,7 @@
    "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-barrel-stripped/"
   },
   "bcm-16-mid-elw-bfh": {
-   "checkedAt": "2026-12-04T06:14:21Z",
+   "checkedAt": "2026-12-04T13:08:53Z",
    "inStock": false,
    "note": null,
    "price": 362.5,
@@ -380,7 +380,7 @@
    "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-enhanced-light-weight-barrel-stripped-625/"
   },
   "bcm-a2-fh": {
-   "checkedAt": "2026-12-04T06:16:21Z",
+   "checkedAt": "2026-12-04T13:10:27Z",
    "inStock": true,
    "note": null,
    "price": 8.0,
@@ -389,7 +389,7 @@
    "url": "https://bravocompanyusa.com/flash-hider-a2/"
   },
   "bcm-ast-bcg": {
-   "checkedAt": "2026-12-04T06:16:43Z",
+   "checkedAt": "2026-12-04T13:10:49Z",
    "inStock": true,
    "note": null,
    "price": 249.99,
@@ -398,7 +398,7 @@
    "url": "https://bravocompanyusa.com/bcm-ast-bolt-carrier-group-mpi-auto/"
   },
   "bcm-bcg": {
-   "checkedAt": "2026-12-04T06:15:00Z",
+   "checkedAt": "2026-12-04T13:09:32Z",
    "inStock": true,
    "note": null,
    "price": 199.0,
@@ -407,7 +407,7 @@
    "url": "https://bravocompanyusa.com/bcm-bolt-carrier-group-mpi-auto/"
   },
   "bcm-bfh-16-mid": {
-   "checkedAt": "2026-12-04T06:16:07Z",
+   "checkedAt": "2026-12-04T13:10:10Z",
    "inStock": false,
    "note": null,
    "price": 362.5,
@@ -416,7 +416,7 @@
    "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-barrel-stripped/"
   },
   "bcm-ch-ambi-mk2": {
-   "checkedAt": "2026-12-04T06:16:49Z",
+   "checkedAt": "2026-12-04T13:10:58Z",
    "inStock": true,
    "note": null,
    "price": 89.95,
@@ -425,7 +425,7 @@
    "url": "https://bravocompanyusa.com/bcm-ambidextrous-mk2-charging-handle-medium-latch-5-56mm-223/"
   },
   "bcm-ch-mod4": {
-   "checkedAt": "2026-12-04T06:15:12Z",
+   "checkedAt": "2026-12-04T13:09:40Z",
    "inStock": true,
    "note": null,
    "price": 74.95,
@@ -434,7 +434,7 @@
    "url": "https://bravocompanyusa.com/bcm-asymmetric-mk2-charging-handle-medium-latch-5-56mm-223/"
   },
   "bcm-comp-mod0": {
-   "checkedAt": "2026-12-04T06:14:39Z",
+   "checkedAt": "2026-12-04T13:09:11Z",
    "inStock": true,
    "note": null,
    "price": 89.95,
@@ -443,7 +443,7 @@
    "url": "https://bravocompanyusa.com/bcm-compensator-mod-0-5-56/"
   },
   "bcm-comp-mod2": {
-   "checkedAt": "2026-12-04T06:16:22Z",
+   "checkedAt": "2026-12-04T13:10:28Z",
    "inStock": true,
    "note": null,
    "price": 89.95,
@@ -452,7 +452,7 @@
    "url": "https://bravocompanyusa.com/bcm-compensator-mod-2-5-56/"
   },
   "bcm-comp-mod4": {
-   "checkedAt": "2026-12-04T06:16:24Z",
+   "checkedAt": "2026-12-04T13:10:30Z",
    "inStock": true,
    "note": null,
    "price": 89.95,
@@ -461,7 +461,7 @@
    "url": "https://bravocompanyusa.com/bcm-compensator-mod-4-5-56/"
   },
   "bcm-grip-mod2": {
-   "checkedAt": "2026-12-04T06:16:31Z",
+   "checkedAt": "2026-12-04T13:10:37Z",
    "inStock": true,
    "note": null,
    "price": 29.95,
@@ -470,7 +470,7 @@
    "url": "https://bravocompanyusa.com/bcm-grip-mod-2-modular-black/"
   },
   "bcm-grip-mod3": {
-   "checkedAt": "2026-12-04T06:14:51Z",
+   "checkedAt": "2026-12-04T13:09:23Z",
    "inStock": true,
    "note": null,
    "price": 19.95,
@@ -479,7 +479,7 @@
    "url": "https://bravocompanyusa.com/bcm-grip-mod-3-black/"
   },
   "bcm-grip-mod4": {
-   "checkedAt": "2026-12-04T06:15:51Z",
+   "checkedAt": "2026-12-04T13:09:54Z",
    "inStock": true,
    "note": null,
    "price": 17.95,
@@ -488,7 +488,7 @@
    "url": "https://bravocompanyusa.com/bcm-grip-mod-4-black/"
   },
   "bcm-jc-mod4": {
-   "checkedAt": "2026-12-04T06:16:32Z",
+   "checkedAt": "2026-12-04T13:10:38Z",
    "inStock": true,
    "note": null,
    "price": 19.99,
@@ -497,7 +497,7 @@
    "url": "https://bravocompanyusa.com/bcm-jack-carr-mod-4-pistol-grip-black/"
   },
   "bcm-kag-mlok": {
-   "checkedAt": "2026-12-04T06:19:01Z",
+   "checkedAt": "2026-12-04T13:12:19Z",
    "inStock": true,
    "note": null,
    "price": 18.95,
@@ -506,7 +506,7 @@
    "url": "https://bravocompanyusa.com/bcm-kag-black-m-lok-compatible/"
   },
   "bcm-lower": {
-   "checkedAt": "2026-12-04T06:14:03Z",
+   "checkedAt": "2026-12-04T13:08:36Z",
    "inStock": true,
    "note": null,
    "price": 525.0,
@@ -515,7 +515,7 @@
    "url": "https://www.bauer-precision.com/bcm-complete-lower-receiver-group-gunfighter-stock-mod-0/"
   },
   "bcm-mcmr-10": {
-   "checkedAt": "2026-12-04T06:16:15Z",
+   "checkedAt": "2026-12-04T13:10:19Z",
    "inStock": true,
    "note": null,
    "price": 214.95,
@@ -524,7 +524,7 @@
    "url": "https://bravocompanyusa.com/bcm-mcmr-10-m-lok-compatible-modular-rail/"
   },
   "bcm-mcmr-13": {
-   "checkedAt": "2026-12-04T06:14:33Z",
+   "checkedAt": "2026-12-04T13:09:04Z",
    "inStock": true,
    "note": null,
    "price": 224.95,
@@ -533,7 +533,7 @@
    "url": "https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/"
   },
   "bcm-mcmr-15": {
-   "checkedAt": "2026-12-04T06:16:13Z",
+   "checkedAt": "2026-12-04T13:10:18Z",
    "inStock": true,
    "note": null,
    "price": 234.95,
@@ -542,7 +542,7 @@
    "url": "https://bravocompanyusa.com/bcm-mcmr-15-m-lok-compatible-modular-rail/"
   },
   "bcm-mcmr-sm": {
-   "checkedAt": "2026-12-04T06:19:07Z",
+   "checkedAt": "2026-12-04T13:12:24Z",
    "inStock": true,
    "note": null,
    "price": 17.95,
@@ -551,7 +551,7 @@
    "url": "https://bravocompanyusa.com/bcm-mcmr-sm-quick-detachable-sling-mount-m-lok-compatible/"
   },
   "bcm-pnt": {
-   "checkedAt": "2026-12-04T06:15:49Z",
+   "checkedAt": "2026-12-04T13:09:52Z",
    "inStock": true,
    "note": null,
    "price": 65.95,
@@ -560,7 +560,7 @@
    "url": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/"
   },
   "bcm-raider-m13": {
-   "checkedAt": "2026-12-04T06:14:32Z",
+   "checkedAt": "2026-12-04T13:09:03Z",
    "inStock": true,
    "note": null,
    "price": 249.0,
@@ -569,7 +569,7 @@
    "url": "https://bravocompanyusa.com/bcm-raider-m13-rail-m-lok-compatible-mounting-slots/"
   },
   "bcm-stock-mod0": {
-   "checkedAt": "2026-12-04T06:14:48Z",
+   "checkedAt": "2026-12-04T13:09:21Z",
    "inStock": true,
    "note": null,
    "price": 55.95,
@@ -578,7 +578,7 @@
    "url": "https://bravocompanyusa.com/bcm-stock-mod-0-black/"
   },
   "bcm-stock-mod3": {
-   "checkedAt": "2026-12-04T06:16:25Z",
+   "checkedAt": "2026-12-04T13:10:31Z",
    "inStock": true,
    "note": null,
    "price": 49.95,
@@ -587,7 +587,7 @@
    "url": "https://bravocompanyusa.com/bcm-stock-mod-3-black/"
   },
   "bcm-upper": {
-   "checkedAt": "2026-12-04T06:14:16Z",
+   "checkedAt": "2026-12-04T13:08:47Z",
    "inStock": false,
    "note": null,
    "price": 129.0,
@@ -596,7 +596,7 @@
    "url": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/"
   },
   "bcm-urg-11-5-mcmr10": {
-   "checkedAt": "2026-12-04T06:16:01Z",
+   "checkedAt": "2026-12-04T13:10:04Z",
    "inStock": false,
    "note": null,
    "price": 775.35,
@@ -605,7 +605,7 @@
    "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-upper-receiver-group-w-bcm-mcmr-10-handguard/"
   },
   "bcm-urg-14-5-mid-mcmr13": {
-   "checkedAt": "2026-12-04T06:16:00Z",
+   "checkedAt": "2026-12-04T13:10:03Z",
    "inStock": true,
    "note": null,
    "price": 786.45,
@@ -614,7 +614,7 @@
    "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-upper-receiver-group-w-mcmr-13-handguard/"
   },
   "bcm-urg-16-mid-mcmr15": {
-   "checkedAt": "2026-12-04T06:15:57Z",
+   "checkedAt": "2026-12-04T13:09:59Z",
    "inStock": true,
    "note": null,
    "price": 789.65,
@@ -623,7 +623,7 @@
    "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-upper-receiver-group-w-bcm-mcmr-15-handguard/"
   },
   "bcm-urg-bfh-16-mid-mcmr15": {
-   "checkedAt": "2026-12-04T06:15:58Z",
+   "checkedAt": "2026-12-04T13:10:01Z",
    "inStock": true,
    "note": null,
    "price": 880.95,
@@ -632,7 +632,7 @@
    "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-upper-receiver-group-w-mcmr-15-handguard/"
   },
   "bcm-vg-mod3-mlok": {
-   "checkedAt": "2026-12-04T06:19:00Z",
+   "checkedAt": "2026-12-04T13:12:17Z",
    "inStock": true,
    "note": null,
    "price": 18.95,
@@ -641,7 +641,7 @@
    "url": "https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/"
   },
   "bfg-vickers": {
-   "checkedAt": "2026-12-04T06:19:16Z",
+   "checkedAt": "2026-12-04T13:12:34Z",
    "inStock": true,
    "note": null,
    "price": 49.95,
@@ -650,7 +650,7 @@
    "url": "https://blueforcegear.com/vickers-sling"
   },
   "bfg-vickers-padded": {
-   "checkedAt": "2026-12-04T06:19:18Z",
+   "checkedAt": "2026-12-04T13:12:36Z",
    "inStock": true,
    "note": null,
    "price": 49.95,
@@ -659,7 +659,7 @@
    "url": "https://blueforcegear.com/padded-vickers-sling"
   },
   "cgs-hyperion": {
-   "checkedAt": "2026-12-04T06:17:50Z",
+   "checkedAt": "2026-12-04T13:11:33Z",
    "inStock": null,
    "note": null,
    "price": 1999.0,
@@ -668,7 +668,7 @@
    "url": "https://cgsgroup.com/product/hyperion/"
   },
   "cloud-rein2": {
-   "checkedAt": "2026-12-04T06:18:32Z",
+   "checkedAt": "2026-12-04T13:11:51Z",
    "inStock": false,
    "note": null,
    "price": 379.99,
@@ -704,7 +704,7 @@
    "url": "https://danieldefense.com/daniel-defense-flash-suppressor-assembly.html"
   },
   "dd-grip": {
-   "checkedAt": "2026-12-04T06:14:54Z",
+   "checkedAt": "2026-12-04T13:09:27Z",
    "inStock": null,
    "note": "HTTP 401",
    "price": null,
@@ -740,7 +740,7 @@
    "url": "https://danieldefense.com/ddm4-v7-upper-receiver-group.html"
   },
   "deadair-keymo-gov": {
-   "checkedAt": "2026-12-04T06:17:27Z",
+   "checkedAt": "2026-12-04T13:11:10Z",
    "inStock": true,
    "note": null,
    "price": 99.0,
@@ -749,7 +749,7 @@
    "url": "https://deadairsilencers.com/keymo-gov-flash-hider/"
   },
   "deadair-sandman-l": {
-   "checkedAt": "2026-12-04T06:17:46Z",
+   "checkedAt": "2026-12-04T13:11:29Z",
    "inStock": false,
    "note": null,
    "price": 1099.0,
@@ -758,7 +758,7 @@
    "url": "https://deadairsilencers.com/silencers/sandman-l/"
   },
   "deadair-sandman-s": {
-   "checkedAt": "2026-12-04T06:17:44Z",
+   "checkedAt": "2026-12-04T13:11:28Z",
    "inStock": false,
    "note": null,
    "price": 999.0,
@@ -767,7 +767,7 @@
    "url": "https://deadairsilencers.com/silencers/sandman-s/"
   },
   "fcd-sf50q": {
-   "checkedAt": "2026-12-04T06:17:36Z",
+   "checkedAt": "2026-12-04T13:11:20Z",
    "inStock": true,
    "note": null,
    "price": 67.5,
@@ -776,7 +776,7 @@
    "url": "https://www.forwardcontrolsdesign.com/SF-50Q-50-degree-single-sided-semi-auto-safety-Q-offset-lever_p_659.html"
   },
   "fcd-sf90": {
-   "checkedAt": "2026-12-04T06:17:37Z",
+   "checkedAt": "2026-12-04T13:11:21Z",
    "inStock": true,
    "note": null,
    "price": 67.5,
@@ -785,7 +785,7 @@
    "url": "https://www.forwardcontrolsdesign.com/SF-90-single-sided-semi-auto-safety-non-offset-lever_p_660.html"
   },
   "geissele-ach": {
-   "checkedAt": "2026-12-04T06:15:13Z",
+   "checkedAt": "2026-12-04T13:09:42Z",
    "inStock": null,
    "note": "HTTP 403",
    "price": null,
@@ -794,7 +794,7 @@
    "url": "https://geissele.com/airborne-charging-handle-ach.html"
   },
   "geissele-g2s": {
-   "checkedAt": "2026-12-04T06:16:36Z",
+   "checkedAt": "2026-12-04T13:10:42Z",
    "inStock": false,
    "note": null,
    "price": 170.0,
@@ -803,7 +803,7 @@
    "url": "https://www.aeroprecisionusa.com/geissele-2-stage-trigger"
   },
   "geissele-mk16-13": {
-   "checkedAt": "2026-12-04T06:14:30Z",
+   "checkedAt": "2026-12-04T13:09:01Z",
    "inStock": null,
    "note": "HTTP 403",
    "price": null,
@@ -812,7 +812,7 @@
    "url": "https://geissele.com/13-5-super-modular-rail-mk16-m-lokr.html"
   },
   "geissele-mk16-9": {
-   "checkedAt": "2026-12-04T06:14:31Z",
+   "checkedAt": "2026-12-04T13:09:02Z",
    "inStock": null,
    "note": "HTTP 403",
    "price": null,
@@ -821,7 +821,7 @@
    "url": "https://geissele.com/9-3-super-modular-rail-mk16-m-lokr.html"
   },
   "geissele-s3g": {
-   "checkedAt": "2026-12-04T06:16:38Z",
+   "checkedAt": "2026-12-04T13:10:44Z",
    "inStock": false,
    "note": null,
    "price": 245.0,
@@ -830,7 +830,7 @@
    "url": "https://www.aeroprecisionusa.com/geissele-super-3-gun-s3g-trigger"
   },
   "geissele-ssa": {
-   "checkedAt": "2026-12-04T06:14:56Z",
+   "checkedAt": "2026-12-04T13:09:29Z",
    "inStock": null,
    "note": "HTTP 403",
    "price": null,
@@ -839,7 +839,7 @@
    "url": "https://geissele.com/super-semi-automatic-ssar-trigger.html"
   },
   "geissele-ssae": {
-   "checkedAt": "2026-12-04T06:14:55Z",
+   "checkedAt": "2026-12-04T13:09:28Z",
    "inStock": null,
    "note": "HTTP 403",
    "price": null,
@@ -848,7 +848,7 @@
    "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger.html"
   },
   "geissele-ssae-lp": {
-   "checkedAt": "2026-12-04T06:14:57Z",
+   "checkedAt": "2026-12-04T13:09:30Z",
    "inStock": null,
    "note": "HTTP 403",
    "price": null,
@@ -857,7 +857,7 @@
    "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger-large-pin.html"
   },
   "holosun-510c": {
-   "checkedAt": "2026-12-04T06:15:17Z",
+   "checkedAt": "2026-12-04T13:09:45Z",
    "inStock": true,
    "note": null,
    "price": 364.69,
@@ -866,7 +866,7 @@
    "url": "https://www.holosun.com/products/hs510c"
   },
   "holosun-510c-spacer": {
-   "checkedAt": "2026-12-04T06:18:20Z",
+   "checkedAt": "2026-12-04T13:11:38Z",
    "inStock": true,
    "note": null,
    "price": 23.52,
@@ -875,7 +875,7 @@
    "url": "https://www.holosun.com/products/510c-spacer"
   },
   "holosun-he510c-gr": {
-   "checkedAt": "2026-12-04T06:16:50Z",
+   "checkedAt": "2026-12-04T13:10:59Z",
    "inStock": true,
    "note": null,
    "price": 399.99,
@@ -884,7 +884,7 @@
    "url": "https://www.holosun.com/products/he510c-gr"
   },
   "holosun-le221-gr": {
-   "checkedAt": "2026-12-04T06:18:53Z",
+   "checkedAt": "2026-12-04T13:12:11Z",
    "inStock": true,
    "note": null,
    "price": 858.81,
@@ -893,7 +893,7 @@
    "url": "https://www.holosun.com/products/le221-gr"
   },
   "holosun-le321-gr": {
-   "checkedAt": "2026-12-04T06:18:52Z",
+   "checkedAt": "2026-12-04T13:12:10Z",
    "inStock": true,
    "note": null,
    "price": 1235.28,
@@ -902,7 +902,7 @@
    "url": "https://www.holosun.com/products/le321-gr"
   },
   "holosun-le420-gr": {
-   "checkedAt": "2026-12-04T06:18:54Z",
+   "checkedAt": "2026-12-04T13:12:12Z",
    "inStock": true,
    "note": null,
    "price": 1411.75,
@@ -911,7 +911,7 @@
    "url": "https://www.holosun.com/products/le420-gr"
   },
   "hux-fhqd-556": {
-   "checkedAt": "2026-12-04T06:17:30Z",
+   "checkedAt": "2026-12-04T13:11:14Z",
    "inStock": false,
    "note": null,
    "price": 159.0,
@@ -920,7 +920,7 @@
    "url": "https://huxwrx.com/flash-hider-qd-556-1-2x28/"
   },
   "hux-flow556ti": {
-   "checkedAt": "2026-12-04T06:17:48Z",
+   "checkedAt": "2026-12-04T13:11:32Z",
    "inStock": null,
    "note": null,
    "price": 1624.0,
@@ -929,7 +929,7 @@
    "url": "https://huxwrx.com/flow-556-ti"
   },
   "hux-mbqd-556": {
-   "checkedAt": "2026-12-04T06:17:32Z",
+   "checkedAt": "2026-12-04T13:11:16Z",
    "inStock": true,
    "note": null,
    "price": 172.0,
@@ -938,7 +938,7 @@
    "url": "https://huxwrx.com/muzzle-brake-qd-556-1-2x28/"
   },
   "kac-30mm-mount": {
-   "checkedAt": "2026-12-04T06:19:24Z",
+   "checkedAt": "2026-12-04T13:12:41Z",
    "inStock": null,
    "note": null,
    "price": 408.99,
@@ -947,7 +947,7 @@
    "url": "https://www.knightarmco.com/1949/shop/sighting/optic-mounts/30mm/30-mm-mount-2"
   },
   "kac-34mm-mount": {
-   "checkedAt": "2026-12-04T06:19:26Z",
+   "checkedAt": "2026-12-04T13:12:43Z",
    "inStock": null,
    "note": null,
    "price": 481.14,
@@ -956,16 +956,16 @@
    "url": "https://www.knightarmco.com/1947/shop/sighting/optic-mounts/34mm/34mm-mount-k"
   },
   "kac-45-offset": {
-   "checkedAt": "2026-12-04T06:19:28Z",
-   "inStock": true,
-   "note": null,
-   "price": 350.83,
+   "checkedAt": "2026-12-04T13:12:45Z",
+   "inStock": null,
+   "note": "network error: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+   "price": null,
    "regular": null,
-   "status": "ok",
+   "status": "unavailable",
    "url": "https://www.knightarmco.com/12642/shop/sighting/buis/offset/45-offset-folding-micro-sights"
   },
   "kac-fwd-grip": {
-   "checkedAt": "2026-12-04T06:19:33Z",
+   "checkedAt": "2026-12-04T13:13:12Z",
    "inStock": null,
    "note": null,
    "price": 84.24,
@@ -974,7 +974,7 @@
    "url": "https://www.knightarmco.com/2009/shop/accessories/mil-std-1913/forward-pistol-grip-k"
   },
   "kac-mcq1": {
-   "checkedAt": "2026-12-04T06:19:22Z",
+   "checkedAt": "2026-12-04T13:12:39Z",
    "inStock": false,
    "note": null,
    "price": 1275.0,
@@ -983,7 +983,7 @@
    "url": "https://www.knightarmco.com/36001/shop/signature-reduction/rifle-suppressors/5-56mm/5-56mm-mcq1"
   },
   "kac-mlok-qd": {
-   "checkedAt": "2026-12-04T06:19:35Z",
+   "checkedAt": "2026-12-04T13:13:14Z",
    "inStock": false,
    "note": null,
    "price": 94.97,
@@ -992,7 +992,7 @@
    "url": "https://www.knightarmco.com/12411/shop/accessories/control-accessories-m-lok/m-lok-sling-mount"
   },
   "kac-mlok-scout": {
-   "checkedAt": "2026-12-04T06:19:30Z",
+   "checkedAt": "2026-12-04T13:13:11Z",
    "inStock": false,
    "note": null,
    "price": 68.61,
@@ -1001,7 +1001,7 @@
    "url": "https://www.knightarmco.com/12402/shop/accessories/control-accessories-m-lok/m-lok-scout-light-mount"
   },
   "kac-qdc-fe": {
-   "checkedAt": "2026-12-04T06:19:19Z",
+   "checkedAt": "2026-12-04T13:12:37Z",
    "inStock": true,
    "note": null,
    "price": 136.8,
@@ -1010,7 +1010,7 @@
    "url": "https://www.knightarmco.com/12813/shop/signature-reduction/muzzle-devices/12-28/556mm-qdc-flash-eliminator-kit"
   },
   "kac-rail-panel-11": {
-   "checkedAt": "2026-12-04T06:19:38Z",
+   "checkedAt": "2026-12-04T13:13:16Z",
    "inStock": null,
    "note": null,
    "price": 28.15,
@@ -1019,16 +1019,16 @@
    "url": "https://www.knightarmco.com/2114/shop/accessories/mil-std-1913/11-ribbed-rail-cover-panel"
   },
   "lancer-l5awm": {
-   "checkedAt": "2026-12-04T06:15:47Z",
+   "checkedAt": "2026-12-04T13:09:50Z",
    "inStock": null,
-   "note": "HTTP 202 challenge page",
+   "note": "connection refused by site: RemoteDisconnected",
    "price": null,
    "regular": null,
    "status": "blocked",
    "url": "https://lancer-systems.com/product/l5awm-30-magazine/"
   },
   "magpul-afg-mlok": {
-   "checkedAt": "2026-12-04T06:18:57Z",
+   "checkedAt": "2026-12-04T13:12:14Z",
    "inStock": true,
    "note": null,
    "price": 26.95,
@@ -1037,7 +1037,7 @@
    "url": "https://magpul.com/m-lok-afg-angled-fore-grip.html"
   },
   "magpul-asap-qd": {
-   "checkedAt": "2026-12-04T06:19:08Z",
+   "checkedAt": "2026-12-04T13:12:25Z",
    "inStock": true,
    "note": null,
    "price": 29.95,
@@ -1046,7 +1046,7 @@
    "url": "https://magpul.com/asap-qd-ambidextrous-sling-attachment-point.html"
   },
   "magpul-ctr": {
-   "checkedAt": "2026-12-04T06:14:46Z",
+   "checkedAt": "2026-12-04T13:09:19Z",
    "inStock": true,
    "note": null,
    "price": 69.95,
@@ -1055,7 +1055,7 @@
    "url": "https://magpul.com/ctr-carbine-stock-mil-spec.html"
   },
   "magpul-handstop-mlok": {
-   "checkedAt": "2026-12-04T06:18:59Z",
+   "checkedAt": "2026-12-04T13:12:16Z",
    "inStock": true,
    "note": null,
    "price": 24.95,
@@ -1064,7 +1064,7 @@
    "url": "https://magpul.com/m-lok-handstop-kit.html"
   },
   "magpul-k2": {
-   "checkedAt": "2026-12-04T06:14:53Z",
+   "checkedAt": "2026-12-04T13:09:26Z",
    "inStock": true,
    "note": null,
    "price": 21.95,
@@ -1073,7 +1073,7 @@
    "url": "https://magpul.com/moe-k2-grip-ar15-m4.html"
   },
   "magpul-k2-plus": {
-   "checkedAt": "2026-12-04T06:16:35Z",
+   "checkedAt": "2026-12-04T13:10:41Z",
    "inStock": true,
    "note": null,
    "price": 24.95,
@@ -1082,7 +1082,7 @@
    "url": "https://magpul.com/moe-k2-plus-grip-ar15-m4.html"
   },
   "magpul-mbus3-front": {
-   "checkedAt": "2026-12-04T06:18:25Z",
+   "checkedAt": "2026-12-04T13:11:44Z",
    "inStock": true,
    "note": null,
    "price": 39.95,
@@ -1091,7 +1091,7 @@
    "url": "https://magpul.com/mbus-3-sight-front.html"
   },
   "magpul-mbus3-rear": {
-   "checkedAt": "2026-12-04T06:18:21Z",
+   "checkedAt": "2026-12-04T13:11:39Z",
    "inStock": true,
    "note": null,
    "price": 59.95,
@@ -1100,7 +1100,7 @@
    "url": "https://magpul.com/mbus-3-sight-rear.html"
   },
   "magpul-mbuspro-front": {
-   "checkedAt": "2026-12-04T06:18:27Z",
+   "checkedAt": "2026-12-04T13:11:45Z",
    "inStock": true,
    "note": null,
    "price": 104.95,
@@ -1109,7 +1109,7 @@
    "url": "https://magpul.com/mbus-pro-sight-front.html"
   },
   "magpul-mbuspro-rear": {
-   "checkedAt": "2026-12-04T06:18:22Z",
+   "checkedAt": "2026-12-04T13:11:40Z",
    "inStock": true,
    "note": null,
    "price": 124.95,
@@ -1118,7 +1118,7 @@
    "url": "https://magpul.com/mbus-pro-sight-rear.html"
   },
   "magpul-mlok-cover-t1": {
-   "checkedAt": "2026-12-04T06:19:10Z",
+   "checkedAt": "2026-12-04T13:12:26Z",
    "inStock": true,
    "note": null,
    "price": 16.95,
@@ -1127,7 +1127,7 @@
    "url": "https://magpul.com/m-lok-rail-covers-type1.html"
   },
   "magpul-mlok-cover-t2": {
-   "checkedAt": "2026-12-04T06:19:11Z",
+   "checkedAt": "2026-12-04T13:12:28Z",
    "inStock": true,
    "note": null,
    "price": 15.95,
@@ -1136,7 +1136,7 @@
    "url": "https://magpul.com/m-lok-rail-covers-type2.html"
   },
   "magpul-mlok-qd": {
-   "checkedAt": "2026-12-04T06:19:06Z",
+   "checkedAt": "2026-12-04T13:12:23Z",
    "inStock": true,
    "note": null,
    "price": 20.95,
@@ -1145,7 +1145,7 @@
    "url": "https://magpul.com/m-lok-qd-sling-mount.html"
   },
   "magpul-moe-grip": {
-   "checkedAt": "2026-12-04T06:14:52Z",
+   "checkedAt": "2026-12-04T13:09:25Z",
    "inStock": true,
    "note": null,
    "price": 21.95,
@@ -1154,7 +1154,7 @@
    "url": "https://magpul.com/moe-grip-ar15-m4.html"
   },
   "magpul-moe-sl": {
-   "checkedAt": "2026-12-04T06:14:45Z",
+   "checkedAt": "2026-12-04T13:09:16Z",
    "inStock": true,
    "note": null,
    "price": 69.95,
@@ -1163,7 +1163,7 @@
    "url": "https://magpul.com/moe-sl-carbine-stock-mil-spec.html"
   },
   "magpul-moe-sl-grip": {
-   "checkedAt": "2026-12-04T06:16:34Z",
+   "checkedAt": "2026-12-04T13:10:40Z",
    "inStock": true,
    "note": null,
    "price": 21.95,
@@ -1172,7 +1172,7 @@
    "url": "https://magpul.com/moeslgrip-ar15-m4.html"
   },
   "magpul-moe-sl-s": {
-   "checkedAt": "2026-12-04T06:16:28Z",
+   "checkedAt": "2026-12-04T13:10:33Z",
    "inStock": true,
    "note": null,
    "price": 94.95,
@@ -1181,7 +1181,7 @@
    "url": "https://magpul.com/moe-sl-s-carbine-stock-mil-spec.html"
   },
   "magpul-ms1": {
-   "checkedAt": "2026-12-04T06:19:12Z",
+   "checkedAt": "2026-12-04T13:12:29Z",
    "inStock": true,
    "note": null,
    "price": 42.95,
@@ -1190,7 +1190,7 @@
    "url": "https://magpul.com/ms1-sling.html"
   },
   "magpul-ms1-qdm": {
-   "checkedAt": "2026-12-04T06:19:13Z",
+   "checkedAt": "2026-12-04T13:12:30Z",
    "inStock": true,
    "note": null,
    "price": 89.95,
@@ -1199,7 +1199,7 @@
    "url": "https://magpul.com/ms1-qdm-sling.html"
   },
   "magpul-ms3-gen2": {
-   "checkedAt": "2026-12-04T06:19:14Z",
+   "checkedAt": "2026-12-04T13:12:31Z",
    "inStock": true,
    "note": null,
    "price": 59.95,
@@ -1208,7 +1208,7 @@
    "url": "https://magpul.com/ms3-sling-gen-2.html"
   },
   "magpul-ms4-qd": {
-   "checkedAt": "2026-12-04T06:19:15Z",
+   "checkedAt": "2026-12-04T13:12:32Z",
    "inStock": true,
    "note": null,
    "price": 79.95,
@@ -1217,7 +1217,7 @@
    "url": "https://magpul.com/ms4-dual-qd-sling-gen-2.html"
   },
   "magpul-mvg-mlok": {
-   "checkedAt": "2026-12-04T06:18:58Z",
+   "checkedAt": "2026-12-04T13:12:15Z",
    "inStock": true,
    "note": null,
    "price": 22.95,
@@ -1226,7 +1226,7 @@
    "url": "https://magpul.com/m-lok-mvg-vertical-grip.html"
   },
   "magpul-prs-g3": {
-   "checkedAt": "2026-12-04T06:14:49Z",
+   "checkedAt": "2026-12-04T13:09:22Z",
    "inStock": true,
    "note": null,
    "price": 259.95,
@@ -1235,7 +1235,7 @@
    "url": "https://magpul.com/prs-gen3-precision-adjustable-stock.html"
   },
   "magpul-sl-k": {
-   "checkedAt": "2026-12-04T06:14:47Z",
+   "checkedAt": "2026-12-04T13:09:20Z",
    "inStock": true,
    "note": null,
    "price": 49.95,
@@ -1244,7 +1244,7 @@
    "url": "https://magpul.com/moe-sl-k-stock-mil-spec.html"
   },
   "magpul-str": {
-   "checkedAt": "2026-12-04T06:16:26Z",
+   "checkedAt": "2026-12-04T13:10:32Z",
    "inStock": true,
    "note": null,
    "price": 94.95,
@@ -1262,7 +1262,7 @@
    "url": "https://modlite.com/products/modlite-okw-18650-rifle-light-packages"
   },
   "pmag-d60": {
-   "checkedAt": "2026-12-04T06:17:24Z",
+   "checkedAt": "2026-12-04T13:11:08Z",
    "inStock": true,
    "note": null,
    "price": 139.95,
@@ -1271,7 +1271,7 @@
    "url": "https://magpul.com/pmag-d-60-ar-m4-gen-m3.html"
   },
   "pmag10": {
-   "checkedAt": "2026-12-04T06:17:23Z",
+   "checkedAt": "2026-12-04T13:11:07Z",
    "inStock": true,
    "note": null,
    "price": 15.95,
@@ -1280,7 +1280,7 @@
    "url": "https://magpul.com/pmag-10-ar-m4-gen-m3.html"
   },
   "pmag20": {
-   "checkedAt": "2026-12-04T06:17:22Z",
+   "checkedAt": "2026-12-04T13:11:06Z",
    "inStock": true,
    "note": null,
    "price": 15.95,
@@ -1289,7 +1289,7 @@
    "url": "https://magpul.com/pmag-20-ar-m4-gen-m3.html"
   },
   "pmag20-lr": {
-   "checkedAt": "2026-12-04T06:15:48Z",
+   "checkedAt": "2026-12-04T13:09:51Z",
    "inStock": true,
    "note": null,
    "price": 23.95,
@@ -1298,7 +1298,7 @@
    "url": "https://magpul.com/pmag-20-lr-sr-gen-m3.html"
   },
   "pmag30": {
-   "checkedAt": "2026-12-04T06:15:46Z",
+   "checkedAt": "2026-12-04T13:09:49Z",
    "inStock": true,
    "note": null,
    "price": 15.95,
@@ -1307,7 +1307,7 @@
    "url": "https://magpul.com/pmag-30-ar-m4-gen-m3.html"
   },
   "pmag30-window": {
-   "checkedAt": "2026-12-04T06:15:45Z",
+   "checkedAt": "2026-12-04T13:09:48Z",
    "inStock": true,
    "note": null,
    "price": 18.95,
@@ -1316,7 +1316,7 @@
    "url": "https://magpul.com/pmag-30-ar-m4-gen-m3-window.html"
   },
   "pmag40": {
-   "checkedAt": "2026-12-04T06:17:21Z",
+   "checkedAt": "2026-12-04T13:11:05Z",
    "inStock": true,
    "note": null,
    "price": 23.95,
@@ -1325,7 +1325,7 @@
    "url": "https://magpul.com/pmag-40-ar-m4-gen-m3.html"
   },
   "psa-lower": {
-   "checkedAt": "2026-12-04T06:14:04Z",
+   "checkedAt": "2026-12-04T13:08:37Z",
    "inStock": null,
    "note": "HTTP 403",
    "price": null,
@@ -1334,7 +1334,7 @@
    "url": "https://palmettostatearmory.com/psa-stealth-lower.html"
   },
   "radian-raptor": {
-   "checkedAt": "2026-12-04T06:15:09Z",
+   "checkedAt": "2026-12-04T13:09:38Z",
    "inStock": true,
    "note": null,
    "price": 89.21,
@@ -1343,7 +1343,7 @@
    "url": "https://radianweapons.com/product/raptor"
   },
   "radian-raptor-lt": {
-   "checkedAt": "2026-12-04T06:15:11Z",
+   "checkedAt": "2026-12-04T13:09:39Z",
    "inStock": false,
    "note": null,
    "price": 67.96,
@@ -1352,7 +1352,7 @@
    "url": "https://radianweapons.com/product/raptor-lt"
   },
   "radian-talon": {
-   "checkedAt": "2026-12-04T06:17:33Z",
+   "checkedAt": "2026-12-04T13:11:17Z",
    "inStock": true,
    "note": null,
    "price": 55.21,
@@ -1361,7 +1361,7 @@
    "url": "https://radianweapons.com/product/talon-4590-2-lever-kit"
   },
   "rugged-m2": {
-   "checkedAt": "2026-12-04T06:17:28Z",
+   "checkedAt": "2026-12-04T13:11:12Z",
    "inStock": true,
    "note": null,
    "price": 102.0,
@@ -1370,7 +1370,7 @@
    "url": "https://www.ruggedsuppressors.com/m2-brake"
   },
   "rugged-r3": {
-   "checkedAt": "2026-12-04T06:17:29Z",
+   "checkedAt": "2026-12-04T13:11:13Z",
    "inStock": true,
    "note": null,
    "price": 102.0,
@@ -1379,7 +1379,7 @@
    "url": "https://www.ruggedsuppressors.com/5-56-r3-flash-mitigation-system"
   },
   "rugged-razor556": {
-   "checkedAt": "2026-12-04T06:17:47Z",
+   "checkedAt": "2026-12-04T13:11:30Z",
    "inStock": null,
    "note": null,
    "price": 836.0,
@@ -1388,7 +1388,7 @@
    "url": "https://www.ruggedsuppressors.com/razor556tm"
   },
   "scalarworks-peak01": {
-   "checkedAt": "2026-12-04T06:18:23Z",
+   "checkedAt": "2026-12-04T13:11:42Z",
    "inStock": null,
    "note": null,
    "price": 129.0,
@@ -1397,7 +1397,7 @@
    "url": "https://scalarworks.com/shop/iron-sights/peak-01/"
   },
   "scalarworks-peak02": {
-   "checkedAt": "2026-12-04T06:18:24Z",
+   "checkedAt": "2026-12-04T13:11:43Z",
    "inStock": null,
    "note": null,
    "price": 129.0,
@@ -1406,7 +1406,7 @@
    "url": "https://scalarworks.com/shop/iron-sights/peak-02/"
   },
   "sf-ds-sr07": {
-   "checkedAt": "2026-12-04T06:18:51Z",
+   "checkedAt": "2026-12-04T13:12:08Z",
    "inStock": null,
    "note": null,
    "price": 223.0,
@@ -1415,7 +1415,7 @@
    "url": "https://www.surefire.com/ds-sr07/"
   },
   "sf-m-1913-s": {
-   "checkedAt": "2026-12-04T06:18:40Z",
+   "checkedAt": "2026-12-04T13:11:58Z",
    "inStock": true,
    "note": null,
    "price": 70.0,
@@ -1424,7 +1424,7 @@
    "url": "https://www.surefire.com/m-1913-s-bk-scout-light-pro-picatinny-mount/"
   },
   "sf-m-mlok-s": {
-   "checkedAt": "2026-12-04T06:18:38Z",
+   "checkedAt": "2026-12-04T13:11:57Z",
    "inStock": true,
    "note": null,
    "price": 70.0,
@@ -1433,7 +1433,7 @@
    "url": "https://www.surefire.com/m-mlok-s-scout-light-pro-m-lok-mount/"
   },
   "sf-m300c": {
-   "checkedAt": "2026-12-04T06:18:31Z",
+   "checkedAt": "2026-12-04T13:11:50Z",
    "inStock": null,
    "note": null,
    "price": 499.0,
@@ -1442,7 +1442,7 @@
    "url": "https://www.surefire.com/m300c/"
   },
   "sf-m600df": {
-   "checkedAt": "2026-12-04T06:18:28Z",
+   "checkedAt": "2026-12-04T13:11:46Z",
    "inStock": null,
    "note": null,
    "price": 399.0,
@@ -1451,7 +1451,7 @@
    "url": "https://www.surefire.com/m600df-scout-light-weaponlight/"
   },
   "sf-m640dft-pro": {
-   "checkedAt": "2026-12-04T06:18:29Z",
+   "checkedAt": "2026-12-04T13:11:48Z",
    "inStock": true,
    "note": null,
    "price": 419.0,
@@ -1460,7 +1460,7 @@
    "url": "https://www.surefire.com/m640dft-pro-turbo-scout-light-pro/"
   },
   "sf-socom-3prong": {
-   "checkedAt": "2026-12-04T06:17:25Z",
+   "checkedAt": "2026-12-04T13:11:09Z",
    "inStock": true,
    "note": null,
    "price": 169.0,
@@ -1469,7 +1469,7 @@
    "url": "https://www.surefire.com/socom-3-prong-flash-hider/"
   },
   "sf-socom556-mini2": {
-   "checkedAt": "2026-12-04T06:17:40Z",
+   "checkedAt": "2026-12-04T13:11:23Z",
    "inStock": null,
    "note": null,
    "price": 1329.0,
@@ -1478,7 +1478,7 @@
    "url": "https://www.surefire.com/socom556-mini2/"
   },
   "sf-socom556-rc2": {
-   "checkedAt": "2026-12-04T06:17:38Z",
+   "checkedAt": "2026-12-04T13:11:22Z",
    "inStock": null,
    "note": null,
    "price": 1329.0,
@@ -1487,7 +1487,7 @@
    "url": "https://www.surefire.com/socom556-rc2/"
   },
   "sf-socom556-rc4": {
-   "checkedAt": "2026-12-04T06:17:43Z",
+   "checkedAt": "2026-12-04T13:11:26Z",
    "inStock": null,
    "note": null,
    "price": 1549.0,
@@ -1496,7 +1496,7 @@
    "url": "https://www.surefire.com/socom556-rc4/"
   },
   "sf-socom556-sb2": {
-   "checkedAt": "2026-12-04T06:17:41Z",
+   "checkedAt": "2026-12-04T13:11:25Z",
    "inStock": null,
    "note": null,
    "price": 1349.0,
@@ -1505,7 +1505,7 @@
    "url": "https://www.surefire.com/socom556-sb2/"
   },
   "sf-st07": {
-   "checkedAt": "2026-12-04T06:18:48Z",
+   "checkedAt": "2026-12-04T13:12:06Z",
    "inStock": null,
    "note": null,
    "price": 74.0,
@@ -1514,7 +1514,7 @@
    "url": "https://www.surefire.com/st07/"
   },
   "sf-warcomp-556": {
-   "checkedAt": "2026-12-04T06:14:38Z",
+   "checkedAt": "2026-12-04T13:09:09Z",
    "inStock": true,
    "note": null,
    "price": 169.0,
@@ -1523,7 +1523,7 @@
    "url": "https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-556-1%2F2-28"
   },
   "sf-warcomp-762": {
-   "checkedAt": "2026-12-04T06:14:43Z",
+   "checkedAt": "2026-12-04T13:09:15Z",
    "inStock": true,
    "note": null,
    "price": 169.0,
@@ -1532,7 +1532,7 @@
    "url": "https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-762-5%2F8-24"
   },
   "sf-xm07": {
-   "checkedAt": "2026-12-04T06:18:49Z",
+   "checkedAt": "2026-12-04T13:12:07Z",
    "inStock": true,
    "note": null,
    "price": 185.0,
@@ -1568,7 +1568,7 @@
    "url": "https://www.silencershop.com/silencerco-saker-556-asr.html"
   },
   "steiner-dbal-i2": {
-   "checkedAt": "2026-12-04T06:18:55Z",
+   "checkedAt": "2026-12-04T13:12:13Z",
    "inStock": null,
    "note": null,
    "price": 2010.99,
@@ -1586,7 +1586,7 @@
    "url": "https://www.streamlight.com/products/detail/protac-rail-mount-hl-x"
   },
   "toolcraft-bcg": {
-   "checkedAt": "2026-12-04T06:15:03Z",
+   "checkedAt": "2026-12-04T13:09:34Z",
    "inStock": true,
    "note": null,
    "price": 119.95,
@@ -1595,7 +1595,7 @@
    "url": "https://dirtybirdusa.com/products/toolcraft-223-5-56-300-blk-m16-profile-bolt-carrier-group-black-nitride/"
   },
   "unity-axon": {
-   "checkedAt": "2026-12-04T06:18:41Z",
+   "checkedAt": "2026-12-04T13:11:59Z",
    "inStock": true,
    "note": null,
    "price": 154.0,
@@ -1604,7 +1604,7 @@
    "url": "https://unitytactical.com/product/axon/"
   },
   "unity-axon-sl": {
-   "checkedAt": "2026-12-04T06:18:42Z",
+   "checkedAt": "2026-12-04T13:12:01Z",
    "inStock": true,
    "note": null,
    "price": 114.0,
@@ -1613,7 +1613,7 @@
    "url": "https://unitytactical.com/product/axon-sl/"
   },
   "unity-axon-xl": {
-   "checkedAt": "2026-12-04T06:18:44Z",
+   "checkedAt": "2026-12-04T13:12:02Z",
    "inStock": true,
    "note": null,
    "price": 349.0,
@@ -1622,7 +1622,7 @@
    "url": "https://unitytactical.com/product/axon-xl/"
   },
   "unity-fast-lpvo": {
-   "checkedAt": "2026-12-04T06:17:51Z",
+   "checkedAt": "2026-12-04T13:11:34Z",
    "inStock": true,
    "note": null,
    "price": 369.0,
@@ -1631,7 +1631,7 @@
    "url": "https://unitytactical.com/product/fast-lpvo/"
   },
   "unity-hot-button": {
-   "checkedAt": "2026-12-04T06:18:46Z",
+   "checkedAt": "2026-12-04T13:12:04Z",
    "inStock": null,
    "note": null,
    "price": 108.0,
@@ -1640,7 +1640,7 @@
    "url": "https://arisakadefense.com/products/unity-hot-button-rail-mount.html"
   },
   "unity-modbutton-lite": {
-   "checkedAt": "2026-12-04T06:18:45Z",
+   "checkedAt": "2026-12-04T13:12:03Z",
    "inStock": true,
    "note": null,
    "price": 86.0,
@@ -1649,16 +1649,16 @@
    "url": "https://unitytactical.com/product/modbutton-lite/"
   },
   "vortex-pec30": {
-   "checkedAt": "2026-12-04T06:17:52Z",
+   "checkedAt": "2026-12-04T13:11:35Z",
    "inStock": null,
-   "note": "network error: The read operation timed out",
-   "price": null,
+   "note": null,
+   "price": 234.99,
    "regular": null,
-   "status": "unavailable",
+   "status": "ok",
    "url": "https://vortexoptics.com/precision-extended-cantilever-mount-30-mm-2022.html"
   },
   "vortex-pec34": {
-   "checkedAt": "2026-12-04T06:18:19Z",
+   "checkedAt": "2026-12-04T13:11:37Z",
    "inStock": null,
    "note": null,
    "price": 234.99,
@@ -1667,7 +1667,7 @@
    "url": "https://vortexoptics.com/precision-extended-cantilever-mount-34-mm-2022.html"
   },
   "vortex-pst16": {
-   "checkedAt": "2026-12-04T06:16:53Z",
+   "checkedAt": "2026-12-04T13:11:01Z",
    "inStock": null,
    "note": null,
    "price": 899.99,
@@ -1676,7 +1676,7 @@
    "url": "https://vortexoptics.com/vortex-viper-pst-gen-2-1-6x24-riflescope.html"
   },
   "vortex-razor-g3": {
-   "checkedAt": "2026-12-04T06:17:20Z",
+   "checkedAt": "2026-12-04T13:11:04Z",
    "inStock": null,
    "note": null,
    "price": 3999.99,
@@ -1685,7 +1685,7 @@
    "url": "https://vortexoptics.com/vortex-razor-hd-gen-iii-1-10x24-riflescope.html"
   },
   "vortex-se16": {
-   "checkedAt": "2026-12-04T06:15:18Z",
+   "checkedAt": "2026-12-04T13:09:46Z",
    "inStock": null,
    "note": null,
    "price": 499.99,
@@ -1694,7 +1694,7 @@
    "url": "https://vortexoptics.com/vortex-strike-eagle-1-6x24-ar-bdc3.html"
   },
   "vortex-se18": {
-   "checkedAt": "2026-12-04T06:16:51Z",
+   "checkedAt": "2026-12-04T13:11:00Z",
    "inStock": null,
    "note": null,
    "price": 559.99,
@@ -1703,7 +1703,7 @@
    "url": "https://vortexoptics.com/vortex-strike-eagle-1-8x24-ar-bdc3.html"
   },
   "vortex-spitfire3": {
-   "checkedAt": "2026-12-04T06:15:19Z",
+   "checkedAt": "2026-12-04T13:09:47Z",
    "inStock": null,
    "note": null,
    "price": 579.99,
@@ -1712,12 +1712,12 @@
    "url": "https://vortexoptics.com/spitfire-hd-gen-ii-3x-prism-scope.html"
   },
   "vortex-venom16": {
-   "checkedAt": "2026-12-04T06:16:54Z",
+   "checkedAt": "2026-12-04T13:11:03Z",
    "inStock": null,
-   "note": "network error: The read operation timed out",
-   "price": null,
+   "note": null,
+   "price": 449.99,
    "regular": null,
-   "status": "unavailable",
+   "status": "ok",
    "url": "https://vortexoptics.com/riflescopes-venom-1-6x24.html"
   }
  }
