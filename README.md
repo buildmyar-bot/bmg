@@ -16,6 +16,14 @@ This assembles `src/template.html`, `src/models.js`, `src/view3d.js`, and `three
 
 Optional: `npm install` is only needed for local tooling (bundling Three.js or taking screenshots with Playwright).
 
+## Live prices
+
+`data/sources.json` lists each part's exact product page. `tools/check_prices.py` (stdlib Python, one request per second) reads the current price and stock and writes `data/prices.json` and `data/history.json`. The workflow `.github/workflows/prices.yml` runs it every day at about 6 AM Central and on demand (`gh workflow run prices.yml`), and commits the changed data. The site loads those files at runtime and shows MSRP only when they can't be loaded (offline, or opened as a file).
+
+Run it by hand: `python3 tools/check_prices.py` (add `--no-write` to try it without saving, `--only id1,id2` to check a few parts). Check the page in a headless browser: serve the folder (`python3 -m http.server 8123`) and run `node test-live.js`.
+
+When you change a part's url in `src/template.html`, change it in `data/sources.json` too. `build.py` stops if they don't match.
+
 ## Disclaimer
 
 Compatibility checks are guidance, not gunsmithing advice. NFA and state laws are the user's responsibility.

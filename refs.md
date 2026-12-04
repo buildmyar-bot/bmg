@@ -153,3 +153,81 @@ Hard-coat anodize uses metalness 0.3 and roughness ~0.58 with a fine grain rough
 
 ### Performance (headless, default build)
 v2 had 115 draw calls and 8k triangles. v3 has 181 draw calls and 37k triangles, uses 11 small textures, and rebuilds in about 27 ms. That's fine for phones.
+
+## Product links and MSRPs (verified 2026-12-03)
+
+Rule: `price` in the app is the maker's list/MSRP from the product page (or a major retailer's when the maker doesn't sell direct). It is never replaced by live prices; those live in `data/prices.json`.
+"Script" means `tools/check_prices.py` read the page on 2026-12-03 (BCM: the page's MSRP field; Magpul/Aero/SureFire/Holosun/Vortex/BA: the listed price; Radian: the struck-through list price). "WebFetch" means a one-off read through a different network, because the site refuses scripts from this box.
+
+| id | MSRP | verified | source |
+|---|---|---|---|
+| aero-m4e1-lower | $155.00 | yes (script) | https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black |
+| bcm-lower | $185.00 | **approx** (NOT VERIFIED: BCM sells no stripped lower, so $185 is an estimate) | https://www.primaryarms.com/bravo-company-complete-ar-15-lower-mod-0-stock-complete-lower |
+| psa-lower | $79.99 | yes (PSA page snapshot via search (PSA blocks scripts): $79.99, in stock online) | https://palmettostatearmory.com/psa-stealth-lower.html |
+| aero-m5-lower | $170.00 | yes (script) | https://www.aeroprecisionusa.com/m5-308-stripped-lower-receiver-anodized-black |
+| aero-m4e1-thr | $150.00 | yes (script) | https://www.aeroprecisionusa.com/m4e1-threaded-stripped-upper-receiver-anodized-black |
+| aero-m4e1-enh | $194.99 | yes (script) | https://www.aeroprecisionusa.com/ar15-m4e1-enhanced-upper-receiver-stripped |
+| aero-ar15-upper | $115.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-stripped-upper-receiver-anodized-black |
+| bcm-upper | $149.00 | yes (script) | https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/ |
+| aero-m5-upper | $155.00 | yes (script) | https://www.aeroprecisionusa.com/m5-stripped-upper-receiver-anodized |
+| bcm-16-mid | $350.00 | yes (script) | https://bravocompanyusa.com/bcm-standard-16-mid-length-barrel-stripped/ |
+| bcm-16-mid-elw-bfh | $463.50 | yes (script) | https://bravocompanyusa.com/bcm-bfh-16-mid-length-enhanced-light-weight-barrel-stripped-625/ |
+| bcm-16-m4 | $350.00 | yes (script) | https://bravocompanyusa.com/bcm-standard-16-m4-barrel-stripped/ |
+| bcm-11-5 | $350.00 | yes (script) | https://bravocompanyusa.com/bcm-standard-11-5-carbine-barrel-stripped-nfa/ |
+| ba-18-rifle | $220.00 | yes (script) | https://www.ballisticadvantage.com/18-223-wylde-spr-stainless-steel-rifle-length-ar-15-barrel-w-ops-12-premium-series.html |
+| aero-m5-16 | $240.00 | yes (script) | https://www.aeroprecisionusa.com/308-16-cmv-mid-barrel |
+| geissele-mk16-13 | $350.00 | yes (WebFetch of page: "As low as $350.00" (black)) | https://geissele.com/13-5-super-modular-rail-mk16-m-lokr.html |
+| geissele-mk16-9 | $300.00 | yes (WebFetch of page: "As low as $300.00" (black)) | https://geissele.com/9-3-super-modular-rail-mk16-m-lokr.html |
+| bcm-raider-m13 | $265.00 | yes (script) | https://bravocompanyusa.com/bcm-raider-m13-rail-m-lok-compatible-mounting-slots/ |
+| bcm-mcmr-13 | $240.00 | yes (script) | https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/ |
+| aero-atlas-s1-15 | $225.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-s-one-mlok-handguard |
+| aero-enh-15 | $180.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-enhanced-mlok-handguards |
+| sf-warcomp-556 | $169.00 | yes (script) | https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-556-1%2F2-28 |
+| bcm-comp-mod0 | $100.00 | yes (script) | https://bravocompanyusa.com/bcm-compensator-mod-0-5-56/ |
+| aero-a2 | $10.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-a2-flash-hider |
+| sf-warcomp-762 | $169.00 | yes (script) | https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-762-5%2F8-24 |
+| magpul-moe-sl | $69.95 | yes (script) | https://magpul.com/moe-sl-carbine-stock-mil-spec.html |
+| magpul-ctr | $69.95 | yes (script) | https://magpul.com/ctr-carbine-stock-mil-spec.html |
+| magpul-sl-k | $49.95 | yes (script) | https://magpul.com/moe-sl-k-stock-mil-spec.html |
+| bcm-stock-mod0 | $60.00 | yes (script) | https://bravocompanyusa.com/bcm-stock-mod-0-black/ |
+| magpul-prs-g3 | $259.95 | yes (script) | https://magpul.com/prs-gen3-precision-adjustable-stock.html |
+| bcm-grip-mod3 | $22.00 | yes (script) | https://bravocompanyusa.com/bcm-grip-mod-3-black/ |
+| magpul-moe-grip | $21.95 | yes (script) | https://magpul.com/moe-grip-ar15-m4.html |
+| magpul-k2 | $21.95 | yes (script) | https://magpul.com/moe-k2-grip-ar15-m4.html |
+| dd-grip | $40.00 | yes (WebFetch of page: $40.00) | https://danieldefense.com/daniel-defense-pistol-grip-black.html |
+| geissele-ssae | $250.00 | yes (WebFetch of page: $250.00) | https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger.html |
+| geissele-ssa | $250.00 | yes (WebFetch of page: $250.00) | https://geissele.com/super-semi-automatic-ssar-trigger.html |
+| geissele-ssae-lp | $310.00 | yes (WebFetch of page: $310.00 (out of stock)) | https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger-large-pin.html |
+| alg-act | $88.00 | yes (WebFetch of Geissele page: $88.00 (out of stock); algdefense.com itself refuses all requests) | https://geissele.com/alg-combat-trigger-act.html |
+| bcm-bcg | $214.00 | yes (script) | https://bravocompanyusa.com/bcm-bolt-carrier-group-mpi-auto/ |
+| aero-bcg | $165.00 | yes (script) | https://www.aeroprecisionusa.com/ar15-556-bolt-carrier-group |
+| toolcraft-bcg | $119.95 | **approx** (retailer list price only (Toolcraft sells OEM only); kept approx) | https://dirtybirdusa.com/products/toolcraft-223-5-56-300-blk-m16-profile-bolt-carrier-group-black-nitride/ |
+| aero-m5-bcg | $260.00 | yes (script) | https://www.aeroprecisionusa.com/308-bcg-black-nitride |
+| radian-raptor | $104.95 | yes (script) | https://radianweapons.com/product/raptor |
+| radian-raptor-lt | $79.95 | yes (script) | https://radianweapons.com/product/raptor-lt |
+| bcm-ch-mod4 | $80.00 | yes (script) | https://bravocompanyusa.com/bcm-asymmetric-mk2-charging-handle-medium-latch-5-56mm-223/ |
+| geissele-ach | $110.00 | yes (Geissele charging-handle listing: ACH "As low as $110.00" (black); product page itself not opened) | https://geissele.com/airborne-charging-handle-ach.html |
+| aimpoint-pro-lrp | $512.00 | yes (WebFetch of page: "Online Price $512.00") | https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-lrp-mount/ |
+| aimpoint-pro-fast | $599.00 | yes (Aimpoint page text via search: $599 (item 200977FSTPROB)) | https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/ |
+| holosun-510c | $364.69 | yes (script) | https://www.holosun.com/products/hs510c |
+| vortex-se16 | $499.99 | yes (script) | https://vortexoptics.com/vortex-strike-eagle-1-6x24-ar-bdc3.html |
+| vortex-spitfire3 | $579.99 | yes (script) | https://vortexoptics.com/spitfire-hd-gen-ii-3x-prism-scope.html |
+| pmag30-window | $18.95 | yes (script) | https://magpul.com/pmag-30-ar-m4-gen-m3-window.html |
+| pmag30 | $15.95 | yes (script) | https://magpul.com/pmag-30-ar-m4-gen-m3.html |
+| lancer-l5awm | $19.99 | yes (WebFetch of page: "$16.50 – $19.99" price range, marked Sale; $19.99 kept as list) | https://lancer-systems.com/product/l5awm-30-magazine/ |
+| pmag20-lr | $23.95 | yes (script) | https://magpul.com/pmag-20-lr-sr-gen-m3.html |
+
+### Not verified / still approx
+- `bcm-lower` ($185): BCM does not sell a stripped lower, only complete lowers through dealers. The link goes to a Primary Arms complete BCM lower; it is not price-tracked.
+- `toolcraft-bcg` ($119.95): Toolcraft sells to OEMs, so there is no maker MSRP. This is Dirty Bird's retail price.
+
+### Parts whose product changed to match what the maker really sells
+- `bcm-upper`: BCM sells an upper receiver assembly (with laser T-markings), not a bare stripped upper.
+- `ba-18-rifle`: Ballistic Advantage lists its 18" .223 Wylde rifle barrels as Premium Series, so the listing used is the 18" SPR stainless w/ OPS 12.
+- `bcm-ch-mod4`: BCM's current page for this style is the Asymmetric MK2 charging handle (medium latch).
+- `vortex-spitfire3`: current product is the Spitfire HD Gen II 3x (was listed as the older $449.99 Spitfire).
+- `alg-act`: sold through Geissele's site now.
+- Aero BCG, M5 BCG and the Aero handguards use one specific finish/length (named in the part name).
+
+### Price tracking
+`tools/check_prices.py` (stdlib Python) runs daily from `.github/workflows/prices.yml` and writes `data/prices.json` and `data/history.json`. It makes one request per second and one try per part, and never works around a block. Sites that refuse scripts (status `blocked`) keep showing MSRP only: palmettostatearmory.com, geissele.com, aimpoint.us, danieldefense.com (401), lancer-systems.com (JS challenge). Aero in-stock comes from the page's `is_salable` flag, because the visible stock label is filled in by JavaScript. BCM's "Your Price" runs below its MSRP on most parts, so BCM parts will often show a sale badge.

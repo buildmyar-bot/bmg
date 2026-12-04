@@ -1,0 +1,40 @@
+name: Daily price check
+
+on:
+  schedule:
+    # 12:00 UTC = 6 AM Central Standard Time (7 AM during daylight time)
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: price-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check prices (about 1 request per second, one try per part)
+        run: python3 tools/check_prices.py
+      - name: Commit changed data
+        run: |
+          git config user.name "buildmyar-bot"
+          git config user.email "buildmyar-bot@users.noreply.github.com"
+          git add data/prices.json data/history.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "data: price check $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Ask Pages to rebuild (pushes made with GITHUB_TOKEN may not trigger it)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "/repos/${{ github.repository }}/pages/builds" || echo "Pages rebuild request skipped"

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AR-15 Parts Builder (prototype)</title>
+<link rel="icon" href="data:,">
 <style>
   :root{--bg:#121417;--panel:#1b1e23;--panel2:#23272e;--line:#323842;--text:#e8eaed;--mute:#9aa3ad;--acc:#f0a830;--err:#ff5d5d;--warn:#ffb648;--info:#59a8ff;--ok:#4cc38a}
   *{box-sizing:border-box}
@@ -51,6 +52,18 @@
   .opt .p{text-align:right;font-weight:700}
   .opt .act{grid-column:2;text-align:right;display:flex;gap:6px;justify-content:flex-end;align-items:center}
   .approx{font-size:11px;color:var(--warn);font-weight:600}
+  .now{font-weight:700}.now.sale{color:var(--ok)}
+  .msrp{font-size:11px;color:var(--mute);font-weight:400}
+  .sale-b{display:inline-block;background:var(--ok);color:#000;border-radius:8px;padding:0 6px;font-size:11px;font-weight:700}
+  .stk{font-size:11px;font-weight:600}.stk.in{color:var(--ok)}.stk.out{color:var(--mute)}
+  .tmsrp{font-size:12px;color:var(--mute)}
+  .pbar{font-size:12px;color:var(--mute);margin-bottom:8px}
+  .opt details{grid-column:1/3;font-size:12px;color:var(--mute)}
+  .opt summary{cursor:pointer;color:var(--info);display:inline-block}
+  .opt .hist{margin-top:4px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .opt .hist svg{background:var(--bg);border:1px solid var(--line);border-radius:4px}
+  .opt .pnote{font-size:12px;color:var(--mute);grid-column:1/3}
+  .saved.hot{border-left:3px solid var(--ok);padding-left:8px;background:#4cc38a14}
   .opt a{color:var(--info);font-size:12px}
   .watch{background:none;border:1px solid var(--line);border-radius:12px;padding:1px 8px;font-size:12px;cursor:pointer;color:var(--mute)}
   .watch.on{border-color:var(--acc);color:var(--acc)}
@@ -86,7 +99,7 @@
 <header>
   <h1>AR-15 Parts Builder <span style="color:var(--mute);font-weight:400">prototype</span></h1>
   <span id="warnBadge" class="badge b-ok">OK</span>
-  <span class="total" id="total">$0</span>
+  <span style="text-align:right"><div class="total" id="total">$0</div><div class="tmsrp" id="totalMsrp"></div></span>
 </header>
 <main>
   <section id="view">
@@ -102,7 +115,7 @@
       <button data-tab="guide">Build guide</button>
       <button data-tab="saves">Save / Watch</button>
     </nav>
-    <div class="pane on" id="pane-build"><div class="warns" id="warns"></div><div id="slots"></div></div>
+    <div class="pane on" id="pane-build"><div class="pbar" id="pbar"></div><div class="warns" id="warns"></div><div id="slots"></div></div>
     <div class="pane" id="pane-list"></div>
     <div class="pane" id="pane-guide"></div>
     <div class="pane" id="pane-saves"></div>
@@ -3810,8 +3823,10 @@ three/build/three.module.js:
 /* =====================================================================
    DATA — one PARTS object per category. To add PCs later, add another
    category with its own slots/parts and a rules function.
-   price: MSRP in USD. approx:true = could not verify the maker's listed
-   price; value is an estimate from retailer listings / memory.
+   price: MSRP / list price in USD from the maker's product page (or a major
+   retailer's if the maker doesn't sell direct), checked 2026-12-03; see refs.md.
+   approx:true = could not verify. note = shown under the part. Live prices come
+   from data/prices.json (tools/check_prices.py) and never replace this value.
    ===================================================================== */
 const PARTS = {
   ar15: {
@@ -3832,138 +3847,138 @@ const PARTS = {
     ],
     parts: {
       lower: [
-        {id:'aero-m4e1-lower', brand:'Aero Precision', name:'M4E1 Stripped Lower Receiver', price:175.00, approx:true,
-         url:'https://www.aeroprecisionusa.com/ar15/lower-receivers', spec:{platform:'ar15', triggerPin:0.154}},
+        {id:'aero-m4e1-lower', brand:'Aero Precision', name:'M4E1 Stripped Lower Receiver – Anodized Black', price:155.00,
+         url:'https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black', spec:{platform:'ar15', triggerPin:0.154}},
         {id:'bcm-lower', brand:'BCM', name:'BCM Stripped Lower Receiver', price:185.00, approx:true,
-         url:'https://bravocompanyusa.com/search.php?search_query=stripped+lower', spec:{platform:'ar15', triggerPin:0.154}},
-        {id:'psa-lower', brand:'Palmetto State Armory', name:'PA-15 Stripped Lower Receiver', price:79.99, approx:true,
-         url:'https://palmettostatearmory.com/catalogsearch/result/?q=pa-15+stripped+lower', spec:{platform:'ar15', triggerPin:0.154}},
-        {id:'aero-m5-lower', brand:'Aero Precision', name:'M5 (.308) Stripped Lower Receiver', price:200.00, approx:true,
-         url:'https://www.aeroprecisionusa.com/ar10', spec:{platform:'ar10', triggerPin:0.154}},
+         url:'https://www.primaryarms.com/bravo-company-complete-ar-15-lower-mod-0-stock-complete-lower', note:'BCM doesn\'t sell a stripped lower, only complete lowers through dealers, so this price can\'t be verified. Link goes to a dealer\'s complete BCM lower.', spec:{platform:'ar15', triggerPin:0.154}},
+        {id:'psa-lower', brand:'Palmetto State Armory', name:'PSA AR-15 "Stealth" Stripped Lower Receiver', price:79.99,
+         url:'https://palmettostatearmory.com/psa-stealth-lower.html', spec:{platform:'ar15', triggerPin:0.154}},
+        {id:'aero-m5-lower', brand:'Aero Precision', name:'M5 (.308) Stripped Lower Receiver – Anodized Black', price:170.00,
+         url:'https://www.aeroprecisionusa.com/m5-308-stripped-lower-receiver-anodized-black', spec:{platform:'ar10', triggerPin:0.154}},
       ],
       upper: [
         {id:'aero-m4e1-thr', brand:'Aero Precision', name:'M4E1 Threaded Stripped Upper - Black', price:150.00,
          url:'https://www.aeroprecisionusa.com/m4e1-threaded-stripped-upper-receiver-anodized-black', spec:{platform:'ar15', hgInterface:'milspec-thread', billetStyle:true}},
-        {id:'aero-m4e1-enh', brand:'Aero Precision', name:'M4E1 Enhanced Upper Receiver Stripped - Black', price:194.99,
-         url:'https://www.aeroprecisionusa.com/ar15/upper-receivers/stripped-uppers', spec:{platform:'ar15', hgInterface:'aero-enhanced'}},
-        {id:'aero-ar15-upper', brand:'Aero Precision', name:'AR15 Stripped Upper Receiver - Black', price:115.00,
-         url:'https://www.aeroprecisionusa.com/ar15/upper-receivers/stripped-uppers', spec:{platform:'ar15', hgInterface:'milspec-thread'}},
-        {id:'bcm-upper', brand:'BCM', name:'BCM Upper Receiver (M4 flat-top, stripped)', price:150.00, approx:true,
-         url:'https://bravocompanyusa.com/search.php?search_query=upper+receiver', spec:{platform:'ar15', hgInterface:'milspec-thread'}},
-        {id:'aero-m5-upper', brand:'Aero Precision', name:'M5 (.308) Stripped Upper Receiver', price:180.00, approx:true,
-         url:'https://www.aeroprecisionusa.com/ar10', spec:{platform:'ar10', hgInterface:'ar10-thread'}},
+        {id:'aero-m4e1-enh', brand:'Aero Precision', name:'M4E1 Enhanced Upper Receiver Stripped – Anodized Black', price:194.99,
+         url:'https://www.aeroprecisionusa.com/ar15-m4e1-enhanced-upper-receiver-stripped', spec:{platform:'ar15', hgInterface:'aero-enhanced'}},
+        {id:'aero-ar15-upper', brand:'Aero Precision', name:'AR15 Stripped Upper Receiver – Anodized Black', price:115.00,
+         url:'https://www.aeroprecisionusa.com/ar15-stripped-upper-receiver-anodized-black', spec:{platform:'ar15', hgInterface:'milspec-thread'}},
+        {id:'bcm-upper', brand:'BCM', name:'BCM M4 Upper Receiver Assembly (w/ Laser T-Markings)', price:149.00,
+         url:'https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/', note:'BCM\'s own upper receiver listing. BCM doesn\'t list a bare stripped upper.', spec:{platform:'ar15', hgInterface:'milspec-thread'}},
+        {id:'aero-m5-upper', brand:'Aero Precision', name:'M5 (.308) Stripped Upper Receiver – Anodized Black', price:155.00,
+         url:'https://www.aeroprecisionusa.com/m5-stripped-upper-receiver-anodized', spec:{platform:'ar10', hgInterface:'ar10-thread'}},
       ],
       barrel: [
         {id:'bcm-16-mid', brand:'BCM', name:'Standard 16" Mid Length Barrel, Stripped', price:350.00,
-         url:'https://bravocompanyusa.com/16-barrels/', spec:{platform:'ar15', caliber:'5.56', length:16, gas:'mid', thread:'1/2x28', journal:0.750}},
+         url:'https://bravocompanyusa.com/bcm-standard-16-mid-length-barrel-stripped/', spec:{platform:'ar15', caliber:'5.56', length:16, gas:'mid', thread:'1/2x28', journal:0.750}},
         {id:'bcm-16-mid-elw-bfh', brand:'BCM', name:'BFH 16" Mid Length (Enhanced Light Weight) Barrel', price:463.50,
          url:'https://bravocompanyusa.com/bcm-bfh-16-mid-length-enhanced-light-weight-barrel-stripped-625/', spec:{platform:'ar15', caliber:'5.56', length:16, gas:'mid', thread:'1/2x28', journal:0.625}},
         {id:'bcm-16-m4', brand:'BCM', name:'Standard 16" M4 (carbine gas) Barrel, Stripped', price:350.00,
-         url:'https://bravocompanyusa.com/16-barrels/', spec:{platform:'ar15', caliber:'5.56', length:16, gas:'carbine', thread:'1/2x28', journal:0.750}},
-        {id:'bcm-11-5', brand:'BCM', name:'Standard 11.5" Carbine Barrel, Stripped', price:350.00, approx:true,
-         url:'https://bravocompanyusa.com/search.php?search_query=11.5+barrel', spec:{platform:'ar15', caliber:'5.56', length:11.5, gas:'carbine', thread:'1/2x28', journal:0.750}},
-        {id:'ba-18-rifle', brand:'Ballistic Advantage', name:'18" .223 Wylde Rifle Length Modern Series Barrel', price:209.00, approx:true,
-         url:'https://ballisticadvantage.com/', spec:{platform:'ar15', caliber:'5.56', length:18, gas:'rifle', thread:'1/2x28', journal:0.750}},
-        {id:'aero-m5-16', brand:'Aero Precision', name:'M5 16" .308 Mid Length Barrel', price:300.00, approx:true,
-         url:'https://www.aeroprecisionusa.com/ar10', spec:{platform:'ar10', caliber:'.308', length:16, gas:'mid', thread:'5/8x24', journal:0.750}},
+         url:'https://bravocompanyusa.com/bcm-standard-16-m4-barrel-stripped/', spec:{platform:'ar15', caliber:'5.56', length:16, gas:'carbine', thread:'1/2x28', journal:0.750}},
+        {id:'bcm-11-5', brand:'BCM', name:'Standard 11.5" Carbine Barrel, Stripped', price:350.00,
+         url:'https://bravocompanyusa.com/bcm-standard-11-5-carbine-barrel-stripped-nfa/', spec:{platform:'ar15', caliber:'5.56', length:11.5, gas:'carbine', thread:'1/2x28', journal:0.750}},
+        {id:'ba-18-rifle', brand:'Ballistic Advantage', name:'18" .223 Wylde SPR Stainless Rifle-Length Barrel w/ OPS 12 (Premium Series)', price:220.00,
+         url:'https://www.ballisticadvantage.com/18-223-wylde-spr-stainless-steel-rifle-length-ar-15-barrel-w-ops-12-premium-series.html', note:'Ballistic Advantage\'s own site lists its 18" Wylde rifle barrels under the Premium Series, so this is that listing.', spec:{platform:'ar15', caliber:'5.56', length:18, gas:'rifle', thread:'1/2x28', journal:0.750}},
+        {id:'aero-m5-16', brand:'Aero Precision', name:'16" .308 CMV Mid-Length Barrel', price:240.00,
+         url:'https://www.aeroprecisionusa.com/308-16-cmv-mid-barrel', spec:{platform:'ar10', caliber:'.308', length:16, gas:'mid', thread:'5/8x24', journal:0.750}},
       ],
       handguard: [
         {id:'geissele-mk16-13', brand:'Geissele', name:'13.5" Super Modular Rail MK16 M-LOK', price:350.00,
          url:'https://geissele.com/13-5-super-modular-rail-mk16-m-lokr.html', spec:{platform:'ar15', length:13.5, interface:'milspec-thread', nut:'Geissele proprietary barrel nut (included)'}},
-        {id:'geissele-mk16-9', brand:'Geissele', name:'9.3" Super Modular Rail MK16 M-LOK', price:350.00, approx:true,
-         url:'https://geissele.com/handguards.html', spec:{platform:'ar15', length:9.3, interface:'milspec-thread', nut:'Geissele proprietary barrel nut (included)'}},
+        {id:'geissele-mk16-9', brand:'Geissele', name:'9.3" Super Modular Rail MK16 M-LOK', price:300.00,
+         url:'https://geissele.com/9-3-super-modular-rail-mk16-m-lokr.html', spec:{platform:'ar15', length:9.3, interface:'milspec-thread', nut:'Geissele proprietary barrel nut (included)'}},
         {id:'bcm-raider-m13', brand:'BCM', name:'RAIDER-M13 Rail (M-LOK)', price:265.00,
          url:'https://bravocompanyusa.com/bcm-raider-m13-rail-m-lok-compatible-mounting-slots/', spec:{platform:'ar15', length:13, interface:'milspec-thread', nut:'BCM barrel nut (included)'}},
-        {id:'bcm-mcmr-13', brand:'BCM', name:'MCMR-13 Rail (M-LOK)', price:224.95, approx:true,
-         url:'https://bravocompanyusa.com/search.php?search_query=mcmr', spec:{platform:'ar15', length:13, interface:'milspec-thread', nut:'BCM steel barrel nut (included)'}},
-        {id:'aero-atlas-s1-15', brand:'Aero Precision', name:'ATLAS S-ONE M-LOK Handguard 15"', price:204.99, approx:true,
-         url:'https://www.aeroprecisionusa.com/ar15/handguards', spec:{platform:'ar15', length:15, interface:'milspec-thread', nut:'Aero barrel nut (included)'}},
-        {id:'aero-enh-15', brand:'Aero Precision', name:'M4E1 Enhanced M-LOK Handguard 15"', price:180.00, approx:true,
-         url:'https://www.aeroprecisionusa.com/ar15/handguards', spec:{platform:'ar15', length:15, interface:'aero-enhanced', nut:'Aero Enhanced barrel nut (included)'}},
+        {id:'bcm-mcmr-13', brand:'BCM', name:'MCMR-13 Rail (M-LOK)', price:240.00,
+         url:'https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/', spec:{platform:'ar15', length:13, interface:'milspec-thread', nut:'BCM steel barrel nut (included)'}},
+        {id:'aero-atlas-s1-15', brand:'Aero Precision', name:'S-ONE M-LOK Handguard 15" (ATLAS taper-lock) – Anodized Black', price:225.00,
+         url:'https://www.aeroprecisionusa.com/ar15-s-one-mlok-handguard', spec:{platform:'ar15', length:15, interface:'milspec-thread', nut:'Aero barrel nut (included)'}},
+        {id:'aero-enh-15', brand:'Aero Precision', name:'M4E1 Enhanced M-LOK Handguard 15" – Anodized Black', price:180.00,
+         url:'https://www.aeroprecisionusa.com/ar15-enhanced-mlok-handguards', spec:{platform:'ar15', length:15, interface:'aero-enhanced', nut:'Aero Enhanced barrel nut (included)'}},
       ],
       muzzle: [
         {id:'sf-warcomp-556', brand:'SureFire', name:'WARCOMP 5.56 Flash Hider (1/2-28)', price:169.00,
-         url:'https://www.surefire.com/warcomp-flash-hider/', spec:{platform:'ar15', thread:'1/2x28', length:2.7, kind:'comp'}},
-        {id:'bcm-comp-mod0', brand:'BCM', name:'BCMGUNFIGHTER Compensator Mod 0 (5.56)', price:89.95, approx:true,
-         url:'https://bravocompanyusa.com/search.php?search_query=compensator', spec:{platform:'ar15', thread:'1/2x28', length:2.0, kind:'comp'}},
-        {id:'aero-a2', brand:'Aero Precision', name:'A2 Flash Hider 5.56 (1/2x28)', price:12.00, approx:true,
-         url:'https://www.aeroprecisionusa.com/', spec:{platform:'ar15', thread:'1/2x28', length:2.1, kind:'flash'}},
+         url:'https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-556-1%2F2-28', spec:{platform:'ar15', thread:'1/2x28', length:2.7, kind:'comp'}},
+        {id:'bcm-comp-mod0', brand:'BCM', name:'BCM Compensator Mod 0 (5.56)', price:100.00,
+         url:'https://bravocompanyusa.com/bcm-compensator-mod-0-5-56/', spec:{platform:'ar15', thread:'1/2x28', length:2.0, kind:'comp'}},
+        {id:'aero-a2', brand:'Aero Precision', name:'AR15 A2 Birdcage Flash Hider (1/2x28)', price:10.00,
+         url:'https://www.aeroprecisionusa.com/ar15-a2-flash-hider', spec:{platform:'ar15', thread:'1/2x28', length:2.1, kind:'flash'}},
         {id:'sf-warcomp-762', brand:'SureFire', name:'WARCOMP 7.62 Flash Hider (5/8-24)', price:169.00,
-         url:'https://www.surefire.com/warcomp-flash-hider/', spec:{platform:'ar10', thread:'5/8x24', length:2.6, kind:'comp'}},
+         url:'https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-762-5%2F8-24', spec:{platform:'ar10', thread:'5/8x24', length:2.6, kind:'comp'}},
       ],
       stock: [
         {id:'magpul-moe-sl', brand:'Magpul', name:'MOE SL Carbine Stock – Mil-Spec', price:69.95,
          url:'https://magpul.com/moe-sl-carbine-stock-mil-spec.html', spec:{type:'collapsible', buffer:'carbine', len:7.3}},
         {id:'magpul-ctr', brand:'Magpul', name:'CTR Carbine Stock – Mil-Spec', price:69.95,
-         url:'https://magpul.com/firearms-accessories/stocks/ar15-m4-m16-sr25-m110-ar10.html', spec:{type:'collapsible', buffer:'carbine', len:7.4}},
+         url:'https://magpul.com/ctr-carbine-stock-mil-spec.html', spec:{type:'collapsible', buffer:'carbine', len:7.4}},
         {id:'magpul-sl-k', brand:'Magpul', name:'MOE SL-K Carbine Stock – Mil-Spec', price:49.95,
-         url:'https://magpul.com/firearms-accessories/stocks/ar15-m4-m16-sr25-m110-ar10.html', spec:{type:'collapsible', buffer:'carbine', len:6.0}},
-        {id:'bcm-stock-mod0', brand:'BCM', name:'BCMGUNFIGHTER Stock Mod 0', price:64.95, approx:true,
-         url:'https://bravocompanyusa.com/search.php?search_query=stock+mod+0', spec:{type:'collapsible', buffer:'carbine', len:7.0}},
-        {id:'magpul-prs-g3', brand:'Magpul', name:'PRS GEN3 Precision-Adjustable Stock', price:254.95, approx:true,
-         url:'https://magpul.com/firearms-accessories/stocks/ar15-m4-m16-sr25-m110-ar10.html', spec:{type:'fixed', buffer:'rifle', len:10}},
+         url:'https://magpul.com/moe-sl-k-stock-mil-spec.html', spec:{type:'collapsible', buffer:'carbine', len:6.0}},
+        {id:'bcm-stock-mod0', brand:'BCM', name:'BCM Stock Mod 0', price:60.00,
+         url:'https://bravocompanyusa.com/bcm-stock-mod-0-black/', spec:{type:'collapsible', buffer:'carbine', len:7.0}},
+        {id:'magpul-prs-g3', brand:'Magpul', name:'PRS GEN3 Precision-Adjustable Stock', price:259.95,
+         url:'https://magpul.com/prs-gen3-precision-adjustable-stock.html', spec:{type:'fixed', buffer:'rifle', len:10}},
       ],
       grip: [
         {id:'bcm-grip-mod3', brand:'BCM', name:'BCMGUNFIGHTER Grip Mod 3', price:22.00,
          url:'https://bravocompanyusa.com/bcm-grip-mod-3-black/', spec:{}},
-        {id:'magpul-moe-grip', brand:'Magpul', name:'MOE Grip – AR15/M4', price:24.95, approx:true,
-         url:'https://magpul.com/', spec:{}},
-        {id:'magpul-k2', brand:'Magpul', name:'MOE-K2 Grip – AR15/M4', price:26.95, approx:true,
-         url:'https://magpul.com/', spec:{}},
-        {id:'dd-grip', brand:'Daniel Defense', name:'Pistol Grip', price:30.00, approx:true,
-         url:'https://danieldefense.com/', spec:{}},
+        {id:'magpul-moe-grip', brand:'Magpul', name:'MOE Grip – AR15/M4', price:21.95,
+         url:'https://magpul.com/moe-grip-ar15-m4.html', spec:{}},
+        {id:'magpul-k2', brand:'Magpul', name:'MOE-K2 Grip – AR15/M4', price:21.95,
+         url:'https://magpul.com/moe-k2-grip-ar15-m4.html', spec:{}},
+        {id:'dd-grip', brand:'Daniel Defense', name:'Pistol Grip – Black', price:40.00,
+         url:'https://danieldefense.com/daniel-defense-pistol-grip-black.html', spec:{}},
       ],
       trigger: [
         {id:'geissele-ssae', brand:'Geissele', name:'Super Semi-Automatic Enhanced (SSA-E) Trigger', price:250.00,
-         url:'https://geissele.com/triggers.html', spec:{pin:0.154, stages:2}},
+         url:'https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger.html', spec:{pin:0.154, stages:2}},
         {id:'geissele-ssa', brand:'Geissele', name:'Super Semi-Automatic (SSA) Trigger', price:250.00,
-         url:'https://geissele.com/triggers.html', spec:{pin:0.154, stages:2}},
+         url:'https://geissele.com/super-semi-automatic-ssar-trigger.html', spec:{pin:0.154, stages:2}},
         {id:'geissele-ssae-lp', brand:'Geissele', name:'SSA-E Trigger – Large Pin (.170")', price:310.00,
-         url:'https://geissele.com/triggers.html', spec:{pin:0.170, stages:2}},
-        {id:'alg-act', brand:'ALG Defense', name:'Advanced Combat Trigger (ACT)', price:69.00, approx:true,
-         url:'https://www.algdefense.com/', spec:{pin:0.154, stages:1}},
+         url:'https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger-large-pin.html', spec:{pin:0.170, stages:2}},
+        {id:'alg-act', brand:'ALG Defense', name:'Advanced Combat Trigger (ACT)', price:88.00,
+         url:'https://geissele.com/alg-combat-trigger-act.html', note:'ALG Defense\'s trigger is now sold through Geissele\'s site.', spec:{pin:0.154, stages:1}},
       ],
       bcg: [
-        {id:'bcm-bcg', brand:'BCM', name:'BCM Bolt Carrier Group (MPI/HPT)', price:209.00, approx:true,
-         url:'https://bravocompanyusa.com/search.php?search_query=bolt+carrier+group', spec:{platform:'ar15'}},
-        {id:'aero-bcg', brand:'Aero Precision', name:'AR15 5.56 Bolt Carrier Group', price:135.00, approx:true,
-         url:'https://www.aeroprecisionusa.com/', spec:{platform:'ar15'}},
-        {id:'toolcraft-bcg', brand:'Toolcraft', name:'5.56 Nitride Bolt Carrier Group', price:139.00, approx:true,
-         url:'https://toolcraft.com/', spec:{platform:'ar15'}},
-        {id:'aero-m5-bcg', brand:'Aero Precision', name:'M5 .308 Bolt Carrier Group', price:200.00, approx:true,
-         url:'https://www.aeroprecisionusa.com/ar10', spec:{platform:'ar10'}},
+        {id:'bcm-bcg', brand:'BCM', name:'BCM Bolt Carrier Group (MPI) – Auto', price:214.00,
+         url:'https://bravocompanyusa.com/bcm-bolt-carrier-group-mpi-auto/', spec:{platform:'ar15'}},
+        {id:'aero-bcg', brand:'Aero Precision', name:'AR15 5.56 Bolt Carrier Group, Complete – Phosphate', price:165.00,
+         url:'https://www.aeroprecisionusa.com/ar15-556-bolt-carrier-group', spec:{platform:'ar15'}},
+        {id:'toolcraft-bcg', brand:'Toolcraft', name:'Toolcraft 5.56 M16-Profile Nitride Bolt Carrier Group', price:119.95, approx:true,
+         url:'https://dirtybirdusa.com/products/toolcraft-223-5-56-300-blk-m16-profile-bolt-carrier-group-black-nitride/', note:'Toolcraft sells to OEMs, not direct, so there\'s no maker MSRP. This is Dirty Bird\'s retail price, kept as approx.', spec:{platform:'ar15'}},
+        {id:'aero-m5-bcg', brand:'Aero Precision', name:'.308 / 7.62 Bolt Carrier Group, Complete – Black Nitride', price:260.00,
+         url:'https://www.aeroprecisionusa.com/308-bcg-black-nitride', spec:{platform:'ar10'}},
       ],
       charging: [
-        {id:'radian-raptor', brand:'Radian', name:'Raptor Ambidextrous Charging Handle 5.56', price:94.95,
-         url:'https://radianweapons.com/', spec:{platform:'ar15'}},
+        {id:'radian-raptor', brand:'Radian', name:'Raptor Ambidextrous Charging Handle 5.56', price:104.95,
+         url:'https://radianweapons.com/product/raptor', spec:{platform:'ar15'}},
         {id:'radian-raptor-lt', brand:'Radian', name:'Raptor-LT Charging Handle 5.56', price:79.95,
-         url:'https://radianweapons.com/', spec:{platform:'ar15'}},
-        {id:'bcm-ch-mod4', brand:'BCM', name:'BCMGUNFIGHTER Charging Handle Mod 4', price:49.95, approx:true,
-         url:'https://bravocompanyusa.com/search.php?search_query=charging+handle', spec:{platform:'ar15'}},
-        {id:'geissele-ach', brand:'Geissele', name:'Airborne Charging Handle (ACH) 5.56', price:95.00, approx:true,
-         url:'https://geissele.com/', spec:{platform:'ar15'}},
+         url:'https://radianweapons.com/product/raptor-lt', spec:{platform:'ar15'}},
+        {id:'bcm-ch-mod4', brand:'BCM', name:'BCM Asymmetric MK2 Charging Handle – Medium Latch', price:80.00,
+         url:'https://bravocompanyusa.com/bcm-asymmetric-mk2-charging-handle-medium-latch-5-56mm-223/', note:'BCM\'s current listing for this style is the MK2 charging handle.', spec:{platform:'ar15'}},
+        {id:'geissele-ach', brand:'Geissele', name:'Airborne Charging Handle (ACH) 5.56', price:110.00,
+         url:'https://geissele.com/airborne-charging-handle-ach.html', spec:{platform:'ar15'}},
       ],
       optic: [
         {id:'aimpoint-pro-lrp', brand:'Aimpoint', name:'Patrol Rifle Optic (PRO) – LRP Mount', price:512.00,
-         url:'https://aimpoint.us/', spec:{type:'reddot', height:1.5, mountIncluded:true}},
+         url:'https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-lrp-mount/', spec:{type:'reddot', height:1.5, mountIncluded:true}},
         {id:'aimpoint-pro-fast', brand:'Aimpoint', name:'PRO – Unity FAST PRO 2.26" Mount', price:599.00,
-         url:'https://aimpoint.us/', spec:{type:'reddot', height:2.26, mountIncluded:true}},
+         url:'https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/', spec:{type:'reddot', height:2.26, mountIncluded:true}},
         {id:'holosun-510c', brand:'Holosun', name:'HS510C Open Reflex (QD mount)', price:364.69,
          url:'https://www.holosun.com/products/hs510c', spec:{type:'reflex', height:1.41, mountIncluded:true}},
         {id:'vortex-se16', brand:'Vortex', name:'Strike Eagle 1-6x24 LPVO', price:499.99,
-         url:'https://vortexoptics.com/limited-distribution-products.html', spec:{type:'lpvo', height:1.54, mountIncluded:false}},
-        {id:'vortex-spitfire3', brand:'Vortex', name:'Spitfire 3x Prism Scope', price:449.99,
-         url:'https://vortexoptics.com/limited-distribution-products.html', spec:{type:'prism', height:1.6, mountIncluded:true}},
+         url:'https://vortexoptics.com/vortex-strike-eagle-1-6x24-ar-bdc3.html', spec:{type:'lpvo', height:1.54, mountIncluded:false}},
+        {id:'vortex-spitfire3', brand:'Vortex', name:'Spitfire HD Gen II 3x Prism Scope', price:579.99,
+         url:'https://vortexoptics.com/spitfire-hd-gen-ii-3x-prism-scope.html', spec:{type:'prism', height:1.6, mountIncluded:true}},
       ],
       mag: [
-        {id:'pmag30-window', brand:'Magpul', name:'PMAG 30 AR/M4 GEN M3 Window', price:17.95,
-         url:'https://magpul.com/firearm-accessories/pmags/ar15-m4-m16/pmag-30-ar-m4-gen-m3-window.html', spec:{platform:'ar15', rounds:30}},
-        {id:'pmag30', brand:'Magpul', name:'PMAG 30 AR/M4 GEN M3', price:15.95, approx:true,
-         url:'https://magpul.com/firearm-accessories/pmags/ar15-m4-m16.html', spec:{platform:'ar15', rounds:30}},
+        {id:'pmag30-window', brand:'Magpul', name:'PMAG 30 AR/M4 GEN M3 Window', price:18.95,
+         url:'https://magpul.com/pmag-30-ar-m4-gen-m3-window.html', spec:{platform:'ar15', rounds:30}},
+        {id:'pmag30', brand:'Magpul', name:'PMAG 30 AR/M4 GEN M3', price:15.95,
+         url:'https://magpul.com/pmag-30-ar-m4-gen-m3.html', spec:{platform:'ar15', rounds:30}},
         {id:'lancer-l5awm', brand:'Lancer Systems', name:'L5AWM 30-Round Magazine (Translucent Smoke)', price:19.99,
          url:'https://lancer-systems.com/product/l5awm-30-magazine/', spec:{platform:'ar15', rounds:30}},
-        {id:'pmag20-lr', brand:'Magpul', name:'PMAG 20 LR/SR GEN M3 (.308)', price:19.95, approx:true,
-         url:'https://magpul.com/', spec:{platform:'ar10', rounds:20}},
+        {id:'pmag20-lr', brand:'Magpul', name:'PMAG 20 LR/SR GEN M3 (.308)', price:23.95,
+         url:'https://magpul.com/pmag-20-lr-sr-gen-m3.html', spec:{platform:'ar10', rounds:20}},
       ],
     },
     presets: {
@@ -3996,6 +4011,24 @@ let sel = load(LS.sel, null) || {...CAT.presets['Starter build']};
 let watch = load(LS.watch, {});
 let activeSlot = 'barrel';
 const part = slot => sel[slot] ? byId[sel[slot]] : null;
+
+/* ===== live prices: data/prices.json + data/history.json, written daily by tools/check_prices.py =====
+   Falls back to the built-in MSRPs when the files can't be loaded (offline, file://). */
+let LIVE = {generatedAt:null, parts:{}}, HIST = {}, liveState = 'loading';
+const live = id => { const e = LIVE.parts[id]; return e && e.status === 'ok' && e.price > 0 ? e : null; };
+const nowPrice = p => live(p.id)?.price ?? p.price;
+const salePct = p => { const e = live(p.id); return e && e.price < p.price * 0.99 ? Math.round((1 - e.price / p.price) * 100) : 0; };
+const ctTime = iso => new Date(iso).toLocaleString('en-US', {timeZone:'America/Chicago', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) + ' CT';
+const ctDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {timeZone:'UTC', month:'short', day:'numeric'});
+async function loadLive(){
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') { liveState = 'offline'; return; }
+  try {
+    const [p, h] = await Promise.all(['data/prices.json', 'data/history.json'].map(u => fetch(u, {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject())));
+    if (!p || typeof p.parts !== 'object') throw 0;
+    LIVE = p; HIST = (h && h.parts) || {}; liveState = 'ok';
+  } catch { liveState = 'offline'; }
+  renderAll();
+}
 
 /* ========================= COMPATIBILITY ========================= */
 function checkBuild() {
@@ -4055,7 +4088,31 @@ function checkBuild() {
 /* ============================ UI ============================ */
 function hex(c){ return '#' + c.toString(16).padStart(6,'0'); }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function total(){ return CAT.slots.reduce((t,s) => t + (part(s.id)?.price || 0), 0); }
+function total(){ return CAT.slots.reduce((t,s) => t + (part(s.id) ? nowPrice(part(s.id)) : 0), 0); }
+function totalMsrp(){ return CAT.slots.reduce((t,s) => t + (part(s.id)?.price || 0), 0); }
+function stockTag(e){ return e.inStock === true ? '<div class="stk in">In stock</div>' : e.inStock === false ? '<div class="stk out">Out of stock</div>' : ''; }
+function priceHTML(o){
+  const e = live(o.id), pct = salePct(o), ap = o.approx ? '<div class="approx">approx</div>' : '';
+  if (!e) return fmt(o.price) + ap;
+  return `<span class="now ${pct?'sale':''}">${fmt(e.price)}</span>` + (pct ? `<div class="msrp"><s>${fmt(o.price)}</s> <span class="sale-b">−${pct}%</span></div>` : `<div class="msrp">MSRP ${fmt(o.price)}</div>`) + (o.approx ? ap : '') + stockTag(e);
+}
+function sparkSVG(days){
+  const W = 140, H = 34, v = days.map(d => d[1]), lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1;
+  const pts = days.map((d, i) => [days.length < 2 ? W/2 : 3 + i * (W - 6) / (days.length - 1), H - 4 - (d[1] - lo) / r * (H - 8)]);
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-label="price history"><polyline fill="none" stroke="#f0a830" stroke-width="1.6" points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>${pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" fill="#f0a830"/>`).join('')}</svg>`;
+}
+function histHTML(o){
+  if (liveState !== 'ok') return '';
+  const st = LIVE.parts[o.id]; if (!st) return '';
+  const src = `<a href="${esc(st.url || o.url)}" target="_blank" rel="noopener">source ↗</a>`;
+  if (st.status !== 'ok') return `<details><summary>Price tracking</summary><div class="note">${st.status === 'blocked' ? 'This retailer blocks automated price checks, so only the MSRP is shown.' : st.note && /not tracked/.test(st.note) ? 'Not tracked: there is no single comparable product page.' : 'No live price could be read from this page.'} ${src}</div></details>`;
+  const h = HIST[o.id], days = h?.days || [];
+  return `<details><summary>Price history${h?.low ? ' · low ' + fmt(h.low.price) : ''}</summary>
+    <div class="hist">${days.length >= 2 ? sparkSVG(days) : ''}<div>
+      ${h?.low ? `Lowest seen: <b>${fmt(h.low.price)}</b> (${ctDay(h.low.date)})<br>` : ''}
+      ${days.length < 2 ? 'History started ' + (days[0] ? ctDay(days[0][0]) : 'today') + '; the chart fills in as days pass.<br>' : days.slice(-5).reverse().map(d => `${ctDay(d[0])}: ${fmt(d[1])}`).join(' · ') + '<br>'}
+      Checked ${ctTime(st.checkedAt)} · ${src}</div></div></details>`;
+}
 
 function specLine(p){
   const s = p.spec, b = [];
@@ -4077,7 +4134,9 @@ function renderSlots(warns){
     const opts = `<button class="btn cmp" data-compare="${s.id}">Compare all ${s.label.toLowerCase()} options in 3D</button>` + CAT.parts[s.id].map(o => `
       <div class="opt ${sel[s.id]===o.id?'on':''}" data-pick="${s.id}:${o.id}">
         <div><div class="t">${esc(o.name)}</div><div class="s">${esc(o.brand)} · ${esc(specLine({...o, slot:s.id}))}</div></div>
-        <div class="p">${fmt(o.price)}${o.approx?'<div class="approx">approx</div>':''}</div>
+        <div class="p">${priceHTML(o)}</div>
+        ${o.note ? `<div class="pnote">${esc(o.note)}</div>` : ''}
+        ${histHTML(o)}
         <div class="act" style="grid-column:1/3">
           <a href="${o.url}" target="_blank" rel="noopener">maker page ↗</a>
           <button class="watch ${watch[o.id]?'on':''}" data-watch="${o.id}">${watch[o.id]?'★ Watching':'☆ Watch for sales'}</button>
@@ -4088,7 +4147,7 @@ function renderSlots(warns){
         <span class="swatch" style="background:${hex(s.color)}"></span>
         <span class="nm">${s.label}${flagged.has(s.id)?' <span style="color:var(--err)">●</span>':''}</span>
         <span class="cur">${p ? esc(p.brand + ' ' + p.name) : 'None'}</span>
-        <span class="pr">${p ? fmt(p.price) : ''}</span>
+        <span class="pr">${p ? fmt(nowPrice(p)) + (salePct(p) ? ` <span class="sale-b">−${salePct(p)}%</span>` : '') : ''}</span>
       </div>
       <div class="opts">${opts}</div></div>`;
   }).join('');
@@ -4104,11 +4163,14 @@ function renderWarns(warns){
 }
 
 function renderList(){
-  const rows = CAT.slots.map(s => { const p = part(s.id); return p ? `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a></td><td class="r">${fmt(p.price)}${p.approx?'<div class="approx">approx</div>':''}</td></tr>` : `<tr><td>${s.label}</td><td style="color:var(--mute)">None</td><td class="r">—</td></tr>`; }).join('');
+  const lv = liveState === 'ok';
+  const rows = CAT.slots.map(s => { const p = part(s.id); return p ? `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a></td><td class="r">${fmt(p.price)}${p.approx?'<div class="approx">approx</div>':''}</td>${lv ? `<td class="r">${live(p.id) ? `<span class="now ${salePct(p)?'sale':''}">${fmt(nowPrice(p))}</span>${salePct(p) ? `<div><span class="sale-b">−${salePct(p)}%</span></div>` : ''}` : '<span style="color:var(--mute)">—</span>'}</td>` : ''}</tr>` : `<tr><td>${s.label}</td><td style="color:var(--mute)">None</td><td class="r">—</td>${lv ? '<td></td>' : ''}</tr>`; }).join('');
   const approxN = CAT.slots.filter(s => part(s.id)?.approx).length;
-  $('#pane-list').innerHTML = `<table><thead><tr><th>Slot</th><th>Part</th><th class="r">MSRP</th></tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr><td colspan="2">Total</td><td class="r">${fmt(total())}</td></tr></tfoot></table>
-    <p class="note">${approxN} price${approxN===1?'':'s'} marked approx (not verified on the maker's site). Not included: lower parts kit, gas block + gas tube, receiver extension/buffer/spring, optic mount where needed. Plan roughly $150–250 for those.</p>`;
+  const nLive = CAT.slots.filter(s => part(s.id) && live(part(s.id).id)).length, nSel = CAT.slots.filter(s => part(s.id)).length;
+  $('#pane-list').innerHTML = `<table><thead><tr><th>Slot</th><th>Part</th><th class="r">MSRP</th>${lv ? '<th class="r">Now</th>' : ''}</tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td colspan="2">Total</td><td class="r">${fmt(totalMsrp())}</td>${lv ? `<td class="r">${fmt(total())}</td>` : ''}</tr></tfoot></table>
+    ${lv ? `<p class="note">"Now" is the retailer's current price where we could read it (${nLive} of ${nSel} selected parts); the rest use MSRP in the Now total. Last checked ${LIVE.generatedAt ? ctTime(LIVE.generatedAt) : 'unknown'}.</p>` : `<p class="note">${liveState === 'loading' ? 'Loading live prices…' : 'Live prices unavailable here (offline or opened as a file), so MSRP is shown.'}</p>`}
+    <p class="note">${approxN} price${approxN===1?'':'s'} marked approx (not verified on a maker or retailer page). Not included: lower parts kit, gas block + gas tube, receiver extension/buffer/spring, optic mount where needed. Plan roughly $150–250 for those.</p>`;
 }
 
 function renderGuide(){
@@ -4134,27 +4196,32 @@ function renderGuide(){
 
 function renderSaves(){
   const builds = load(LS.builds, {});
-  const watched = Object.keys(watch).filter(id => byId[id]);
+  const watched = Object.keys(watch).filter(id => byId[id]).sort((a, b) => !!salePct(byId[b]) - !!salePct(byId[a]));
+  const hot = watched.filter(id => salePct(byId[id])).length;
   $('#pane-saves').innerHTML = `
     <h3 style="margin:4px 0">Builds</h3>
     <div class="row"><input type="text" id="buildName" placeholder="Build name"><button class="btn pri" id="saveBuild">Save current</button></div>
     <div class="row">${Object.keys(CAT.presets).map(k => `<button class="btn" data-preset="${esc(k)}">Load preset: ${esc(k)}</button>`).join('')}</div>
     ${Object.entries(builds).map(([k,v]) => `<div class="saved"><span>${esc(k)} <span class="note">· ${fmt(Object.values(v.sel).reduce((t,id)=>t+(byId[id]?.price||0),0))} · ${new Date(v.at).toLocaleDateString()}</span></span><button class="btn" data-loadb="${esc(k)}">Load</button><button class="btn" data-delb="${esc(k)}">✕</button></div>`).join('') || '<p class="note">No saved builds yet.</p>'}
-    <h3 style="margin:18px 0 4px">Watching for sales (${watched.length})</h3>
-    ${watched.map(id => `<div class="saved"><span>${esc(byId[id].brand)} ${esc(byId[id].name)} <span class="note">· MSRP ${fmt(byId[id].price)}</span></span><button class="btn" data-watch="${id}">Remove</button></div>`).join('') || '<p class="note">Tap "Watch for sales" on any part to tag it.</p>'}
+    <h3 style="margin:18px 0 4px">Watching for sales (${watched.length})${hot ? ` · <span style="color:var(--ok)">${hot} on sale now</span>` : ''}</h3>
+    ${watched.map(id => { const b = byId[id], pc = salePct(b), e = live(id); return `<div class="saved ${pc?'hot':''}"><span>${pc ? `<span class="sale-b">SALE −${pc}%</span> ` : ''}${esc(b.brand)} ${esc(b.name)} <span class="note">· MSRP ${fmt(b.price)}${e ? ` · now <b style="color:${pc?'var(--ok)':'inherit'}">${fmt(e.price)}</b>${e.inStock === false ? ' (out of stock)' : ''}` : (LIVE.parts[id]?.status === 'blocked' ? ' · retailer blocks price checks' : '')}</span></span><button class="btn" data-watch="${id}">Remove</button></div>`; }).join('') || '<p class="note">Tap "Watch for sales" on any part to tag it.</p>'}
     <div class="row"><button class="btn pri" id="exportWatch">Download JSON</button><button class="btn" id="copyWatch">Copy JSON</button></div>
-    <p class="note">Tags are saved in this browser. Live price tracking will be hooked up to this list later.</p>`;
+    <p class="note">Tags are saved in this browser. ${liveState === 'ok' ? `Prices are checked daily; last check ${LIVE.generatedAt ? ctTime(LIVE.generatedAt) : 'unknown'}. Alerts by email or push come later.` : 'Open the website to see which watched parts are on sale.'}</p>`;
 }
 
 function watchJSON(){
   return JSON.stringify({exportedAt: new Date().toISOString(), category: CAT.name,
-    parts: Object.entries(watch).filter(([id]) => byId[id]).map(([id, at]) => ({id, slot: byId[id].slot, brand: byId[id].brand, name: byId[id].name, msrp: byId[id].price, msrpApprox: !!byId[id].approx, url: byId[id].url, watchedSince: at}))}, null, 2);
+    parts: Object.entries(watch).filter(([id]) => byId[id]).map(([id, at]) => ({id, slot: byId[id].slot, brand: byId[id].brand, name: byId[id].name, msrp: byId[id].price, msrpApprox: !!byId[id].approx, currentPrice: live(id)?.price ?? null, url: byId[id].url, watchedSince: at}))}, null, 2);
 }
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 1800); }
 
 function renderAll(){
   const warns = checkBuild();
-  $('#total').textContent = fmt(total());
+  const tn = total(), tm = totalMsrp(), nSelLive = CAT.slots.filter(s => part(s.id) && live(part(s.id).id)).length;
+  $('#total').textContent = fmt(tn);
+  $('#totalMsrp').textContent = nSelLive ? (tn < tm - 0.005 ? `MSRP ${fmt(tm)} · save ${fmt(tm - tn)}` : `MSRP ${fmt(tm)}`) : '';
+  const onSale = CAT.slots.filter(s => part(s.id) && salePct(part(s.id))).length;
+  $('#pbar').innerHTML = liveState === 'ok' ? `Live prices checked ${LIVE.generatedAt ? ctTime(LIVE.generatedAt) : 'recently'} · ${nSelLive} of ${CAT.slots.filter(s => part(s.id)).length} picked parts have a live price${onSale ? ` · <span style="color:var(--ok)">${onSale} on sale</span>` : ''}` : liveState === 'loading' ? 'Loading live prices…' : 'Showing MSRP only (live prices need the website and a connection).';
   renderWarns(warns); renderSlots(warns); renderList(); renderGuide(); renderSaves();
   const sl = CAT.slots.find(s => s.id === activeSlot), p = part(activeSlot);
   $('#viewSel').innerHTML = `<span style="color:${hex(sl.color)}">■</span> ${sl.label}: ${p ? esc(p.name) : 'None'}`;
@@ -4183,7 +4250,7 @@ document.addEventListener('click', e => {
   if (el.dataset.tab) return showTab(el.dataset.tab);
   if (el.dataset.watch) { e.stopPropagation(); const id = el.dataset.watch; if (watch[id]) delete watch[id]; else watch[id] = new Date().toISOString(); save(LS.watch, watch); toast(watch[id] ? 'Watching for sales' : 'Removed from watch list'); return renderAll(); }
   if (el.dataset.toggle) { const id = el.dataset.toggle; return selectSlot(activeSlot === id ? '' : id); }
-  if (el.dataset.pick !== undefined) { if (e.target.closest('a')) return; const [slot, id] = el.dataset.pick.split(':'); if (id) sel[slot] = id; else delete sel[slot]; activeSlot = slot; return renderAll(); }
+  if (el.dataset.pick !== undefined) { if (e.target.closest('a,details')) return; const [slot, id] = el.dataset.pick.split(':'); if (id) sel[slot] = id; else delete sel[slot]; activeSlot = slot; return renderAll(); }
   if (el.dataset.preset) { sel = {...CAT.presets[el.dataset.preset]}; toast('Loaded ' + el.dataset.preset); return renderAll(); }
   if (el.dataset.loadb) { sel = {...load(LS.builds, {})[el.dataset.loadb].sel}; toast('Loaded ' + el.dataset.loadb); return renderAll(); }
   if (el.dataset.delb) { const b = load(LS.builds, {}); delete b[el.dataset.delb]; save(LS.builds, b); return renderSaves(); }
@@ -4873,6 +4940,7 @@ function init3D(){
 
 renderAll();
 selectSlot(activeSlot);
+loadLive();
 try { init3D(); } catch (err) { $('#glFail').style.display = 'flex'; }
 </script>
 </body>
