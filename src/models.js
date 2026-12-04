@@ -167,10 +167,17 @@ function buildModels(K){
     extZ(g,f,[[-0.6,0.1],[-0.05,0.1],[-0.05,-0.6],[0.2,-1.2],[-0.35,-1.12],[-0.6,-0.7]],0.98,0,[],0.06);
     cyl(g,'hole',0.52,0.02,-0.63,0,0,'x',28);                                            // threaded bore (receiver extension)
     cyl(g,'hole',0.07,0.03,-0.58,-0.62,0,'x',10);                                         // buffer retainer hole
-    // magwell (flared at the mouth when o.flare)
+    // magwell as a hollow tube (open at the top and the mouth) so a magazine
+    // sits in a cavity instead of inside a solid brick. Outer width 1.06", walls 0.08".
     const mw = o.flare ? [[4.38,-0.98],[6.95,-0.98],[6.95,-2.42],[7.12,-2.86],[4.16,-2.86],[4.33,-2.42]] : [[4.4,-0.98],[6.92,-0.98],[6.92,-2.55],[6.98,-2.78],[4.26,-2.78],[4.36,-2.55]];
-    extZ(g,f,mw,1.06,0,[],0.05, o.flare ? (x,y) => 1 + Math.max(0,-2.4-y)*0.32 : null);
-    box(g,'hole',2.42,0.02,0.84,5.62,o.flare?-2.87:-2.79,0);                              // mag opening
+    const mwW = 1.06, wall = 0.08, mwTaper = o.flare ? (x,y) => 1 + Math.max(0,-2.4-y)*0.32 : null;
+    const sideZ = (mwW - wall)/2, innerW = mwW - 2*wall;
+    for (const z of [-sideZ, sideZ]) extZ(g,f,mw,wall,z,[],0.04, mwTaper);
+    const frontW = o.flare ? [[6.93,-0.98],[7.00,-0.98],[7.17,-2.86],[7.10,-2.86]] : [[6.90,-0.98],[6.97,-0.98],[7.03,-2.78],[6.96,-2.78]];
+    const rearW  = o.flare ? [[4.40,-0.98],[4.33,-0.98],[4.11,-2.86],[4.18,-2.86]] : [[4.42,-0.98],[4.35,-0.98],[4.21,-2.78],[4.28,-2.78]];
+    extZ(g,f,frontW,innerW,0,[],0.03, mwTaper);
+    extZ(g,f,rearW, innerW,0,[],0.03, mwTaper);
+    box(g,'hole',2.42,0.02,innerW-0.04,5.62,o.flare?-2.87:-2.79,0);                       // mouth lip
     if (o.cuts) { // Aero M4E1: angular billet facets — machined bevel along the magwell front and pocketed sides
       for (const s of [L,R]) rbox(g,'anoMachined',2.2,1.15,0.03,0.04,5.6,-1.85,s*0.535);
       rbox(g,'anoMachined',0.22,1.4,0.9,0.05,6.93,-1.75,0);
@@ -382,7 +389,7 @@ function buildModels(K){
      so its front and back faces are tilted, the bottom is more forward, and the
      back edge sits under the rear of the magwell. */
   function d60(){
-    const g = G(), tw = 0.95, td = 2.5, H = 7.4, D = 4.1, L = 3.50, r = D/2;
+    const g = G(), tw = 1.0, td = 2.5, H = 7.4, D = 4.1, L = 3.50, r = D/2;
     const theta = 8 * PI/180, cs = Math.cos(theta), sn = Math.sin(theta);
     const yC = -H + (L/2)*sn + r*cs, xC = 0.55;
     const bodyL = 7.25, curve = 0.75, th = 3.55;
@@ -402,8 +409,8 @@ function buildModels(K){
     extZ(g,'polymer',[[-td/2+0.12,0.05],[td/2-0.7,0.05],[td/2-0.9,0.35],[-td/2+0.35,0.35]],tw-0.22);
     extZ(g,'polymer',[...cutAt(frontC,-th), ...cutAt(rearC,-th).reverse()],tw,0,[],0.05);
     for (const s of [-1,1]) {
-      for (let i = 0; i < 6; i++) { const y = -0.45-i*0.42; if (y < -th+0.2) break; box(g,'polyMatte',0.5,0.09,0.04, midX(y), y, s*(tw/2+0.01)); }
-      box(g,'polyMatte',td+0.02,0.1,0.04, midX(-0.22), -0.22, s*(tw/2+0.01));
+      for (let i = 0; i < 6; i++) { const y = -0.45-i*0.42; if (y < -th+0.2) break; box(g,'polyMatte',0.5,0.09,0.04, midX(y), y, s*(tw/2+0.005)); }
+      box(g,'polyMatte',td-0.06,0.1,0.04, midX(-0.22), -0.22, s*(tw/2+0.005));
     }
     decal(g, 1.5, 0.7, (c,w,h) => { c.fillStyle = 'rgba(70,72,76,.9)'; txt(c,'MAGPUL',0.08,0.22,0.16,{weight:900}); txt(c,'PMAG D-60',0.08,0.44,0.13,{weight:800}); txt(c,'GEN M3',0.08,0.58,0.1,{weight:600}); }, midX(-1.35), -1.35, tw/2+0.02, 0, 0, 0);
     // drum (local frame, axis +x) then pitched to the PMAG spine

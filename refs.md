@@ -502,3 +502,15 @@ Chad's follow-up on commit 5257069: the drum was slightly too long fore-aft and 
 Magpul's GIS still lists only Length, max 7.4 in (lips to bottom) and Width, max 4.1 in (left-right). It does not list a fore-aft depth, so that was measured from the Operation Parts side photo, scaled with the mil-spec 6.375 in takedown-to-pivot pin spacing (52.84 px/in). Mid-line length of the drum body including end caps and bumper lugs is 3.50 in along the axis (about 3.41–3.47 in horizontal in the photo). The loading lever adds roughly 0.3 in at the front. Cross-checked against the LC Action side view and Magpul catalog photos: the drum is slightly longer than the magwell and does not reach the trigger guard.
 
 The short feed tower uses the same forward bezier as the PMAG 30 model (curve 0.75 over 7.25 in of body). The drum is rotated 8° about z — the PMAG 30 tangent at mid-drum height (y ≈ −5.2 in) — so the faces are not vertical and the back edge sits under the rear of the magwell. Overall height is the official 7.4 in. Screenshots: `shots-d60/d60-side.png`, `d60-side-close.png`, `d60-threequarter.png`, `d60-compare-photo.png`.
+
+## v5.3: nothing clips through the lower (2026-12-04)
+
+Cause of the D-60 clipping: the magwell was one solid block, and the D-60 tower (a full 2.5" PMAG-depth body) was placed 0.12" behind the 2.42" magwell opening. Its rear edge and the drum saddle broke through the rear wall and mag-catch area, and its tower sides sat on the wall surface, where the faces z-fought.
+
+Fix:
+- Magwell is now a hollow tube: two 0.08" side walls plus thin front and rear walls, open at the top and mouth. Outer shape and flare are unchanged.
+- Mags are placed at x = 5.62", the center of the magwell opening (was 5.5"). Every mag uses the same pivot, so they all line up the way a PMAG 30 does.
+- D-60 tower width is 1.0" (same as PMAG 30, was 0.95"), and the side ribs are pulled in to 0.005" off the wall.
+- General rule (view3d.js `clipToLower`): mag, trigger, grip and stock meshes get a fragment-shader clip in world space. Any pixel of those parts that falls in the lower's wall band (magwell, fire-control pocket, grip tang, buffer tower) but outside its cavity is discarded. Parts outside the lower (mag below the mouth, grip, trigger guard, selector levers, stock) are untouched. It scales with the AR-10 lower (k = 1.12).
+
+Screenshots: `shots-d60/d60-side.png`, `d60-side-close.png`, `d60-threequarter.png`, `d60-underside.png`, `d60-trigger-side.png`, `d60-buffer-side.png`, plus `mag-<id>-side-close.png`, `-threequarter.png`, `-underside.png` for pmag30, pmag30-window, pmag40, pmag20, pmag10 and lancer-l5awm.

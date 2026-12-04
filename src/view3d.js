@@ -25,9 +25,43 @@ function init3D(){
   const slotColor = Object.fromEntries(CAT.slots.map(s => [s.id, s.color]));
   let meshes = [], compareSlot = null;
 
-  function tag(obj, slot, id){ obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; meshes.push(o); } }); }
+  const CLIP_SLOTS = {mag:1, trigger:1, stock:1, grip:1};
+  function clipToLower(mat, k){
+    mat.userData.lowerK = k;
+    mat.customProgramCacheKey = () => 'lower-interior-clip';
+    mat.onBeforeCompile = shader => {
+      shader.uniforms.uLowerK = { value: mat.userData.lowerK };
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <project_vertex>', '#include <project_vertex>\nvLowerP = (modelMatrix * vec4(transformed, 1.0)).xyz;')
+        .replace('void main() {', 'varying vec3 vLowerP;\nvoid main() {');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('void main() {', 'varying vec3 vLowerP;\nuniform float uLowerK;\nvoid main() {')
+        .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+        {
+          float k = uLowerK; vec3 p = vLowerP;
+          float yTop = -0.48*k, yMouth = -2.92*k, xMid = 5.62*k;
+          float xIn = 1.22*k, xFoot = 1.90*k, zFoot = 0.95*k;
+          float zIn = p.y > -1.02*k ? 0.40*k : 0.51*k;
+          bool magBand = p.y < yTop && p.y > yMouth && abs(p.x-xMid) < xFoot && abs(p.z) < zFoot;
+          bool magCav  = abs(p.x-xMid) < xIn && abs(p.z) < zIn;
+          if (magBand && !magCav) discard;
+          bool bufBand = p.x > -0.85*k && p.x < 0.35*k && abs(p.y) < 0.80*k && abs(p.z) < 0.80*k;
+          bool bufCav  = length(p.yz) < 0.52*k;
+          if (bufBand && !bufCav) discard;
+          bool trgBand = p.y < -0.55*k && p.y > -1.58*k && p.x > 1.70*k && p.x < 4.55*k && abs(p.z) < 0.58*k;
+          bool trgCav  = abs(p.z) < 0.22*k;
+          if (trgBand && !trgCav) discard;
+          bool grpBand = p.y < -0.55*k && p.y > -1.55*k && p.x > 0.80*k && p.x < 2.20*k && abs(p.z) < 0.55*k;
+          bool grpCav  = abs(p.z) < 0.22*k;
+          if (grpBand && !grpCav) discard;
+        }`);
+    };
+  }
+  function tag(obj, slot, id){ const k = part('lower')?.spec.platform === 'ar10' ? 1.12 : 1;
+    obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (CLIP_SLOTS[slot]) clipToLower(o.material, k);
+      o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; meshes.push(o); } }); }
   function dispose(group){ group.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); group.clear(); }
-  function frame(k){ return {front:7.1*k, boltFace:5.6*k, railTop:0.97*k, rear:-0.6*k, grip:[1.5*k,-1.9*k], trig:[2.95*k,-1.2*k], mag:[5.5*k,-0.62*k], chY:0.42*k, optX:3.0*k, sel:[1.55*k,-0.95*k]}; }
+  function frame(k){ return {front:7.1*k, boltFace:5.6*k, railTop:0.97*k, rear:-0.6*k, grip:[1.5*k,-1.9*k], trig:[2.95*k,-1.2*k], mag:[5.62*k,-0.62*k], chY:0.42*k, optX:3.0*k, sel:[1.55*k,-0.95*k]}; }
   // Handguard envelope (filled in rebuild after the handguard is placed) so rail accessories sit on its real faces
   let HG = null;
   const PI = Math.PI;
