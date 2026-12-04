@@ -3,20 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AR-15 Parts Builder (prototype)</title>
+<title>BMG — AR-15 Parts Builder</title>
+<meta name="description" content="Pick real AR-15 parts, see prices and a 3D model of the rifle, and share your build with a link.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BMG">
+<meta property="og:title" content="BMG — AR-15 Parts Builder">
+<meta property="og:description" content="Pick real AR-15 parts, see prices and a 3D model of the rifle, and share your build with a link.">
+<meta property="og:url" content="https://buildmyar-bot.github.io/bmg/">
+<meta property="og:image" content="https://buildmyar-bot.github.io/bmg/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BMG — AR-15 Parts Builder">
+<meta name="twitter:description" content="Pick real AR-15 parts, see prices and a 3D model of the rifle, and share your build with a link.">
+<meta name="twitter:image" content="https://buildmyar-bot.github.io/bmg/og-image.png">
 <link rel="icon" href="data:,">
 <style>
   :root{--bg:#121417;--panel:#1b1e23;--panel2:#23272e;--line:#323842;--text:#e8eaed;--mute:#9aa3ad;--acc:#f0a830;--err:#ff5d5d;--warn:#ffb648;--info:#59a8ff;--ok:#4cc38a}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  html,body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   button,select,input{font:inherit;color:inherit}
   header{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
-  header h1{font-size:16px;margin:0;flex:1}
+  header h1{font-size:16px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #shareBtn{flex:none;white-space:nowrap;padding:6px 12px}
+  .sharebar{display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:#59a8ff18;border-bottom:1px solid #59a8ff55;font-size:13px}
+  .sharebar.on{display:flex}
+  .sharebar b{margin-right:4px}
+  .sharebar .notes{color:var(--warn);flex:1 1 200px}
   header .total{font-size:18px;font-weight:700;color:var(--acc)}
   .badge{display:inline-block;min-width:20px;padding:1px 7px;border-radius:10px;font-size:12px;font-weight:700;text-align:center}
   .b-err{background:var(--err);color:#000}.b-warn{background:var(--warn);color:#000}.b-ok{background:var(--ok);color:#000}
   main>*{min-width:0}
-  main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);height:calc(100% - 50px)}
+  main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);flex:1;min-height:0;height:auto}
   #view{position:relative;min-height:300px;background:radial-gradient(circle at 50% 35%,#6b7480,#2c323a 75%)}
   #exitCompare{position:absolute;right:10px;top:8px;display:none;z-index:2}
   .cmp{margin:6px 0 0;width:100%}
@@ -91,6 +109,7 @@
     aside{border-left:0;border-top:1px solid var(--line)}
     .pane{max-height:none}
     header h1{font-size:14px}
+    #shareBtn{padding:6px 10px}
     .slot-h .nm{width:92px}
     .tabs button{font-size:13px}
     #viewHint{font-size:11px}
@@ -100,9 +119,16 @@
 <body>
 <header>
   <h1>AR-15 Parts Builder <span style="color:var(--mute);font-weight:400">prototype</span></h1>
+  <button class="btn" type="button" id="shareBtn">Share</button>
   <span id="warnBadge" class="badge b-ok">OK</span>
   <span style="text-align:right"><div class="total" id="total">$0</div><div class="tmsrp" id="totalMsrp"></div></span>
 </header>
+<div id="shareBar" class="sharebar" hidden>
+  <b>Viewing a shared build</b>
+  <span id="shareNotes" class="notes"></span>
+  <button class="btn pri" type="button" id="saveShared">Save to my builds</button>
+  <button class="btn" type="button" id="backToMine">Back to my build</button>
+</div>
 <main>
   <section id="view">
     <div id="viewSel"></div>
@@ -373,7 +399,134 @@ function pickPart(slot, id){
   activeSlot = slot;
   renderAll();
 }
+
 sanitizeBundles();
+
+/* ===== share links: #b=v1;slot=partId;inc=slot,slot;sp=slot:partId  (no server) ===== */
+let viewingShared = false, shareNotices = [];
+function currentBuild(){ return {sel: {...sel}, included: {...included}, spare: {...spare}}; }
+function encodeBuild(b){
+  const bits = ['v1'];
+  for (const s of CAT.slots) { const id = b.sel[s.id]; if (id && byId[id]) bits.push(s.id + '=' + id); }
+  const inc = CAT.slots.map(s => s.id).filter(slot => {
+    const hostId = b.included?.[slot];
+    return hostId && b.sel[slot] && byId[b.sel[slot]] && byId[hostId];
+  });
+  if (inc.length) bits.push('inc=' + inc.join(','));
+  const sp = [];
+  for (const s of CAT.slots) {
+    const x = b.spare?.[s.id];
+    if (x?.partId && byId[x.partId]) sp.push(s.id + ':' + x.partId);
+  }
+  if (sp.length) bits.push('sp=' + sp.join(','));
+  return bits.join(';');
+}
+function shareUrl(b){
+  const base = (location.origin && location.origin !== 'null' ? location.origin : '') + location.pathname + location.search;
+  return base + '#b=' + encodeBuild(b || currentBuild());
+}
+function decodeBuild(payload){
+  const notices = [];
+  let raw = String(payload || '');
+  try { raw = decodeURIComponent(raw); } catch {}
+  if (!raw || !/^(v1)([;,]|$)/.test(raw)) return {error: 'invalid', notices: ['This share link isn\'t valid.']};
+  const sel = {}, included = {}, spare = {};
+  for (const bit of raw.split(';').slice(1)) {
+    if (!bit) continue;
+    const eq = bit.indexOf('=');
+    if (eq < 1) { notices.push('Ignored a damaged piece of this link.'); continue; }
+    const k = bit.slice(0, eq), v = bit.slice(eq + 1);
+    if (k === 'inc') {
+      for (const slot of v.split(',')) if (slot) included[slot] = true; // host resolved below
+    } else if (k === 'sp') {
+      for (const item of v.split(',')) {
+        const [slot, partId] = item.split(':');
+        if (slot && partId) spare[slot] = {partId};
+      }
+    } else if (CAT.slots.some(s => s.id === k)) {
+      if (!v) continue;
+      if (!byId[v]) { notices.push('Unknown part "' + v + '" in the ' + k + ' slot was skipped.'); continue; }
+      if (byId[v].slot !== k) { notices.push(byId[v].name + ' doesn\'t belong in the ' + k + ' slot and was skipped.'); continue; }
+      sel[k] = v;
+    } else {
+      notices.push('This link used a slot this version doesn\'t have (' + k + ').');
+    }
+  }
+  // Resolve included hosts from selected parts that declare includes
+  const incOut = {};
+  for (const slot of Object.keys(included)) {
+    if (!sel[slot] || !byId[sel[slot]]) { notices.push('An included ' + slot + ' in this link is missing and was skipped.'); continue; }
+    const host = CAT.slots.map(s => byId[sel[s.id]]).find(p => p?.includes?.some(i => i.slot === slot && i.part === sel[slot]));
+    if (host) incOut[slot] = host.id;
+    else notices.push('Couldn\'t apply the included tag on the ' + slot + '.');
+  }
+  const spareOut = {};
+  for (const [slot, x] of Object.entries(spare)) {
+    if (!byId[x.partId]) { notices.push('A swapped part in this link is no longer in the catalog.'); continue; }
+    const host = CAT.slots.map(s => byId[sel[s.id]]).find(p => p?.includes?.some(i => i.slot === slot && i.part === x.partId));
+    spareOut[slot] = {hostId: host?.id || x.hostId, partId: x.partId};
+  }
+  return {sel, included: incOut, spare: spareOut, notices};
+}
+function parseShareHash(){
+  const h = location.hash || '';
+  const m = h.match(/^#b=(.*)$/);
+  return m ? decodeBuild(m[1]) : null;
+}
+function applyShared(decoded){
+  if (!decoded || decoded.error) {
+    viewingShared = false;
+    shareNotices = decoded?.notices || ['This share link isn\'t valid.'];
+    toast(shareNotices[0]);
+    return false;
+  }
+  sel = {...decoded.sel};
+  included = {...decoded.included};
+  spare = {...decoded.spare};
+  sanitizeBundles();
+  viewingShared = true;
+  shareNotices = decoded.notices || [];
+  return true;
+}
+function renderShareBar(){
+  const bar = $('#shareBar');
+  if (!bar) return;
+  bar.classList.toggle('on', viewingShared);
+  bar.hidden = !viewingShared;
+  const notes = $('#shareNotes');
+  if (notes) notes.textContent = shareNotices.join(' ');
+  const back = $('#backToMine');
+  if (back) back.style.display = viewingShared && load(LS.sel, null) ? '' : 'none';
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { return document.execCommand('copy'); } finally { ta.remove(); }
+  }
+}
+async function shareBuild(b, title){
+  const url = shareUrl(b);
+  const data = {title: title || 'My AR-15 build', text: 'Check out this AR-15 build on BMG', url};
+  if (typeof navigator.share === 'function') {
+    try { await navigator.share(data); return 'shared'; }
+    catch (e) { if (e && e.name === 'AbortError') return 'aborted'; }
+  }
+  const ok = await copyText(url);
+  toast(ok ? 'Link copied' : 'Couldn\'t copy the link');
+  return ok ? 'copied' : 'failed';
+}
+function saveBuildNamed(name){
+  const builds = load(LS.builds, {});
+  let n = name, i = 2;
+  while (builds[n]) n = name + ' (' + (i++) + ')';
+  builds[n] = {sel: {...sel}, included: {...included}, spare: {...spare}, at: Date.now()};
+  save(LS.builds, builds);
+  return n;
+}
+
 
 /* ===== live prices: data/prices.json + data/history.json, written daily by tools/check_prices.py =====
    Falls back to the built-in MSRPs when the files can't be loaded (offline, file://). */
@@ -586,7 +739,7 @@ function renderSaves(){
     <h3 style="margin:4px 0">Builds</h3>
     <div class="row"><input type="text" id="buildName" placeholder="Build name"><button class="btn pri" id="saveBuild">Save current</button></div>
     <div class="row">${Object.keys(CAT.presets).map(k => `<button class="btn" data-preset="${esc(k)}">Load preset: ${esc(k)}</button>`).join('')}</div>
-    ${Object.entries(builds).map(([k,v]) => `<div class="saved"><span>${esc(k)} <span class="note">· ${fmt(totalOf(v.sel, v.included || {}, true))} · ${new Date(v.at).toLocaleDateString()}</span></span><button class="btn" data-loadb="${esc(k)}">Load</button><button class="btn" data-delb="${esc(k)}">✕</button></div>`).join('') || '<p class="note">No saved builds yet.</p>'}
+    ${Object.entries(builds).map(([k,v]) => `<div class="saved"><span>${esc(k)} <span class="note">· ${fmt(totalOf(v.sel, v.included || {}, true))} · ${new Date(v.at).toLocaleDateString()}</span></span><button class="btn" data-shareb="${esc(k)}">Share</button><button class="btn" data-loadb="${esc(k)}">Load</button><button class="btn" data-delb="${esc(k)}">✕</button></div>`).join('') || '<p class="note">No saved builds yet.</p>'}
     <h3 style="margin:18px 0 4px">Watching for sales (${watched.length})${hot ? ` · <span style="color:var(--ok)">${hot} on sale now</span>` : ''}</h3>
     ${watched.map(id => { const b = byId[id], pc = salePct(b), e = live(id); return `<div class="saved ${pc?'hot':''}"><span>${pc ? `<span class="sale-b">SALE −${pc}%</span> ` : ''}${esc(b.brand)} ${esc(b.name)} <span class="note">· MSRP ${fmt(b.price)}${e ? ` · now <b style="color:${pc?'var(--ok)':'inherit'}">${fmt(e.price)}</b>${e.inStock === false ? ' (out of stock)' : ''}` : (LIVE.parts[id]?.status === 'blocked' ? ' · retailer blocks price checks' : '')}</span></span><button class="btn" data-watch="${id}">Remove</button></div>`; }).join('') || '<p class="note">Tap "Watch for sales" on any part to tag it.</p>'}
     <div class="row"><button class="btn pri" id="exportWatch">Download JSON</button><button class="btn" id="copyWatch">Copy JSON</button></div>
@@ -609,7 +762,8 @@ function renderAll(){
   renderWarns(warns); renderSlots(warns); renderList(); renderGuide(); renderSaves();
   const sl = CAT.slots.find(s => s.id === activeSlot), p = part(activeSlot);
   $('#viewSel').innerHTML = sl ? `<span style="color:${hex(sl.color)}">■</span> ${sl.label}: ${p ? esc(p.name) : 'None'}` : ''; $('#viewSel').style.display = sl ? '' : 'none';
-  save(LS.sel, sel); save(LS.incl, included); save(LS.spare, spare);
+  if (!viewingShared) { save(LS.sel, sel); save(LS.incl, included); save(LS.spare, spare); }
+  renderShareBar();
   scene3d?.rebuild();
 }
 
@@ -627,7 +781,7 @@ function showTab(t){
 }
 
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-compare],#exitCompare,[data-tab],[data-toggle],[data-pick],[data-watch],[data-preset],[data-loadb],[data-delb],#saveBuild,#exportWatch,#copyWatch');
+  const el = e.target.closest('[data-compare],#exitCompare,[data-tab],[data-toggle],[data-pick],[data-watch],[data-preset],[data-loadb],[data-delb],[data-shareb],#saveBuild,#exportWatch,#copyWatch,#shareBtn,#saveShared,#backToMine');
   if (!el) return;
   if (el.dataset.compare) { selectSlot(el.dataset.compare); return scene3d?.compare(el.dataset.compare); }
   if (el.id === 'exitCompare') return scene3d?.exitCompare();
@@ -635,19 +789,43 @@ document.addEventListener('click', e => {
   if (el.dataset.watch) { e.stopPropagation(); const id = el.dataset.watch; if (watch[id]) delete watch[id]; else watch[id] = new Date().toISOString(); save(LS.watch, watch); toast(watch[id] ? 'Watching for sales' : 'Removed from watch list'); return renderAll(); }
   if (el.dataset.toggle) { const id = el.dataset.toggle; return selectSlot(activeSlot === id ? '' : id); }
   if (el.dataset.pick !== undefined) { if (e.target.closest('a,details')) return; const [slot, id] = el.dataset.pick.split(':'); return pickPart(slot, id || ''); }
-  if (el.dataset.preset) { sel = {...CAT.presets[el.dataset.preset]}; included = {}; spare = {}; toast('Loaded ' + el.dataset.preset); return renderAll(); }
-  if (el.dataset.loadb) { const b = load(LS.builds, {})[el.dataset.loadb]; sel = {...b.sel}; included = {...(b.included || {})}; spare = {...(b.spare || {})}; sanitizeBundles(); toast('Loaded ' + el.dataset.loadb); return renderAll(); }
+  if (el.dataset.preset) { viewingShared = false; shareNotices = []; sel = {...CAT.presets[el.dataset.preset]}; included = {}; spare = {}; toast('Loaded ' + el.dataset.preset); return renderAll(); }
+  if (el.dataset.loadb) { viewingShared = false; shareNotices = []; const b = load(LS.builds, {})[el.dataset.loadb]; sel = {...b.sel}; included = {...(b.included || {})}; spare = {...(b.spare || {})}; sanitizeBundles(); toast('Loaded ' + el.dataset.loadb); return renderAll(); }
   if (el.dataset.delb) { const b = load(LS.builds, {}); delete b[el.dataset.delb]; save(LS.builds, b); return renderSaves(); }
+  if (el.dataset.shareb) { const b = load(LS.builds, {})[el.dataset.shareb]; if (b) shareBuild({sel: b.sel, included: b.included || {}, spare: b.spare || {}}, el.dataset.shareb); return; }
+  if (el.id === 'shareBtn') { shareBuild(currentBuild(), 'My AR-15 build'); return; }
+  if (el.id === 'saveShared') { const n = saveBuildNamed($('#buildName')?.value.trim() || ('Shared build ' + new Date().toLocaleString())); toast('Saved as ' + n); showTab('saves'); return renderSaves(); }
+  if (el.id === 'backToMine') {
+    const mine = load(LS.sel, null);
+    if (!mine) return;
+    sel = {...mine}; included = load(LS.incl, {}) || {}; spare = load(LS.spare, {}) || {};
+    sanitizeBundles(); viewingShared = false; shareNotices = [];
+    if (location.hash.startsWith('#b=')) history.replaceState(null, '', location.pathname + location.search);
+    toast('Restored your build'); return renderAll();
+  }
   if (el.id === 'saveBuild') { const name = $('#buildName').value.trim() || `Build ${new Date().toLocaleString()}`; const b = load(LS.builds, {}); b[name] = {sel: {...sel}, included: {...included}, spare: {...spare}, at: Date.now()}; save(LS.builds, b); toast('Saved'); return renderSaves(); }
   if (el.id === 'exportWatch') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([watchJSON()], {type:'application/json'})); a.download = 'ar15-watchlist.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return; }
   if (el.id === 'copyWatch') { (navigator.clipboard?.writeText(watchJSON()) || Promise.reject()).then(() => toast('Copied'), () => toast('Copy blocked; use Download')); }
 });
 
 /*__VIEW3D__*/
+(function bootShare(){
+  const decoded = parseShareHash();
+  if (!decoded) return;
+  if (decoded.error) { shareNotices = decoded.notices; toast(decoded.notices[0] || 'This share link isn\'t valid.'); return; }
+  applyShared(decoded);
+})();
 renderAll();
 selectSlot(activeSlot);
 loadLive();
 try { init3D(); } catch (err) { $('#glFail').style.display = 'flex'; }
+addEventListener('hashchange', () => {
+  const decoded = parseShareHash();
+  if (!decoded) return;
+  if (decoded.error) { toast(decoded.notices[0] || 'This share link isn\'t valid.'); return; }
+  applyShared(decoded); renderAll();
+});
+window.__share = {encodeBuild, decodeBuild, shareUrl, parseShareHash, currentBuild, get viewingShared(){ return viewingShared; }, get notices(){ return shareNotices; }};
 </script>
 </body>
 </html>
