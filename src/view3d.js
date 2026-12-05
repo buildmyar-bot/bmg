@@ -26,6 +26,7 @@ function init3D(){
   Object.assign(key.shadow.camera, {left:-26, right:26, top:16, bottom:-16, near:1, far:90}); key.target.position.set(7, -3, 0); scene.add(key, key.target);
   const fill = new THREE.DirectionalLight(0xc8d8ff, 0.7); fill.position.set(-6, 6, 20); scene.add(fill);
   const rim = new THREE.DirectionalLight(0xbfd4ff, 1.6); rim.position.set(-14, 10, -16); scene.add(rim);
+  const fillL = new THREE.DirectionalLight(0xe6ecf5, 0.55); fillL.position.set(6, 6, -20); scene.add(fillL);   // soft fill for the left side
   const top = new THREE.DirectionalLight(0xffffff, 0.6); top.position.set(10, 30, -4); scene.add(top);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 90), new THREE.ShadowMaterial({opacity:0.32}));
   floor.rotation.x = -Math.PI/2; floor.position.y = -9; floor.receiveShadow = true; scene.add(floor);

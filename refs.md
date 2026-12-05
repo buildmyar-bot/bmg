@@ -565,3 +565,13 @@ Factory colors (FINISHES in src/template.html): only colors the maker lists for 
 - Swatch colors are approximations of Magpul/BCM color names (FDE 8e7a5a, ODG 4c5139, Stealth Gray 5a5e62, MCB 6a5642, MCT 9b8763, Plum 5b2c47).
 PMAG GEN M3 model (pmagM3 in src/models.js; 10/20/30/40 and 30 Window): features from Magpul's PMAG 30 GEN M3 page: over-insertion stop on the spine, paint-pen dot matrix panels, aggressive side texturing, slimline flared floorplate, reinforced feed lips. Feature heights estimated from Magpul product photos; body length/curve unchanged from v3.
 Rendering: PBR (MeshPhysical clearcoat on anodize/nitride/phosphate), studio three-point light + RoomEnvironment IBL, soft PCF shadows on a shadow-catcher floor, render-on-demand loop.
+
+## v7 — accuracy pass (branch accuracy-v7)
+
+### Aero Precision M4E1 stripped lower (aero-m4e1-lower) — done, awaiting Chad's review
+- Product page: https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black
+- Ref photos: .../media/catalog/product/a/p/apar600001c-m4e1-stripped-lower-receiver-black-1.jpg (right), -2.jpg (left); features callout .../media/wysiwyg/Product_Pages/Features/M4E1-Black-2x.png; specs .../catalog/product/p/p/pp_specs_m4e1.png. Copies in previews/ref-aero-m4e1-lower-*.
+- Specs: 7075-T6 forged, hardcoat Type III anodized black; integrated V-bottom trigger guard; threaded rear takedown detent; threaded bolt-catch roll pin; mag-catch fence; flared magwell.
+- Traced from the left photo (grid scale ~121 px/in): buffer tower top ≈0.79" above bore, flat-sided block with rounded crown; concave relief sweep under tower to grip tang; mag-catch pillar ≈0.6" wide on both sides; left horizontal relief slot ≈1.2" x 0.15"; guard opening pentagon with apex ≈2.25" below bore; magwell mouth angled (front higher than rear).
+- Model: m4e1Lower() in src/models.js. No logos/roll-mark text; safety pictograms only.
+- Compromises: real pivot lug sits ~0.4" ahead of magwell front (model keeps magwell flush because mag/upper anchors are fixed); sloped grip-mating block behind the guard omitted (would collide with level-top grip models). Small clip overlaps: tower vs charging handle 0.09", rear relief vs grip 0.06".
