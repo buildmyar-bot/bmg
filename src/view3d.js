@@ -42,23 +42,23 @@ function init3D(){
   const CLIP_SLOTS = {mag:1, trigger:1, stock:1, grip:1};
   // polymer furniture that changes with the chosen factory color (metal hardware, rubber pads, windows and logos keep theirs)
   const RECOLOR = {polymer:1, polyMatte:1, gripTex:1, softTouch:1};
-  function clipToLower(mat, k){
-    mat.userData.lowerK = k;
+  function clipToLower(mat, k, mx, foot){
+    mat.userData.lowerK = k; mat.userData.magX = mx; mat.userData.magFoot = foot;
     mat.customProgramCacheKey = () => 'lower-interior-clip';
     mat.onBeforeCompile = shader => {
-      shader.uniforms.uLowerK = { value: mat.userData.lowerK };
+      shader.uniforms.uLowerK = { value: mat.userData.lowerK }; shader.uniforms.uMagX = { value: mat.userData.magX }; shader.uniforms.uMagFoot = { value: new THREE.Vector2(...mat.userData.magFoot) };
       shader.vertexShader = shader.vertexShader
         .replace('#include <project_vertex>', '#include <project_vertex>\nvLowerP = (modelMatrix * vec4(transformed, 1.0)).xyz;')
         .replace('void main() {', 'varying vec3 vLowerP;\nvoid main() {');
       shader.fragmentShader = shader.fragmentShader
-        .replace('void main() {', 'varying vec3 vLowerP;\nuniform float uLowerK;\nvoid main() {')
+        .replace('void main() {', 'varying vec3 vLowerP;\nuniform float uLowerK;\nuniform float uMagX;\nuniform vec2 uMagFoot;\nvoid main() {')
         .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         {
           float k = uLowerK; vec3 p = vLowerP;
-          float yTop = -0.48*k, yMouth = -2.92*k, xMid = 5.62*k;
-          float xIn = 1.22*k, xFoot = 1.90*k, zFoot = 0.95*k;
+          float yTop = -0.48*k, yMouth = -2.92*k, xMid = uMagX*k;
+          float xIn = 1.22*k, zFoot = 0.95*k;
           float zIn = p.y > -1.02*k ? 0.40*k : 0.51*k;
-          bool magBand = p.y < yTop && p.y > yMouth && abs(p.x-xMid) < xFoot && abs(p.z) < zFoot;
+          bool magBand = p.y < yTop && p.y > yMouth && p.x > xMid - uMagFoot.x*k && p.x < xMid + uMagFoot.y*k && abs(p.z) < zFoot;
           bool magCav  = abs(p.x-xMid) < xIn && abs(p.z) < zIn;
           if (magBand && !magCav) discard;
           bool bufBand = p.x > -0.85*k && p.x < 0.35*k && abs(p.y) < 0.80*k && abs(p.z) < 0.80*k;
@@ -75,12 +75,16 @@ function init3D(){
   }
   function tag(obj, slot, id){ const k = part('lower')?.spec.platform === 'ar10' ? 1.12 : 1;
     const fc = finishHex(id);
-    obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (CLIP_SLOTS[slot]) clipToLower(o.material, k);
+    obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (CLIP_SLOTS[slot]) clipToLower(o.material, k, magX(), magFoot());
       if (fc != null && RECOLOR[o.material.name]) o.material.color.setHex(fc);
       if (!o.material.transparent) { o.castShadow = true; o.receiveShadow = true; }
       o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; meshes.push(o); } }); }
   function dispose(group){ group.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); group.clear(); }
-  function frame(k){ return {front:7.1*k, boltFace:5.6*k, railTop:0.97*k, rear:-0.62*k, grip:[1.5*k,-1.95*k], trig:[2.95*k,-1.2*k], mag:[5.62*k,-0.62*k], chY:0.84*k, optX:3.0*k, sel:[1.55*k,-0.95*k]}; }
+  const lowerFrame = () => MODELS.frames?.[part('lower')?.id] || {};   // a receiver can move the magwell / selector to where they really are
+  const magX = () => lowerFrame().mag?.[0] ?? 5.62;
+  const magFoot = () => lowerFrame().magFoot || [1.90, 1.90];   // magwell outer extent behind / ahead of the magazine centre
+  function frame(k){ const lf = lowerFrame(), mag = lf.mag || [5.62,-0.62], sel = lf.sel || [1.55,-0.95];
+    return {front:7.1*k, boltFace:5.6*k, railTop:0.97*k, rear:-0.62*k, grip:[1.5*k,-1.95*k], trig:[2.95*k,-1.2*k], mag:[mag[0]*k,mag[1]*k], chY:0.84*k, optX:3.0*k, sel:[sel[0]*k,sel[1]*k]}; }
   // Handguard envelope (filled in rebuild after the handguard is placed) so rail accessories sit on its real faces
   let HG = null;
   const PI = Math.PI;
@@ -235,6 +239,6 @@ function init3D(){
   renderer.setAnimationLoop(() => { controls.update(); if (dirty > 0) { renderer.render(scene, camera); dirty--; } });
   scene3d = {rebuild, highlight, compare, exitCompare, redraw, reset, get comparing(){ return compareSlot; }};
   window.__ar15 = scene3d;   // test hook
-  window.__ar15dbg = {THREE, camera, controls, show, gun, renderer};   // screenshot hook (headless renders)
+  window.__ar15dbg = {THREE, camera, controls, show, gun, renderer, magX, magFoot};   // screenshot hook (headless renders)
   rebuild();
 }

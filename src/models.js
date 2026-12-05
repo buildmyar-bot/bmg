@@ -32,6 +32,7 @@ function buildModelKit(THREE, mergeGeometries){
   // [color, metalness, roughness, opacity?, texture?]
   const FIN = {
     anoBlack:[0x1d1e21,0.22,0.46,null,'grain'], anoBlack2:[0x1a1b1e,0.18,0.58,null,'grain'], anoMachined:[0x24262a,0.4,0.42,null,'grain'],
+    anoForged:[0x2f3135,0.3,0.46,null,'grain'],   // Blender-made forged receivers: hard-coat black reads charcoal with a satin sheen (Aero photos)
     ddc:[0x8a7a62,0.3,0.6], cerakoteGrey:[0x5d6063,0.15,0.7],
     polymer:[0x151516,0.0,0.7,null,'stip'], polyMatte:[0x18181a,0,0.9,null,'stip'], gripTex:[0x1c1c1e,0,0.88,null,'tsp'],
     rubber:[0x101010,0,0.95,null,'stip'], softTouch:[0x2a2b2e,0,0.97,null,'tsp'],
@@ -162,6 +163,32 @@ function buildModelKit(THREE, mergeGeometries){
 function buildModels(K){
   const {PI,roundProf,roundFlats,THREE,G,box,rbox,cyl,lathe,latheAx,extZ,extX,extY,rail,mlok,plates,ring,quad,mesh,circ,rrect,decal,txt,threads} = K;
 
+  /* ---------- Blender-made parts ----------
+     blender/<part>.py builds the part in Blender (headless), gltfpack meshopt-compresses it to assets/<part>.glb and build.py
+     embeds it as base64 (window.BMG_GLB), so the page stays self-contained. Decoded once (async); the procedural model stands
+     in until it is ready, then the scene rebuilds. Geometry is baked to float, the material is swapped for the app's finish. */
+  const GLB = {};
+  (function loadGLB(){ const src = window.BMG_GLB, GL = window.GLTFLoader; if (!src || !GL) return;
+    const ld = new GL(); if (window.MeshoptDecoder) ld.setMeshoptDecoder(window.MeshoptDecoder);
+    for (const [k, b64] of Object.entries(src)) { const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      ld.parse(bin.buffer, '', gl => { GLB[k] = gl.scene; try { if (typeof scene3d !== 'undefined' && scene3d) scene3d.rebuild(); } catch (e) { console.warn(e); } },
+        e => console.warn('GLB ' + k, e)); } })();
+  const toFloat = a => { const out = new Float32Array(a.count * a.itemSize);
+    for (let i = 0; i < a.count; i++) { const v = [a.getX(i), a.getY(i), a.getZ(i), a.getW(i)]; for (let j = 0; j < a.itemSize; j++) out[i*a.itemSize + j] = v[j]; }
+    return new THREE.BufferAttribute(out, a.itemSize); };
+  function glbPart(key, fin, finOf = {}){ const sc = GLB[key]; if (!sc) return null; const g = G(); sc.updateMatrixWorld(true);
+    sc.traverse(o => { if (!o.isMesh) return; const geo = new THREE.BufferGeometry();
+      for (const n of ['position', 'normal']) if (o.geometry.attributes[n]) geo.setAttribute(n, toFloat(o.geometry.attributes[n]));
+      if (o.geometry.index) geo.setIndex(o.geometry.index.clone()); geo.applyMatrix4(o.matrixWorld);
+      // box-projected UVs (inches) so the finish's grain map lands evenly on every face
+      const P = geo.attributes.position, N = geo.attributes.normal, uv = new Float32Array(P.count * 2);
+      for (let i = 0; i < P.count; i++) { const ax = Math.abs(N.getX(i)), ay = Math.abs(N.getY(i)), az = Math.abs(N.getZ(i));
+        const [u, v] = az >= ax && az >= ay ? [P.getX(i), P.getY(i)] : ax >= ay ? [P.getZ(i), P.getY(i)] : [P.getX(i), P.getZ(i)];
+        uv[i*2] = u; uv[i*2+1] = v; }
+      geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      mesh(g, geo, finOf[o.material?.name] || fin, 0, 0, 0); });
+    return g; }
+
   /* ---------------- LOWERS ----------------
      Mil-spec TDP layout: takedown pin 0.55" and pivot pin 6.75" (0.72" below bore), trigger pin 2.95",
      hammer pin 2.15", selector 1.55". Magwell 0.25" wider than the fire-control pocket. */
@@ -230,7 +257,7 @@ function buildModels(K){
      rear), raised magazine-catch pillar at the rear of the magwell (horizontal relief slot on the left, square button fence on
      the right), tall buffer tower with a concave sweep into the deck, round front pivot lug, chamfered magwell front edge,
      threaded bolt-catch roll pin (silver), threaded 4-40 rear takedown detent hole, ambi safety pictograms. No logos or text. */
-  function m4e1Lower(o){ const g = G(), f = o.fin, L = -1, R = 1, mach = 'anoMachined';
+  function m4e1LowerProc(o){ const g = G(), f = o.fin, L = -1, R = 1, mach = 'anoMachined';
     // fire-control body + deck. Front: round pivot lug (r 0.27 about the pivot pin), grip tang/rear relief as the generic lower.
     const lug = Array.from({length:9}, (_,i) => { const a = 0.71 - i*0.24; return [6.75 + 0.27*Math.cos(a), -0.72 + 0.27*Math.sin(a)]; });
     extZ(g,f,[[-0.1,-0.55],[6.6,-0.55],...lug,[6.86,-1.02],[4.4,-1.02],[4.4,-1.6],[2.3,-1.6],[2.3,-1.7],[2.0,-1.7],
@@ -283,6 +310,30 @@ function buildModels(K){
       if (cross) { c.beginPath(); c.moveTo(x-s*0.6,y-s*0.7); c.lineTo(x+s*0.6,y+s*0.7); c.moveTo(x-s*0.6,y+s*0.7); c.lineTo(x+s*0.6,y-s*0.7); c.stroke(); } };
     decal(g,1.2,0.9,(c)=>{ c.strokeStyle = 'rgba(120,124,130,.9)'; bullet(c,0.78,0.2,0.13,false); bullet(c,0.32,0.55,0.13,true); },1.55,-0.95,-0.4335,0,PI,0);
     cyl(g,'hole',0.11,0.02,1.5,-1.945,0,'y',12);
+    if (o.scale) g.scale.setScalar(o.scale); return g; }
+  /* M4E1 lower v8: receiver from Blender (blender/m4e1_lower.py -> assets/m4e1_lower.glb, ~20k tris). Pins and controls stay
+     procedural (they are LPK parts) and sit at the photo-traced holes: trigger/hammer (3.25,-1.08)/(2.41,-1.40), selector (1.35,-1.18),
+     mag catch (3.785,-1.25), bolt-catch recess x 3.48-3.97. The magazine sits at x 5.19 (MODELS.frames), true to the photo. */
+  function m4e1Lower(o){ const rx = glbPart('m4e1_lower', o.fin === 'anoBlack' ? 'anoForged' : o.fin); if (!rx) return m4e1LowerProc(o);
+    const g = G(), L = -1; g.add(rx); const c = G(); c.name = 'lpkParts'; g.add(c);
+    for (const x of [0.555, 6.75]) { latheAx(c,'nitride',[[0,0.17],[0.07,0.16],[0.09,0.12],[0.09,0]],'z',x,-0.72,0.43,20); cyl(c,'nitride',0.1,0.03,x,-0.72,-0.44,'z',14); }
+    for (const [x,y] of [[3.25,-1.08],[2.41,-1.40]]) for (const s of [-1,1]) cyl(c,'nitride',0.075,0.02,x,y,s*0.427,'z',12);
+    // bolt catch in its recess (left) with the threaded roll pin, paddle ribs
+    extZ(c,'anoBlack2',[[3.52,-0.56],[3.93,-0.56],[3.93,-0.78],[3.84,-0.84],[3.84,-1.04],[3.56,-1.04],[3.56,-0.84],[3.52,-0.78]],0.07,-0.475,[],0.015);
+    for (let i=0;i<3;i++) box(c,'hole',0.018,0.16,0.02,3.62+i*0.08,-0.94,-0.512);
+    cyl(c,'steel',0.04,0.46,3.725,-0.64,-0.47,'x',12);
+    // magazine catch: bar in the left relief slot, serrated button in the right fence counterbore
+    rbox(c,'anoBlack2',0.62,0.11,0.04,0.02,3.86,-1.27,-0.5);
+    latheAx(c,'anoBlack2',[[0,0.135],[0.06,0.135],[0.09,0.12],[0.09,0]],'z',3.785,-1.25,0.5,24);
+    for (let i=-2;i<=2;i++) box(c,'hole',0.018,0.2,0.01,3.785+i*0.045,-1.25,0.592);
+    // selector + ambi safety pictograms (outline bullet = safe, bullet with a cross = fire); no text
+    const sx = 1.35, sy = -1.18;
+    latheAx(c,'anoBlack2',[[0,0.2],[0.07,0.2],[0.09,0.17],[0.09,0]],'z',sx,sy,-0.43,24).rotation.y = PI;
+    rbox(c,'anoBlack2',0.62,0.16,0.07,0.03,sx+0.3,sy,-0.51); rbox(c,'anoBlack2',0.12,0.25,0.1,0.03,sx+0.58,sy,-0.52);
+    cyl(c,'anoBlack2',0.12,0.04,sx,sy,0.44,'z',16);
+    const bullet = (k,x,y,s,cross) => { k.lineWidth = 0.022; k.beginPath(); k.moveTo(x-s,y-s*0.45); k.lineTo(x+s*0.3,y-s*0.45); k.quadraticCurveTo(x+s,y-s*0.45,x+s,y); k.quadraticCurveTo(x+s,y+s*0.45,x+s*0.3,y+s*0.45); k.lineTo(x-s,y+s*0.45); k.closePath(); k.stroke();
+      if (cross) { k.beginPath(); k.moveTo(x-s*0.6,y-s*0.7); k.lineTo(x+s*0.6,y+s*0.7); k.moveTo(x-s*0.6,y+s*0.7); k.lineTo(x+s*0.6,y-s*0.7); k.stroke(); } };
+    decal(c,1.2,0.9,(k)=>{ k.strokeStyle = 'rgba(120,124,130,.9)'; bullet(k,0.78,0.2,0.13,false); bullet(k,0.32,0.55,0.13,true); },sx,sy,-0.4335,0,PI,0);
     if (o.scale) g.scale.setScalar(o.scale); return g; }
   const rollAero = (model) => (c,w,h) => { c.lineWidth = 0.035; c.beginPath(); c.moveTo(0.25,0.5); c.lineTo(0.42,0.22); c.lineTo(0.59,0.5); c.stroke();   // simple wing mark
     txt(c,'AERO',0.72,0.3,0.2,{weight:900}); txt(c,'PRECISION',0.72,0.5,0.12,{weight:700,spacing:0.01});
@@ -906,6 +957,8 @@ function buildModels(K){
     return null; };
   accessoryModels(X);
   Object.assign(OBJ, X);
+  // per-lower frame overrides (view3d frame()): where this receiver's magwell and selector really are
+  OBJ.frames = {'aero-m4e1-lower': {mag:[5.19,-0.62], magFoot:[1.30, 1.90], sel:[1.35,-1.18]}};
   return OBJ;
 
   function rollBA(c,w,h){ txt(c,'BALLISTIC',0.22,0.3,0.15,{weight:900}); txt(c,'ADVANTAGE',0.22,0.48,0.15,{weight:900});

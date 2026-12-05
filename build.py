@@ -2,7 +2,11 @@
 t = open('src/template.html').read()
 bundle = open('three-bundle.js').read()
 models = open('src/models.js').read(); view = open('src/view3d.js').read()
-t = t.replace('/*__VIEW3D__*/', models + '\n' + view)
+# Blender-made parts (assets/*.glb, built by blender/build_part.sh) embedded as base64 so the page stays no-network
+import base64, glob, os, json as _json
+glbs = {os.path.basename(f)[:-4]: base64.b64encode(open(f, 'rb').read()).decode() for f in sorted(glob.glob('assets/*.glb'))}
+glbjs = 'window.BMG_GLB = ' + _json.dumps(glbs) + ';\n'
+t = t.replace('/*__VIEW3D__*/', glbjs + models + '\n' + view)
 t = t.replace('/*__THREE_BUNDLE__*/', bundle)
 assert '</script' not in bundle
 open('index.html', 'w').write(t)
