@@ -8,24 +8,39 @@ function init3D(){
   try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true}); }
   catch { $('#glFail').style.display = 'flex'; return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  // soft contact shadows from the key light onto a shadow-catcher floor
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   host.prepend(renderer.domElement);
   const scene = new THREE.Scene();
-  try { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(renderer), 0.04).texture; } catch {}
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 500);
+  // studio environment: image-based lighting gives anodized / nitride / steel finishes real reflections
+  try { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(renderer), 0.03).texture; scene.environmentIntensity = 0.55; } catch {}
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 500);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.minDistance = 4; controls.maxDistance = 200;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x404850, 0.9));
-  const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(10, 20, 18); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xbfd4ff, 0.9); rim.position.set(-15, 8, -14); scene.add(rim);
-  const grid = new THREE.GridHelper(120, 60, 0x55606c, 0x3a424c); grid.position.y = -9; scene.add(grid);
+  // three-point studio rig: warm key (casts the shadow), cool fill, bright rim to pick out edges on black parts
+  scene.add(new THREE.HemisphereLight(0xdfe8f5, 0x1a1d22, 0.3));
+  const key = new THREE.DirectionalLight(0xfff4e6, 1.9); key.position.set(8, 26, 16); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 1024); key.shadow.radius = 6; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+  Object.assign(key.shadow.camera, {left:-26, right:26, top:16, bottom:-16, near:1, far:90}); key.target.position.set(7, -3, 0); scene.add(key, key.target);
+  const fill = new THREE.DirectionalLight(0xc8d8ff, 0.7); fill.position.set(-6, 6, 20); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xbfd4ff, 1.6); rim.position.set(-14, 10, -16); scene.add(rim);
+  const top = new THREE.DirectionalLight(0xffffff, 0.6); top.position.set(10, 30, -4); scene.add(top);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 90), new THREE.ShadowMaterial({opacity:0.32}));
+  floor.rotation.x = -Math.PI/2; floor.position.y = -9; floor.receiveShadow = true; scene.add(floor);
+  const grid = new THREE.GridHelper(120, 60, 0x3c4450, 0x2a3038); grid.position.y = -9.01; grid.material.transparent = true; grid.material.opacity = 0.35; scene.add(grid);
   const gun = new THREE.Group(), show = new THREE.Group(); scene.add(gun, show);
+  let dirty = 4; const redraw = () => { dirty = Math.max(dirty, 2); };
+  controls.addEventListener('change', redraw);
 
   const KIT = buildModelKit(THREE, mergeGeometries), MODELS = buildModels(KIT);
   const slotColor = Object.fromEntries(CAT.slots.map(s => [s.id, s.color]));
   let meshes = [], compareSlot = null;
 
   const CLIP_SLOTS = {mag:1, trigger:1, stock:1, grip:1};
+  // polymer furniture that changes with the chosen factory color (metal hardware, rubber pads, windows and logos keep theirs)
+  const RECOLOR = {polymer:1, polyMatte:1, gripTex:1, softTouch:1};
   function clipToLower(mat, k){
     mat.userData.lowerK = k;
     mat.customProgramCacheKey = () => 'lower-interior-clip';
@@ -58,7 +73,10 @@ function init3D(){
     };
   }
   function tag(obj, slot, id){ const k = part('lower')?.spec.platform === 'ar10' ? 1.12 : 1;
+    const fc = finishHex(id);
     obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (CLIP_SLOTS[slot]) clipToLower(o.material, k);
+      if (fc != null && RECOLOR[o.material.name]) o.material.color.setHex(fc);
+      if (!o.material.transparent) { o.castShadow = true; o.receiveShadow = true; }
       o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; meshes.push(o); } }); }
   function dispose(group){ group.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); group.clear(); }
   function frame(k){ return {front:7.1*k, boltFace:5.6*k, railTop:0.97*k, rear:-0.62*k, grip:[1.5*k,-1.95*k], trig:[2.95*k,-1.2*k], mag:[5.62*k,-0.62*k], chY:0.84*k, optX:3.0*k, sel:[1.55*k,-0.95*k]}; }
@@ -136,7 +154,7 @@ function init3D(){
   function rebuild(){
     meshes = []; dispose(gun); dispose(show);
     if (compareSlot) return buildCompare();
-    gun.visible = true; grid.visible = true;
+    gun.visible = true; grid.visible = true; floor.visible = true; redraw();
     const F = frame(part('lower')?.spec.platform === 'ar10' ? 1.12 : 1);
     HG = null;
     for (const s of CAT.slots) { const p = part(s.id); if (!p || s.id === 'sling') continue; const m = place(s.id, p, F); if (!m) continue;
@@ -153,7 +171,7 @@ function init3D(){
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), depthTest:false, transparent:true})); sp.renderOrder = 10; return sp; }
 
   function buildCompare(){
-    gun.visible = false; grid.visible = false;
+    gun.visible = false; grid.visible = false; floor.visible = false;
     const list = CAT.parts[compareSlot], items = [];
     const pose = {charging:[1.2,0,0], muzzle:[0.45,-0.5,0], optic:[0.15,-0.55,0], mag:[0,0.45,0], trigger:[0,0.3,0], grip:[0,0.35,0], bcg:[0.3,-0.3,0], lower:[0.1,Math.PI-0.3,0], upper:[0.2,0.3,0], suppressor:[0.35,-0.45,0], selector:[0.2,-0.4,0], light:[0.3,-0.5,0], laser:[0.2,-0.5,0], switch:[0.3,-0.3,0], qd:[0.3,-0.5,0], railcover:[0.3,-0.2,0], lightmount:[0.25,-0.6,0], buis:[0.15,-0.5,0], buisf:[0.15,-0.5,0], mount:[0.15,-0.5,0], foregrip:[0.1,-0.4,0], sling:[0.2,0,0]}[compareSlot] || [0.12,0,0];
     for (const p of list) { if (p.spec?.incOnly && sel[compareSlot] !== p.id) continue; const m = modelOf(compareSlot, p); if (!m) continue; tag(m, compareSlot, p.id); m.rotation.set(...pose); m.updateMatrixWorld(true);
@@ -178,6 +196,7 @@ function init3D(){
     const d = Math.max(30, 18/Math.tan(hFov/2)); controls.target.set(7,-0.5,0); camera.position.set(7 + d*0.25, d*0.28, d*0.93); controls.update(); }
 
   function highlight(){
+    redraw();
     const internal = CAT.slots.find(s => s.id === activeSlot)?.internal;
     const fadeSlots = compareSlot ? [] : internal ? ['upper','lower'] : (FADE_FOR[activeSlot] || []);
     for (const m of meshes) {
@@ -190,8 +209,10 @@ function init3D(){
     }
   }
 
-  function compare(slot){ compareSlot = slot; $('#exitCompare').style.display = 'block'; rebuild(); }
-  function exitCompare(){ compareSlot = null; $('#exitCompare').style.display = 'none'; rebuild(); fitRifle(); }
+  const vt = document.querySelector('.vtools');
+  function compare(slot){ compareSlot = slot; $('#exitCompare').style.display = 'block'; if (vt) vt.style.display = 'none'; rebuild(); }
+  function exitCompare(){ compareSlot = null; $('#exitCompare').style.display = 'none'; if (vt) vt.style.display = ''; rebuild(); fitRifle(); }
+  function reset(){ if (compareSlot) return exitCompare(); fitRifle(); redraw(); }
 
   // click-to-select (ignore drags)
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
@@ -207,10 +228,11 @@ function init3D(){
     else selectSlot(hit.object.userData.slot, true);
   });
   let framed = false;
-  function resize(){ const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); if (!framed) { fitRifle(); framed = true; } }
+  function resize(){ const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h); redraw(); camera.aspect = w / h; camera.updateProjectionMatrix(); if (!framed) { fitRifle(); framed = true; } }
   if (window.ResizeObserver) new ResizeObserver(resize).observe(host); else addEventListener('resize', resize); resize();
-  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
-  scene3d = {rebuild, highlight, compare, exitCompare, get comparing(){ return compareSlot; }};
+  // render on demand: only while the camera moves or the scene changed (keeps phones cool and fans quiet)
+  renderer.setAnimationLoop(() => { controls.update(); if (dirty > 0) { renderer.render(scene, camera); dirty--; } });
+  scene3d = {rebuild, highlight, compare, exitCompare, redraw, reset, get comparing(){ return compareSlot; }};
   window.__ar15 = scene3d;   // test hook
   window.__ar15dbg = {THREE, camera, controls, show, gun, renderer};   // screenshot hook (headless renders)
   rebuild();

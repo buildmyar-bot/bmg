@@ -31,9 +31,9 @@ function buildModelKit(THREE, mergeGeometries){
 
   // [color, metalness, roughness, opacity?, texture?]
   const FIN = {
-    anoBlack:[0x1c1d20,0.3,0.58,null,'grain'], anoBlack2:[0x242629,0.28,0.62,null,'grain'], anoMachined:[0x2b2d32,0.45,0.45,null,'grain'],
+    anoBlack:[0x141517,0.2,0.52,null,'grain'], anoBlack2:[0x1a1b1e,0.18,0.58,null,'grain'], anoMachined:[0x24262a,0.4,0.42,null,'grain'],
     ddc:[0x8a7a62,0.3,0.6], cerakoteGrey:[0x5d6063,0.15,0.7],
-    polymer:[0x19191a,0.0,0.74,null,'stip'], polyMatte:[0x1d1d1f,0,0.92,null,'stip'], gripTex:[0x1c1c1e,0,0.88,null,'tsp'],
+    polymer:[0x151516,0.0,0.7,null,'stip'], polyMatte:[0x18181a,0,0.9,null,'stip'], gripTex:[0x1c1c1e,0,0.88,null,'tsp'],
     rubber:[0x101010,0,0.95,null,'stip'], softTouch:[0x2a2b2e,0,0.97,null,'tsp'],
     phosphate:[0x2f3034,0.35,0.72,null,'grain'], nitride:[0x151618,0.68,0.36,null,'grain'], dlc:[0x141416,0.75,0.24],
     steel:[0xa9adb2,0.95,0.25], stainless:[0x8e9196,0.9,0.36], titanium:[0x3f4246,0.6,0.45,null,'grain'], alum:[0x9a9ea3,0.85,0.35],
@@ -52,7 +52,14 @@ function buildModelKit(THREE, mergeGeometries){
     if (d[4] === 'tsp')  { o.bumpMap = stipple('tsp', 140, 2.5, 4.5, 4); o.bumpScale = 1.6; }
     if (d[4] === 'knurl') { o.bumpMap = diamond('knurl', 6); o.bumpScale = 1.2; }
     if (d[4] === 'serr')  { o.bumpMap = lines('serr', 8, 4); o.bumpScale = 1.2; }
-    return cache[f] = new THREE.MeshStandardMaterial(o); };
+    // PBR: hard-coat anodize and nitride get a thin clear sealed layer (soft sheen over a matte base); polished steel gets crisper reflections
+    let m;
+    if (/^ano|^nitride$|^dlc$|^phosphate$|^titanium$|^cerakote/.test(f) && THREE.MeshPhysicalMaterial) {
+      m = new THREE.MeshPhysicalMaterial({...o, clearcoat: f.startsWith('ano') ? 0.2 : 0.1, clearcoatRoughness: f.startsWith('ano') ? 0.38 : 0.5});
+    } else m = new THREE.MeshStandardMaterial(o);
+    if (/^(steel|stainless|alum|brass|copper|knurlAlum)$/.test(f)) m.envMapIntensity = 1.25;
+    m.name = f;
+    return cache[f] = m; };
   const G = () => new THREE.Group();
   const mesh = (g, geo, f, x=0, y=0, z=0, rx=0, ry=0, rz=0) => { const m = new THREE.Mesh(geo, M(f)); m.position.set(x,y,z); m.rotation.set(rx,ry,rz); g.add(m); return m; };
   const box = (g,f,l,h,w,x=0,y=0,z=0,rx=0,ry=0,rz=0) => mesh(g,new THREE.BoxGeometry(l,h,w),f,x,y,z,rx,ry,rz);
@@ -389,6 +396,49 @@ function buildModels(K){
     extZ(g,o.floor,[[fx-d/2-0.15,fy+0.05],[fx+d/2+0.2,fy+0.12],[fx+d/2+0.25,fy-0.25],[fx-d/2-0.2,fy-0.33]],w+0.12);
     o.extra?.(g,L,d,c,w); return g; }
 
+  /* PMAG GEN M3 (MAG557 family). Features from Magpul's product page (checked 2026-12-05): over-insertion stop on the spine,
+     paint-pen dot matrix panels, aggressive side texturing, slimline flared floorplate, reinforced feed lips. Layout of
+     those features (heights along the body) estimated from Magpul's product photos. Local frame = mag() frame. */
+  function pmagM3(o){ const L = o.len, d = 2.5, c = o.curve, w = 0.98, bl = L - 0.35, g = G();
+    const fr = quad([d/2,0],[d/2+c*0.15,-bl*0.55],[d/2+c,-bl]), rr = quad([-d/2,0],[-d/2+c*0.1,-bl*0.5],[-d/2+c*1.05,-bl]);
+    const xAt = (pts, y) => { for (let i = 1; i < pts.length; i++) if (pts[i][1] <= y) { const a = pts[i-1], b = pts[i], t = (y-a[1])/(b[1]-a[1]); return a[0] + t*(b[0]-a[0]); } return pts[pts.length-1][0]; };
+    const F = y => xAt(fr, y), R = y => xAt(rr, y), slope = y => (F(y-0.3) - F(y+0.3))/0.6;
+    const body = o.window ? 'polymer' : 'polymer';
+    extZ(g, body, [...fr, ...rr.slice().reverse()], w, 0, [], 0.06);
+    // feed lips (reinforced) and the follower peeking between them
+    extZ(g, 'polymer', [[-d/2+0.1,0.02],[d/2-0.7,0.02],[d/2-0.9,0.36],[-d/2+0.35,0.36]], w-0.24, 0, [], 0.03);
+    extZ(g, 'polyMatte', [[-d/2+0.42,0.02],[d/2-0.95,0.02],[d/2-1.0,0.26],[-d/2+0.5,0.3]], w-0.42, 0, [], 0.02);
+    // over-insertion stop: a raised ledge on the rear spine just under the magwell mouth
+    const yS = -2.42; extZ(g, 'polymer', [[R(yS)-0.16,yS+0.06],[R(yS)+0.25,yS+0.06],[R(yS-0.3)+0.25,yS-0.3],[R(yS-0.3)-0.08,yS-0.36]], w*0.72, 0, [], 0.03);
+    // spine ribs (front and back edges are fluted for grip)
+    for (let i = 0; i < 9; i++) { const y = -2.7 - i*0.42; if (y < -bl+0.6) break;
+      box(g, 'polyMatte', 0.05, 0.16, w*0.55, F(y)-0.005, y, 0, 0, 0, -Math.atan(slope(y)));
+      box(g, 'polyMatte', 0.05, 0.16, w*0.55, R(y)+0.005, y, 0, 0, 0, -Math.atan(slope(y))); }
+    const side = (fn) => { for (const sz of [-1, 1]) fn(sz, sz*(w/2+0.004)); };
+    // paint-pen dot matrix panel (both sides), upper body below the magwell line
+    const dm = [-2.6, -3.3];
+    side((sz, z) => decal(g, 0.95, dm[0]-dm[1], (cx,W,H) => { cx.fillStyle = 'rgba(60,62,66,.95)';
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 6; j++) { cx.beginPath(); cx.arc(0.06 + i*0.118, 0.06 + j*0.116, 0.026, 0, PI*2); cx.fill(); } },
+      (F((dm[0]+dm[1])/2) + R((dm[0]+dm[1])/2))/2 + 0.05, (dm[0]+dm[1])/2, z, 0, sz < 0 ? PI : 0, -Math.atan(slope(-3))*0.6));
+    // molded logo / model markings (right side above the dot matrix; left side carries the round count window scale on window mags)
+    side((sz, z) => decal(g, 1.9, 0.42, (cx,W,H) => { cx.fillStyle = 'rgba(78,80,84,.95)'; txt(cx,'MAGPUL',0.02,0.13,0.15,{weight:900,spacing:0.01}); txt(cx,o.mark,0.02,0.32,0.085,{weight:700}); },
+      (F(-2.25) + R(-2.25))/2 + 0.12, -2.22, z, 0, sz < 0 ? PI : 0, 0));
+    // aggressive texture: raised horizontal ribs across the lower third of both sides, following the curve
+    const t0 = Math.max(-bl + 1.0, -3.9), t1 = -bl + 0.55, n = Math.max(3, Math.round((t0 - t1)/0.27));
+    for (let i = 0; i <= n; i++) { const y = t0 - (t0 - t1)*i/n, a = -Math.atan(slope(y)), len = (F(y) - R(y)) - 0.5;
+      side((sz, z) => rbox(g, 'polyMatte', len, 0.09, 0.05, 0.02, (F(y)+R(y))/2, y, z, 0, 0, a)); }
+    // window: a smoked strip along the rear of the body with round-count marks (Magpul window mags show the cartridges inside)
+    if (o.window) side((sz, z) => { const yA = -2.5, yB = -bl + 1.3, ym = (yA + yB)/2;
+      decal(g, 0.2, yA - yB, (cx,W,H) => { cx.fillStyle = 'rgba(150,120,60,.85)'; cx.fillRect(0.03, 0, W-0.06, H); cx.fillStyle = 'rgba(30,30,32,.9)';
+        for (let i = 1; i < 6; i++) cx.fillRect(0, H*i/6, W, 0.02); }, R(ym)+0.3, ym, z*1.004, 0, sz < 0 ? PI : 0, -Math.atan(slope(ym))); });
+    // slimline flared floorplate with a front lip
+    const fy = -bl, fx = (F(fy) + R(fy))/2, a = -Math.atan(slope(fy));
+    const fp = G(); g.add(fp); fp.position.set(fx, fy, 0); fp.rotation.z = a;
+    extZ(fp, 'polymer', [[-d/2-0.1,0.06],[d/2+0.12,0.06],[d/2+0.3,-0.06],[d/2+0.26,-0.3],[-d/2-0.12,-0.34],[-d/2-0.18,-0.12]], w+0.14, 0, [], 0.05);
+    for (let i = 0; i < 4; i++) side((sz, z) => box(fp, 'polyMatte', 0.06, 0.2, 0.03, -0.75 + i*0.5, -0.14, z*1.07));
+    box(fp, 'polyMatte', 0.55, 0.04, 0.5, -0.65, -0.35, 0);   // floorplate release button (bottom, rear)
+    return g; }
+
   /* PMAG D-60 (MAG576). Magpul GIS lists Length, max 7.4" (lips to bottom) and
      Width, max 4.1" (left-right). It does not list a fore-aft depth. Depth 3.50"
      (drum body + end caps + bumper lugs, along the drum axis) is measured from
@@ -634,11 +684,8 @@ function buildModels(K){
         extZ(g,'anoBlack',[[-0.95,0.0],[1.35,0.0],[1.2,h-0.55],[-0.8,h-0.55]],0.98,0,[],0.06); box(g,'anoBlack',0.18,0.1,0.84,0.2,-0.04,0);
         for (const x of [-0.5,0.9]) { cyl(g,'steel',0.07,1.2,x,0.2,0,'z',10); cyl(g,'anoBlack2',0.2,0.16,x,0.2,0.62,'z',6); } return g; },
     // ---- Magazines
-    'pmag30-window': () => mag({len:7.6, depth:2.5, curve:0.75, w:1.0, body:'polymer', floor:'polymer',
-        extra:(g,L,d,c,w)=>{ for (const z of [-1,1]) { extZ(g,'window',K.quad([-d/2+0.12,-0.9],[-d/2+0.2,-3.0],[-d/2+0.55,-5.6]).concat(K.quad([-d/2+0.55,-5.6],[-d/2+0.45,-3.0],[-d/2+0.42,-0.9]).slice(1)),0.04,z*(w/2+0.01),[],0);
-          box(g,'polyMatte',d+0.05,0.12,w+0.04,0.1,-1.3,0); } for (let i=0;i<4;i++) box(g,'polyMatte',0.5,0.08,w+0.05,c*0.7+0.1,-5.8-i*0.25,0); }}),
-    'pmag30': () => mag({len:7.6, depth:2.5, curve:0.75, w:1.0, body:'polymer', floor:'polymer',
-        extra:(g,L,d,c,w)=>{ box(g,'polyMatte',d+0.05,0.12,w+0.04,0.1,-1.3,0); for (let i=0;i<4;i++) box(g,'polyMatte',0.5,0.08,w+0.05,c*0.7+0.1,-5.8-i*0.25,0); }}),
+    'pmag30-window': () => pmagM3({len:7.6, curve:0.75, window:true, mark:'PMAG 30 AR/M4 GEN M3 WINDOW'}),
+    'pmag30': () => pmagM3({len:7.6, curve:0.75, mark:'PMAG 30 AR/M4 GEN M3  5.56x45'}),
     'lancer-l5awm': () => mag({len:7.32, depth:2.45, curve:0.72, w:1.02, body:'smoke', lips:'steel', floor:'polymer',
         extra:(g,L,d,c,w)=>{ for (let i=0;i<14;i++){ const t=i/14, y=-0.4-t*(L-1.2), x=0.55*t*c+0.15*t*t*c+(i%2?0.05:-0.05);
             const cart=G(); cyl(cart,'brass',0.18,1.45,-0.15,0,0,'x',12,0.16); cyl(cart,'copper',0.1,0.4,0.78,0,0,'x',12,0.03); cart.position.set(x-0.05,y,(i%2?0.12:-0.12)); cart.rotation.z=-t*0.25; g.add(cart); }
@@ -728,9 +775,9 @@ function buildModels(K){
   X['vortex-razor-g3'] = () => lpvo({len:10.8, h:1.62, rs:1.1, fin:'anoBlack'});
   // Magazines
   const ribs = (n, y0) => (g,L,d,c,w) => { box(g,'polyMatte',d+0.05,0.12,w+0.04,0.1,-1.3,0); for (let i=0;i<n;i++) box(g,'polyMatte',0.5,0.08,w+0.05,c*0.7+0.1,y0-i*0.25,0); };
-  X['pmag40'] = () => mag({len:9.5, depth:2.5, curve:0.95, w:1.0, body:'polymer', floor:'polymer', extra:ribs(5,-8.2)});
-  X['pmag20'] = () => mag({len:5.6, depth:2.5, curve:0.45, w:1.0, body:'polymer', floor:'polymer', extra:ribs(4,-3.8)});
-  X['pmag10'] = () => mag({len:4.4, depth:2.5, curve:0.3, w:1.0, body:'polymer', floor:'polymer', extra:ribs(3,-2.8)});
+  X['pmag40'] = () => pmagM3({len:9.5, curve:0.95, mark:'PMAG 40 AR/M4 GEN M3'});
+  X['pmag20'] = () => pmagM3({len:5.6, curve:0.45, mark:'PMAG 20 AR/M4 GEN M3'});
+  X['pmag10'] = () => pmagM3({len:4.4, curve:0.3, mark:'PMAG 10 AR/M4 GEN M3'});
   X['pmag-d60'] = () => d60();
   /* ---- fit-critical parts (gas system, lower parts kit, buffer system, washers). Simple procedural shapes
      generated from each part's spec; part ids are not needed. Units/frames: gas block origin = block centre,
