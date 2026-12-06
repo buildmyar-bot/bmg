@@ -175,3 +175,17 @@ def rounded_poly(pts, radii, n=5):
         for k in range(n + 1):
             aa = a0 + da * k / n; out.append((c[0] + r * _m.cos(aa), c[1] + r * _m.sin(aa)))
     return out
+
+def xprism(name, sec, x0, x1):
+    """Extrude a cross-section drawn in the (z, y) plane (z = right) along the model x axis from x0 to x1."""
+    bm = bmesh.new()
+    a = [bm.verts.new(V(x0, y, z)) for z, y in sec]; b = [bm.verts.new(V(x1, y, z)) for z, y in sec]
+    n = len(sec); bm.faces.new(a); bm.faces.new(list(reversed(b)))
+    for i in range(n):
+        j = (i + 1) % n; bm.faces.new([a[i], a[j], b[j], b[i]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _obj(name, bm)
+
+def mirror_sec(right):
+    """Right half (z >= 0, listed top to bottom) -> closed symmetric section."""
+    return [(z, y) for z, y in right] + [(-z, y) for z, y in reversed(right)]

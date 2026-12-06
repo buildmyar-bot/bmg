@@ -186,7 +186,7 @@ function buildModels(K){
         const [u, v] = az >= ax && az >= ay ? [P.getX(i), P.getY(i)] : ax >= ay ? [P.getZ(i), P.getY(i)] : [P.getX(i), P.getZ(i)];
         uv[i*2] = u; uv[i*2+1] = v; }
       geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-      mesh(g, geo, finOf[o.material?.name] || fin, 0, 0, 0); });
+      mesh(g, geo, finOf[o.material?.name] || fin, 0, 0, 0).userData.src = o.material?.name || ''; });
     return g; }
 
   /* ---------------- LOWERS ----------------
@@ -377,6 +377,14 @@ function buildModels(K){
     else lathe(g,f,[[7.08,0.6],...threads(7.1,0.12,0.58,0.62,0.0625)],0,0,0,36);
     if (o.marks) decal(g,1.6,0.32,o.marks,1.6,0.28,-0.49,0,PI,0);
     if (o.scale) g.scale.setScalar(o.scale); return g; }
+
+  // Aero M4E1 Threaded / Enhanced uppers: Blender-made (blender/m4e1_upper.py); the procedural upper stands in until decoded
+  function m4e1Upper(o){ const dc = o.dcFin || 'anoBlack2';
+    const rx = glbPart('m4e1_upper_' + o.v, o.fin === 'anoBlack' ? 'anoForged' : o.fin, {dustcover: dc, fa: dc, steel: 'nitride'});
+    if (!rx) return upper(o);
+    // port door, hinge rod and forward-assist plunger (not included with the stripped upper) in their own group
+    const k = G(); k.name = 'upkParts'; for (const m of [...rx.children]) if (['dustcover', 'fa', 'steel'].includes(m.userData.src)) k.add(m);
+    rx.add(k); if (o.scale) rx.scale.setScalar(o.scale); return rx; }
 
   /* ---------------- BARRELS (origin = bolt face; receiver face at x=1.5) ---------------- */
   const GASPOS = {carbine:6.0, mid:8.0, rifle:12.0}; // block center ahead of receiver face (approx)
@@ -631,8 +639,8 @@ function buildModels(K){
     'psa-lower':       () => lower({fin:'anoBlack2', guard:'pin', marks:rollPSA}),
     'aero-m5-lower':   () => lower({fin:'anoBlack', guard:'integrated', flare:true, cuts:true, threadedCatch:true, scale:1.12, marks:rollAero('M5  .308')}),
     // ---- Uppers
-    'aero-m4e1-thr':   () => upper({fin:'anoBlack', angular:true, fa:true, deflector:true, dcFin:'anoBlack2'}),
-    'aero-m4e1-enh':   () => upper({fin:'anoBlack', angular:true, fa:true, deflector:true, dcFin:'anoBlack2', collar:true}),
+    'aero-m4e1-thr':   () => m4e1Upper({fin:'anoBlack', angular:true, fa:true, deflector:true, dcFin:'anoBlack2', v:'thr'}),
+    'aero-m4e1-enh':   () => m4e1Upper({fin:'anoBlack', angular:true, fa:true, deflector:true, dcFin:'anoBlack2', collar:true, v:'enh'}),
     'aero-ar15-upper': () => upper({fin:'anoBlack', fa:true, deflector:true}),
     'bcm-upper':       () => upper({fin:'anoBlack2', fa:true, deflector:true}),
     'aero-m5-upper':   () => upper({fin:'anoBlack', fa:true, deflector:true, scale:1.12}),

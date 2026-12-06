@@ -1,6 +1,6 @@
 // node shots-one.js <slot> <partId> <outPrefix> [angles] : clean studio renders of ONE part (no labels, no rifle) from several angles
 // TELE=1 uses a 12-degree lens (near-orthographic, like the maker's product photos)
-// STRIPPED=1 hides the installed pins/controls (group 'lpkParts') to match a stripped-receiver product photo
+// STRIPPED=1 hides the installed pins/controls (groups 'lpkParts' / 'upkParts') to match a stripped-receiver product photo
 const { chromium } = require('playwright-core');
 (async () => {
   const [slot, id, out, only] = process.argv.slice(2);
@@ -11,13 +11,13 @@ const { chromium } = require('playwright-core');
   // keep only the chosen part, drop labels, center it
   await p.evaluate(([id, STRIP]) => { const {show, camera, controls, THREE} = window.__ar15dbg;
     [...show.children].forEach(c => { let keep = false; c.traverse(o => { if (o.userData?.id === id) keep = true; }); if (!keep) show.remove(c); });
-    const m = show.children[0]; if (STRIP) m.traverse(o => { if (o.name === 'lpkParts') o.visible = false; }); m.position.set(0,0,0); m.rotation.set(0,0,0); m.updateMatrixWorld(true);
+    const m = show.children[0]; if (STRIP) m.traverse(o => { if (o.name === 'lpkParts' || o.name === 'upkParts') o.visible = false; }); m.position.set(0,0,0); m.rotation.set(0,0,0); m.updateMatrixWorld(true);
     const bx = new THREE.Box3().setFromObject(m), c = bx.getCenter(new THREE.Vector3()); m.position.sub(c);
     window.__one = {m, size: bx.getSize(new THREE.Vector3())};
     document.querySelectorAll('#viewSel,#viewHint,#exitCompare,.vtools').forEach(e => e.style.display = 'none');
     document.querySelector('#view').style.background = 'radial-gradient(120% 100% at 50% 40%,#f4f5f7 0%,#d9dce1 100%)'; }, [id, !!process.env.STRIPPED]);
   const view = await p.$('#view');
-  const shots = {left:[Math.PI, 0.0, 0], right:[0, 0.0, 0], 'left-3q':[Math.PI - 0.55, 0.28, 0], 'right-3q':[0.55, 0.28, 0], top:[0, 1.25, 0], 'rear-3q':[-0.75, 0.3, 0], bottom:[0, -1.4, 0]};
+  const shots = {left:[Math.PI, 0.0, 0], right:[0, 0.0, 0], 'left-3q':[Math.PI - 0.55, 0.28, 0], 'right-3q':[0.55, 0.28, 0], top:[0, 1.25, 0], 'rear-3q':[-0.75, 0.3, 0], bottom:[0, -1.4, 0], 'front-left':[Math.PI - 1.15, 0.22, 0], 'front-right':[1.15, 0.22, 0]};
   const want = only ? only.split(',') : ['left','right','left-3q','right-3q','top'];
   for (const n of want) { const [ry,rx] = shots[n];
     await p.evaluate(([ry,rx,TELE]) => { const {camera, controls} = window.__ar15dbg; const {m, size} = window.__one;

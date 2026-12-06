@@ -1,4 +1,5 @@
-// node shots-hero.js <prefix> : hero renders of the default build (left/right/close) into previews/
+// node shots-hero.js <prefix> [finish] : hero renders of the default build (left/right/close) into previews/
+// PICK='upper=aero-m4e1-thr,handguard=dd-mfr-15' swaps parts in the default build first
 const { chromium } = require('playwright-core');
 const pre = process.argv[2] || 'after';
 (async () => {
@@ -8,6 +9,7 @@ const pre = process.argv[2] || 'after';
   await p.goto('http://127.0.0.1:8123/index.html'); await p.evaluate(()=>localStorage.clear());
   if (process.argv[3]) await p.evaluate(f => localStorage.setItem('ar15.finish', f), process.argv[3]);
   await p.reload(); await p.waitForTimeout(3500);
+  if (process.env.PICK) { await p.evaluate(pk => { for (const kv of pk.split(',')) { const [s, id] = kv.split('='); pickPart(s, id); } }, process.env.PICK); await p.waitForTimeout(2500); }
   await p.evaluate(() => { selectSlot(''); });
   const view = await p.$('#view');
   const cams = {side:[[9,0.5,46],[9,-1.2,0]], close:[[2,1.5,15],[3.5,-1.5,0]], front:[[24,4,16],[14,0,0]], left:[[6,3,-40],[8,-1,0]]};
