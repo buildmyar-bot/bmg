@@ -187,7 +187,7 @@ function buildModels(K){
         const [u, v] = az >= ax && az >= ay ? [P.getX(i), P.getY(i)] : ax >= ay ? [P.getZ(i), P.getY(i)] : [P.getX(i), P.getZ(i)];
         uv[i*2] = u; uv[i*2+1] = v; }
       geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-      mesh(g, geo, finOf[o.material?.name] || fin, 0, 0, 0).userData.src = o.material?.name || ''; });
+      { const m = mesh(g, geo, finOf[o.material?.name] || fin, 0, 0, 0); m.userData.src = o.material?.name || ''; m.userData.node = o.name || o.parent?.name || ""; } });
     return g; }
 
   /* ---------------- LOWERS ----------------
@@ -416,6 +416,7 @@ function buildModels(K){
      solid barrel-nut section at the rear, end cap at the front. */
   /* v10 real-world frame: the flat-top rail base is 0.803" above the bore (rail top 1.17"); the older handguard / upper profiles
      were drawn with the rail base at 0.6, so their upper half is stretched (0..0.6 -> 0..0.803) and anything above moves up 0.203. */
+  const MCMR_CYCLES = {10:5, 13:7, 15:8}, MCMR_LEN = {10:10.5, 13:13.4, 15:15.0};
   const HGY = y => y > 0.6 ? y + 0.203 : y > 0 ? y * (RAIL_Y / 0.6) : y;
   // bake every mesh of a group into group space and remap its vertex heights (vertices where keep(x,y,z) is true stay put)
   function remapY(g, fy, keep){ g.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), ms = [];
@@ -673,10 +674,7 @@ function buildModels(K){
     // ---- Handguards
     'geissele-mk16-13': () => mk16(13.5),
     'geissele-mk16-9':  () => mk16(9.3),
-    'bcm-mcmr-13': () => handguard({len:13.4, id:1.3, fin:'anoBlack', rail:'full', prof:roundFlats(0.75,-0.05,0.6,[RIGHT,LR45,BOTTOM,LL45,LEFT]), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
-        mark:hgMark('BCM','MCMR-13'), markY:-0.05,
-        extra:(g,L) => { lathe(g,'anoBlack',[[0,0.7],[0,0.84],[0.32,0.82],[0.42,0.77]],0,-0.05); rbox(g,'anoBlack',0.35,0.2,0.3,0.04,-0.12,0.72,0);   // flared rear + 12 o'clock index tab
-          for (const s of [-1,1]) cyl(g,'hole',0.16,0.04,L-0.55,-0.05,s*0.78,'z',16); }}),
+    'bcm-mcmr-13': () => mcmr(13),
     'bcm-raider-m13': () => handguard({len:13.2, id:1.3, fin:'anoBlack', rail:'full', prof:octo(1.62,0.6,-0.98,0.4), slots:[RIGHT,BOTTOM,LEFT],
         mark:hgMark('BCM','RAIDER-M13'), markY:-0.2,
         extra:(g,L) => { for (const s of [-1,1]) { rbox(g,'anoBlack2',L-1.6,0.1,0.07,0.03,L/2+0.4,0.36,s*0.79); rbox(g,'anoBlack2',L-1.6,0.1,0.07,0.03,L/2+0.4,-0.74,s*0.79); }  // double-wall ribs
@@ -857,8 +855,8 @@ function buildModels(K){
   X['ba-10-5-gov']     = () => barrel({len:10.5, gas:'carbine', journal:0.75, thread:'1/2x28', fin:'nitride', body:govBody, step:0.34});
   X['dd-16-gov']       = () => barrel({len:16, gas:'mid', journal:0.75, thread:'1/2x28', fin:'phosphate', body:govBody, step:0.34});
   // Handguards
-  X['bcm-mcmr-15']     = () => mcmr(15.4, 'MCMR-15');
-  X['bcm-mcmr-10']     = () => mcmr(10.4, 'MCMR-10');
+  X['bcm-mcmr-15']     = () => mcmr(15);
+  X['bcm-mcmr-10']     = () => mcmr(10);
   X['aero-r-one-15']   = () => rone(15);
   X['aero-r-one-12-7'] = () => rone(12.7);
   X['aero-r-one-10-3'] = () => rone(10.3);
@@ -992,10 +990,17 @@ function buildModels(K){
 
   function rollBA(c,w,h){ txt(c,'BALLISTIC',0.22,0.3,0.15,{weight:900}); txt(c,'ADVANTAGE',0.22,0.48,0.15,{weight:900});
     txt(c,'AR-15',0.22,0.78,0.2,{weight:900}); txt(c,'MULTI CAL',0.22,1.0,0.09); txt(c,'MODERN SERIES',0.22,1.13,0.08,{weight:500}); }
-  function mcmr(L, name){ return handguard({len:L, id:1.3, fin:'anoBlack', rail:'full', prof:roundFlats(0.75,-0.05,0.6,[RIGHT,LR45,BOTTOM,LL45,LEFT]), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
-      mark:hgMark('BCM',name), markY:-0.05,
-      extra:(g,L) => { lathe(g,'anoBlack',[[0,0.7],[0,0.84],[0.32,0.82],[0.42,0.77]],0,-0.05); rbox(g,'anoBlack',0.35,0.2,0.3,0.04,-0.12,0.72,0);
-        for (const s of [-1,1]) cyl(g,'hole',0.16,0.04,L-0.55,-0.05,s*0.78,'z',16); }}); }
+  /* BCM MCMR (Blender GLB 'bcm_mcmr', real inch frame, see blender/bcm_mcmr.py): rear piece + n clones of one 1.575" M-LOK slot cycle (5 / 7 / 8)
+     + a plain filler (only the 10, which is longer than 5 cycles) + the front end. Official lengths to the flare: 10.5 / 13.4 / 15.0. */
+  function mcmr(n){ const rx = glbPart('bcm_mcmr', 'anoBlack'); if (!rx) return handguard({len:MCMR_LEN[n], id:1.3, fin:'anoBlack', rail:'full', prof:roundFlats(0.75,-0.05,0.6,[RIGHT,LR45,BOTTOM,LL45,LEFT]), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT]});
+    const XM = 2.295, P = 1.575, c = MCMR_CYCLES[n], by = {};
+      // pieces told apart by their length along x (front 0.1, fill 1.0, mid 1.575, rear 2.295); gltfpack drops the node names
+      [...rx.children].map(m => { m.geometry.computeBoundingBox(); return [m, m.geometry.boundingBox.max.x - m.geometry.boundingBox.min.x]; }).sort((a, b) => a[1] - b[1]).forEach(([m], i) => { by[['front','fill','mid','rear'][i]] = m; });
+    const g = G(); g.add(by.rear);
+    for (let i = 0; i < c; i++) { const m = i ? by.mid.clone() : by.mid; m.position.x = i * P; g.add(m); }
+    const x1 = XM + c * P, fillL = MCMR_LEN[n] - x1 - 0.1;
+    if (fillL > 0.02) { by.fill.position.x = x1; by.fill.scale.x = fillL; g.add(by.fill); }
+    by.front.position.x = x1 + Math.max(fillL, 0); g.add(by.front); return g; }
   function rone(L){ return handguard({len:L, id:1.3, fin:'anoBlack', rail:'full', prof:roundFlats(0.75,-0.05,0.6,[RIGHT,LR45,BOTTOM,LL45,LEFT]), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
       mark:hgMark('AERO','ATLAS R-ONE'), markY:-0.05,
       extra:(g,L) => { for (const [z,y] of [[0.76,-0.05],[-0.76,-0.05],[0,-0.81]]) cyl(g,'hole',0.18,0.04,L-0.45,y,z,z?'z':'y',16);

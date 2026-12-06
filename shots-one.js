@@ -17,7 +17,7 @@ const { chromium } = require('playwright-core');
     document.querySelectorAll('#viewSel,#viewHint,#exitCompare,.vtools').forEach(e => e.style.display = 'none');
     document.querySelector('#view').style.background = 'radial-gradient(120% 100% at 50% 40%,#f4f5f7 0%,#d9dce1 100%)'; }, [id, !!process.env.STRIPPED]);
   const view = await p.$('#view');
-  const shots = {left:[Math.PI, 0.0, 0], right:[0, 0.0, 0], 'left-3q':[Math.PI - 0.55, 0.28, 0], 'right-3q':[0.55, 0.28, 0], top:[0, 1.25, 0], 'rear-3q':[-0.75, 0.3, 0], bottom:[0, -1.4, 0], 'front-left':[Math.PI - 1.15, 0.22, 0], 'front-right':[1.15, 0.22, 0]};
+  const shots = {left:[Math.PI, 0.0, 0], right:[0, 0.0, 0], 'left-3q':[Math.PI - 0.55, 0.28, 0], 'right-3q':[0.55, 0.28, 0], top:[0, 1.25, 0], 'rear-3q':[-0.75, 0.3, 0], bottom:[0, -1.4, 0], 'rear-left':[Math.PI + 0.62, 0.30, 0], 'front-left':[Math.PI - 1.15, 0.22, 0], 'front-right':[1.15, 0.22, 0]};
   const want = only ? only.split(',') : ['left','right','left-3q','right-3q','top'];
   for (const n of want) { const [ry,rx] = shots[n];
     await p.evaluate(([ry,rx,TELE]) => { const {camera, controls} = window.__ar15dbg; const {m, size} = window.__one;
