@@ -42,6 +42,7 @@ def drop_slivers(ob, amin=1e-7):
 # ---------------- variant data (side profile traced, sheared grip frame) ----------------
 import json
 GRIP_FRONT, GRIP_TOP_W = 0.40, 1.0
+BEV = 0.26
 D = __file__.rsplit('/', 1)[0]
 if VAR == 'moe': W = 1.18
 else: W = 1.10
@@ -83,7 +84,7 @@ print('grip %s: bottom angle %.1f deg, bottom length %.2f, height %.2f..%.2f' % 
 # rear-view half width: top slice narrowed to 1.0", full width from y -0.45, 18% taper toward the toe; the horn above the pad narrows to its tip
 def hw(y, extra=0.0):
     topT = min(1.0, GRIP_TOP_W / W)
-    if y > 0: return (W / 2) * topT * (1 - 0.30 * min(1.0, y / 0.68)) + extra
+    if y > 0: return (W / 2) * topT * (1 - 0.12 * min(1.0, y / 0.68)) + extra
     t = topT + (1 - topT) * min(1.0, max(0.0, -y) / 0.45) if y > -0.45 else 1.0
     return (W / 2) * t * (1 - min(0.18, max(0.0, -y - 3.2) * 0.15)) + extra
 ys = [YTOP, 0.55, 0.4, 0.25, 0.12, 0.0, -0.45] + [-0.45 - i * 0.2 for i in range(1, 19)] + [YBOT]
@@ -95,6 +96,8 @@ def rear_prism(name, extra=0.0):
 # ---------------- body ----------------
 body = tprism('body', side_poly, -2, 2)
 boolean(body, rear_prism('rear'), 'INTERSECT')
+clean(body); triangulate(body)
+bevel(body, BEV, 4, 35)          # round the whole blank first (crowned straps, soft horn, pad edges); pockets and ribs are cut after
 # tang pocket in the top pad (real grips receive the lower's tang lip)
 pk = vprism('c_tang', rrect(-0.48, 0.22, -0.20, 0.20, 0.06, 3), -0.12, 1.0)   # pocket stays inside the tang; bearing rims at z +-0.3 keep y 0 (test-clip seating rays)
 cuts = [pk]
@@ -115,7 +118,6 @@ if VAR == 'moe':
             cuts.append(box('c_gr', xr + 0.06, xr + 0.40, y - 0.022, y + 0.022, min(z0, z1), max(z0, z1)))
 boolean(body, cuts, 'DIFFERENCE')
 clean(body); triangulate(body)
-bevel(body, 0.20, 3, 35)
 finish_normals(body)
 body.data.materials.append(material('polymer', (0.075, 0.076, 0.08), 0.0, 0.62))
 drop_slivers(body)
