@@ -178,15 +178,21 @@ function buildModels(K){
     for (let i = 0; i < a.count; i++) { const v = [a.getX(i), a.getY(i), a.getZ(i), a.getW(i)]; for (let j = 0; j < a.itemSize; j++) out[i*a.itemSize + j] = v[j]; }
     return new THREE.BufferAttribute(out, a.itemSize); };
   function glbPart(key, fin, finOf = {}){ const sc = GLB[key]; if (!sc) return null; const g = G(); sc.updateMatrixWorld(true);
-    sc.traverse(o => { if (!o.isMesh) return; const geo = new THREE.BufferGeometry();
+    sc.traverse(o => { if (!o.isMesh) return; let geo = new THREE.BufferGeometry();
       for (const n of ['position', 'normal']) if (o.geometry.attributes[n]) geo.setAttribute(n, toFloat(o.geometry.attributes[n]));
       if (o.geometry.index) geo.setIndex(o.geometry.index.clone()); geo.applyMatrix4(o.matrixWorld);
       // box-projected UVs (inches) so the finish's grain map lands evenly on every face
-      const P = geo.attributes.position, N = geo.attributes.normal, uv = new Float32Array(P.count * 2);
+      let geoU = geo; if (finOf.flatUV && geo.index) geoU = geo.toNonIndexed();   // big flat faces: pick the UV plane per triangle, not per smoothed vertex normal
+      const P = geoU.attributes.position, N = geoU.attributes.normal, uv = new Float32Array(P.count * 2);
+      if (finOf.flatUV) { const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), fn = new THREE.Vector3();
+        for (let t = 0; t < P.count; t += 3) { a.fromBufferAttribute(P,t); b.fromBufferAttribute(P,t+1); c.fromBufferAttribute(P,t+2); fn.subVectors(b,a).cross(c.sub(a));
+          const ax = Math.abs(fn.x), ay = Math.abs(fn.y), az = Math.abs(fn.z);
+          for (let k = 0; k < 3; k++) { const i = t + k; const [u, v] = az >= ax && az >= ay ? [P.getX(i), P.getY(i)] : ax >= ay ? [P.getZ(i), P.getY(i)] : [P.getX(i), P.getZ(i)]; uv[i*2] = u; uv[i*2+1] = v; } } }
+      else
       for (let i = 0; i < P.count; i++) { const ax = Math.abs(N.getX(i)), ay = Math.abs(N.getY(i)), az = Math.abs(N.getZ(i));
         const [u, v] = az >= ax && az >= ay ? [P.getX(i), P.getY(i)] : ax >= ay ? [P.getZ(i), P.getY(i)] : [P.getX(i), P.getZ(i)];
         uv[i*2] = u; uv[i*2+1] = v; }
-      geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      geoU.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo = geoU;
       { const m = mesh(g, geo, finOf[o.material?.name] || fin, 0, 0, 0); m.userData.src = o.material?.name || ''; m.userData.node = o.name || o.parent?.name || ""; } });
     return g; }
 
@@ -700,7 +706,9 @@ function buildModels(K){
         slotsAround(g,1.1,1.0,0.43,[0,PI/3+PI/10,-PI/3-PI/10,PI*0.62,-PI*0.62],0.11);
         return g; },
     // ---- Stocks (silhouettes traced to the makers' published L x H; width tapers toward the toe)
+    // MOE SL (Blender GLB 'magpul_sl_stock', stock-group frame, traced to the maker photo; see blender/magpul_sl_stock.py)
     'magpul-moe-sl': () => { const g = G(); bufferTube(g,false);
+        const sx = glbPart('magpul_sl_stock', 'polymer', {rubber:'rubber', steel:'nitride'}); if (sx) { g.add(sx); return g; }
         stockBody(g,{at:-2.6, fin:'polymer', w:1.62, taper:(x,y) => 1 - Math.min(0.38, Math.max(0,-y-0.7)*0.11),
           pts:[[0.05,0.45],...quad([0.05,0.5],[0.03,0.62],[-0.15,0.64],3),[-1.0,0.68],[-5.3,0.92],...quad([-5.3,0.92],[-6.85,1.06],[-6.85,0.5],6),[-6.85,-3.82],...quad([-6.85,-3.82],[-6.82,-4.06],[-6.45,-4.06],4),
             ...quad([-6.45,-4.06],[-4.4,-1.55],[-2.1,-1.06],10),[-0.9,-0.95],...quad([-0.3,-0.92],[0.05,-0.9],[0.05,-0.6],3)],
