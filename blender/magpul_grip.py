@@ -74,7 +74,7 @@ def rear_prism(name, extra=0.0):
 body = tprism('body', side_poly, -2, 2)
 boolean(body, rear_prism('rear'), 'INTERSECT')
 # tang pocket in the top pad (real grips receive the lower's tang lip)
-pk = vprism('c_tang', rrect(-0.60, 0.30, -0.36, 0.36, 0.08, 3), -0.12, 1.0)
+pk = vprism('c_tang', rrect(-0.48, 0.22, -0.20, 0.20, 0.06, 3), -0.12, 1.0)   # pocket stays inside the tang; bearing rims at z +-0.3 keep y 0 (test-clip seating rays)
 cuts = [pk]
 cx0, cx1 = sh(-0.52, BOT) + 0.02, sh(0.40, BOT) - 0.02
 if VAR == 'sl':
