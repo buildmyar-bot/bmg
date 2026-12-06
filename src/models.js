@@ -757,9 +757,11 @@ function buildModels(K){
         panels:[{fin:'gripTex', pts:[[0.4,-0.7],...quad([0.52,-1.6],[0.62,-2.7],[0.46,-3.6],4),[-0.74,-3.6],[-0.8,-2.0],[-0.64,-0.75]]}],
         extra:(g,sh)=>{ const [bx,by] = sh([[-0.22,-4.12]])[0]; rbox(g,'polyMatte',1.08,0.05,0.82,0.02,bx,by-0.02,0,0,0,0);
           decal(g,0.9,0.22,darkMark([['BCM',0.05,0.11,0.16,900],['MOD 4',0.48,0.11,0.09,700]]),-0.2,-0.48,0.63,0,0,0); }}),
-    'magpul-moe-grip': () => grip({fin:'polymer', w:1.18, angle:25, core:[-0.2,-4.05],
+    // MOE / MOE SL grips (Blender GLBs 'magpul_grip_moe' / 'magpul_grip_sl' in the grip mount frame; see blender/magpul_grip.py)
+    'magpul-moe-grip': () => { const g = glbPart('magpul_grip_moe', 'polymer', {polymer:'polymer', gripTex:'gripTex', polyMatte:'polyMatte'}); if (g) return g; return grip({fin:'polymer', w:1.18, angle:25, core:[-0.2,-4.05],
         pts:[[0.6,0],[0.6,-0.2],...quad([0.6,-0.2],[0.74,-2.0],[0.62,-3.85],8),[0.5,-4.05],[-0.9,-4.05],[-1.0,-3.9],...quad([-1.0,-3.9],[-0.96,-1.8],[-0.76,-0.4],8),[-0.72,0]],
-        panels:[{fin:'gripTex', pts:[[0.38,-1.0],...quad([0.48,-1.8],[0.55,-2.8],[0.4,-3.6],4),[-0.75,-3.6],[-0.74,-1.6],[-0.6,-0.9]]}]}),
+        panels:[{fin:'gripTex', pts:[[0.38,-1.0],...quad([0.48,-1.8],[0.55,-2.8],[0.4,-3.6],4),[-0.75,-3.6],[-0.74,-1.6],[-0.6,-0.9]]}]}); },
+    'magpul-moe-sl-grip': () => glbPart('magpul_grip_sl', 'polymer', {polymer:'polymer', gripTex:'gripTex', polyMatte:'polyMatte'}) || OBJ['magpul-moe-grip'](),
     'magpul-k2':       () => grip({fin:'polymer', w:1.2, angle:17, core:[-0.2,-4.1],
         pts:[[0.6,0],[0.6,-0.2],...quad([0.6,-0.2],[0.8,-2.0],[0.65,-3.9],8),[0.52,-4.1],[-0.92,-4.1],[-1.02,-3.95],...quad([-1.02,-3.95],[-1.02,-1.8],[-0.86,-0.7],8),...quad([-0.86,-0.62],[-0.96,0.0],[-1.26,0.1],5),...quad([-1.34,0.2],[-1.18,0.38],[-0.9,0.28],3),[-0.72,0]],
         panels:[{fin:'gripTex', pts:[[0.4,-0.9],...quad([0.52,-1.8],[0.58,-2.8],[0.42,-3.65],4),[-0.75,-3.65],[-0.78,-1.7],[-0.65,-0.95]]}],
@@ -892,7 +894,6 @@ function buildModels(K){
   // Grips (same published shapes as their siblings, with their own markings)
   X['bcm-grip-mod2']   = () => { const g = OBJ['bcm-grip-mod3'](); rbox(g,'polyMatte',0.5,1.6,1.1,0.05,-0.95,-2.4,0,0,0,0.25); return g; };
   X['bcm-jc-mod4']     = () => { const g = OBJ['bcm-grip-mod4'](); decal(g,0.9,0.22,darkMark([['JACK CARR',0.0,0.11,0.1,800]]),-0.2,-1.0,0.63,0,0,0); return g; };
-  X['magpul-moe-sl-grip'] = () => OBJ['magpul-moe-grip']();
   X['magpul-k2-plus']  = () => { const g = OBJ['magpul-k2'](); rbox(g,'polymer',0.5,0.12,1.0,0.04,-1.35,0.32,0,0,0,0.2); return g; };
   // Triggers
   X['geissele-g2s'] = () => trigger({curved:false, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true});
