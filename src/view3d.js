@@ -54,15 +54,15 @@ function init3D(){
         .replace('void main() {', 'varying vec3 vLowerP;\nuniform float uLowerK;\nuniform float uMagX;\nuniform vec2 uMagFoot;\nvoid main() {')
         .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         {
-          float k = uLowerK; vec3 p = vLowerP;
+          float k = uLowerK; vec3 p = vLowerP + vec3(0.0, 0.15*k, 0.0);   // lower-group frame (pins at -0.72)
           float yTop = -0.48*k, yMouth = -2.92*k, xMid = uMagX*k;
           float xIn = 1.22*k, zFoot = 0.95*k;
           float zIn = p.y > -1.02*k ? 0.40*k : 0.51*k;
           bool magBand = p.y < yTop && p.y > yMouth && p.x > xMid - uMagFoot.x*k && p.x < xMid + uMagFoot.y*k && abs(p.z) < zFoot;
           bool magCav  = abs(p.x-xMid) < xIn && abs(p.z) < zIn;
           if (magBand && !magCav) discard;
-          bool bufBand = p.x > -0.85*k && p.x < 0.35*k && abs(p.y) < 0.80*k && abs(p.z) < 0.80*k;
-          bool bufCav  = length(p.yz) < 0.52*k;
+          bool bufBand = p.x > -0.85*k && p.x < 0.35*k && abs(vLowerP.y) < 0.80*k && abs(p.z) < 0.80*k;   // buffer tower: about the bore
+          bool bufCav  = length(vLowerP.yz) < 0.52*k;
           if (bufBand && !bufCav) discard;
           bool trgBand = p.y < -0.55*k && p.y > -1.58*k && p.x > 1.70*k && p.x < 4.55*k && abs(p.z) < 0.58*k;
           bool trgCav  = abs(p.z) < 0.22*k;
@@ -83,8 +83,12 @@ function init3D(){
   const lowerFrame = () => MODELS.frames?.[part('lower')?.id] || {};   // a receiver can move the magwell / selector to where they really are
   const magX = () => lowerFrame().mag?.[0] ?? 5.62;
   const magFoot = () => lowerFrame().magFoot || [1.90, 1.90];   // magwell outer extent behind / ahead of the magazine centre
-  function frame(k){ const lf = lowerFrame(), mag = lf.mag || [5.62,-0.62], sel = lf.sel || [1.55,-0.95];
-    return {front:7.1*k, boltFace:5.6*k, railTop:0.97*k, rear:-0.62*k, grip:[1.5*k,-1.95*k], trig:[2.95*k,-1.2*k], mag:[mag[0]*k,mag[1]*k], chY:0.84*k, optX:3.0*k, sel:[sel[0]*k,sel[1]*k]}; }
+  // Real-world frame (v10): bore centreline y 0; the lower group (lower, grip, trigger, mag, selector, LPK) is modelled with its
+  // pins at y -0.72 and is placed LOWER_DY lower, so the takedown/pivot pins sit 0.87" below the bore as on a real AR-15.
+  // Flat-top rail top 1.17" above the bore (rail base 0.803"); charging handle centred 1.04".
+  const LOWER_DY = -0.15;
+  function frame(k){ const lf = lowerFrame(), mag = lf.mag || [5.62,-0.62], sel = lf.sel || [1.55,-0.95], ly = LOWER_DY*k;
+    return {front:7.1*k, boltFace:5.6*k, railTop:1.17*k, rear:-0.62*k, ly, grip:[1.5*k,-1.95*k+ly], trig:[2.95*k,-1.2*k+ly], mag:[mag[0]*k,mag[1]*k+ly], chY:1.04*k, optX:3.0*k, sel:[sel[0]*k,sel[1]*k+ly]}; }
   // Handguard envelope (filled in rebuild after the handguard is placed) so rail accessories sit on its real faces
   let HG = null;
   const PI = Math.PI;
@@ -113,10 +117,10 @@ function init3D(){
     const bl = part('barrel')?.spec.length ?? 16, muzzleX0 = F.boltFace + bl - 0.6,   // thread shoulder: devices and direct-thread cans cover the 0.6" of threads
       H = HG || {end:F.front + 13, z:0.8, bot:-0.8, top:F.railTop},
       muzzleX = HG ? Math.max(muzzleX0, HG.end + 0.03) : muzzleX0;   // a handguard that runs past the thread shoulder pushes the device out beyond its end
-    const pos = {lower:[0,0], upper:[0,0], barrel:[F.boltFace,0], bcg:[F.boltFace,0], handguard:[F.front,0], stock:[F.rear,0],
+    const pos = {lower:[0,F.ly], upper:[0,0], barrel:[F.boltFace,0], bcg:[F.boltFace,0], handguard:[F.front,0], stock:[F.rear,0],
       grip:F.grip, trigger:F.trig, charging:[0,F.chY], optic:[F.optX,F.railTop], mag:F.mag, muzzle:[muzzleX, 0], selector:F.sel, mount:[F.optX,F.railTop],
       gasblock:[F.boltFace + 1.5 + GASPOS[part('barrel')?.spec.gas || 'mid'], 0], gastube:[F.boltFace, 0], barrelnut:[F.front, 0],
-      lpk:[0,0], bufftube:[F.rear,0], buffer:[F.rear,0], bufferspring:[F.rear,0], castlenut:[F.rear,0], endplate:[F.rear,0], washer:[muzzleX, 0]}[slot];
+      lpk:[0,F.ly], bufftube:[F.rear,0], buffer:[F.rear,0], bufferspring:[F.rear,0], castlenut:[F.rear,0], endplate:[F.rear,0], washer:[muzzleX, 0]}[slot];
     if (slot === 'barrel') for (const n of ['gasblockB','gastubeB']) m.getObjectByName(n)?.removeFromParent();   // the chosen gas block / tube parts are drawn instead
     if (pos) m.position.set(pos[0], pos[1], 0);
     if (slot === 'mag') m.rotation.z = -0.04;

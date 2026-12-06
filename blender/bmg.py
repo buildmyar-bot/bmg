@@ -31,7 +31,8 @@ def hull(name, pts):
     """Convex hull of model-space points."""
     bm = bmesh.new(); vs = [bm.verts.new(V(*p)) for p in pts]
     r = bmesh.ops.convex_hull(bm, input=vs)
-    bmesh.ops.delete(bm, geom=[g for g in r['geom_interior'] + r['geom_unused']], context='VERTS')
+    seen = set(); geom = [g for g in r['geom_interior'] + r['geom_unused'] if not (g in seen or seen.add(g))]
+    bmesh.ops.delete(bm, geom=geom, context='VERTS')
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return _obj(name, bm)
 

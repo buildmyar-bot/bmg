@@ -168,6 +168,7 @@ function buildModels(K){
      embeds it as base64 (window.BMG_GLB), so the page stays self-contained. Decoded once (async); the procedural model stands
      in until it is ready, then the scene rebuilds. Geometry is baked to float, the material is swapped for the app's finish. */
   const GLB = {};
+  const RAIL_Y = 0.803;   // v10 real frame: Picatinny rail base above the bore (rail top 1.17)
   (function loadGLB(){ const src = window.BMG_GLB, GL = window.GLTFLoader; if (!src || !GL) return;
     const ld = new GL(); if (window.MeshoptDecoder) ld.setMeshoptDecoder(window.MeshoptDecoder);
     for (const [k, b64] of Object.entries(src)) { const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -198,10 +199,11 @@ function buildModels(K){
     extZ(g,f,[[-0.1,-0.55],[6.92,-0.55],[7.02,-0.64],[7.02,-0.86],[6.9,-1.02],[4.4,-1.02],[4.4,-1.6],[2.3,-1.6],[2.3,-1.7],[2.0,-1.7],
       ...quad([1.98,-1.82],[1.9,-1.95],[1.6,-1.95],4),[1.0,-1.95],...quad([0.85,-1.85],[0.55,-1.45],[0.1,-1.28],5),[-0.3,-1.1]],0.86,0,[],0.045);
     // buffer tower: ring around the receiver extension + web down to the grip tang
-    lathe(g,f,[[-0.62,0],[-0.62,0.62],[-0.58,0.68],[-0.06,0.68],[-0.02,0.64],[-0.02,0]],0,0,0,36);
-    extZ(g,f,[[-0.6,0.1],[-0.05,0.1],[-0.05,-0.6],[0.2,-1.2],[-0.35,-1.12],[-0.6,-0.7]],0.98,0,[],0.06);
-    cyl(g,'hole',0.52,0.02,-0.63,0,0,'x',28);                                            // threaded bore (receiver extension)
-    cyl(g,'hole',0.07,0.03,-0.58,-0.62,0,'x',10);                                         // buffer retainer hole
+    // lower group frame: pins at y -0.72, bore 0.15 above the group origin (it is placed 0.15 lower; see view3d frame())
+    lathe(g,f,[[-0.62,0],[-0.62,0.62],[-0.58,0.68],[-0.06,0.68],[-0.02,0.64],[-0.02,0]],0,0.15,0,36);
+    extZ(g,f,[[-0.6,0.25],[-0.05,0.25],[-0.05,-0.6],[0.2,-1.2],[-0.35,-1.12],[-0.6,-0.7]],0.98,0,[],0.06);
+    cyl(g,'hole',0.52,0.02,-0.63,0.15,0,'x',28);                                         // threaded bore (receiver extension)
+    cyl(g,'hole',0.07,0.03,-0.58,-0.47,0,'x',10);                                         // buffer retainer hole
     // magwell as a hollow tube (open at the top and the mouth) so a magazine
     // sits in a cavity instead of inside a solid brick. Outer width 1.06", walls 0.08".
     const mw = o.flare ? [[4.38,-0.98],[6.95,-0.98],[6.95,-2.42],[7.12,-2.86],[4.16,-2.86],[4.33,-2.42]] : [[4.4,-0.98],[6.92,-0.98],[6.92,-2.55],[6.98,-2.78],[4.26,-2.78],[4.36,-2.55]];
@@ -264,10 +266,10 @@ function buildModels(K){
       ...quad([1.98,-1.82],[1.9,-1.95],[1.6,-1.95],4),[1.0,-1.95],...quad([0.85,-1.85],[0.55,-1.45],[0.1,-1.28],5),[-0.3,-1.1]],0.86,0,[],0.045);
     // buffer tower: ring around the receiver extension (top 0.76 above bore, as in the photo) + concave sweep down into the deck
     // tower: flat-sided block with a rounded crown (1.0" wide), rear face vertical down to the concave relief above the grip
-    extZ(g,f,[[-0.62,0.76],[-0.12,0.76],[-0.12,-0.3],[-0.62,-0.3]],1.0,0,[],0.14);
+    extZ(g,f,[[-0.62,0.80],[-0.12,0.80],[-0.12,-0.3],[-0.62,-0.3]],1.0,0,[],0.14);
     extZ(g,f,[[-0.62,0.1],[-0.12,0.1],...quad([-0.12,-0.05],[-0.08,-0.5],[0.48,-0.55],6),[0.62,-0.62],[0.62,-1.45],
       ...quad([0.55,-1.62],[0.3,-1.74],[0.0,-1.66],4).slice(1),...quad([-0.35,-1.56],[-0.62,-1.38],[-0.62,-1.15],4).slice(1)],0.86,0,[],0.06);
-    cyl(g,'hole',0.46,0.02,-0.63,0,0,'x',28); cyl(g,'hole',0.07,0.03,-0.58,-0.62,0,'x',10);
+    cyl(g,'hole',0.46,0.02,-0.63,0.15,0,'x',28); cyl(g,'hole',0.07,0.03,-0.58,-0.47,0,'x',10);
     // magwell: hollow tube, flared and cut at an angle (mouth 2.6 below at the front, 2.92 at the rear)
     const yF = -2.6, yR = -2.92, mouthA = Math.atan2(yF - yR, 7.08 - 4.2);
     const mw = [[4.38,-0.98],[7.0,-0.98],[7.0,-2.2],[7.08,yF],[4.2,yR],[4.33,-2.42]];
@@ -376,6 +378,8 @@ function buildModels(K){
       for (let i=0;i<6;i++) { const a = i/6*PI*2; box(g,'hole',0.6,0.08,0.18,7.45,Math.cos(a)*0.77,Math.sin(a)*0.77,a); } }
     else lathe(g,f,[[7.08,0.6],...threads(7.1,0.12,0.58,0.62,0.0625)],0,0,0,36);
     if (o.marks) decal(g,1.6,0.32,o.marks,1.6,0.28,-0.49,0,PI,0);
+    // v10 real frame: rail base 0.6 -> 0.803, body bottom -0.5 -> -0.65, lug pins -0.72 -> -0.87 (threads / collar ahead of the face stay round)
+    remapY(g, y => y > 0.6 ? y + 0.203 : y >= 0 ? y * (RAIL_Y / 0.6) : y >= -0.5 ? y * 1.3 : y - 0.15, x => x > 7.05);
     if (o.scale) g.scale.setScalar(o.scale); return g; }
 
   // Aero M4E1 Threaded / Enhanced uppers: Blender-made (blender/m4e1_upper.py); the procedural upper stands in until decoded
@@ -410,15 +414,30 @@ function buildModels(K){
   /* ---------------- HANDGUARDS (origin = upper front face) ----------------
      Tube = flat plates per cross-section face, M-LOK slots through-cut at real 32x7 mm / 40 mm pitch;
      solid barrel-nut section at the rear, end cap at the front. */
-  function handguard(o){ const g = G(), L = o.len, f = o.fin, rear = o.rear ?? 0.9, maxZ = Math.max(...o.prof.map(p => p[0]));
-    plates(g,f,o.prof,L,{slots:o.slots, t:0.1, margin:rear+0.12});
-    extX(g,f,o.prof,rear,0,[circ(0,0,o.id/2)],0.02);
-    extX(g,f,o.prof,0.22,L-0.22,[circ(0,0,o.id/2)],0.02);
-    if (o.rail === 'full') rail(g,f,L-0.1,0.05,0.6);
-    else { rail(g,f,o.railRear,0.05,0.6); rail(g,f,o.railFront,L-o.railFront-0.05,0.6);
-      for (const z of [-0.12,0.12]) box(g,'hole',L-o.railRear-o.railFront-0.4,0.02,0.05,o.railRear+(L-o.railRear-o.railFront)/2,o.topY+0.005,z); } // S-ONE indexing grooves
+  /* v10 real-world frame: the flat-top rail base is 0.803" above the bore (rail top 1.17"); the older handguard / upper profiles
+     were drawn with the rail base at 0.6, so their upper half is stretched (0..0.6 -> 0..0.803) and anything above moves up 0.203. */
+  const HGY = y => y > 0.6 ? y + 0.203 : y > 0 ? y * (RAIL_Y / 0.6) : y;
+  // bake every mesh of a group into group space and remap its vertex heights (vertices where keep(x,y,z) is true stay put)
+  function remapY(g, fy, keep){ g.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), ms = [];
+    g.traverse(o => { if (o.isMesh) ms.push(o); });
+    for (const m of ms) { const geo = m.geometry.clone(); geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld));
+      const P = geo.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); if (!keep || !keep(x,y,z)) P.setY(i, fy(y)); }
+      P.needsUpdate = true; geo.computeBoundingBox(); geo.computeBoundingSphere(); m.geometry = geo;
+      m.removeFromParent(); m.position.set(0,0,0); m.rotation.set(0,0,0); m.scale.set(1,1,1); g.add(m); }
+    [...g.children].forEach(c => { if (!c.isMesh && !c.children.length) g.remove(c); });
+    return g; }
+  const polyPath = pts => { const p = new THREE.Path(); p.moveTo(...pts[0]); for (const q of pts.slice(1)) p.lineTo(...q); p.closePath(); return p; };
+  function handguard(o){ const g = G(), L = o.len, f = o.fin, rear = o.rear ?? 0.9;
+    const prof = o.real ? o.prof : o.prof.map(([z,y]) => [z, HGY(y)]), maxZ = Math.max(...prof.map(p => p[0]));
+    const hole = () => o.hole ? polyPath(o.hole) : circ(0,0,o.id/2);
+    plates(g,f,prof,L,{slots:o.slots, t:0.1, margin:rear+0.12});
+    extX(g,f,prof,rear,0,[hole()],0.02);
+    extX(g,f,prof,0.22,L-0.22,[hole()],0.02);
+    if (o.rail === 'full') rail(g,f,L-0.1,0.05,RAIL_Y);
+    else { rail(g,f,o.railRear,0.05,RAIL_Y); rail(g,f,o.railFront,L-o.railFront-0.05,RAIL_Y);
+      for (const z of [-0.12,0.12]) box(g,'hole',L-o.railRear-o.railFront-0.4,0.02,0.05,o.railRear+(L-o.railRear-o.railFront)/2,HGY(o.topY)+0.005,z); } // S-ONE indexing grooves
     if (o.mark) decal(g,rear-0.1,0.5,o.mark,rear/2,o.markY ?? -0.25,maxZ+0.025,0,0,0);
-    o.extra?.(g,L);
+    if (o.extra) { const e = G(); o.extra(e,L); if (!o.real) remapY(e, HGY); for (const m of [...e.children]) g.add(m); }
     return g; }
   const octo = (w,top,bot,ch) => [[-w/2+ch,top],[w/2-ch,top],[w/2,top-ch],[w/2,bot+ch],[w/2-ch,bot],[-w/2+ch,bot],[-w/2,bot+ch],[-w/2,top-ch]];
   const RIGHT = PI/2, BOTTOM = PI, LEFT = 3*PI/2, LR45 = 3*PI/4, LL45 = 5*PI/4;

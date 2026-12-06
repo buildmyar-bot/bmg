@@ -17,7 +17,10 @@ i0 = next(i for i, p in enumerate(S) if abs(p[0] - 3.9718) < 1e-3); i1 = next(i 
 S = S[:i0 + 1] + rounded_poly([S[i0], (2.78, -3.17), S[i1]], [0, 0.1, 0], 4)[1:-1] + S[i1:]
 reset()
 
-W_BODY, W_MW, W_TANG, W_GUARD, W_RING = 0.43, 0.53, 0.43, 0.29, 0.76     # half widths (z)
+W_BODY, W_MW, W_TANG, W_GUARD = 0.43, 0.53, 0.43, 0.29                  # half widths (z)
+# v10 real frame: the lower is modelled in the lower-group frame (pins at y -0.72); the app places the group 0.15" lower, so the
+# bore / receiver-extension axis is at BY = +0.15 here (pins 0.87" below the bore). Ring = r 0.66 about that axis (traced top 0.80).
+BY, R_RING = 0.15, 0.66
 MOUTH = lambda x: -2.55 + (x - 6.47) * (0.44 / 2.5)                        # angled magwell mouth (front higher)
 
 def piece(name, region, hw, bev=None, segs=2, draft=0.0, yref=0.0):
@@ -41,10 +44,10 @@ guard = piece('guard', [(1.60, -1.58), (3.92, -1.58), (3.92, -3.5), (1.60, -3.5)
 flare = hull('flare', [(x, MOUTH(x) + dy, s * hw) for x in (3.92, 7.3) for dy, hw in ((0.45, W_MW - 0.03), (0.02, 0.585), (-0.4, 0.585)) for s in (-1, 1)])
 boolean(flare, prism('flare_s', S, -1, 1), 'INTERSECT')
 # buffer-tube ring (x <= -0.02): round about the bore (r 0.80) on top, flats at +-0.76, tapering into the body width at y -1.15
-ring = prism('ring', S, -0.8, 0.8); boolean(ring, box('rr', -1, -0.02, -1.15, 0.67, -2, 2), 'INTERSECT')   # flat on top of the ring (y 0.67) so it clears the charging-handle latch
-sec = [(0.8 * math.cos(a), 0.8 * math.sin(a)) for a in [i * math.pi / 32 for i in range(-4, 37)]] + [(-0.43, -1.15), (0.43, -1.15)]
+ring = prism('ring', [p for p in S], -0.8, 0.8); boolean(ring, box('rr', -1, -0.02, -1.15, 0.5, -2, 2), 'INTERSECT')
+boolean(ring, box('rtop', -0.56, -0.02, 0.45, 1.0, -0.8, 0.8), 'UNION')   # above the traced deck: the round ring (top = BY + R_RING = 0.81, traced 0.80) sets the shape
+sec = [(R_RING * math.cos(a), BY + R_RING * math.sin(a)) for a in [i * math.pi / 32 for i in range(-4, 37)]] + [(-0.43, -1.15), (0.43, -1.15)]
 boolean(ring, hull('rc', [(x, yy, zz) for x in (-1.5, 0.5) for zz, yy in sec]), 'INTERSECT')
-boolean(ring, box('rf', -2, 1, -2, 2, -W_RING, W_RING), 'INTERSECT')
 # left magazine-side pillar (rounded top, runs down into the flare) and right mag-button fence
 pil = [(4.96, -2.62), (4.96, -1.12)] + [(4.67 + 0.29 * math.cos(math.radians(a)), -1.12 + 0.2 * math.sin(math.radians(a))) for a in range(0, 181, 20)] + [(4.38, -2.70)]
 pillar = prism('pillar', pil, -(W_MW + 0.035), -(W_MW - 0.05), draft=0.021, yref=-0.60)
@@ -66,7 +69,7 @@ cuts += [hull('c_mouth', [(x, MOUTH(x) - 0.08 + dy, s * zz) for x, dy, zz in [(f
                          [(x, MOUTH(x) - 0.3, s * 0.555) for x in (f0, f1) for s in (-1, 1)])]
 cuts += [prism('c_guard', GUARD, -1, 1)]
 # buffer-tube bore (1-3/16-16 thread major dia.) through the ring into the receiver, entrance chamfer, thread grooves
-cuts += [cyl('c_bore', (0.2, 0, 0), 'x', 0.594, 1.6, 48), hull('c_chamf', [(-0.70, 0, 0)] + [(-0.56, 0.66 * math.cos(a), 0.66 * math.sin(a)) for a in [i * math.pi / 12 for i in range(24)]] + [(-0.47, 0.57 * math.cos(a), 0.57 * math.sin(a)) for a in [i * math.pi / 12 for i in range(24)]])]
+cuts += [cyl('c_bore', (0.2, BY, 0), 'x', 0.594, 1.6, 48), hull('c_chamf', [(-0.70, BY, 0)] + [(-0.60, BY + 0.645 * math.cos(a), 0.645 * math.sin(a)) for a in [i * math.pi / 12 for i in range(24)]] + [(-0.47, BY + 0.57 * math.cos(a), 0.57 * math.sin(a)) for a in [i * math.pi / 12 for i in range(24)]])]
 # pin holes (through): pivot, takedown, trigger + hammer pins, selector, bolt-catch plunger
 for i, (x, y, r) in enumerate([(6.75, -0.72, 0.126), (0.555, -0.72, 0.126), (3.25, -1.08, 0.08), (2.41, -1.40, 0.08), (1.35, -1.18, 0.19), (3.74, -1.28, 0.085)]):
     cuts.append(cyl('c_pin%d' % i, (x, y, 0), 'z', r, 2, 24 if r > 0.1 else 16))
@@ -97,6 +100,7 @@ prof = [(-0.50, 0.600)]
 for i in range(7): x = -0.48 + i * 0.0625; prof += [(x, 0.594), (x + 0.031, 0.562), (x + 0.0625, 0.594)]
 prof += [(prof[-1][0], 0.600)]
 thr = lathe_x('thr', prof, 48)
+for v in thr.data.vertices: v.co += V(0, BY, 0)
 for p_ in thr.data.polygons: p_.use_smooth = False
 lower = join([lower, thr])
 lower.name = 'm4e1_lower'
