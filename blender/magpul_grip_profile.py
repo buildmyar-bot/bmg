@@ -40,7 +40,10 @@ m[:, int((3.0 + 0.40) * PPI) + 1:] = 0
 def front_face(m):                       # front shelf: flat face at x 0.40 from the pad down to y -1.2 (fills the trace's small jog, keeps the trigger-guard seat rule)
     m[int((1.2 + 1.2) * PPI):int((1.2 + 0.0) * PPI) + 0, :] = m[int((1.2 + 1.2) * PPI):int((1.2 + 0.0) * PPI) + 0, :]
     r0, r1 = int((1.2 - 0.0) * PPI), int((1.2 + 1.2) * PPI); c0, c1 = int((3.0 + 0.2) * PPI), int((3.0 + 0.40) * PPI)
-    m[r0:r1, c0:c1] = 255; m[:, c1 + 1:] = 0; return m
+    m[r0:r1, c0:c1] = 255; m[:, c1 + 1:] = 0
+    # the horn's front wall stays behind the lower's tang rear face (x -1.06): no material above the pad in front of it
+    m[:r0 - 2, int((3.0 - 1.06) * PPI):] = 0
+    return m
 m = front_face(m)
 moeP = smooth(unraster(m), 0.045)
 # --- SL
