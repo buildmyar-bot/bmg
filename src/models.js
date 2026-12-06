@@ -686,9 +686,11 @@ function buildModels(K){
         prof:roundFlats(0.75,-0.05,0.6,[RIGHT,LR45,BOTTOM,LL45,LEFT]), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT], mark:hgMark('AERO','ATLAS S-ONE'), markY:-0.05,
         extra:(g,L) => { for (const [z,y] of [[0.76,-0.05],[-0.76,-0.05],[0,-0.81]]) { cyl(g,'hole',0.18,0.04,L-0.45,y,z,z?'z':'y',16); }
           for (const z of [-0.22,0.22]) cyl(g,'steel',0.16,0.45,0.45,-0.82,z,'z',16); cyl(g,'steel',0.06,0.95,0.45,-0.82,0,'z',10); }}), // ATLAS taper-lock nuts + turnbuckle
-    'aero-enh-15': () => handguard({len:15, id:1.6, rear:1.0, fin:'anoBlack', rail:'full', prof:octo(1.72,0.6,-0.92,0.38), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
-        mark:hgMark('AERO','ENHANCED'), markY:-0.15,
-        extra:(g) => { for (const s of [-1,1]) cyl(g,'steel',0.07,0.3,0.6,-0.6,s*0.8,'z',10); }}),
+    // real frame (v10): slides over the M4E1 Enhanced collar (sides +-0.78, top 0.73 / teeth 0.86, bottom -0.89); clamp screws at the collar holes
+    'aero-enh-15': () => handguard({len:15, rear:1.0, fin:'anoBlack', rail:'full', real:true, prof:octo(1.84,1.0,-1.05,0.42), slots:[RIGHT,LR45,BOTTOM,LL45,LEFT],
+        hole:[[-0.52,0.89],[0.52,0.89],[0.81,0.60],[0.81,-0.62],[0.51,-0.92],[-0.51,-0.92],[-0.81,-0.62],[-0.81,0.60]],
+        mark:hgMark('AERO','ENHANCED'), markY:-0.2,
+        extra:(g) => { for (const s of [-1,1]) for (const x of [0.2,0.5]) for (const y of [0.45,-0.45]) cyl(g,'steel',0.07,0.03,x,y,s*0.92,'z',12); }}),
     // ---- Muzzle devices
     'sf-warcomp-556': () => warcomp(2.7,0.46,'dlc'),
     'sf-warcomp-762': () => warcomp(2.9,0.52,'dlc'),
