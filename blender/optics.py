@@ -185,17 +185,22 @@ def lrp():
     P(cyl('nut', (1.11, -0.08, -0.78), 'z', 0.16, 0.14, 6), 'steel', 0.015, 1)
 
 def fast():
-    h = 2.26
-    for xc in (-0.33, 0.33):
-        r = ring30('ring', xc - 0.16, xc + 0.16, 0.8); r.location = V(0, h, 0); apply_loc(r)
-        tw = prism('tower', [(xc - 0.22, 0.3), (xc + 0.22, 0.3), (xc + 0.16, h - 0.6), (xc - 0.16, h - 0.6)], -0.4, 0.4)
-        boolean(r, tw, 'UNION'); P(r, 'anoBlack', 0.03, 2)
-    P(box('web', -0.5, 0.5, 0.28, 0.62, -0.32, 0.32), 'anoBlack', 0.03, 2)
-    P(box('base', -0.7, 0.7, 0.0, 0.32, -0.62, 0.62), 'anoBlack', 0.04, 2)
-    for x in (-0.3, 0.3): P(cyl('bolt', (x, 0.15, 0.05), 'z', 0.09, 1.8, 16), 'steel')
+    # Unity FAST PRO 2.26" (maker photos, same left view as the LRP shot): ONE 30 mm ring clamped on the tube 0.82" ahead of the housing,
+    # its top half carries the two-hole built-in rear sight; an angled post (front edge vertical, rear edge leaning back) with a lightening
+    # slot; 1.32" clamp base with two cross bolts. Mount frame x = 0 at the base centre, ring centre 0.25 ahead of it.
+    h = 2.26; xr = 0.25
+    r = ring30('ring', xr - 0.41, xr + 0.41, 0.78); r.location = V(0, h, 0); apply_loc(r)
+    post = prism('post', [(0.66, h - 0.4), (0.66, 0.24), (-0.66, 0.24), (-0.66, 0.42), (-0.16, 1.82), (-0.16, h - 0.4)], -0.42, 0.42)
+    boolean(post, box('slot', -0.45, 0.45, 0.8, 1.45, -0.13, 0.13))
+    boolean(r, post, 'UNION'); P(r, 'anoBlack', 0.03, 2)
+    top = box('sight', xr - 0.41, xr + 0.41, h + 0.5, h + 0.77, -0.5, 0.5)
+    for x in (xr - 0.18, xr + 0.18): boolean(top, cyl('ap', (x, h + 0.63, 0), 'y', 0.07, 0.4, 16))
+    P(top, 'anoBlack', 0.025, 2)
+    P(box('base', -0.66, 0.66, -0.02, 0.25, -0.62, 0.62), 'anoBlack', 0.04, 2)
+    for sg in (-1, 1):
+        P(box('jaw', -0.66, 0.66, -0.2, 0.02, sg * 0.44 if sg > 0 else -0.62, 0.62 if sg > 0 else -0.44), 'anoBlack', 0.03, 2)
+    for x in (0.48, -0.39): P(cyl('bolt', (x, 0.1, -0.66), 'z', 0.09, 0.08, 6), 'steel', 0.01, 1)
     P(box('lug', -0.09, 0.09, -0.1, 0.0, -0.42, 0.42), 'anoBlack')
-    ap = box('aperture', -0.55, -0.43, 0.6, h - 0.95, -0.3, 0.3)                    # built-in rear sight leaf
-    boolean(ap, cyl('peep', (-0.49, h - 1.15, 0), 'x', 0.05, 0.3, 16)); P(ap, 'anoBlack', 0.02, 1)
 
 {'spitfire': spitfire, 'hs510c': hs510c, 'aimpro': aimpro, 'lrp': lrp, 'fast': fast}.get(VAR, lambda: lpvo(LP[VAR]))()
 print('TRIS', sum(tris(o) for o in parts), VAR)

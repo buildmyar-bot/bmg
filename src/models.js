@@ -803,7 +803,7 @@ function buildModels(K){
         extZ(g,'anoBlack',[[-0.62,0.08],[0.62,0.08],[0.5,h-0.82],[-0.5,h-0.82]],1.0,0,[],0.05); clampBase(g,'anoBlack',1.6,0.3,1.25);
         const lv = G(); g.add(lv); lv.position.set(-0.55,0.18,0.7); lv.rotation.z = 0.12;                                              // LRP throw lever (right)
         extZ(lv,'anoBlack2',[[0,-0.08],[1.25,-0.04],[1.3,0.08],[0,0.08]],0.14,0,[],0.03); cyl(lv,'anoBlack2',0.14,0.16,0,0,0,'z',16); return g; },
-    'aimpoint-pro-fast': () => { { const g = glbOptic('aimpro', 2.26, G(), -0.775); if (g && glbOptic('fast', 0, g)) return g; } const g = G(), h = 2.26; aimpointBody(g,h);
+    'aimpoint-pro-fast': () => { { const g = glbOptic('aimpro', 2.26, G(), 0.08); if (g && glbOptic('fast', 0, g)) return g; } const g = G(), h = 2.26; aimpointBody(g,h);
         for (const x of [-0.5,0.5]) { lathe(g,'anoBlack',[[x-0.17,0.86],[x-0.17,1.02],[x+0.17,1.02],[x+0.17,0.86]],0,h,0,36);
           extZ(g,'anoBlack',[[x-0.2,0.2],[x+0.2,0.2],[x+0.17,h-0.86],[x-0.17,h-0.86]],0.55,0,[],0.04); }
         clampBase(g,'anoBlack',1.7,0.32,1.2); rbox(g,'anoBlack2',0.8,0.14,0.1,0.03,0.1,0.22,0.66);
