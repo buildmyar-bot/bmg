@@ -666,3 +666,19 @@ Ranked by how often a builder picks/sees the slot, then the most common parts in
 
 **Light detail (real dims, simple shape):**
 muzzle devices (16), gas blocks (10), gas tubes (6), buffer tubes/kits (9), buffers (9), buffer springs (4), castle nuts (3), end plates (4), barrel nuts (3), crush washers/shims (5), LPKs (4), front BUIS (2), light mounts (6), pressure switches (8), QD mounts (4), rail covers (3), slings (6).
+
+### v14 — Optics rebuilt in Blender (real inch frame, one shared script)
+- Script: `blender/optics.py <variant>` → `assets/optics_<variant>.glb`; wired in models.js through `glbOptic(v, y)` (procedural models stay as fallback). Materials are named after app finishes (OPT_FIN). No logos or text.
+- Shared geometry: one `lpvo()` builder drives Strike Eagle 1-6 / 1-8, Venom, Viper PST Gen II and Razor HD Gen III (same parts, only Vortex's L/H dimensions change); one Aimpoint PRO body GLB (`optics_aimpro`) is reused by both the LRP and FAST items, with the mount as its own GLB (`optics_lrp`, `optics_fast`); HE510C-GR reuses the HS510C model.
+- Vortex dimension tables (inches; L1 overall, L2 front tube, L3 rear tube, L4 mounting length, L6 eyepiece, H1 objective, H2 eyepiece), from vortexoptics.com product pages / manuals:
+  - Strike Eagle 1-6x24: 10.5 / 2.9 / 2.1 / 6.6 / 3.9, H1 1.2, H2 1.7, 30 mm, 18.5 oz
+  - Strike Eagle 1-8x24: 10.0 / 2.9 / 1.9 / 6.4 / 3.5, H1 1.2, H2 1.7, 30 mm, 17.4 oz
+  - Venom 1-6x24: 10.3 / 2.8 / 2.3 / 6.7 / (3.5 derived), H1 1.2, H2 1.8, 30 mm, 19.5 oz
+  - Viper PST Gen II 1-6x24: 10.83 / 3.0 / 2.19 / 6.85 / 3.44, L5 0.5, H1 1.29, H2 1.81, 30 mm, 22.7 oz
+  - Razor HD Gen III 1-10x24: 10.1, mounting length 6.3 (front 2.0, rear 2.5), eyepiece 3.4, objective 0.4, H 1.3 / 1.8, 34 mm, 21.5 oz (manual M-00274)
+  - Turret cap heights are not published: estimated from the maker 3/4 photos (approx).
+- Spitfire HD Gen II 3x: 3.0" long, 9.3 oz, 21 mm objective (Vortex). Width 1.92", top 1.46" above the axis, 1.42" clamp: measured from the maker front photo (scale from the rail, approx). Axis kept at catalog 1.6".
+- Holosun HS510C: 3.3 x 1.68 x 1.78 in, 4.94 oz, window 0.91 x 1.26, 1.41" dot height (holosun.com). Side outline traced by hand from the maker right-side photo at 198.5 px/in (3.3" length).
+- Aimpoint PRO: optic 115 x 55 x 55 mm (w/o covers); LRP + standard spacer = 39 mm (1.535") axis → catalog height changed 1.5 → 1.535. Unity FAST PRO: 2.26" axis, under 1.9 W x 1.4 L x 3.1 H in, two cross-bolts, built-in adjustable rear BUIS (unitytactical.com). LRP mount shape is approx (no published drawing).
+- Refs: previews/ref-vtx-*.jpg (Vortex 3/4 product shots), ref-holosun-510c-side-{r,l}.jpg, ref-holosun-510c-3q.jpg, ref-aimpoint-pro-{side-l,side-r,3q,side-caps}.jpg. Compare sheets: previews/v14/v14-compare-*.png.
+- Gaps: turret saddles are simple cylinders (real Vortex saddles are blended castings); no knurl/serration geometry (finish only); Spitfire body is a rounded extrusion, not the real faceted shell; HS510C lacks the side screw/rail details and the QD lever is a plain bar; Aimpoint photos show the QRP2 mount, not LRP/FAST, so mount shapes are from specs only; Razor is modelled black (maker photos are burnt bronze).

@@ -65,11 +65,11 @@ def lpvo(d):
     P(lv, 'anoBlack2', 0.02, 1)
     # turret housing: saddle collar + three turret bosses (elevation top, windage right, illumination left)
     P(lathe('collar', [(xtf, rT - 0.01), (xtf, rT + 0.08), (xtf - 0.08, rT + 0.16), (xtr + 0.08, rT + 0.16), (xtr, rT + 0.08), (xtr, rT - 0.01)], 64), 'anoBlack')
-    rb = min(0.5, Wt / 2 - 0.04)
+    rb = min(0.56, Wt / 2 - 0.02)
     for ax in [(0, 1, 0), (0, 0, 1), (0, 0, -1)]:
         b = cyl('boss', (xc, ax[1] * (rT + 0.18) / 2 + ax[1] * 0.06, ax[2] * (rT + 0.18) / 2 + ax[2] * 0.06), ax, rb, rT + 0.3, 40)
         P(b, 'anoBlack', 0.03, 2)
-    tt = d['tt']; capR = rb - 0.03
+    tt = d['tt'] + 0.08; capR = rb - 0.02
     for ax, mat in [((0, 1, 0), 'knurlBlack'), ((0, 0, 1), 'knurlBlack'), ((0, 0, -1), 'serrBlack')]:
         top = tt if mat != 'serrBlack' else tt - 0.06
         h0 = rT + 0.36
@@ -124,7 +124,7 @@ def hs510c():
 XO = -0.72                                                     # body shift so the 30 mm ring zone is centred on x = 0
 def aimpro():
     s = lambda pr: [(x + XO, r) for x, r in pr]
-    P(lathe('front', s([(2.27, 0), (2.27, 0.85), (2.2, 0.89), (1.62, 0.82), (1.46, 0.62), (1.46, 0)]), 64), 'anoBlack')
+    P(lathe('front', s([(2.27, 0), (2.27, 0.9), (2.2, 0.93), (1.62, 0.86), (1.46, 0.7), (1.46, 0)]), 64), 'anoBlack')
     P(lathe('tube', s([(1.5, 0), (1.5, 0.59), (-0.05, 0.59), (-0.05, 0)]), 48), 'anoBlack')
     # main housing: round lower half + boxed upper (top 1.12 above axis), ends chamfered
     sec = mirror_sec([(0.0, 1.12), (0.5, 1.12), (0.7, 0.95), (0.8, 0.5), (0.86, 0.0), (0.78, -0.4), (0.55, -0.72), (0.0, -0.84)])
@@ -136,7 +136,7 @@ def aimpro():
     knob('elev', (-0.9 + XO, 1.12, 0.1), (0, 1, 0), 0.4, 0.2, 'anoBlack2', 0.04, 36)
     knob('wind', (-0.9 + XO, 0.0, 0.84), (0, 0, 1), 0.44, 0.2, 'anoBlack2', 0.04, 36)
     # closed flip covers (rubber), objective lens
-    P(lathe('fcap', s([(2.2, 0.8), (2.2, 1.02), (2.35, 1.12), (3.1, 1.12), (3.25, 1.0), (3.27, 0), (3.17, 0), (3.15, 0.8)]), 48), 'rubber')
+    P(lathe('fcap', s([(2.2, 0.8), (2.2, 1.08), (2.35, 1.2), (3.1, 1.2), (3.25, 1.06), (3.27, 0), (3.17, 0), (3.15, 0.8)]), 48), 'rubber')
     P(lathe('rcap', s([(-2.2, 0.7), (-2.2, 0.98), (-2.35, 1.02), (-2.85, 1.02), (-2.95, 0.92), (-2.95, 0), (-2.86, 0), (-2.84, 0.7)]), 48), 'rubber')
     for x, sg in ((3.0, 1), (-2.7, -1)):
         P(box('tab', x + XO - 0.15, x + XO + 0.15, 0.95, 1.3, -0.25, 0.25), 'rubber', 0.06, 2)
