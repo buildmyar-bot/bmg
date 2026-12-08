@@ -532,8 +532,8 @@ function buildModels(K){
       cyl(c,f,0.9,0.1,Math.sign(x)*0.08,0.9,0,'x',32); rbox(c,'rubber',0.12,0.25,0.4,0.03,Math.sign(x)*0.1,1.85,0); } }
   // v14 Blender optics (assets/optics_<v>.glb): materials are named after finishes; body at axis height y (0 for parts built in place)
   const OPT_FIN = {anoBlack:'anoBlack', anoBlack2:'anoBlack2', knurlBlack:'knurlBlack', serrBlack:'serrBlack', rubber:'rubber', glass:'glass',
-    lensCoat:'lensCoat', amberLens:'amberLens', solar:'solar', steel:'steel', hole:'hole'};
-  function glbOptic(v, y = 0, g = G()){ const s = glbPart('optics_' + v, 'anoBlack', OPT_FIN); if (!s) return null; s.position.y = y; g.add(s); return g; }
+    lensCoat:'lensCoat', amberLens:'amberLens', solar:'solar', steel:'steel', hole:'hole', fde:'ddc', smoke:'smoke'};
+  function glbOptic(v, y = 0, g = G(), x = 0){ const s = glbPart('optics_' + v, 'anoBlack', OPT_FIN); if (!s) return null; s.position.y = y; s.position.x = x; g.add(s); return g; }
   function ghostMount(g,h,len){ box(g,'ghost',len,h-0.55,1.2,0,(h-0.55)/2,0).name = 'ghost'; }   // stand-in mount; removed when a real mount is picked
   // Picatinny clamp base (spans slots), with recoil lug
   function clampBase(g,f,len,hgt=0.3,w=1.15){ rbox(g,f,len,hgt,w,0.05,0,hgt/2-0.02,0); box(g,f,0.18,0.1,0.84,0,-0.04,0); }
@@ -798,12 +798,12 @@ function buildModels(K){
         extY(g,'anoBlack',[[0.02,-0.3],[0.02,-0.98],[-0.15,-1.08],[-0.48,-1.0],[-0.52,0],[-0.48,1.0],[-0.15,1.08],[0.02,0.98],[0.02,0.3]],0.26,0.13);
         for (const s of [-1,1]) box(g,'anoBlack',0.35,0.22,0.12,-0.3,-0.05,s*1.0,0,0,0); return g; },
     // ---- Optics
-    'aimpoint-pro-lrp': () => { { const g = glbOptic('aimpro', 1.535); if (g && glbOptic('lrp', 0, g)) return g; } const g = G(), h = 1.5; aimpointBody(g,h);
+    'aimpoint-pro-lrp': () => { { const g = glbOptic('aimpro', 1.536, G(), 0.80); if (g && glbOptic('lrp', 0, g)) return g; } const g = G(), h = 1.5; aimpointBody(g,h);
         lathe(g,'anoBlack',[[-0.42,0.86],[-0.42,1.0],[-0.38,1.05],[0.38,1.05],[0.42,1.0],[0.42,0.86]],0,h,0,36);                         // ring
         extZ(g,'anoBlack',[[-0.62,0.08],[0.62,0.08],[0.5,h-0.82],[-0.5,h-0.82]],1.0,0,[],0.05); clampBase(g,'anoBlack',1.6,0.3,1.25);
         const lv = G(); g.add(lv); lv.position.set(-0.55,0.18,0.7); lv.rotation.z = 0.12;                                              // LRP throw lever (right)
         extZ(lv,'anoBlack2',[[0,-0.08],[1.25,-0.04],[1.3,0.08],[0,0.08]],0.14,0,[],0.03); cyl(lv,'anoBlack2',0.14,0.16,0,0,0,'z',16); return g; },
-    'aimpoint-pro-fast': () => { { const g = glbOptic('aimpro', 2.26); if (g && glbOptic('fast', 0, g)) return g; } const g = G(), h = 2.26; aimpointBody(g,h);
+    'aimpoint-pro-fast': () => { { const g = glbOptic('aimpro', 2.26, G(), -0.775); if (g && glbOptic('fast', 0, g)) return g; } const g = G(), h = 2.26; aimpointBody(g,h);
         for (const x of [-0.5,0.5]) { lathe(g,'anoBlack',[[x-0.17,0.86],[x-0.17,1.02],[x+0.17,1.02],[x+0.17,0.86]],0,h,0,36);
           extZ(g,'anoBlack',[[x-0.2,0.2],[x+0.2,0.2],[x+0.17,h-0.86],[x-0.17,h-0.86]],0.55,0,[],0.04); }
         clampBase(g,'anoBlack',1.7,0.32,1.2); rbox(g,'anoBlack2',0.8,0.14,0.1,0.03,0.1,0.22,0.66);

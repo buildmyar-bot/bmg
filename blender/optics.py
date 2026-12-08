@@ -16,7 +16,7 @@ MATS = {}
 def M(ob, name):
     rgb = {'anoBlack': (0.05, 0.05, 0.055), 'anoBlack2': (0.09, 0.09, 0.095), 'knurlBlack': (0.06, 0.06, 0.065), 'serrBlack': (0.06, 0.06, 0.065),
            'rubber': (0.04, 0.04, 0.04), 'glass': (0.2, 0.3, 0.3), 'lensCoat': (0.1, 0.35, 0.25), 'amberLens': (0.8, 0.4, 0.1),
-           'solar': (0.05, 0.07, 0.12), 'steel': (0.3, 0.3, 0.3), 'hole': (0.01, 0.01, 0.01)}[name]
+           'solar': (0.05, 0.07, 0.12), 'steel': (0.3, 0.3, 0.3), 'hole': (0.01, 0.01, 0.01), 'fde': (0.45, 0.4, 0.3), 'smoke': (0.04, 0.04, 0.045)}[name]
     if name not in MATS: MATS[name] = material(name, rgb, 0.4, 0.5)
     ob.data.materials.append(MATS[name]); return ob
 parts = []
@@ -120,49 +120,82 @@ def hs510c():
     for x in (0.25, 0.6): P(box('btn', x - 0.12, x + 0.12, 0.42, 0.62, -W - 0.05, -W + 0.01), 'rubber', 0.03, 2)
     P(box('solar', -1.5, -0.95, 1.08, 1.11, -0.45, 0.45), 'solar')
 
-# ======================= Aimpoint PRO body + mounts =======================
-XO = -0.72                                                     # body shift so the 30 mm ring zone is centred on x = 0
+# ======================= Aimpoint PRO body + mounts (v15: traced from the maker's LRP side photo, 195.3 px/in) =======================
+# Body frame: x = 0 at the centre of the tube zone the mount ring clamps, optical axis at y = 0, +x muzzle, +z right side.
+# Photo-measured (left side view): hood r 0.81, tube r 0.59 (30 mm), housing 1.84 long x 1.89 tall (top 1.20 above the axis, bottom 0.69
+# below), 1.76 wide; rear hood r 0.65. Right side: windage cap (X slot) + top rotary/battery cylinder with knurled rings; left side plain.
+import math as _m
+def disc(name, hinge, u, R, t, mat, tilt=0.0):
+    """Flip cover: disc of radius R lying along the in-plane direction u from the hinge point (side plane x,y)."""
+    L = _m.hypot(*u); ux, uy = u[0] / L, u[1] / L; nx, ny = -uy, ux
+    c = (hinge[0] + ux * R + nx * t / 2, hinge[1] + uy * R + ny * t / 2, 0)
+    return P(cyl(name, c, (nx, ny, 0), R, t, 40), mat, 0.03, 2, 30)
 def aimpro():
-    s = lambda pr: [(x + XO, r) for x, r in pr]
-    P(lathe('front', s([(2.27, 0), (2.27, 0.9), (2.2, 0.93), (1.62, 0.86), (1.46, 0.7), (1.46, 0)]), 64), 'anoBlack')
-    P(lathe('tube', s([(1.5, 0), (1.5, 0.59), (-0.05, 0.59), (-0.05, 0)]), 48), 'anoBlack')
-    # main housing: round lower half + boxed upper (top 1.12 above axis), ends chamfered
-    sec = mirror_sec([(0.0, 1.12), (0.5, 1.12), (0.7, 0.95), (0.8, 0.5), (0.86, 0.0), (0.78, -0.4), (0.55, -0.72), (0.0, -0.84)])
-    hsg = xprism('hsg', sec, -2.15 + XO, -0.03 + XO); P(hsg, 'anoBlack', 0.06, 3, 30)
-    P(lathe('rear', s([(-2.1, 0), (-2.1, 0.8), (-2.24, 0.8), (-2.24, 0)]), 48), 'anoBlack')
-    # battery tube along the top-left with the rotary switch at its rear; elevation cap on top; windage cap on the right
-    P(cyl('batt', (-1.05 + XO, 0.82, -0.6), 'x', 0.36, 2.0, 32), 'anoBlack', 0.04, 2)
-    P(cyl('switch', (-2.22 + XO, 0.82, -0.6), 'x', 0.39, 0.34, 32), 'knurlBlack', 0.03, 2)
-    knob('elev', (-0.9 + XO, 1.12, 0.1), (0, 1, 0), 0.4, 0.2, 'anoBlack2', 0.04, 36)
-    knob('wind', (-0.9 + XO, 0.0, 0.84), (0, 0, 1), 0.44, 0.2, 'anoBlack2', 0.04, 36)
-    # closed flip covers (rubber), objective lens
-    P(lathe('fcap', s([(2.2, 0.8), (2.2, 1.08), (2.35, 1.2), (3.1, 1.2), (3.25, 1.06), (3.27, 0), (3.17, 0), (3.15, 0.8)]), 48), 'rubber')
-    P(lathe('rcap', s([(-2.2, 0.7), (-2.2, 0.98), (-2.35, 1.02), (-2.85, 1.02), (-2.95, 0.92), (-2.95, 0), (-2.86, 0), (-2.84, 0.7)]), 48), 'rubber')
-    for x, sg in ((3.0, 1), (-2.7, -1)):
-        P(box('tab', x + XO - 0.15, x + XO + 0.15, 0.95, 1.3, -0.25, 0.25), 'rubber', 0.06, 2)
+    # front hood + tube + lens recess
+    P(lathe('front', [(1.86, 0), (1.86, 0.66), (2.1, 0.68), (2.13, 0.72), (2.13, 0.8), (2.0, 0.82), (1.4, 0.82), (1.36, 0.75), (1.2, 0.72), (0.88, 0.71),
+                      (0.6, 0.59), (-0.7, 0.59), (-0.7, 0)], 64), 'anoBlack')
+    P(cyl('flens', (1.88, 0, 0), 'x', 0.66, 0.02, 40), 'lensCoat')
+    # housing: side outline extruded across 1.76", rounded all round
+    pts = [(-0.65, -0.69), (-2.49, -0.69), (-2.49, 1.20), (-0.65, 1.20)]
+    hs = prism('hsg', rounded_poly(pts, [0.2, 0.55, 0.45, 0.08], 8), -0.88, 0.88)
+    boolean(hs, cyl('pocket', (-1.44, 1.2, 0), 'y', 0.5, 0.28, 40))                 # elevation-cap pocket
+    boolean(hs, box('notch', -2.6, -0.5, 0.92, 1.4, 0.3, 1.0))                        # top-right notch the rotary cylinder sits in
+    P(hs, 'anoBlack', 0.2, 4, 30)
+    knob('elev', (-1.44, 1.02, 0), (0, 1, 0), 0.4, 0.1, 'knurlBlack', 0.03, 40)     # elevation cap (top ellipse sits in the pocket)
+    P(cyl('lanyard', (-1.05, 1.12, 0.0), 'z', 0.03, 0.2, 10), 'steel')
+    # right side: windage cap with its X slot; top-right rotary / battery cylinder with knurled rings at both ends
+    knob('wind', (-1.55, 0.04, 0.86), (0, 0, 1), 0.44, 0.1, 'anoBlack2', 0.025, 40)
+    for a in (45, -45):
+        ca, sa = _m.cos(_m.radians(a)), _m.sin(_m.radians(a)); hw, hl = 0.025, 0.36
+        q = [(-1.55 + ca * x - sa * y, 0.04 + sa * x + ca * y) for x, y in [(-hl, -hw), (hl, -hw), (hl, hw), (-hl, hw)]]
+        P(prism('slot', q, 0.955, 0.965), 'hole')
+    P(cyl('batt', (-1.55, 0.95, 0.58), 'x', 0.3, 2.05, 32), 'anoBlack', 0.02, 2)
+    for xr in (-0.52, -2.56):
+        P(cyl('ring', (xr, 1.0, 0.58), 'x', 0.46, 0.24, 36), 'knurlBlack', 0.025, 2)
+    # rear hood
+    P(lathe('rear', [(-2.4, 0), (-2.4, 0.7), (-2.8, 0.7), (-2.93, 0.66), (-2.98, 0.58), (-2.98, 0.5), (-2.9, 0.5), (-2.78, 0.48), (-2.78, 0)], 64), 'anoBlack')
+    P(cyl('rglass', (-2.79, 0, 0), 'x', 0.5, 0.02, 40), 'glass')
+    # hinge ears and the two flip covers, shown open like the maker's product photo (front solid, rear a dark translucent smoke)
+    for xh, dx in ((1.98, 1), (-2.62, -1)):
+        for z in (-0.28, 0.28): P(box('ear', xh - 0.17, xh + 0.17, 0.66, 1.08, z - 0.08, z + 0.08), 'anoBlack', 0.04, 2)
+    disc('fcap', (1.93, 1.0), (-0.866, 0.5), 0.92, 0.2, 'rubber')          # front cover: opens to the rear, 30 deg above horizontal
+    disc('rcap', (-2.66, 1.03), (0.79, 0.61), 0.78, 0.2, 'smoke')          # rear cover: opens forward, 38 deg above horizontal
+def box_(name, x0, x1, y0, y1, z0, z1): return box(name, x0, x1, y0, y1, z0, z1)
 def ring30(name, x0, x1, ro):
     return lathe_x(name, [(x0, 0.6), (x0, ro), (x1, ro), (x1, 0.6)], 48)
 def lrp():
-    h = 1.535                                                 # 39 mm optical axis (LRP + standard spacer)
-    r = ring30('ring', -0.32, 0.32, 0.82); r.location = V(0, h, 0); apply_loc(r)
-    tw = prism('tower', [(-0.45, 0.25), (0.45, 0.25), (0.32, h - 0.55), (-0.32, h - 0.55)], -0.48, 0.48)
-    boolean(r, tw, 'UNION'); P(r, 'anoBlack', 0.03, 2)
-    P(box('base', -0.82, 0.82, 0.0, 0.3, -0.62, 0.62), 'anoBlack', 0.04, 2)
-    P(box('lug', -0.09, 0.09, -0.1, 0.0, -0.42, 0.42), 'anoBlack')
-    lv = prism('lever', [(-0.75, 0.04), (0.55, 0.06), (0.6, 0.2), (-0.75, 0.2)], 0.62, 0.76); P(lv, 'anoBlack2', 0.03, 2)
-    P(cyl('pivot', (0.45, 0.13, 0.69), 'z', 0.13, 0.16, 20), 'anoBlack2')
+    # mount frame: x = 0 at the clamp centre, y = 0 at the rail top. Photo: optic axis 1.536 above the rail top, body ring zone 0.80 forward.
+    h = 1.536; xr = 0.80
+    # top ring block clamping the tube (1.24 long, top 0.73 above the axis) with a cross-slot band and two cross-bolt heads
+    rb = box('ringblk', xr - 0.62, xr + 0.62, 0.62, h + 0.73, -0.72, 0.72); P(rb, 'anoBlack', 0.05, 3, 30)
+    P(box('band', xr - 0.6, xr + 0.6, h - 0.14, h + 0.1, -0.76, 0.76), 'anoBlack2', 0.015, 1)
+    for x in (xr + 0.17, xr - 0.1): P(cyl('bolt', (x, h + 0.62, -0.66), 'z', 0.065, 0.08, 14), 'steel')
+    # spacer / base plate with the row of 8 lightening holes
+    pl = box('plate', -1.39, 1.39, 0.11, 0.74, -0.62, 0.62)
+    for k in range(8): boolean(pl, cyl('hole', (-0.805 + 0.23 * k, 0.37, 0), 'z', 0.065, 1.4, 16))
+    P(pl, 'anoBlack', 0.03, 2)
+    # clamp body around the rail: outer jaws only (|z| 0.44..0.72) so nothing sits inside the rail; lug at the centre
+    for sg in (-1, 1):
+        P(box('jaw', -1.44, 1.44, -0.5, 0.12, sg * 0.44 if sg > 0 else -0.72, 0.72 if sg > 0 else -0.44), 'anoBlack', 0.04, 2)
+    P(box('lug', -0.09, 0.09, -0.12, 0.0, -0.42, 0.42), 'anoBlack')
+    # throw lever (FDE) on the left side, pivot forward, tail past the rear of the clamp; hex clamp nut at the front
+    lv = prism('lever', [(1.0, -0.17), (0.6, -0.2), (-0.8, -0.14), (-1.55, -0.1), (-1.9, -0.14), (-1.92, -0.48), (-1.4, -0.52), (-0.5, -0.5), (0.6, -0.5), (1.0, -0.45)], -0.84, -0.7)
+    P(lv, 'fde', 0.02, 2)
+    for k in range(5): P(box('rib', -1.15 - 0.1 * k, -1.1 - 0.1 * k, -0.52, -0.1, -0.86, -0.83), 'fde')
+    P(cyl('nut', (1.11, -0.08, -0.78), 'z', 0.16, 0.14, 6), 'steel', 0.015, 1)
+
 def fast():
     h = 2.26
-    for xc in (-0.47, 0.47):
-        r = ring30('ring', xc - 0.18, xc + 0.18, 0.8); r.location = V(0, h, 0); apply_loc(r)
-        tw = prism('tower', [(xc - 0.24, 0.3), (xc + 0.24, 0.3), (xc + 0.18, h - 0.6), (xc - 0.18, h - 0.6)], -0.4, 0.4)
+    for xc in (-0.33, 0.33):
+        r = ring30('ring', xc - 0.16, xc + 0.16, 0.8); r.location = V(0, h, 0); apply_loc(r)
+        tw = prism('tower', [(xc - 0.22, 0.3), (xc + 0.22, 0.3), (xc + 0.16, h - 0.6), (xc - 0.16, h - 0.6)], -0.4, 0.4)
         boolean(r, tw, 'UNION'); P(r, 'anoBlack', 0.03, 2)
-    P(box('web', -0.6, 0.6, 0.28, 0.62, -0.32, 0.32), 'anoBlack', 0.03, 2)
+    P(box('web', -0.5, 0.5, 0.28, 0.62, -0.32, 0.32), 'anoBlack', 0.03, 2)
     P(box('base', -0.7, 0.7, 0.0, 0.32, -0.62, 0.62), 'anoBlack', 0.04, 2)
-    for x in (-0.38, 0.38): P(cyl('bolt', (x, 0.15, 0.05), 'z', 0.09, 1.8, 16), 'steel')
+    for x in (-0.3, 0.3): P(cyl('bolt', (x, 0.15, 0.05), 'z', 0.09, 1.8, 16), 'steel')
     P(box('lug', -0.09, 0.09, -0.1, 0.0, -0.42, 0.42), 'anoBlack')
-    ap = box('aperture', -0.72, -0.6, 0.6, h - 0.95, -0.3, 0.3)                    # built-in rear sight leaf
-    boolean(ap, cyl('peep', (-0.66, h - 1.15, 0), 'x', 0.05, 0.3, 16)); P(ap, 'anoBlack', 0.02, 1)
+    ap = box('aperture', -0.55, -0.43, 0.6, h - 0.95, -0.3, 0.3)                    # built-in rear sight leaf
+    boolean(ap, cyl('peep', (-0.49, h - 1.15, 0), 'x', 0.05, 0.3, 16)); P(ap, 'anoBlack', 0.02, 1)
 
 {'spitfire': spitfire, 'hs510c': hs510c, 'aimpro': aimpro, 'lrp': lrp, 'fast': fast}.get(VAR, lambda: lpvo(LP[VAR]))()
 print('TRIS', sum(tris(o) for o in parts), VAR)
