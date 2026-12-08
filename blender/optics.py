@@ -78,24 +78,38 @@ def lpvo(d):
     P(cyl('obj', (xf - 0.15, 0, 0), 'x', rOb - 0.1, 0.02, 40), 'lensCoat')
     P(cyl('ocu', (xr + 0.13, 0, 0), 'x', rE - 0.15, 0.02, 40), 'glass')
 
-# ======================= Spitfire HD Gen II 3x =======================
+# ======================= Spitfire HD Gen II 3x (v15: faceted shell, integrated arched mount) =======================
+# Calibrated on the maker's front photo (width 2.0" incl. the right side cap = 296 px/in): body +-0.885 wide, top 1.30 above the lens axis
+# (turret to 1.44), body bottom chamfered in to a +-0.48 neck, arched two-leg mount with a clamp block; optic centre 40 mm (1.575") above the
+# rail (Vortex manual, lower-1/3 mount). Length 3.0" (objective ring face to ocular ring face). Buttons on the left, battery cap + windage
+# dial on the right, elevation on top at the rear. No logos or text.
 def spitfire():
-    h = 1.6
-    # body: round barrel section around the axis + tall prism housing above it (front view: 1.92" wide, top 1.46" above axis)
-    sec = mirror_sec([(0.0, 1.46), (0.42, 1.42), (0.66, 1.18), (0.74, 0.8), (0.86, 0.35), (0.92, 0.0), (0.88, -0.32), (0.72, -0.62), (0.45, -0.76), (0.0, -0.8)])
-    sec = [(z, y + h) for z, y in sec]
-    b = xprism('body', sec, -1.05, 1.1); P(b, 'anoBlack', 0.08, 3, 30)
-    P(lathe('objbell', [(1.1, 0), (1.1, 0.82), (1.45, 0.82), (1.5, 0.76), (1.5, 0.64), (1.4, 0.64), (1.4, 0)], 48, h), 'anoBlack')
-    P(lathe('eyep', [(-1.05, 0), (-1.05, 0.7), (-1.2, 0.74), (-1.2, 0)], 48, h), 'anoBlack')
-    P(lathe('diopter', [(-1.2, 0), (-1.2, 0.8), (-1.5, 0.8), (-1.5, 0.62), (-1.4, 0.62), (-1.4, 0)], 48, h), 'knurlBlack')
-    P(cyl('obj', (1.41, h, 0), 'x', 0.64, 0.02, 40), 'amberLens'); P(cyl('ocu', (-1.41, h, 0), 'x', 0.62, 0.02, 40), 'glass')
-    knob('elev', (0.0, h + 1.4, 0), (0, 1, 0), 0.32, 0.18, 'knurlBlack')
-    knob('illum', (0.05, h + 0.2, 0.86), (0, 0, 1), 0.68, 0.36, 'knurlBlack', 0.05, 48)     # big battery/illumination cap, right side
-    P(box('btnpad', -0.6, 0.6, h + 0.05, h + 0.55, -0.95, -0.82), 'anoBlack2', 0.03, 2)       # button panel, left side
-    # riser mount: 1.42" wide clamp base on the rail, open-frame riser up to the body
-    yb = h - 0.78
-    P(xprism('riser', mirror_sec([(0.62, yb), (0.62, 0.32), (0.71, 0.28), (0.71, 0.0), (0.0, 0.0)]), -0.75, 0.75), 'anoBlack', 0.03, 2)
-    for x in (-0.45, 0.45): P(cyl('bolt', (x, 0.16, 0), 'z', 0.08, 1.62, 16), 'steel')
+    h = 1.575
+    half = [(0.30, 1.30), (0.42, 1.27), (0.56, 1.13), (0.62, 1.03), (0.66, 0.93), (0.76, 0.80), (0.83, 0.72), (0.87, 0.62), (0.885, 0.45),
+            (0.885, -0.12), (0.84, -0.2), (0.70, -0.32), (0.48, -0.6)]
+    sec = [(z, h + y) for z, y in half] + [(-z, h + y) for z, y in reversed(half)]
+    sh = xprism('shell', sec, -1.18, 1.22); P(sh, 'anoBlack', 0.045, 2, 30)
+    # objective: thick ring + amber lens; ocular: ringed tube + green lens
+    P(lathe('objring', [(1.0, 0), (1.0, 0.8), (1.42, 0.82), (1.5, 0.78), (1.5, 0.6), (1.08, 0.58), (1.08, 0)], 64, h), 'anoBlack')
+    P(cyl('obj', (1.34, h, 0), 'x', 0.58, 0.02, 48), 'amberLens')
+    P(cyl('obj2', (1.3, h, 0), 'x', 0.57, 0.02, 48), 'rubber')
+    P(lathe('ocring', [(-1.0, 0), (-1.0, 0.76), (-1.2, 0.74), (-1.22, 0.7), (-1.3, 0.7), (-1.32, 0.74), (-1.44, 0.74), (-1.5, 0.7), (-1.5, 0.56), (-1.1, 0.54), (-1.1, 0)], 64, h), 'anoBlack')
+    P(cyl('ocu', (-1.3, h, 0), 'x', 0.54, 0.02, 48), 'glass')
+    # top elevation turret (flush serrated disc) near the rear; right-side windage dial and the big knurled battery cap; left +/- buttons
+    knob('elev', (-0.62, h + 1.27, 0), (0, 1, 0), 0.22, 0.17, 'serrBlack', 0.02, 32)
+    knob('wind', (-0.95, h + 0.3, 0.885), (0, 0, 1), 0.2, 0.1, 'serrBlack', 0.02, 28)
+    P(cyl('batrim', (-0.2, h + 0.2, 0.99), 'z', 0.54, 0.24, 48), 'knurlBlack', 0.02, 2)
+    P(cyl('batcap', (-0.2, h + 0.2, 1.1), 'z', 0.47, 0.04, 40), 'anoBlack2', 0.015, 1)
+    P(box('slot', -0.45, 0.05, h + 0.17, h + 0.23, 1.12, 1.135), 'hole')
+    P(box('btnpad', -0.05, 0.75, h - 0.1, h + 0.5, -0.9, -0.87), 'anoBlack2', 0.02, 1)
+    for x in (0.18, 0.5): P(box('btn', x - 0.12, x + 0.12, h + 0.05, h + 0.4, -0.93, -0.89), 'rubber', 0.02, 2)
+    # integrated mount: shoulder plate, arched legs (open window through the sides), clamp block with right-hand jaw + two cross bolts
+    P(box('shoulder', -1.1, 1.1, h - 0.9, h - 0.6, -0.62, 0.62), 'anoBlack2', 0.03, 2)
+    for sx in (-1, 1): P(box('leg', sx * 0.62 - 0.0 if sx > 0 else -1.0, 1.0 if sx > 0 else -0.62, 0.3, h - 0.9, -0.48, 0.48), 'anoBlack2', 0.03, 2)
+    P(box('clamp', -1.0, 1.0, 0.0, 0.3, -0.72, 0.72), 'anoBlack2', 0.04, 2)
+    P(box('jawR', -0.95, 0.95, -0.15, 0.4, 0.7, 1.0), 'anoBlack2', 0.04, 2)
+    P(box('jawL', -0.95, 0.95, -0.15, 0.02, -0.72, -0.44), 'anoBlack2', 0.03, 2)
+    for x in (-0.5, 0.5): P(cyl('bolt', (x, 0.2, 1.02), 'z', 0.09, 0.06, 6), 'steel', 0.01, 1)
     P(box('lug', -0.09, 0.09, -0.1, 0.0, -0.42, 0.42), 'anoBlack')
 
 # ======================= Holosun HS510C =======================
