@@ -530,6 +530,10 @@ function buildModels(K){
     for (const [x,f,ry] of [[2.2,'rubber',0.3],[-2.2,'amberLens',0.3]]) { cyl(g,'rubber',0.99,0.18,x,h,0,'x',36);
       const c = G(); g.add(c); c.position.set(x + Math.sign(x)*0.12, h+0.98, 0); c.rotation.z = Math.sign(x)*-ry;
       cyl(c,f,0.9,0.1,Math.sign(x)*0.08,0.9,0,'x',32); rbox(c,'rubber',0.12,0.25,0.4,0.03,Math.sign(x)*0.1,1.85,0); } }
+  // v14 Blender optics (assets/optics_<v>.glb): materials are named after finishes; body at axis height y (0 for parts built in place)
+  const OPT_FIN = {anoBlack:'anoBlack', anoBlack2:'anoBlack2', knurlBlack:'knurlBlack', serrBlack:'serrBlack', rubber:'rubber', glass:'glass',
+    lensCoat:'lensCoat', amberLens:'amberLens', solar:'solar', steel:'steel', hole:'hole'};
+  function glbOptic(v, y = 0, g = G()){ const s = glbPart('optics_' + v, 'anoBlack', OPT_FIN); if (!s) return null; s.position.y = y; g.add(s); return g; }
   function ghostMount(g,h,len){ box(g,'ghost',len,h-0.55,1.2,0,(h-0.55)/2,0).name = 'ghost'; }   // stand-in mount; removed when a real mount is picked
   // Picatinny clamp base (spans slots), with recoil lug
   function clampBase(g,f,len,hgt=0.3,w=1.15){ rbox(g,f,len,hgt,w,0.05,0,hgt/2-0.02,0); box(g,f,0.18,0.1,0.84,0,-0.04,0); }
@@ -794,17 +798,17 @@ function buildModels(K){
         extY(g,'anoBlack',[[0.02,-0.3],[0.02,-0.98],[-0.15,-1.08],[-0.48,-1.0],[-0.52,0],[-0.48,1.0],[-0.15,1.08],[0.02,0.98],[0.02,0.3]],0.26,0.13);
         for (const s of [-1,1]) box(g,'anoBlack',0.35,0.22,0.12,-0.3,-0.05,s*1.0,0,0,0); return g; },
     // ---- Optics
-    'aimpoint-pro-lrp': () => { const g = G(), h = 1.5; aimpointBody(g,h);
+    'aimpoint-pro-lrp': () => { { const g = glbOptic('aimpro', 1.535); if (g && glbOptic('lrp', 0, g)) return g; } const g = G(), h = 1.5; aimpointBody(g,h);
         lathe(g,'anoBlack',[[-0.42,0.86],[-0.42,1.0],[-0.38,1.05],[0.38,1.05],[0.42,1.0],[0.42,0.86]],0,h,0,36);                         // ring
         extZ(g,'anoBlack',[[-0.62,0.08],[0.62,0.08],[0.5,h-0.82],[-0.5,h-0.82]],1.0,0,[],0.05); clampBase(g,'anoBlack',1.6,0.3,1.25);
         const lv = G(); g.add(lv); lv.position.set(-0.55,0.18,0.7); lv.rotation.z = 0.12;                                              // LRP throw lever (right)
         extZ(lv,'anoBlack2',[[0,-0.08],[1.25,-0.04],[1.3,0.08],[0,0.08]],0.14,0,[],0.03); cyl(lv,'anoBlack2',0.14,0.16,0,0,0,'z',16); return g; },
-    'aimpoint-pro-fast': () => { const g = G(), h = 2.26; aimpointBody(g,h);
+    'aimpoint-pro-fast': () => { { const g = glbOptic('aimpro', 2.26); if (g && glbOptic('fast', 0, g)) return g; } const g = G(), h = 2.26; aimpointBody(g,h);
         for (const x of [-0.5,0.5]) { lathe(g,'anoBlack',[[x-0.17,0.86],[x-0.17,1.02],[x+0.17,1.02],[x+0.17,0.86]],0,h,0,36);
           extZ(g,'anoBlack',[[x-0.2,0.2],[x+0.2,0.2],[x+0.17,h-0.86],[x-0.17,h-0.86]],0.55,0,[],0.04); }
         clampBase(g,'anoBlack',1.7,0.32,1.2); rbox(g,'anoBlack2',0.8,0.14,0.1,0.03,0.1,0.22,0.66);
         rbox(g,'anoBlack',0.16,0.75,0.6,0.04,-0.9,h-1.25,0); cyl(g,'hole',0.07,0.18,-0.9,h-1.0,0,'x',12); return g; },               // built-in rear aperture
-    'holosun-510c': () => { const g = G();
+    'holosun-510c': () => { { const g = glbOptic('hs510c'); if (g) return g; } const g = G();
         extZ(g,'anoBlack',[[-1.65,0],[1.65,0],[1.65,0.28],[1.5,0.42],[-1.55,0.42],[-1.65,0.3]],1.3,0,[],0.04); box(g,'anoBlack',0.18,0.1,0.84,0.2,-0.04,0);
         extZ(g,'anoBlack',[[-1.6,0.4],[-0.15,0.4],[-0.15,1.2],[-0.4,1.42],[-1.35,1.42],[-1.6,1.15]],1.6,0,[],0.06);                 // rear housing
         box(g,'solar',0.85,0.02,1.15,-0.88,1.43,0);                                                                                  // solar panel
@@ -816,7 +820,7 @@ function buildModels(K){
         for (const x of [-1.2,-0.7]) rbox(g,'rubber',0.28,0.22,0.06,0.03,x,0.9,-0.83);                                               // +/- buttons (left)
         cyl(g,'anoBlack2',0.12,0.1,-0.4,1.0,0.83,'z',14); cyl(g,'anoBlack2',0.12,0.1,-0.55,1.45,0,'y',14);                           // W/E adjusters
         rbox(g,'anoBlack2',1.15,0.16,0.12,0.04,0.35,0.22,0.71,0,0,-0.12); cyl(g,'anoBlack2',0.14,0.14,-0.2,0.2,0.71,'z',16); return g; },    // QD lever
-    'vortex-se16': () => { const g = G(), h = 1.54;
+    'vortex-se16': () => { { const g = glbOptic('se16', 1.54); if (g) { ghostMount(g,1.54,6.0); return g; } } const g = G(), h = 1.54;
         lathe(g,'anoBlack',[[5.25,0],[5.25,0.62],[5.15,0.64],[4.55,0.64],[4.4,0.59],[2.35,0.59],[2.2,0.72],[0.3,0.72],[0.15,0.59],[-1.35,0.59],[-1.9,0.82],[-3.55,0.82],[-3.6,0.78],[-4.15,0.78],[-4.2,0.85],[-4.7,0.85],[-4.75,0.82],[-5.25,0.82],[-5.25,0]],0,h);
         cyl(g,'lensCoat',0.56,0.02,5.24,h,0,'x'); cyl(g,'glass',0.74,0.03,-5.24,h,0,'x');
         cyl(g,'serrBlack',0.9,0.5,-3.88,h,0,'x',40); rbox(g,'anoBlack',0.22,0.55,0.18,0.04,-3.88,h+1.1,0);                          // magnification ring + throw lever
@@ -825,7 +829,7 @@ function buildModels(K){
         latheAx(g,'knurlBlack',[[0,0.42],[0.45,0.42],[0.5,0.38],[0.5,0]],'y',1.25,h+0.42,0,28); latheAx(g,'knurlBlack',[[0,0.42],[0.45,0.42],[0.5,0.38],[0.5,0]],'z',1.25,h,0.6,28);
         latheAx(g,'serrBlack',[[0,0.5],[0.42,0.5],[0.48,0.44],[0.48,0]],'z',1.25,h,-0.6,28).rotation.y = PI;
         ghostMount(g,h,6.0); return g; },
-    'vortex-spitfire3': () => { const g = G(), h = 1.6;
+    'vortex-spitfire3': () => { { const g = glbOptic('spitfire'); if (g) return g; } const g = G(), h = 1.6;
         rbox(g,'anoBlack',2.5,1.5,1.42,0.22,0.2,h+0.05,0);
         lathe(g,'anoBlack',[[1.4,0.6],[1.5,0.62],[2.45,0.7],[2.68,0.74],[2.68,0.62]],0,h,0,36); lathe(g,'anoBlack',[[-1.0,0.62],[-1.9,0.72],[-2.1,0.76],[-2.15,0.7]],0,h,0,36);
         lathe(g,'rubber',[[-2.15,0.6],[-2.15,0.76],[-2.6,0.8],[-2.65,0.75],[-2.65,0.6]],0,h,0,36);
@@ -919,10 +923,11 @@ function buildModels(K){
       for (const s of [-1,1]) for (let i=0;i<5;i++) box(g,'hole',0.04,0.04,0.55,-0.15-i*0.1,0.17,s*1.05); return g; };
   // Optics
   X['holosun-he510c-gr'] = () => OBJ['holosun-510c']();
-  X['vortex-se18']   = () => lpvo({len:10.6, h:1.54, rs:1.0});
-  X['vortex-pst16']  = () => lpvo({len:10.9, h:1.54, rs:1.0});
-  X['vortex-venom16']= () => lpvo({len:10.4, h:1.54, rs:1.0});
-  X['vortex-razor-g3'] = () => lpvo({len:10.8, h:1.62, rs:1.1, fin:'anoBlack'});
+  const glbLpvo = (v, h, o) => { const g = glbOptic(v, h); if (g) { ghostMount(g,h,6.0); return g; } return lpvo(o); };
+  X['vortex-se18']   = () => glbLpvo('se18', 1.54, {len:10.6, h:1.54, rs:1.0});
+  X['vortex-pst16']  = () => glbLpvo('pst', 1.54, {len:10.9, h:1.54, rs:1.0});
+  X['vortex-venom16']= () => glbLpvo('venom', 1.54, {len:10.4, h:1.54, rs:1.0});
+  X['vortex-razor-g3'] = () => glbLpvo('razor', 1.62, {len:10.8, h:1.62, rs:1.1, fin:'anoBlack'});
   // Magazines
   const ribs = (n, y0) => (g,L,d,c,w) => { box(g,'polyMatte',d+0.05,0.12,w+0.04,0.1,-1.3,0); for (let i=0;i<n;i++) box(g,'polyMatte',0.5,0.08,w+0.05,c*0.7+0.1,y0-i*0.25,0); };
   X['pmag40'] = () => pmagM3({len:9.5, curve:0.95, mark:'PMAG 40 AR/M4 GEN M3'});
