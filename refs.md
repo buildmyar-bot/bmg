@@ -640,3 +640,29 @@ Rendering: PBR (MeshPhysical clearcoat on anodize/nitride/phosphate), studio thr
 - Kept: narrow tang pocket (rrect -0.48..0.22 × z ±0.20) so the bearing rims at |z| 0.3 stay at y 0 (test-clip seating = 0); no logos. Horn sits under the M4E1's web curve (0 unexpected overlaps in test-clip).
 - Comparison sheets: previews/v13/v13-compare-moegrip-side.png (drawing | model | model outline over drawing), v13-compare-slgrip-side.png (rifle photo | model | outline over photo), v13-compare-moegrip-3q.png / v13-compare-slgrip-3q.png (official 3/4 vs model). Heroes: previews/v13-{moe,sl}-hero-*.png.
 - Remaining gaps: SL horn comes from the MOE drawing (the SL photo hides it); texture is bump-mapped flats, not molded TSP/stipple; no embossed MOE / MOE SL text (rule); rear-strap ribs on the SL and the exact rib pitch are approximate; cross-section crown is a constant-radius bevel, not measured from a rear/top photo (no true rear or top view exists); the MOE door latch and SL core walls are simplified; M4E1's sloped 33° tang still sits in the grip pocket (known rule in test-clip), the app grips keep a level top pad.
+
+### v14 — Detail priority (popularity ranking of the visible catalog)
+Ranked by how often a builder picks/sees the slot, then the most common parts in it. Full = Blender model traced from maker photos + real dims; Light = correct real dims/silhouette, simple procedural or low-poly Blender, no fine texture.
+
+**Full detail (in order):**
+1. Lower — aero-m4e1-lower, bcm-lower, psa-lower, aero-m5-lower, ba-lower/ba-enh-lower
+2. Upper / complete uppers — aero-m4e1-thr/enh, bcm-upper, aero-ar15-upper, bcm-urg-*, dd-urg-ddm4v7, aero-urg-m4e1-rone
+3. Handguard — geissele-mk16-13/9, bcm-mcmr-13/15/10, aero-atlas-s1-15, bcm-raider-m13, aero-r-one-*, dd-mfr-15, aero-enh-15
+4. Optic — holosun-510c/he510c-gr, vortex-se16/se18, aimpoint-pro-lrp/fast, vortex-spitfire3, venom16, pst16, razor-g3
+5. Stock — magpul-moe-sl, magpul-ctr, bcm-stock-mod0, magpul-sl-k, magpul-str, magpul-prs-g3, bcm-stock-mod3, moe-sl-s, aero-a2-stock
+6. Grip — magpul-moe-grip, bcm-grip-mod3, magpul-k2, magpul-moe-sl-grip, bcm-grip-mod4/mod2, k2-plus, dd-grip, bcm-jc-mod4
+7. Magazine — pmag30-window, pmag30, lancer-l5awm, pmag20/40/10, pmag20-lr, pmag-d60
+8. Barrel (exposed profile only) — bcm-16-mid, aero-16-mid-556, bcm-14-5-mid, bcm-11-5, dd-16-gov, ba-18-rifle, others
+9. Charging handle — radian-raptor/raptor-lt, bcm-ch-mod4, geissele-ach, aero-ch/ch-ambi/breach-ambi, bcm-ch-ambi-mk2, dd-grip-n-rip
+10. Trigger (visible bow/shoe) — geissele-ssae/ssa/ssae-lp/g2s/s3g, bcm-pnt, alg-act/qms
+11. BCG (seen in ejection port) — bcm-bcg, aero-bcg, toolcraft-bcg, bcm-ast-bcg, dd-bcg, aero-m5-bcg
+12. Weapon light — sf-m600df, modlite-okw, sf-m640dft-pro, cloud-rein2, sf-m300c, streamlight-hlx
+13. Suppressor — sf-socom556-rc2, hux-flow556ti, deadair-sandman-s/l, rugged-razor556, sico-*, cgs-hyperion, kac-mcq1, sf mini2/sb2/rc4
+14. Optic mount — unity-fast-lpvo, vortex-pec30/34, kac-30/34mm, holosun-510c-spacer
+15. BUIS rear — magpul-mbus3-rear, mbuspro-rear, scalarworks-peak01/02, kac-45-offset
+16. Foregrip / handstop — magpul-afg/mvg/handstop, bcm-vg-mod3/kag, arisaka-handstop/vg, kac-fwd-grip
+17. Laser — holosun-le321-gr/le221-gr/le420-gr, steiner-dbal-i2
+18. Selector — radian-talon, bad-elite-ambi, fcd-sf50q/sf90
+
+**Light detail (real dims, simple shape):**
+muzzle devices (16), gas blocks (10), gas tubes (6), buffer tubes/kits (9), buffers (9), buffer springs (4), castle nuts (3), end plates (4), barrel nuts (3), crush washers/shims (5), LPKs (4), front BUIS (2), light mounts (6), pressure switches (8), QD mounts (4), rail covers (3), slings (6).
