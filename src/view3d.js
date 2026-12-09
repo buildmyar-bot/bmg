@@ -135,7 +135,7 @@ function init3D(){
     if (slot === 'light') { const at = LIGHT_AT[lm?.spec.style] || [0, 0.62]; m.position.set(lightX, -0.05 + at[0], H.z + at[1] + LIFT); }
     if (slot === 'lightmount') m.position.set(lightX + (light?.spec.len ?? 6)*0.42, -0.05, H.z);
     if (slot === 'switch') m.position.set(F.front + SWX, 0.18, H.z);
-    if (slot === 'laser') { const L = {s:2.3, l:3.3}[p.spec.size] || 3; m.position.set(H.end - L/2 - (part('buis') || part('buisf') ? 1.5 : 0.25), H.top, 0); }   // leave the front-sight base its spot
+    if (slot === 'laser') { const L = {s:3.45, l:3.85}[p.spec.size] || 3.85; m.position.set(H.end - L/2 - (part('buis') || part('buisf') ? 1.5 : 0.25), H.top, 0); }   // leave the front-sight base its spot
     if (slot === 'foregrip') m.position.set(F.front + Math.min(4.2, (H.end - F.front)*0.45), H.bot, 0);
     if (slot === 'qd') { if (p.spec.iface === 'endplate') m.position.set(F.rear - 0.12, -0.15, 0.55); else m.position.set(F.front + 1.1, -0.3, H.z); }
     if (slot === 'railcover') m.position.set(F.front + (part('switch') ? 6.1 : 4.9), -0.3, H.z);   // clear of the pressure switch
