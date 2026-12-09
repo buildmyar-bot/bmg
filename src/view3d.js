@@ -144,7 +144,16 @@ function init3D(){
   function extras(F){
     const out = [], sw = part('switch'), light = part('light'), sl = part('sling'), rc = part('railcover'), H = HG;
     if (sw && light && H) { const lx = lightPosX(F, H, light.spec.len), at = LIGHT_AT[part('lightmount')?.spec.style] || [0, 0.62];
-      const c = new THREE.CatmullRomCurve3([new THREE.Vector3(F.front + SWX + 0.7, 0.18, H.z + 0.2), new THREE.Vector3(F.front + SWX + 1.6, 0.0, H.z + 0.12), new THREE.Vector3(lx - 0.6, -0.05 + at[0], H.z + at[1] + lightLift() - 0.3), new THREE.Vector3(lx - 0.15, -0.05 + at[0], H.z + at[1] + lightLift())]);
+      // Short handguards push the light forward past the switch, so the spline's control points are out of x order and it loops forward into the light
+      // body. Then route the cable as straight runs with rounded corners instead: forward beside the rail, back to 0.7" behind the tail, in to the tail plug.
+      const cp = [new THREE.Vector3(F.front + SWX + 0.7, 0.18, H.z + 0.2), new THREE.Vector3(F.front + SWX + 1.6, 0.0, H.z + 0.12),
+        new THREE.Vector3(lx - 0.6, -0.05 + at[0], H.z + at[1] + lightLift() - 0.3), new THREE.Vector3(lx - 0.15, -0.05 + at[0], H.z + at[1] + lightLift())];
+      let c;
+      if (lx - 0.15 < F.front + SWX + 1.6 + 0.3) {
+        const ym = -0.05 + at[0], xf = Math.min(F.front + SWX + 1.6, lx - 0.45), poly = [cp[0], new THREE.Vector3(xf, ym, H.z + 0.12), new THREE.Vector3(Math.min(lx - 0.7, xf), ym, H.z + 0.12), cp[3]];
+        c = new THREE.CurvePath();
+        for (let i = 0; i + 1 < poly.length; i++) c.add(new THREE.LineCurve3(poly[i], poly[i + 1]));
+      } else c = new THREE.CatmullRomCurve3(cp);
       out.push(['switch', sw.id, new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.06, 8, false), new THREE.MeshStandardMaterial({color:0x111111, roughness:0.8}))]); }
     if (rc && rc.spec.kind !== 'kac' && H) { if (!light) { const m = MODELS[rc.id](); m.position.set(F.front + 7.4, -0.3, H.z); out.push(['railcover', rc.id, m]); }   // the light and its mount own this stretch of the side rail
      
