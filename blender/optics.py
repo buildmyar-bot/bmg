@@ -113,17 +113,17 @@ def spitfire():
     P(box('btnpad', -0.4, 0.6, h - 0.1, h + 0.45, -0.84, -0.75), 'anoBlack2', 0.025, 2)
     for x in (0.0, 0.36): P(box('btn', x - 0.14, x + 0.14, h + 0.0, h + 0.33, -0.88, -0.82), 'rubber', 0.02, 2)
     # slim A-frame riser: shoulder plate under the skirt, two thin legs, open window and side cutouts, clamp with jaws + cross-bolt heads
-    P(box('plate', -1.0, 1.0, h - 0.72, h - 0.5, -0.5, 0.5), 'anoBlack2', 0.03, 2)
+    P(box('plate', -1.0, 1.0, h - 0.72, h - 0.5, -0.57, 0.57), 'anoBlack2', 0.03, 2)
     for sx in (1, -1):
         poly = [(sx * 0.95, h - 0.7), (sx * 0.62, h - 0.7), (sx * 0.34, 0.25), (sx * 0.58, 0.25)]
-        leg = prism('leg', poly, -0.44, 0.44)
+        leg = prism('leg', poly, -0.5, 0.5)
         boolean(leg, box('cut', min(sx * 0.4, sx * 0.62), max(sx * 0.4, sx * 0.62), 0.45, h - 0.95, -0.6, 0.6)) if False else None
         P(leg, 'anoBlack2', 0.025, 2)
     P(box('tie', -0.5, 0.5, h - 0.98, h - 0.82, -0.3, 0.3), 'anoBlack2', 0.02, 1)
-    P(box('clamp', -0.66, 0.66, 0.0, 0.27, -0.52, 0.52), 'anoBlack2', 0.04, 2)
-    for z0, z1 in ((0.36, 0.52), (-0.52, -0.36)): P(box('jaw', -0.66, 0.66, -0.15, 0.02, z0, z1), 'anoBlack2', 0.03, 2)
+    P(box('clamp', -0.66, 0.66, 0.0, 0.27, -0.57, 0.57), 'anoBlack2', 0.04, 2)
+    for z0, z1 in ((0.4, 0.57), (-0.57, -0.4)): P(box('jaw', -0.66, 0.66, -0.15, 0.02, z0, z1), 'anoBlack2', 0.03, 2)
     for x in (-0.3, 0.3):
-        for z in (-0.56, 0.56): P(cyl('bolt', (x, 0.14, z), 'z', 0.08, 0.07, 6), 'steel', 0.01, 1)
+        for z in (-0.61, 0.61): P(cyl('bolt', (x, 0.14, z), 'z', 0.08, 0.07, 6), 'steel', 0.01, 1)
     P(box('lug', -0.09, 0.09, -0.1, 0.0, -0.34, 0.34), 'anoBlack')
 
 # ======================= Holosun HS510C =======================
