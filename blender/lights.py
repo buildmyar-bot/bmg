@@ -135,9 +135,37 @@ def hlx():
     P(cyl('lens', (gx + 0.03, 0, 0), 'x', 0.61, 0.02, 48), 'glass')
     P(cyl('led', (gx + 0.035, 0, 0), 'x', 0.1, 0.02, 24), 'reflector')
 
+# ---------------- Modlite OKW-18650 (rifle body) ----------------
+def okw():
+    """Traced from a Modlite OKW-18650 FDE side photo (dealer image OKWFDE-2), 159 px/in from the published 1 3/16 in (30 mm) head;
+    that gives 5.62 in overall for the Scout-lug rifle body (approx; Modlite lists 5 3/8 in for the handheld package)."""
+    L = 5.62
+    prof = [(0.05, 0.0), (0.05, 0.30), (0.0, 0.32), (0.0, 0.42), (0.06, 0.494), (0.52, 0.494), (0.64, 0.41)]
+    for g in (0.70, 0.83, 0.96):              # ring-finned tail neck: 0.05 in deep grooves
+        prof += [(g, 0.43), (g + 0.07, 0.43), (g + 0.07, 0.38), (g + 0.11, 0.38)]
+    prof += [(1.10, 0.43), (1.20, 0.43), (1.24, 0.40), (1.26, 0.43), (3.58, 0.43), (3.60, 0.46), (3.78, 0.47), (4.07, 0.594), (L - 0.04, 0.594),
+             (L, 0.56), (L, 0.50), (L - 0.14, 0.50), (L - 0.14, 0.0)]
+    body = lathe_x('body', prof, 64)
+    for i in range(6):                         # six long flutes on the head, 0.06 in deep, round ends
+        a = 2 * math.pi * i / 6
+        for f in (box('fl', 4.33, 5.17, -0.08, 0.08, 0.534, 0.8), cyl('e1', (4.33, 0, 0.667), 'z', 0.08, 0.27, 20), cyl('e2', (5.17, 0, 0.667), 'z', 0.08, 0.27, 20)):
+            f.rotation_euler = (a, 0, 0); apply_all(f); boolean(body, f)
+    P(body, 'body')
+    for x0, x1 in ((1.24, 1.58), (2.19, 2.52)):  # Scout lugs: octagonal band + rail tab on top
+        lug = lathe_x('lug', [(x0, 0.0), (x0, 0.52), (x1, 0.52), (x1, 0.0)], 48)
+        boolean(lug, octo(0.47, x0 - 0.01, x1 + 0.01, 8, math.pi / 8))
+        tab = box('tab', x0 + 0.02, x1 - 0.02, -0.22, 0.22, -0.6, -0.3)   # tab faces the mount (-z)
+        P(join([lug, tab]), 'body')
+    P(cyl('btn', (0.06, 0, 0), 'x', 0.27, 0.05, 32), 'rubber')
+    gx = L - 0.14
+    P(lathe_x('refl', [(gx + 0.005, 0.1), (gx + 0.005, 0.49), (gx + 0.02, 0.49), (gx + 0.02, 0.1)], 48), 'reflector')
+    P(cyl('lens', (gx + 0.03, 0, 0), 'x', 0.49, 0.02, 48), 'glass')
+    P(cyl('led', (gx + 0.035, 0, 0), 'x', 0.1, 0.02, 24), 'reflector')
+
 SPEC = {'m640': (5.9, 'turbo'), 'm600df': (5.56, 'df'), 'm300c': (4.1, 'df')}
 if VAR == 'rein2': rein()
 elif VAR == 'hlx': hlx()
+elif VAR == 'okw': okw()
 else:
     L, head = SPEC[VAR]
     scout(L, head)

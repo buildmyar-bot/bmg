@@ -1170,7 +1170,7 @@ function buildModels(K){
     X['sf-m300c'] = () => glbLight('m300c', () => wlight({len:4.1, head:1.125, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M300C',0.05,0.26,0.09,700]]}));
     X['streamlight-hlx'] = () => clampLight('hlx', 2.48, 1.26, () => wlight({len:5.7, head:1.25, flats:true, clamp:true, logo:[['STREAMLIGHT',0.05,0.12,0.12,900],['PROTAC HL-X',0.05,0.26,0.09,700]]}));
     X['cloud-rein2'] = () => clampLight('rein2', 2.2, 1.2, () => wlight({len:6.0, head:1.4, clamp:true, logo:[['CLOUD DEFENSIVE',0.05,0.12,0.11,900],['REIN 2.0',0.05,0.26,0.09,700]]}));
-    X['modlite-okw']    = () => wlight({len:6.7, head:1.6, logo:[['MODLITE',0.05,0.12,0.13,900],['OKW-18650',0.05,0.26,0.09,700]]});
+    X['modlite-okw'] = () => glbLight('okw', () => wlight({len:5.62, head:1.1875, logo:[['MODLITE',0.05,0.12,0.13,900],['OKW-18650',0.05,0.26,0.09,700]]}));
     // ---------- light mounts (origin = handguard side surface; light axis at LIGHT_AT[style]) ----------
     function scoutMount(o){ const g = G(), f = o.fin || 'anoBlack', [ly, lz0] = o.style === 'offset' ? [0.55, 0.42] : [0, 0.62], lz = lz0 + (OBJ.__lift || 0);   // lift: big-headed lights ride higher (view3d sets OBJ.__lift)
       rbox(g,f,1.35,0.62,0.16,0.04,0,0,0.08); if (o.iface === 'pic') rbox(g,f,1.35,0.85,0.3,0.05,0,0,0.2);
