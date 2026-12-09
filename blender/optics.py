@@ -84,33 +84,40 @@ def lpvo(d):
 # rail (Vortex manual, lower-1/3 mount). Length 3.0" (objective ring face to ocular ring face). Buttons on the left, battery cap + windage
 # dial on the right, elevation on top at the rear. No logos or text.
 def spitfire():
+    # v16: re-measured from Vortex's front photo (590 px = 2.0" overall incl. the right-hand dial => 295 px/in, axis 1.54" over the rail bottom).
+    # Body is 1.56" wide (not 1.77), objective collar dia 1.37", dome top 1.40" over the axis; flat side panels, eased dome, narrow neck into the riser.
     h = 1.575
-    half = [(0.30, 1.30), (0.42, 1.27), (0.56, 1.13), (0.62, 1.03), (0.66, 0.93), (0.76, 0.80), (0.83, 0.72), (0.87, 0.62), (0.885, 0.45),
-            (0.885, -0.12), (0.84, -0.2), (0.70, -0.32), (0.48, -0.6)]
-    sec = [(z, h + y) for z, y in half] + [(-z, h + y) for z, y in reversed(half)]
-    sh = xprism('shell', sec, -1.18, 1.22); P(sh, 'anoBlack', 0.045, 2, 30)
-    # objective: thick ring + amber lens; ocular: ringed tube + green lens
-    P(lathe('objring', [(1.0, 0), (1.0, 0.8), (1.42, 0.82), (1.5, 0.78), (1.5, 0.6), (1.08, 0.58), (1.08, 0)], 64, h), 'anoBlack')
-    P(cyl('obj', (1.34, h, 0), 'x', 0.58, 0.02, 48), 'amberLens')
-    P(cyl('obj2', (1.3, h, 0), 'x', 0.57, 0.02, 48), 'rubber')
-    P(lathe('ocring', [(-1.0, 0), (-1.0, 0.76), (-1.2, 0.74), (-1.22, 0.7), (-1.3, 0.7), (-1.32, 0.74), (-1.44, 0.74), (-1.5, 0.7), (-1.5, 0.56), (-1.1, 0.54), (-1.1, 0)], 64, h), 'anoBlack')
-    P(cyl('ocu', (-1.3, h, 0), 'x', 0.54, 0.02, 48), 'glass')
-    # top elevation turret (flush serrated disc) near the rear; right-side windage dial and the big knurled battery cap; left +/- buttons
-    knob('elev', (-0.62, h + 1.27, 0), (0, 1, 0), 0.22, 0.17, 'serrBlack', 0.02, 32)
-    knob('wind', (-0.95, h + 0.3, 0.885), (0, 0, 1), 0.2, 0.1, 'serrBlack', 0.02, 28)
-    P(cyl('batrim', (-0.2, h + 0.2, 0.99), 'z', 0.54, 0.24, 48), 'knurlBlack', 0.02, 2)
-    P(cyl('batcap', (-0.2, h + 0.2, 1.1), 'z', 0.47, 0.04, 40), 'anoBlack2', 0.015, 1)
-    P(box('slot', -0.45, 0.05, h + 0.17, h + 0.23, 1.12, 1.135), 'hole')
-    P(box('btnpad', -0.05, 0.75, h - 0.1, h + 0.5, -0.9, -0.87), 'anoBlack2', 0.02, 1)
-    for x in (0.18, 0.5): P(box('btn', x - 0.12, x + 0.12, h + 0.05, h + 0.4, -0.93, -0.89), 'rubber', 0.02, 2)
-    # integrated mount: shoulder plate, arched legs (open window through the sides), clamp block with right-hand jaw + two cross bolts
-    P(box('shoulder', -1.1, 1.1, h - 0.9, h - 0.6, -0.62, 0.62), 'anoBlack2', 0.03, 2)
-    for sx in (-1, 1): P(box('leg', sx * 0.62 - 0.0 if sx > 0 else -1.0, 1.0 if sx > 0 else -0.62, 0.3, h - 0.9, -0.48, 0.48), 'anoBlack2', 0.03, 2)
-    P(box('clamp', -1.0, 1.0, 0.0, 0.3, -0.72, 0.72), 'anoBlack2', 0.04, 2)
-    P(box('jawR', -0.95, 0.95, -0.15, 0.4, 0.7, 1.0), 'anoBlack2', 0.04, 2)
-    P(box('jawL', -0.95, 0.95, -0.15, 0.02, -0.72, -0.44), 'anoBlack2', 0.03, 2)
-    for x in (-0.5, 0.5): P(cyl('bolt', (x, 0.2, 1.02), 'z', 0.09, 0.06, 6), 'steel', 0.01, 1)
-    P(box('lug', -0.09, 0.09, -0.1, 0.0, -0.42, 0.42), 'anoBlack')
+    half = [(0.0, 1.405), (0.30, 1.40), (0.40, 1.35), (0.47, 1.29), (0.525, 1.23), (0.57, 1.17), (0.61, 1.11), (0.65, 0.99), (0.69, 0.925), (0.75, 0.86),
+            (0.78, 0.78), (0.78, -0.10), (0.74, -0.23), (0.66, -0.30), (0.60, -0.38), (0.55, -0.45), (0.50, -0.52), (0.47, -0.58), (0.47, -0.74)]
+    sec = [(z, h + y) for z, y in half] + [(-z, h + y) for z, y in reversed(half[1:])]
+    sh = xprism('shell', sec, -1.2, 1.2); P(sh, 'anoBlack', 0.09, 3, 40)
+    # raised rear shoulder block on top (the milled step behind the turret) and the front-top facet plate
+    P(box('topstep', -1.15, -0.2, h + 1.36, h + 1.42, -0.3, 0.3), 'anoBlack2', 0.02, 1)
+    # objective collar (dia 1.37, 0.3 proud of the body) + 21 mm amber lens; ocular ring + green lens
+    P(lathe('objring', [(0.95, 0), (0.95, 0.66), (1.40, 0.68), (1.5, 0.64), (1.5, 0.52), (1.1, 0.5), (1.1, 0)], 64, h), 'anoBlack')
+    P(cyl('obj', (1.34, h, 0), 'x', 0.5, 0.02, 48), 'amberLens')
+    P(cyl('obj2', (1.3, h, 0), 'x', 0.49, 0.02, 48), 'rubber')
+    P(lathe('ocring', [(-0.95, 0), (-0.95, 0.68), (-1.2, 0.66), (-1.22, 0.62), (-1.3, 0.62), (-1.32, 0.66), (-1.44, 0.66), (-1.5, 0.62), (-1.5, 0.5), (-1.1, 0.5), (-1.1, 0)], 64, h), 'anoBlack')
+    P(cyl('ocu', (-1.3, h, 0), 'x', 0.5, 0.02, 48), 'glass')
+    # elevation turret (flush serrated disc) near the rear; small windage cap rear-right; BIG knurled illumination dial + slotted cap on the right
+    knob('elev', (-0.55, h + 1.37, 0), (0, 1, 0), 0.25, 0.07, 'serrBlack', 0.015, 32)
+    knob('wind', (-0.85, h + 0.45, 0.76), (0, 0, 1), 0.2, 0.08, 'serrBlack', 0.015, 28)
+    P(cyl('dial', (0.0, h + 0.25, 0.97), 'z', 0.55, 0.38, 56), 'knurlBlack', 0.025, 2)
+    P(cyl('dialcap', (0.0, h + 0.25, 1.17), 'z', 0.46, 0.04, 48), 'anoBlack2', 0.015, 1)
+    P(box('slot', -0.38, 0.38, h + 0.22, h + 0.28, 1.19, 1.205), 'hole')
+    # left: raised +/- button pad (flat panel with two rubber buttons and a centre divider)
+    P(box('btnpad', -0.4, 0.55, h - 0.12, h + 0.45, -0.89, -0.75), 'anoBlack2', 0.025, 2)
+    for x in (0.0, 0.34): P(box('btn', x - 0.14, x + 0.14, h + 0.0, h + 0.33, -0.93, -0.87), 'rubber', 0.02, 2)
+    # integrated riser: top plate, two arched legs with an open window, lower clamp bar with outer jaws; cross-bolts through both sides
+    P(box('plate', -1.05, 1.05, h - 0.92, h - 0.72, -0.56, 0.56), 'anoBlack2', 0.03, 2)
+    for x0, x1 in ((0.5, 1.0), (-1.0, -0.5)):
+        P(box('leg', x0, x1, 0.25, h - 0.9, -0.5, 0.5), 'anoBlack2', 0.03, 2)
+    P(box('tie', -0.5, 0.5, h - 1.05, h - 0.9, -0.44, 0.44), 'anoBlack2', 0.02, 1)       # thin web across the window
+    P(box('clamp', -1.0, 1.0, 0.0, 0.27, -0.56, 0.56), 'anoBlack2', 0.04, 2)
+    for z0, z1 in ((0.38, 0.56), (-0.56, -0.38)): P(box('jaw', -0.95, 0.95, -0.15, 0.02, z0, z1), 'anoBlack2', 0.03, 2)
+    for x in (-0.45, 0.45):
+        for z in (-0.6, 0.6): P(cyl('bolt', (x, 0.14, z), 'z', 0.09, 0.07, 6), 'steel', 0.01, 1)
+    P(box('lug', -0.09, 0.09, -0.1, 0.0, -0.36, 0.36), 'anoBlack')
 
 # ======================= Holosun HS510C =======================
 S510 = 198.5; RX, RY = 337.5, 430.0                           # photo calibration: 3.3" long, rail top under the clamp
