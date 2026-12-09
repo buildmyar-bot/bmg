@@ -15,7 +15,7 @@ reset()
 MATS = {}
 def M(ob, name):
     rgb = {'anoBlack': (0.05, 0.05, 0.055), 'anoBlack2': (0.09, 0.09, 0.095), 'knurlBlack': (0.06, 0.06, 0.065), 'serrBlack': (0.06, 0.06, 0.065),
-           'rubber': (0.04, 0.04, 0.04), 'glass': (0.2, 0.3, 0.3), 'lensCoat': (0.1, 0.35, 0.25), 'amberLens': (0.8, 0.4, 0.1),
+           'rubber': (0.04, 0.04, 0.04), 'glass': (0.2, 0.3, 0.3), 'lensCoat': (0.1, 0.35, 0.25), 'amberLens': (0.8, 0.4, 0.1), 'ember': (0.55, 0.13, 0.03),
            'solar': (0.05, 0.07, 0.12), 'steel': (0.3, 0.3, 0.3), 'hole': (0.01, 0.01, 0.01), 'fde': (0.45, 0.4, 0.3), 'smoke': (0.04, 0.04, 0.045)}[name]
     if name not in MATS: MATS[name] = material(name, rgb, 0.4, 0.5)
     ob.data.materials.append(MATS[name]); return ob
@@ -87,18 +87,18 @@ def spitfire():
     # v16: re-measured from Vortex's front photo (590 px = 2.0" overall incl. the right-hand dial => 295 px/in, axis 1.54" over the rail bottom).
     # Body is 1.56" wide (not 1.77), objective collar dia 1.37", dome top 1.40" over the axis; flat side panels, eased dome, narrow neck into the riser.
     h = 1.575
-    half = [(0.0, 1.405), (0.30, 1.40), (0.40, 1.35), (0.47, 1.29), (0.525, 1.23), (0.57, 1.17), (0.61, 1.11), (0.65, 0.99), (0.69, 0.925), (0.75, 0.86),
-            (0.78, 0.78), (0.78, -0.10), (0.74, -0.23), (0.66, -0.30), (0.60, -0.38), (0.55, -0.45), (0.50, -0.52), (0.47, -0.58), (0.47, -0.74)]
+    import math as _mm
+    half = [(0.0, 1.405), (0.30, 1.40)] + [(0.30 + 0.48 * _mm.sin(t), 0.62 + 0.78 * _mm.cos(t)) for t in [_mm.radians(d) for d in range(8, 90, 9)]] + \
+           [(0.78, 0.62), (0.78, -0.10), (0.74, -0.23), (0.66, -0.30), (0.60, -0.38), (0.55, -0.45), (0.50, -0.52), (0.47, -0.58), (0.47, -0.74)]
     sec = [(z, h + y) for z, y in half] + [(-z, h + y) for z, y in reversed(half[1:])]
     sh = xprism('shell', sec, -1.2, 1.2); P(sh, 'anoBlack', 0.09, 3, 40)
     # raised rear shoulder block on top (the milled step behind the turret) and the front-top facet plate
     P(box('topstep', -1.15, -0.2, h + 1.36, h + 1.42, -0.3, 0.3), 'anoBlack2', 0.02, 1)
     # objective collar (dia 1.37, 0.3 proud of the body) + 21 mm amber lens; ocular ring + green lens
-    P(lathe('objring', [(0.95, 0), (0.95, 0.66), (1.40, 0.68), (1.5, 0.64), (1.5, 0.52), (1.1, 0.5), (1.1, 0)], 64, h), 'anoBlack')
-    P(cyl('obj', (1.34, h, 0), 'x', 0.5, 0.02, 48), 'amberLens')
-    P(cyl('obj2', (1.3, h, 0), 'x', 0.49, 0.02, 48), 'rubber')
-    P(lathe('ocring', [(-0.95, 0), (-0.95, 0.68), (-1.2, 0.66), (-1.22, 0.62), (-1.3, 0.62), (-1.32, 0.66), (-1.44, 0.66), (-1.5, 0.62), (-1.5, 0.5), (-1.1, 0.5), (-1.1, 0)], 64, h), 'anoBlack')
-    P(cyl('ocu', (-1.3, h, 0), 'x', 0.5, 0.02, 48), 'glass')
+    P(lathe('objring', [(0.95, 0), (0.95, 0.70), (1.40, 0.72), (1.5, 0.67), (1.5, 0.52), (1.1, 0.5), (1.1, 0)], 64, h), 'anoBlack')
+    P(cyl('obj', (1.34, h, 0), 'x', 0.5, 0.02, 48), 'ember')
+    P(lathe('ocring', [(-0.95, 0), (-0.95, 0.8), (-1.2, 0.78), (-1.22, 0.74), (-1.3, 0.74), (-1.32, 0.78), (-1.44, 0.78), (-1.5, 0.74), (-1.5, 0.58), (-1.1, 0.58), (-1.1, 0)], 64, h), 'anoBlack')
+    P(cyl('ocu', (-1.3, h, 0), 'x', 0.56, 0.02, 48), 'glass')
     # elevation turret (flush serrated disc) near the rear; small windage cap rear-right; BIG knurled illumination dial + slotted cap on the right
     knob('elev', (-0.55, h + 1.37, 0), (0, 1, 0), 0.25, 0.07, 'serrBlack', 0.015, 32)
     knob('wind', (-0.85, h + 0.45, 0.76), (0, 0, 1), 0.2, 0.08, 'serrBlack', 0.015, 28)
@@ -110,13 +110,15 @@ def spitfire():
     for x in (0.0, 0.34): P(box('btn', x - 0.14, x + 0.14, h + 0.0, h + 0.33, -0.93, -0.87), 'rubber', 0.02, 2)
     # integrated riser: top plate, two arched legs with an open window, lower clamp bar with outer jaws; cross-bolts through both sides
     P(box('plate', -1.05, 1.05, h - 0.92, h - 0.72, -0.56, 0.56), 'anoBlack2', 0.03, 2)
-    for x0, x1 in ((0.5, 1.0), (-1.0, -0.5)):
-        P(box('leg', x0, x1, 0.25, h - 0.9, -0.5, 0.5), 'anoBlack2', 0.03, 2)
-    P(box('tie', -0.5, 0.5, h - 1.05, h - 0.9, -0.44, 0.44), 'anoBlack2', 0.02, 1)       # thin web across the window
-    P(box('clamp', -1.0, 1.0, 0.0, 0.27, -0.56, 0.56), 'anoBlack2', 0.04, 2)
-    for z0, z1 in ((0.38, 0.56), (-0.56, -0.38)): P(box('jaw', -0.95, 0.95, -0.15, 0.02, z0, z1), 'anoBlack2', 0.03, 2)
-    for x in (-0.45, 0.45):
-        for z in (-0.6, 0.6): P(cyl('bolt', (x, 0.14, z), 'z', 0.09, 0.07, 6), 'steel', 0.01, 1)
+    # A-frame legs (side polygons: wide at the plate, narrower at the clamp), window left open between them
+    for sx in (1, -1):
+        poly = [(sx * 1.0, h - 0.9), (sx * 0.52, h - 0.9), (sx * 0.34, 0.25), (sx * 0.62, 0.25)]
+        P(prism('leg', poly, -0.5, 0.5), 'anoBlack2', 0.03, 2)
+    P(box('tie', -0.52, 0.52, h - 1.06, h - 0.9, -0.3, 0.3), 'anoBlack2', 0.02, 1)       # thin web across the window
+    P(box('clamp', -0.68, 0.68, 0.0, 0.27, -0.56, 0.56), 'anoBlack2', 0.04, 2)
+    for z0, z1 in ((0.38, 0.56), (-0.56, -0.38)): P(box('jaw', -0.68, 0.68, -0.15, 0.02, z0, z1), 'anoBlack2', 0.03, 2)
+    for x in (-0.3, 0.3):
+        for z in (-0.6, 0.6): P(cyl('bolt', (x, 0.14, z), 'z', 0.085, 0.07, 6), 'steel', 0.01, 1)
     P(box('lug', -0.09, 0.09, -0.1, 0.0, -0.36, 0.36), 'anoBlack')
 
 # ======================= Holosun HS510C =======================

@@ -41,7 +41,7 @@ function buildModelKit(THREE, mergeGeometries){
     knurlAlum:[0x8f9398,0.85,0.4,null,'knurl'], knurlBlack:[0x1d1e21,0.45,0.55,null,'knurl'], serrBlack:[0x1d1e21,0.45,0.55,null,'serr'],
     brass:[0xc9a24a,0.9,0.3], copper:[0xb36b3d,0.9,0.35], solar:[0x14203d,0.5,0.12],
     hole:[0x040404,0,1], white:[0xdddddd,0,0.6], lensCoat:[0x1a2238,0.3,0.05],
-    glass:[0x9fc8ee,0.2,0.05,0.28], amberLens:[0xd9a441,0.1,0.1,0.45], smoke:[0x2b2c30,0.0,0.35,0.58],
+    glass:[0x9fc8ee,0.2,0.05,0.28], amberLens:[0xd9a441,0.1,0.1,0.45], ember:[0xc4531c,0.25,0.08,0.9], smoke:[0x2b2c30,0.0,0.35,0.58],
     window:[0x3c3d42,0.0,0.3,0.42], ghost:[0x59a8ff,0,0.5,0.18],
   };
   const cache = {};
@@ -532,7 +532,7 @@ function buildModels(K){
       cyl(c,f,0.9,0.1,Math.sign(x)*0.08,0.9,0,'x',32); rbox(c,'rubber',0.12,0.25,0.4,0.03,Math.sign(x)*0.1,1.85,0); } }
   // v14 Blender optics (assets/optics_<v>.glb): materials are named after finishes; body at axis height y (0 for parts built in place)
   const OPT_FIN = {anoBlack:'anoBlack', anoBlack2:'anoBlack2', knurlBlack:'knurlBlack', serrBlack:'serrBlack', rubber:'rubber', glass:'glass',
-    lensCoat:'lensCoat', amberLens:'amberLens', solar:'solar', steel:'steel', hole:'hole', fde:'ddc', smoke:'smoke'};
+    lensCoat:'lensCoat', amberLens:'amberLens', ember:'ember', solar:'solar', steel:'steel', hole:'hole', fde:'ddc', smoke:'smoke'};
   function glbOptic(v, y = 0, g = G(), x = 0){ const s = glbPart('optics_' + v, 'anoBlack', OPT_FIN); if (!s) return null; s.position.y = y; s.position.x = x; g.add(s); return g; }
   function ghostMount(g,h,len){ box(g,'ghost',len,h-0.55,1.2,0,(h-0.55)/2,0).name = 'ghost'; }   // stand-in mount; removed when a real mount is picked
   // Picatinny clamp base (spans slots), with recoil lug
