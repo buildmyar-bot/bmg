@@ -190,3 +190,12 @@ def xprism(name, sec, x0, x1):
 def mirror_sec(right):
     """Right half (z >= 0, listed top to bottom) -> closed symmetric section."""
     return [(z, y) for z, y in right] + [(-z, y) for z, y in reversed(right)]
+
+def organic(ob, vox=0.03, iters=12, factor=0.9, dec=0.35):
+    """Sculpted / moulded look: voxel-remesh the (joined, overlapping) primitives into one skin, which fuses every junction, then
+    Laplacian-smooth so all edges become fillets of roughly vox * sqrt(iters), then decimate. Booleans can follow on the result."""
+    m = ob.modifiers.new('rm', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = vox; m.adaptivity = 0.0
+    s = ob.modifiers.new('ls', 'LAPLACIANSMOOTH'); s.iterations = iters; s.lambda_factor = factor; s.use_volume_preserve = True
+    s.use_normalized = True
+    if dec < 1: d = ob.modifiers.new('dc', 'DECIMATE'); d.ratio = dec
+    apply_all(ob); return ob

@@ -1108,8 +1108,8 @@ function buildModels(K){
         rbox(l,f,len,w,0.08,0.035,len/2-0.05,0,s*0.04); if (o.grip) for (let i = 0; i < 3; i++) box(l,'hole',0.03,w*0.7,0.01,len-0.2-i*0.08,0,s*0.085); };
       lever(-1, o.left, o.w || 0.2, 0); if (o.right) lever(1, o.right, (o.w || 0.2)*0.9, 0);
       return g; }
-    // v21: selectors built in Blender (blender/selectors.py)
-    const glbSel = (v, fin, fb) => glbPart('selectors_' + v, fin, {body:fin}) || fb();
+    // v21: selectors built in Blender (blender/safeties.py; not selectors.py, which shadows the stdlib module)
+    const glbSel = (v, fin, fb) => glbPart('safeties_' + v, fin, {body:fin}) || fb();
     X['radian-talon']   = () => glbSel('talon', 'anoBlack2', () => selector({left:0.72, right:0.5, w:0.22, grip:true, fin:'anoBlack2'}));
     X['bad-elite-ambi'] = () => glbSel('bad', 'anoBlack', () => selector({left:0.78, right:0.55, w:0.2, grip:true, fin:'anoBlack'}));
     X['fcd-sf50q']      = () => glbSel('sf50', 'anoBlack', () => selector({left:0.65, w:0.24, grip:true, fin:'anoBlack'}));
