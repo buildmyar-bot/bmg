@@ -124,17 +124,17 @@ def spitfire():
     P(box('btnpad', -0.94, 0.64, h - 0.33, h + 0.26, -0.7, -0.6), 'anoBlack2', 0.03, 2)
     for x0, x1 in ((-0.17, 0.16), (-0.68, -0.37)): P(box('btn', x0, x1, h - 0.22, h + 0.11, -0.73, -0.68), 'rubber', 0.02, 2)
     P(box('bar', 0.38, 0.6, h - 0.07, h - 0.01, -0.73, -0.69), 'anoBlack2', 0.01, 1)
-    # riser: the traced side shape below the body, 1.14" wide, side window from the trace, fore-aft tunnel for the skeleton look,
+    # riser: the traced side shape below the body, 1.0" wide (rear photo at the corrected 340 px/in), side window from the trace, fore-aft tunnel for the skeleton look,
     # recoil lug and two cross-bolt heads each side (positions off the trace)
-    mt = prism('riser', outer, -0.57, 0.57)
+    mt = prism('riser', outer, -0.5, 0.5)
     boolean(mt, box('keep', -0.76, 0.84, -0.2, yb + 0.12, -1, 1), 'INTERSECT')
     for hp in T['holes']:
         hh = [tuple(p) for p in hp]
         boolean(mt, prism('win', hh, -1, 1))
-    boolean(mt, box('tunnel', -2, 2, 0.3, yb - 0.24, -0.33, 0.33))
+    boolean(mt, box('tunnel', -2, 2, 0.3, yb - 0.24, -0.29, 0.29))
     P(mt, 'anoBlack2', 0.025, 2, 30)
     for x in (0.31, -0.33):
-        for z in (-0.6, 0.6): P(cyl('bolt', (x, 0.225, z), 'z', 0.08, 0.06, 6), 'steel', 0.01, 1)
+        for z in (-0.53, 0.53): P(cyl('bolt', (x, 0.225, z), 'z', 0.08, 0.06, 6), 'steel', 0.01, 1)
     P(box('lug', -0.09, 0.09, -0.1, 0.0, -0.34, 0.34), 'anoBlack')
 
 # ======================= Holosun HS510C =======================
