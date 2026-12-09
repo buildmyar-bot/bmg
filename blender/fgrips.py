@@ -40,39 +40,41 @@ def notch(x, y, tx, ty, d, w, z0, z1):                          # rectangular gr
            (x + tx * w / 2 + nx * d, y + ty * w / 2 + ny * d), (x - tx * w / 2 + nx * d, y - ty * w / 2 + ny * d)]
     return prism('n', pts, z0, z1)
 
-if VAR == 'afg':      # curved angled grip: thin at the rear, deep hooked front with a slotted (hollow lattice) end, ribbed grip edges
-    prof = [(-1.5, T), (1.5, T), (1.5, -0.5), (1.32, -1.05), (1.02, -1.02), (0.72, -0.72), (-0.4, -0.42), (-1.5, -0.27)]
-    b = body_from(prof, [0.04, 0.04, 0.3, 0.18, 0.18, 0.5, 1.2, 0.12], 1.05, 0.82, -1.05)
-    organic(b, 0.025, 14, 0.9, 0.35); flatten_top(b)
+if VAR == 'afg':      # steep angled wedge, 3.9 L x 1.75 H (dealer listings of MAG598: 3.93 x 1.72 x 1.04; ISS ~3.9 x ~1.8)
+    # rear lip (-x, raised), sloped gripping face with two large through-holes, deep hooked front end (+x) with lattice slots
+    prof = [(-1.95, T), (1.95, T), (1.95, -1.3), (1.75, -1.72), (1.3, -1.75), (0.95, -1.35), (0.45, -0.82), (-0.4, -0.52),
+            (-1.45, -0.4), (-1.85, -0.55), (-1.95, -0.42)]
+    b = body_from(prof, [0.04, 0.04, 0.3, 0.22, 0.25, 0.4, 0.6, 0.8, 0.3, 0.15, 0.1], 1.05, 0.9, -1.75)
+    organic(b, 0.025, 12, 0.9, 0.35); flatten_top(b)
+    ang = math.radians(-16)
+    for (hx, hy) in ((-0.85, -0.42), (0.15, -0.68)):             # two large through-holes, normal to the sloped face
+        h = cyl('th', (hx, hy, 0), 'y', 0.19, 1.2, 24)
+        h.scale = (1.0, 1.0, 1.35); apply_all(h)
+        h.rotation_euler = (0, -ang, 0); apply_all(h); boolean(b, h)
     cs = []
-    for s in (1, -1):                                           # short transverse ribs along both edges of the grip face
-        cs += along((-1.25, -0.3), (-0.35, -0.43), 6, lambda x, y, tx, ty: notch(x, y, tx, ty, 0.08, 0.05, *sorted((s * 0.22, s * 0.6))))
-        cs += along((-0.3, -0.44), (0.65, -0.7), 6, lambda x, y, tx, ty: notch(x, y, tx, ty, 0.08, 0.05, *sorted((s * 0.2, s * 0.6))))
+    for s_ in (1, -1):                                          # transverse ribs along both edges of the grip face
+        cs += along((-1.3, -0.43), (0.6, -0.9), 11, lambda x, y, tx, ty: notch(x, y, tx, ty, 0.06, 0.045, *sorted((s_ * 0.25, s_ * 0.6))))
     boolean(b, join(cs))
-    for x, y in ((-0.55, -0.4), (0.45, -0.62)): boolean(b, cyl('h', (x, y, 0), 'y', 0.1, 0.4, 20))   # two thumb holes in the face
-    for s in (1, -1):                                           # deep side ribs: three long flutes following the ramp, 0.16 deep
-        fl = []
-        for k in range(3):                                      # parallel to the grip face, 0.1 / 0.17 / 0.24 above it
-            ra, fa = -0.22 + 0.075 * k, -0.6 + 0.075 * k
-            fl.append(prism('fl', rounded_poly([(-1.1, ra), (0.55, fa), (0.55, fa - 0.045), (-1.1, ra - 0.045)], 0.02, 2), *sorted((s * 0.3, s * 1.0))))
-        boolean(b, join(fl))
-    cs = [box('ls', 0.85, 1.8, y0, y0 + 0.11, -0.36, 0.36) for y0 in (-0.86, -0.66, -0.46)]        # lattice slots in the front end
+    cs = [box('ls', 1.1, 2.2, y0, y0 + 0.12, -0.32, 0.32) for y0 in (-1.55, -1.25, -0.95)]   # lattice slots through the front end
     boolean(b, join(cs))
     P(b, 'body')
 elif VAR in ('kag', 'hs'):
-    if VAR == 'kag':  # angled grip, serrated underside ramp, front leg with a scoop window through the side
-        prof = [(-1.35, T), (1.35, T), (1.35, -0.3), (1.22, -0.92), (0.9, -0.98), (0.64, -0.5), (-1.35, -0.26)]
-        rad = [0.03, 0.03, 0.2, 0.15, 0.15, 0.35, 0.1]; w0, w1, ymin = 0.95, 0.8, -0.98
-        ser = ((-1.25, -0.27), (0.5, -0.43), 16); win = [(0.84, -0.3), (1.18, -0.3), (1.1, -0.78), (0.95, -0.8)]
-    else:             # Magpul hand stop: long low strip rising to a hooked lip, ribbed ramp
-        prof = [(-0.85, T), (0.85, T), (0.85, -0.22), (0.7, -0.78), (0.48, -0.8), (0.22, -0.4), (-0.85, -0.2)]
-        rad = [0.03, 0.03, 0.12, 0.12, 0.12, 0.3, 0.08]; w0, w1, ymin = 0.8, 0.66, -0.8
-        ser = ((-0.75, -0.2), (0.15, -0.34), 8); win = None
+    if VAR == 'kag':  # short angled grip: deep leg at the front (+x) with a large teardrop window through the side, serrated ramp
+        prof = [(-1.1, T), (1.2, T), (1.2, -0.3), (1.22, -1.35), (1.05, -1.68), (0.7, -1.72), (0.45, -1.5), (0.4, -1.1),
+                (0.15, -0.72), (-0.5, -0.42), (-1.1, -0.3)]
+        rad = [0.03, 0.03, 0.15, 0.15, 0.18, 0.2, 0.15, 0.25, 0.3, 0.3, 0.1]; w0, w1, ymin = 0.95, 0.85, -1.72
+        ser = ((-1.0, -0.31), (0.05, -0.6), 12)
+        win = [(0.62, -0.45), (1.05, -0.45), (1.08, -1.2), (0.95, -1.5), (0.7, -1.45), (0.6, -1.0)]; wr = [0.05, 0.05, 0.06, 0.1, 0.1, 0.06]   # teardrop, rounded bottom
+    else:             # Magpul hand stop: short base along the rail, curved hook curling forward at the front (+x)
+        prof = [(-0.7, T), (0.75, T), (0.75, -0.35), (0.62, -0.95), (0.78, -1.18), (0.6, -1.3), (0.38, -1.12), (0.3, -0.75),
+                (0.05, -0.42), (-0.7, -0.22)]
+        rad = [0.03, 0.03, 0.12, 0.15, 0.1, 0.1, 0.1, 0.15, 0.15, 0.08]; w0, w1, ymin = 0.8, 0.7, -1.3
+        ser = ((0.64, -0.85), (0.72, -0.25), 7); win = None
     b = body_from(prof, rad, w0, w1, ymin)
     organic(b, 0.022, 12, 0.9, 0.4); flatten_top(b)
     p0, p1, n = ser
     boolean(b, join(along(p0, p1, n, lambda x, y, tx, ty: notch(x, y, tx, ty, 0.07, 0.045, -1, 1))))   # cross serrations, full width
-    if win: boolean(b, prism('win', rounded_poly(win, 0.09, 4), -1, 1))                                 # scoop window through the leg
+    if win: boolean(b, prism('win', rounded_poly(win, wr if VAR == 'kag' else 0.09, 4), -1, 1))                                 # scoop window through the leg
     else:
         for s in (1, -1): boolean(b, prism('pk', rounded_poly([(0.42, -0.25), (0.68, -0.25), (0.62, -0.65), (0.5, -0.65)], 0.06, 3), *sorted((s * (w1 / 2 - 0.08), s))))
     P(b, 'body')

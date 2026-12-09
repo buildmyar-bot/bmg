@@ -815,3 +815,10 @@ Unity's page lists "< 2.0 W x 5.5 L x 2.1 H in", which can't hold a 30 mm ring a
   - Arisaka VG: raised rounded ring ribs.
 - blender/selectors.py renamed to blender/safeties.py (assets safeties_*.glb): the old name shadowed Python's stdlib `selectors` module and broke Blender's glTF exporter for every later script.
 - Sheets: previews/v22/v22-compare-lasers.png, previews/v22/v22-compare-foregrips.png (3/4 from below + left side per grip).
+
+## v22b: AFG, KAG, Magpul hand stop re-proportioned (2026-12-09)
+- Magpul M-LOK AFG: 3.93 x 1.72 x 1.04 in (dealer listing, Black Rifle Depot) and ~3.9 L x ~1.8 H in (International Shooting Supplies); modelled 3.9 L x 1.75 H. Steep wedge, raised rear lip, two large through-holes on the sloped face, 3 lattice slots in the front end.
+- BCM KAG: no published dimensions; traced from BCM's side photo, L/H about 1.35 (2.3 L x 1.7 H, approx). Deep front leg with a large teardrop window through the side, serrated ramp.
+- Magpul M-LOK hand stop: no published dimensions; traced from Magpul's on-gun photo, short base with a curved forward-curling hook, about 1.45 L x 1.27 H (approx).
+- Note: rounded_poly with corner radii larger than the adjacent edges makes a self-intersecting outline, and booleans then empty the body. Keep fillet radii small on tight corners.
+- Sheet: previews/v22/v22b-compare-foregrips.png
