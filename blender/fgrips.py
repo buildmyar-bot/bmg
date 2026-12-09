@@ -1,7 +1,9 @@
-"""v21 foregrips / hand stops in Blender, app frame of grip2(): origin on the handguard bottom face, x along the bore (+ muzzle),
--y down, +z right. Side outlines from the makers' product photos; published sizes: Magpul MVG length 3.0 in (magpul.com),
-Arisaka Hand Stop 1.4 L x 1.3 H x 0.625 W in, Arisaka Vertical Grip 2.5 H x 1.3 W in (arisakadefense.com). The rest (AFG, Magpul
-hand stop, BCM VG Mod 3 and KAG) are sized from photos against the M-LOK slot pitch: approx. Materials: body, base. No logos or text."""
+"""v22 foregrips / hand stops in Blender, app frame of grip2(): origin on the handguard bottom face, x along the bore (+ muzzle),
+-y down, +z right. Side outlines traced from the makers' product photos (the deep end / hook faces the muzzle). Published sizes:
+Magpul MVG length 3.0 in (magpul.com); Arisaka Hand Stop 1.4 L x 1.3 H x 0.625 W in, Arisaka Vertical Grip 2.5 H x 1.3 W in
+(arisakadefense.com). AFG, Magpul hand stop, BCM VG Mod 3 and KAG have no published dimensions: sized from photos against the M-LOK
+slot pitch (approx). Polymer grips are moulded: outline prism + front-view taper, voxel-remesh + smooth (organic()), then ribs,
+windows, holes and texture are cut 0.05-0.5 in deep. Materials: body, base. No logos or text."""
 import sys, math
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from bmg import *
@@ -13,73 +15,126 @@ def M(ob, name):
     if name not in MATS: MATS[name] = material(name, COL[name], 0.2, 0.7)
     ob.data.materials.append(MATS[name]); return ob
 parts = []
-def P(ob, mat, bev=0.0, segs=2):
+def P(ob, mat, bev=0.0, segs=2, smooth=True):
     clean(ob)
     if bev: bevel(ob, bev, segs, 35)
-    finish_normals(ob); M(ob, mat); parts.append(ob); return ob
-T = 0.02    # body top sits just under the handguard face (M-LOK T-nuts hidden inside)
-D = {  # prof (x, y) side outline, radii, w top / w bottom (front-view taper), texture
- 'afg': dict(prof=[(-1.45, -T), (1.35, -T), (1.35, -0.25), (1.2, -0.75), (1.02, -1.08), (0.8, -1.02), (0.55, -0.72), (-0.6, -0.42), (-1.45, -0.3)], rad=[0.05, 0.05, 0.25, 0.2, 0.12, 0.15, 0.3, 0.6, 0.12], w=(1.05, 0.8), tex='flutes'),
- 'kag': dict(prof=[(-1.35, -T), (1.35, -T), (1.35, -0.25), (1.12, -0.85), (0.88, -0.98), (0.66, -0.8), (-1.35, -0.3)], rad=[0.04, 0.04, 0.12, 0.12, 0.15, 0.2, 0.1], w=(0.95, 0.75), tex='serr'),
- 'hs':  dict(prof=[(-0.85, -T), (0.85, -T), (0.85, -0.22), (0.66, -0.74), (0.45, -0.82), (0.25, -0.6), (-0.85, -0.22)], rad=[0.04, 0.04, 0.1, 0.1, 0.12, 0.18, 0.08], w=(0.8, 0.62), tex='serr'),
- 'ahs': dict(prof=[(-0.7, -T), (0.7, -T), (0.7, -0.2), (0.62, -1.1), (0.4, -1.3), (0.12, -1.18), (0.22, -0.95), (0.3, -0.45), (-0.7, -0.2)], rad=[0.03, 0.03, 0.1, 0.18, 0.12, 0.1, 0.2, 0.3, 0.08], w=(0.625, 0.625), tex='hole'),
- 'mvg': dict(prof=[(-0.65, -T), (0.65, -T), (0.6, -0.55), (0.72, -2.8), (0.58, -3.0), (-0.6, -3.0), (-0.72, -2.8), (-0.6, -0.55)], rad=[0.05, 0.05, 0.4, 0.15, 0.12, 0.12, 0.15, 0.4], w=(1.1, 1.0), tex='dimple'),
- 'vg3': dict(prof=[(-0.62, -T), (0.62, -T), (0.56, -0.35), (0.58, -2.05), (0.45, -2.2), (-0.48, -2.2), (-0.6, -2.05), (-0.56, -0.35)], rad=[0.05, 0.05, 0.2, 0.12, 0.12, 0.12, 0.12, 0.2], w=(1.05, 0.98), tex='panel'),
-}
-if VAR == 'avg':                                                # Arisaka VG: round body, 2.5 in tall, 1.3 in across, ring grooves
+    if smooth: finish_normals(ob)
+    else:
+        for p in ob.data.polygons: p.use_smooth = True
+    M(ob, mat); parts.append(ob); return ob
+T = 0.0
+def body_from(prof, rad, w0, w1, ymin, sec=None):
+    b = prism('fg', rounded_poly(prof, rad, 5), -w0 / 2, w0 / 2)
+    sec = sec or [(-w0 / 2, 0.2), (w0 / 2, 0.2), (w0 / 2, -0.15), (w1 / 2, ymin - 0.05), (-w1 / 2, ymin - 0.05), (-w0 / 2, -0.15)]
+    boolean(b, xprism('tap', sec, -4, 4), 'INTERSECT')
+    return b
+def flatten_top(b):                                             # keep the mounting face flat after smoothing
+    boolean(b, box('top', -5, 5, -0.005, 1, -2, 2))
+def along(p0, p1, n, f):
+    """n cutters spaced along the segment p0 -> p1 (side plane); f(x, y, nx, ny) returns one cutter (n = inward normal)."""
+    tx, ty = p1[0] - p0[0], p1[1] - p0[1]; L = math.hypot(tx, ty); tx, ty = tx / L, ty / L
+    return [f(p0[0] + tx * L * (k + 0.5) / n, p0[1] + ty * L * (k + 0.5) / n, tx, ty) for k in range(n)]
+def notch(x, y, tx, ty, d, w, z0, z1):                          # rectangular groove d deep, w wide, across z0..z1, at a surface point
+    nx, ny = -ty, tx                                            # left normal of the travel direction
+    pts = [(x - tx * w / 2 - nx * 0.1, y - ty * w / 2 - ny * 0.1), (x + tx * w / 2 - nx * 0.1, y + ty * w / 2 - ny * 0.1),
+           (x + tx * w / 2 + nx * d, y + ty * w / 2 + ny * d), (x - tx * w / 2 + nx * d, y - ty * w / 2 + ny * d)]
+    return prism('n', pts, z0, z1)
+
+if VAR == 'afg':      # curved angled grip: thin at the rear, deep hooked front with a slotted (hollow lattice) end, ribbed grip edges
+    prof = [(-1.5, T), (1.5, T), (1.5, -0.5), (1.32, -1.05), (1.02, -1.02), (0.72, -0.72), (-0.4, -0.42), (-1.5, -0.27)]
+    b = body_from(prof, [0.04, 0.04, 0.3, 0.18, 0.18, 0.5, 1.2, 0.12], 1.05, 0.82, -1.05)
+    organic(b, 0.025, 14, 0.9, 0.35); flatten_top(b)
+    cs = []
+    for s in (1, -1):                                           # short transverse ribs along both edges of the grip face
+        cs += along((-1.25, -0.3), (-0.35, -0.43), 6, lambda x, y, tx, ty: notch(x, y, tx, ty, 0.08, 0.05, *sorted((s * 0.22, s * 0.6))))
+        cs += along((-0.3, -0.44), (0.65, -0.7), 6, lambda x, y, tx, ty: notch(x, y, tx, ty, 0.08, 0.05, *sorted((s * 0.2, s * 0.6))))
+    boolean(b, join(cs))
+    for x, y in ((-0.55, -0.4), (0.45, -0.62)): boolean(b, cyl('h', (x, y, 0), 'y', 0.1, 0.4, 20))   # two thumb holes in the face
+    for s in (1, -1):                                           # deep side ribs: three long flutes following the ramp, 0.16 deep
+        fl = []
+        for k in range(3):                                      # parallel to the grip face, 0.1 / 0.17 / 0.24 above it
+            ra, fa = -0.22 + 0.075 * k, -0.6 + 0.075 * k
+            fl.append(prism('fl', rounded_poly([(-1.1, ra), (0.55, fa), (0.55, fa - 0.045), (-1.1, ra - 0.045)], 0.02, 2), *sorted((s * 0.3, s * 1.0))))
+        boolean(b, join(fl))
+    cs = [box('ls', 0.85, 1.8, y0, y0 + 0.11, -0.36, 0.36) for y0 in (-0.86, -0.66, -0.46)]        # lattice slots in the front end
+    boolean(b, join(cs))
+    P(b, 'body')
+elif VAR in ('kag', 'hs'):
+    if VAR == 'kag':  # angled grip, serrated underside ramp, front leg with a scoop window through the side
+        prof = [(-1.35, T), (1.35, T), (1.35, -0.3), (1.22, -0.92), (0.9, -0.98), (0.64, -0.5), (-1.35, -0.26)]
+        rad = [0.03, 0.03, 0.2, 0.15, 0.15, 0.35, 0.1]; w0, w1, ymin = 0.95, 0.8, -0.98
+        ser = ((-1.25, -0.27), (0.5, -0.43), 16); win = [(0.84, -0.3), (1.18, -0.3), (1.1, -0.78), (0.95, -0.8)]
+    else:             # Magpul hand stop: long low strip rising to a hooked lip, ribbed ramp
+        prof = [(-0.85, T), (0.85, T), (0.85, -0.22), (0.7, -0.78), (0.48, -0.8), (0.22, -0.4), (-0.85, -0.2)]
+        rad = [0.03, 0.03, 0.12, 0.12, 0.12, 0.3, 0.08]; w0, w1, ymin = 0.8, 0.66, -0.8
+        ser = ((-0.75, -0.2), (0.15, -0.34), 8); win = None
+    b = body_from(prof, rad, w0, w1, ymin)
+    organic(b, 0.022, 12, 0.9, 0.4); flatten_top(b)
+    p0, p1, n = ser
+    boolean(b, join(along(p0, p1, n, lambda x, y, tx, ty: notch(x, y, tx, ty, 0.07, 0.045, -1, 1))))   # cross serrations, full width
+    if win: boolean(b, prism('win', rounded_poly(win, 0.09, 4), -1, 1))                                 # scoop window through the leg
+    else:
+        for s in (1, -1): boolean(b, prism('pk', rounded_poly([(0.42, -0.25), (0.68, -0.25), (0.62, -0.65), (0.5, -0.65)], 0.06, 3), *sorted((s * (w1 / 2 - 0.08), s))))
+    P(b, 'body')
+elif VAR in ('mvg', 'vg3'):
+    if VAR == 'mvg':  # tapered body, curved front, moulded dimple field, flared top
+        prof = [(-0.65, T), (0.65, T), (0.6, -0.45), (0.74, -1.3), (0.7, -2.75), (0.58, -3.0), (-0.58, -3.0), (-0.68, -2.75), (-0.6, -0.5)]
+        rad = [0.03, 0.03, 0.4, 0.8, 0.2, 0.12, 0.12, 0.2, 0.4]; H = 3.0
+        sec = rounded_poly([(-0.55, 0.2), (0.55, 0.2), (0.55, -0.3), (0.43, -1.3), (0.5, -2.6), (0.47, -3.1), (-0.47, -3.1), (-0.5, -2.6), (-0.43, -1.3), (-0.55, -0.3)], [0, 0, 0.1, 0.6, 0.4, 0, 0, 0.4, 0.6, 0.1], 5)
+    else:             # BCM VG Mod 3: short, tapered, texture panel on each side, vertical serrations front and back
+        prof = [(-0.62, T), (0.62, T), (0.55, -0.35), (0.57, -2.05), (0.45, -2.2), (-0.48, -2.2), (-0.59, -2.05), (-0.55, -0.35)]
+        rad = [0.03, 0.03, 0.25, 0.15, 0.12, 0.12, 0.15, 0.25]; H = 2.2
+        sec = rounded_poly([(-0.53, 0.2), (0.53, 0.2), (0.53, -0.3), (0.47, -2.3), (-0.47, -2.3), (-0.53, -0.3)], [0, 0, 0.1, 0, 0, 0.1], 4)
+    b = body_from(prof, rad, 1.1, 1.0, -H, sec)
+    organic(b, 0.025, 12, 0.9, 0.35); flatten_top(b)
+    if VAR == 'mvg':
+        from mathutils.bvhtree import BVHTree
+        bv = BVHTree.FromObject(b, bpy.context.evaluated_depsgraph_get())
+        def sph(c, r):
+            bm_ = bmesh.new(); bmesh.ops.create_uvsphere(bm_, u_segments=10, v_segments=6, radius=r)
+            for v in bm_.verts: v.co += c
+            from bmg import _obj; return _obj('sp', bm_)
+        cs = []
+        for j in range(10):                                     # spherical dimple field on the curved front face and both sides,
+            y = -0.95 - j * 0.2                                 # placed by ray-casting onto the moulded surface (0.045 deep)
+            rays = [((3, y, -0.3 + i * 0.2 + (0.1 if j % 2 else 0)), (-1, 0, 0)) for i in range(4)]
+            rays += [((-0.42 + i * 0.26 + (0.13 if j % 2 else 0), y, s_ * 3), (0, 0, -s_)) for i in range(4) for s_ in (1, -1)]
+            for o, d in rays:
+                hit = bv.ray_cast(V(*o), V(*d))
+                if hit[0] is not None and abs(hit[1].dot(V(*d))) > 0.6: cs.append(sph(hit[0] + hit[1] * 0.015, 0.06))
+        boolean(b, join(cs))
+        boolean(b, join([box('rb', -0.9, -0.5, -2.85 + k * 0.1, -2.82 + k * 0.1, -1, 1) for k in range(4)]))   # rear base ribs
+    else:
+        for s in (1, -1):                                       # recessed texture panel with crosshatch grooves
+            zz = s * 0.5
+            boolean(b, prism('pn', rounded_poly([(-0.38, -0.5), (0.38, -0.5), (0.4, -1.95), (-0.4, -1.95)], 0.1, 4), *sorted((zz - s * 0.06, zz + s * 0.5))))
+            cs = [box('hx', -0.4, 0.4, y, y + 0.03, *sorted((zz - s * 0.1, zz + s * 0.5))) for y in [-0.6 - k * 0.11 for k in range(13)]]
+            boolean(b, join(cs))                                # (overlapping cutter sets are applied separately)
+            boolean(b, join([box('vx', x, x + 0.03, -1.95, -0.5, *sorted((zz - s * 0.1, zz + s * 0.5))) for x in [-0.33 + k * 0.11 for k in range(7)]]))
+        cs = []
+        for xe in (0.58, -0.6):                                 # vertical serrations on the front and back edges
+            for k in range(8): cs.append(box('vs', xe - 0.08, xe + 0.08, -2.0, -0.45, -0.3 + k * 0.08, -0.27 + k * 0.08))
+        boolean(b, join(cs))
+    P(b, 'body')
+elif VAR == 'ahs':    # Arisaka hand stop: machined aluminium hook (band of constant thickness), hole flower, slot through the hook
+    band = [(-0.7, T), (0.45, T), (0.66, -0.25), (0.7, -0.62), (0.6, -1.05), (0.4, -1.28), (0.12, -1.3), (-0.02, -1.18), (0.1, -1.02),
+            (0.3, -0.98), (0.42, -0.72), (0.38, -0.42), (0.2, -0.24), (-0.7, -0.2)]
+    b = prism('ahs', rounded_poly(band, [0.03, 0.15, 0.2, 0.3, 0.3, 0.15, 0.08, 0.08, 0.1, 0.2, 0.15, 0.15, 0.1, 0.05], 5), -0.3125, 0.3125)
+    boolean(b, prism('sl', rounded_poly([(0.2, -1.12), (0.55, -0.9), (0.62, -0.95), (0.27, -1.2)], 0.04, 3), -0.15, 0.15))   # slot through the hook
+    cs = [cyl('fh', (0.52 + 0.075 * math.cos(2 * math.pi * i / 6), -0.42 + 0.075 * math.sin(2 * math.pi * i / 6), 0), 'z', 0.024, 1, 12) for i in range(6)]
+    cs.append(cyl('fh', (0.52, -0.42, 0), 'z', 0.024, 1, 12))
+    boolean(b, join(cs)); boolean(b, cyl('cb', (-0.35, -0.1, 0), 'y', 0.12, 0.4, 20))                  # counterbore for the M-LOK screw
+    P(b, 'body', 0.03, 3)
+else:                 # Arisaka VG: round body 2.5 in x 1.3 in, raised ring ribs, chamfered top saddle
     R = 0.65; H = 2.5
-    b = cyl('vg', (0, -H / 2, 0), 'y', R, H - T, 48)
-    boolean(b, xprism('saddle', [(-1, -T + 0.01), (1, -T + 0.01), (1, 0.5), (-1, 0.5)], -1, 1))
-    boolean(b, prism('vtop', [(-1, -T), (-0.35, -T), (-1, -0.6)], -1, 1)); boolean(b, prism('vtop2', [(1, -T), (0.35, -T), (1, -0.6)], -1, 1))  # fore/aft chamfers at the top
-    for k in range(5):
-        y = -1.0 - k * 0.3
-        g = cyl('g', (0, y, 0), 'y', R + 0.1, 0.11, 48); boolean(g, cyl('gi', (0, y, 0), 'y', R - 0.07, 0.2, 48)); boolean(b, g)
-    P(b, 'body', 0.03)
-else:
-    d = D[VAR]; w0, w1 = d['w']; ymin = min(y for _, y in d['prof'])
-    b = prism('fg', rounded_poly(d['prof'], d['rad'], 5), -w0 / 2, w0 / 2)
-    sec = [(-w0 / 2, 0.1), (w0 / 2, 0.1), (w0 / 2, -0.15), (w1 / 2, ymin - 0.05), (-w1 / 2, ymin - 0.05), (-w0 / 2, -0.15)]
-    if VAR == 'mvg':                                            # MVG: flared top, waisted middle, swelled bottom (front view)
-        sec = rounded_poly([(-0.55, 0.1), (0.55, 0.1), (0.55, -0.3), (0.43, -1.3), (0.5, -2.6), (0.47, -3.1), (-0.47, -3.1), (-0.5, -2.6), (-0.43, -1.3), (-0.55, -0.3)], [0, 0, 0.1, 0.6, 0.4, 0, 0, 0.4, 0.6, 0.1], 5)
-    boolean(b, xprism('tap', sec, -3, 3), 'INTERSECT')
-    t = d['tex']; x0 = min(x for x, _ in d['prof']); x1 = max(x for x, _ in d['prof'])
-    if t == 'flutes':                                           # AFG: three deep side flutes along the ramp, both sides
-        for s in (1, -1):
-            for k in range(3):
-                y = -0.2 - k * 0.17; xa = x0 + 0.35 + k * 0.3
-                xb_, yb_ = 0.95 - k * 0.08, y - 0.38 - k * 0.05
-                c = prism('fl', rounded_poly([(xa, y), (xb_, yb_), (xb_, yb_ - 0.09), (xa, y - 0.09)], 0.03, 2), *((w0 / 2 - 0.22, 1) if s > 0 else (-1, -(w0 / 2 - 0.22))))
-                boolean(b, c)
-    if t in ('serr', 'flutes'):                                 # cross serrations on the rear underside
-        cs = [box('sr', x0 + 0.25 + k * 0.12, x0 + 0.29 + k * 0.12, -0.6, -0.2 - 0.03 * k if t == 'serr' else -0.3, -1, 1) for k in range(7 if t == 'serr' else 0)]
-        for c in cs: boolean(b, c)
-    if t == 'serr':                                             # KAG / hand stop: deep side pocket in the front leg, both sides
-        fx = [x for x, _ in d['prof']][3]; fy = ymin
-        for s_ in (1, -1):
-            boolean(b, prism('sp', rounded_poly([(fx - 0.55, -0.3), (fx - 0.05, -0.3), (fx - 0.12, fy + 0.22), (fx - 0.3, fy + 0.25)], 0.08, 4),
-                             *((w1 / 2 - 0.08, 1) if s_ > 0 else (-1, -(w1 / 2 - 0.08)))))
-    if t == 'hole':                                             # Arisaka: lightening holes through the top flange
-        for hx in (-0.45, -0.2, 0.05): boolean(b, cyl('h', (hx, -0.1, 0), 'y', 0.07, 0.5, 16))
-    if t in ('dimple', 'panel'):
-        for s in (1, -1):                                       # side panel recess 0.05 deep
-            zz = s * (w1 / 2 + 0.03)
-            pn = prism('pn', rounded_poly([(-0.42, -0.6), (0.42, -0.6), (0.48, ymin + 0.3), (-0.48, ymin + 0.3)], 0.12, 4), zz - 0.08 if s > 0 else zz - 0.12, zz + 0.12 if s > 0 else zz + 0.08)
-            boolean(b, pn)
-        if t == 'dimple':                                       # MVG: dimple grid on the front and back faces
-            cs = []
-            for j in range(9):
-                for i in range(3):
-                    y = -0.9 - j * 0.22; z = (i - 1) * 0.28 + (0.14 if j % 2 else 0)
-                    if abs(z) > 0.42: continue
-                    for xe in (0.72, -0.72): cs.append(cyl('dm', (xe, y, z), 'x', 0.06, 0.16, 10))
-            boolean(b, join(cs))
-        else:                                                   # VG Mod 3: vertical serrations on the front and back edges
-            for xe in (0.6, -0.6):
-                for k in range(9):
-                    boolean(b, box('vs', xe - 0.1, xe + 0.1, -2.0, -0.45, -0.3 + k * 0.075, -0.27 + k * 0.075))
-    P(b, 'body', 0.03)
-# M-LOK base plate shadow line (0.02 proud strip along the top)
-P(box('bp', -0.5, 0.5, -T, 0.0, -0.28, 0.28), 'base')
+    b = cyl('vg', (0, -H / 2, 0), 'y', R - 0.06, H, 48)
+    rb = [cyl('rib', (0, -0.95 - k * 0.3, 0), 'y', R, 0.18, 48) for k in range(5)]
+    for r_ in rb: bevel(r_, 0.05, 3, 30)
+    boolean(b, join(rb), 'UNION')
+    boolean(b, cyl('ft', (0, -H + 0.12, 0), 'y', R, 0.24, 48), 'UNION')
+    boolean(b, prism('vtop', [(-1, T), (-0.3, T), (-1, -0.6)], -1, 1)); boolean(b, prism('vtop2', [(1, T), (0.3, T), (1, -0.6)], -1, 1))
+    P(b, 'body', 0.03, 3)
+P(box('bp', -0.5, 0.5, -0.02, 0.0, -0.28, 0.28), 'base')
 xs = [v.co.x for o in parts for v in o.data.vertices]; ys = [v.co.z for o in parts for v in o.data.vertices]; zs = [v.co.y for o in parts for v in o.data.vertices]
 print('BMG', VAR, 'L %.2f H %.2f W %.2f' % (max(xs) - min(xs), -min(ys), max(zs) - min(zs)), 'tris', sum(tris(o) for o in parts))
 export_glb(out, parts); print('WROTE', out)

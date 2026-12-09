@@ -799,3 +799,19 @@ Unity's page lists "< 2.0 W x 5.5 L x 2.1 H in", which can't hold a 30 mm ring a
 - Selectors (blender/selectors.py): lever reach kept from the catalog figures (approx); outlines from maker photos. Drum is not modelled (hidden in the lower).
 - Gaps: no true side drawings for any of these, so outlines are traced from 3/4 photos; Radian page image was a small thumbnail; DBAL-I2 dimension row is ambiguous; KAC 45-degree offset BUIS and the front-only sights (MBUS fronts) are still JS.
 - Sheets: previews/v21/v21-compare-mounts.png, -lasers.png, -buis.png, -foregrips.png, -selectors.png.
+
+## v22: lasers and foregrips rebuilt (2026-12-09)
+- New shared helper organic() in blender/bmg.py: voxel remesh + volume-preserving Laplacian smooth + decimate, so joined primitives fuse into one moulded skin with filleted junctions; crisp cuts and hardware are added afterward.
+- Lasers (blender/lasers.py), same published L x W x H as v21 (DBAL row approx).
+  - Holosun LE321/LE221/LE420: moulded housing with a raised rear hump, top ridge and emitter shrouds; raised side battery cap with a coin slot; open flip cover with a thumb tab and hinge knuckle on the laser aperture; illuminator/light heads with a deep ribbed bezel and reflector; coin-slot top cap, fluted top knob and button; knurled rear port; QD clamp with a flat tension lever. In the Holosun 3/4 photos the battery cap is on the same side as the emitter that has the flip cover, which puts it on the right (+z) in our frame. Layout approx.
+  - DBAL-I2: squared housing with an angled top and a stepped lower front; two knurled aperture rings; small laser windows; battery tube with a knurled cap on the left; rotary selector with a fin, two guarded toggles and adjusters; QD clamp. Layout approx.
+- Foregrips (blender/fgrips.py): outlines traced from maker photos, deep end forward. Published sizes as in v21; AFG, Magpul hand stop, VG Mod 3 and KAG remain approx.
+  - AFG: hooked front with 3 lattice slots, 3 side flutes, edge ribs and 2 thumb holes.
+  - KAG: through scoop window and 16 underside serrations.
+  - Magpul hand stop: ribbed ramp and lip pockets.
+  - MVG: curved front, waisted taper, and a 0.045" dimple field ray-cast onto the surface.
+  - VG Mod 3: crosshatch side panels and edge serrations.
+  - Arisaka HS: constant-thickness hook, 7-hole flower, slot through the hook.
+  - Arisaka VG: raised rounded ring ribs.
+- blender/selectors.py renamed to blender/safeties.py (assets safeties_*.glb): the old name shadowed Python's stdlib `selectors` module and broke Blender's glTF exporter for every later script.
+- Sheets: previews/v22/v22-compare-lasers.png, previews/v22/v22-compare-foregrips.png (3/4 from below + left side per grip).
