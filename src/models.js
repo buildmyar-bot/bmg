@@ -495,6 +495,8 @@ function buildModels(K){
 
   /* ---------------- TRIGGERS (origin = trigger pin) ---------------- */
   function trigger(o){ const g = G();
+    // v19 Blender FCGs (blender/fcg.py): traced side outlines, pins on the lower's pin holes. Geissele -> 'g2s', mil-spec style -> 'qms'
+    const gx = glbPart('fcg_' + (o.base || 'qms'), o.body, {body:o.body, shoe:o.shoe, steel:'steel', spring:'steel'}); if (gx) return gx;
     const bend = o.curved ? 0.22 : 0.04;
     extZ(g,o.shoe,[...quad([0.32,-0.15],[0.3+bend,-0.6],[0.22+bend*1.6,-1.05]), ...quad([0.06+bend*1.6,-1.0],[0.12+bend,-0.6],[0.1,-0.15])],0.22,0,[],0.03);
     rbox(g,o.body,1.1,0.35,0.3,0.04,0.25,0.05,0);
@@ -780,9 +782,9 @@ function buildModels(K){
         pts:[[0.6,0],[0.6,-0.2],...quad([0.6,-0.2],[0.72,-0.9],[0.56,-1.4],4),...quad([0.56,-1.4],[0.78,-2.6],[0.62,-3.85],6),[0.5,-4.05],[-0.9,-4.05],[-1.0,-3.9],...quad([-1.0,-3.9],[-1.0,-1.8],[-0.85,-0.6],8),...quad([-0.85,-0.6],[-0.92,-0.05],[-1.12,0.1],4),[-1.08,0.26],[-0.7,0.0]],
         panels:[{fin:'softTouch', pts:[[0.48,-0.45],...quad([0.52,-1.0],[0.62,-2.6],[0.5,-3.8],6),[-0.85,-3.8],[-0.88,-1.8],[-0.75,-0.45]]}]}),
     // ---- Triggers
-    'geissele-ssae':    () => trigger({curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true}),
-    'geissele-ssa':     () => trigger({curved:true, shoe:'phosphate', body:'phosphate', hammer:'phosphate', pin:0.154, springs:true}),
-    'geissele-ssae-lp': () => trigger({curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.170, springs:true}),
+    'geissele-ssae':    () => trigger({base:'g2s', curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true}),
+    'geissele-ssa':     () => trigger({base:'g2s', curved:true, shoe:'phosphate', body:'phosphate', hammer:'phosphate', pin:0.154, springs:true}),
+    'geissele-ssae-lp': () => trigger({base:'g2s', curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.170, springs:true}),
     'bcm-pnt':          () => trigger({curved:true, shoe:'stainless', body:'stainless', hammer:'steel', pin:0.154, springs:true}),
     'alg-act':          () => trigger({curved:true, shoe:'steel', body:'stainless', hammer:'stainless', pin:0.154}),
     // ---- Bolt carrier groups
@@ -906,8 +908,8 @@ function buildModels(K){
   X['bcm-jc-mod4']     = () => { const g = OBJ['bcm-grip-mod4'](); decal(g,0.9,0.22,darkMark([['JACK CARR',0.0,0.11,0.1,800]]),-0.2,-1.0,0.63,0,0,0); return g; };
   X['magpul-k2-plus']  = () => { const g = OBJ['magpul-k2'](); rbox(g,'polymer',0.5,0.12,1.0,0.04,-1.35,0.32,0,0,0,0.2); return g; };
   // Triggers
-  X['geissele-g2s'] = () => trigger({curved:false, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true});
-  X['geissele-s3g'] = () => trigger({curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true});
+  X['geissele-g2s'] = () => trigger({base:'g2s', curved:false, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true});
+  X['geissele-s3g'] = () => trigger({base:'g2s', curved:true, shoe:'nitride', body:'nitride', hammer:'nitride', pin:0.154, springs:true});
   X['alg-qms']      = () => trigger({curved:true, shoe:'steel', body:'phosphate', hammer:'phosphate', pin:0.154});
   // BCGs
   X['bcm-ast-bcg'] = () => bcg({fin:'nitride', boltFin:'nitride', keyFin:'steel'});
