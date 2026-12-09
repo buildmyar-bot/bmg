@@ -743,3 +743,47 @@ Same pipeline as the v18 Spitfire: true side (or top) views traced with `blender
 - Makers publish only the gas-block journal (0.750 in on the BCM/BA pages checked). No maker contour drawings were found for the catalog barrels, so the existing lathe profiles stay.
 
 **Barrel weight check (not a rebuild).** BCM's 16" mid-length government barrel is published at 1.75 lb (28 oz, with extension). The existing lathe profile (`govBody`: .750 journal, 0.3125 under the handguard, 0.36 forward) works out to about 31 oz of steel with a 0.22 in bore, roughly 11 % heavy (approx; same check run by hand, bore radius 0.11 in). Likely cause: the forward taper and the extension are too fat. Fixing it needs a published contour drawing, and none was found (BCM, Aero, Ballistic Advantage and DD pages only list journal diameter, length, thread and weight). The ELW (.625 journal) is published at 1 lb 6 oz.
+
+### v20 — weapon lights, suppressors, optic mounts (Blender)
+
+**Lights** (`blender/lights.py`, assets `lights_*.glb`; traces in `blender/lights/`). Lathe bodies with real diamond knurl geometry (0.03–0.035 in deep), ring grooves, wrench flats, bezel scallops, recessed lens + reflector. Catalog len/head updated to published values.
+- SureFire M640DFT-PRO: traced from SureFire's left profile photo (217 px/in from the 5.9 in length; bezel 1.258 in). Side overlay matches.
+- SureFire M600DF (5.56 in, 1.125 in bezel) and M300C (4.1 in, 1.125 in): same tail/body as the M640 trace with the Dual-Fuel head. Head/body split from SureFire 3/4 photos (approx; no side view published).
+- Streamlight HL-X: traced from Streamlight's kit photo (81 px/in from the published 5.43 in length; 1.72 in height checks). Head is 1.42 in over the fins (traced; Streamlight lists no bezel diameter). The integral clamp is drawn in models.js.
+- Cloud REIN 2.0: 5.96 in, 1.2 in bezel (Cloud Defensive). Tail and body traced from Cloud's gen-1 side photo (203.6 px/in), with the gen-2 head scaled to 1.2 in (approx split). Kit Picatinny mount is drawn in models.js.
+- Modlite OKW-18650: traced from a dealer side photo (OKWFDE-2), 159 px/in from the published 30 mm head. That gives 5.62 in for the Scout-lug rifle body (approx; Modlite lists 5 3/8 in for the handheld package).
+
+**Suppressors** (`blender/cans.py`, assets `cans_*.glb`; traces in `blender/cans/`). Each has a rear mount socket (0.55 in deep) and a recessed front face.
+- SureFire SOCOM556: traced from SureFire's SB2 profile.
+  - Published lengths: RC2 6.4 in (was 6.6), SB2 6.4 in (was 5.9), Mini2 5.0 in, RC4 6.3 in; all 1.5 in diameter.
+  - RC2 and SB2 share one GLB.
+  - Detail: Fast-Attach ratchet ring (30 teeth, 0.06 in deep), collar flats, latch pocket.
+- Dead Air Sandman-S (6.8 in, was 6.9) and Sandman-L (8.9 in, was 9.0): traced from Dead Air side renders. Castellated KeyMo nut, ten flutes (0.075 in deep), plain front.
+- Rugged Razor556: traced from Rugged's render. Rugged's page says 6.4 in (catalog had 5.4), 1.5 in diameter; the photo's aspect suggests ~7 in, so x is scaled to 6.4 and r to 1.5. Detail: oval scallops, ring grooves, front-cap tines.
+- KAC MCQ-1: traced from KAC's side photo (110.6 px/in from 4.43 in; the body reads 1.48 in). Detail: flatted QDC collar, neck, 98 dimples (0.06 in deep), toothed cone.
+- These are not traced (approx shapes):
+  - HUXWRX Flow 556 Ti: from published dims (6.8 in, 1.8 in) with 18 front ports and 8 panels.
+  - SilencerCo Omega 300 (6.98 in / 1.57 in, kept from catalog) and Saker 556 ASR (6.8 in; SilencerShop lists 6.4–7.3 in): silencerco.com fetch got a 403.
+  - CGS Hyperion: 9.5 in, 1.75 in, per CGS.
+
+**Mounts** (`blender/mounts.py`, assets `mounts_*.glb`). The base sits on the rail top (y = 0), with clamp jaws beside the rail. Ring stations are the same as `ringMount()` (x = −0.6 / 3.1). Tube axis is at the published height:
+- Unity FAST LPVO: 2.05 in.
+- Vortex PEC 30/34: 1.574 in (40 mm).
+- KAC 30/34: 1.5 in.
+
+No side drawings are published, so shapes are from maker 3/4 photos (approx). Details:
+- Ring split lines (0.04 gap).
+- Counterbored cap screws with hex sockets.
+- Cross bolts.
+- Unity skeleton windows and riser lightening holes.
+- PEC chamfered blocks and side pockets.
+- KAC round rings and knurled thumb nuts.
+
+Unity's page lists "< 2.0 W x 5.5 L x 2.1 H in", which can't hold a 30 mm ring at a 2.05 in axis; the model follows the axis height.
+
+**Gaps:**
+- Holosun 510C spacer is still the procedural plate (Holosun lists no added height).
+- Unity 34 mm ring not built (the catalog uses 30).
+- Light mounts (Scout/M75) unchanged.
+- REIN head split, M600DF/M300C head split, OKW length, and Razor length/diameter conflict are approx.
+- Hyperion's milled pattern is simplified.
