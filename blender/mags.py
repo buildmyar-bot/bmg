@@ -125,9 +125,10 @@ for k, pp in enumerate(panels):
     for s in (1, -1):
         cutters.append(prism('pn%d%d' % (k, s), pp, W / 2 - 0.05, W / 2 + 0.2) if s > 0 else prism("pn%d%d" % (k, s), pp, -W / 2 - 0.2, -W / 2 + 0.05))
 if VAR == 'p30w':   # window slot between the centre and rear columns, through rows 1-3 (Magpul window photo)
-    wq = quad(YCUT - 0.13, YCUT - 0.11 - 3 * 1.01 + 0.06, 0.645, 0.70, 0.07)
-    cutters += [prism('wn', wq, W / 2 - 0.1, W / 2 + 0.2), prism('wn2', wq, -W / 2 - 0.2, -W / 2 + 0.1)]
+    wq = quad(YCUT - 0.13, YCUT - 0.11 - 3 * 1.01 + 0.06, 0.62, 0.73, 0.05)
 if cutters: boolean(ob, join(cutters))
+if VAR == 'p30w':
+    boolean(ob, prism('wn', wq, W / 2 - 0.1, W / 2 + 0.2)); boolean(ob, prism('wn2', wq, -W / 2 - 0.2, -W / 2 + 0.1))
 P(ob, 'smoke' if LANCER else 'polymer', 0.035, 2, 35)
 # dots: raised squares in the dot panel
 if panels and not LANCER and yd0 - yd1 > 0.35:
@@ -142,13 +143,12 @@ if panels and not LANCER and yd0 - yd1 > 0.35:
                 bxs.append(box('d', x - 0.03, x + 0.03, y - 0.03, y + 0.03, z0, z1))
     P(join(bxs), 'polymer')
 if VAR == 'p30w':
-    P(prism('wglass', wq, -W / 2 + 0.07, W / 2 - 0.07), 'smoke')
-    P(prism('wbrass', [(x - 0.02, y) for x, y in wq], -W / 2 + 0.12, W / 2 - 0.12), 'brass')
+    P(prism('wbrass', wq, -W / 2 + 0.09, W / 2 - 0.09), 'brass')   # clear window: the cartridges show through
     ticks = []
     y0w, y1w = YCUT - 0.25, YCUT - 3.0
     for i in range(10):
-        y = y0w + (y1w - y0w) * i / 9; xa = Ff(y) - 0.64 * (Ff(y) - Rf(y)); xb = Ff(y) - 0.71 * (Ff(y) - Rf(y))
-        ticks.append(box('t', xb, xa, y - 0.015, y + 0.015, -W / 2 + 0.06, W / 2 - 0.06))
+        y = y0w + (y1w - y0w) * i / 9; xa = Ff(y) - 0.62 * (Ff(y) - Rf(y)); xb = Ff(y) - 0.73 * (Ff(y) - Rf(y))
+        ticks.append(box('t', xb, xa, y - 0.015, y + 0.015, -W / 2 + 0.075, W / 2 - 0.075))
     P(join(ticks), 'polymer')
 # follower between the lips (grey) and the lips themselves
 fol = box('fol', -0.95 + DX, 0.75 + DX, TOP - 0.3, TOP - 0.12, -0.3, 0.3)
