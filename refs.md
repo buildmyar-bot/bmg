@@ -829,3 +829,20 @@ Unity's page lists "< 2.0 W x 5.5 L x 2.1 H in", which can't hold a 30 mm ring a
 - Holosun LE321: no straight-on side photo found on holosun.com (gallery 1-4 + main are all 3/4s) or in the manual (component sketch only). Side hand-drawn from the 3/4 shots, sized to spec 3.7 x 2.24 x 1.46 (holosun.ca): approx.
 - Steiner DBAL-I2: no side photo found (steiner-optics.com has two 3/4s; dealer pages returned 403/429). Sized to 3.5 x 2.75 x 1.59 in incl. mount from the DBAL-I2 Technical Manual Table 2.2 (opticsplanet-hosted PDF; also Steiner spec sheet for 50433). The 3.82 x 2.76 x 1.71 row on steiner-optics.com is for discontinued 504xx models. Side/top shape approx.
 - Unclear whether Holosun "H" includes the QD mount; the LE221 trace gives about 1.34 body + 0.44 mount, LE420 about 1.16 + 0.38 (approx).
+
+## v24 Holosun LE321 primitive mockup (blender/lasers_le321.py, dims in blender/lasers/le321_fit.json; not wired into the app)
+Method: separate primitives fitted by silhouette (blender/lasers/le321_fit.py, IoU 0.89-0.94) against four Holosun gallery photos (holosun-le321-rd-low-1/3/4 and the 1300x1200 main image, cdn.prod.website-files.com, LE321 page), ortho cameras fitted per photo, total extents forced to the published 3.7 x 2.24 x 1.46 in (holosun.ca; 1.46 taken as housing + top bosses, mount excluded: approx). No straight-on side/front photo exists, so every dimension below is approx (about +-0.1 in). Frame: x +muzzle, y 0 = housing bottom, +z right (cap/flip-cover side); the logo side is -z.
+| primitive | size (in) | position |
+|---|---|---|
+| rear housing, box, bevel 0.07 | 1.97 L x 1.92 W x 1.21 H | x -1.52..0.45, z -1.01..0.91 |
+| front lobe over the white-light tube, box | 1.16 L x 0.79 W x 0.97 H | x 0.35..1.51, z -1.01..-0.22 |
+| bridge between tubes, box | 1.2 L x 1.13 W x 0.75 H | x 0.15..1.35, y 0.2..0.95 |
+| laser / IR tube A (+z), cylinder along x | dia 1.04, length to x 1.85 (sticks out 1.40 past the housing) + bezel ring dia 1.18 x 0.25 | axis y 0.59, z 0.59 |
+| white-light tube B (-z), cylinder along x | dia 0.90, to x 1.85 (out 0.34 past its lobe) + bezel ring dia 1.04 x 0.25 | axis y 0.63, z -0.54 |
+| coin-cap turret, cylinder along y | dia 0.60, top y 1.46 | x -0.57, z 0.35 |
+| button turret, cylinder along y | dia 0.60, top y 1.42 | x 0.0, z -0.5 (set by hand from the photos) |
+| side battery-cap boss, cylinder along z | dia 0.56, out 0.12 beyond +z face | x -0.2, y 0.62 |
+| rear focus knob, cylinder along x | dia 0.68, from x -1.85 to -1.42 | y 0.64, z 0.64 |
+| QD mount block | 1.36 L x 1.18 W x 0.41 H | x -0.51..0.85, y -0.39..0.02 |
+| QD lever block | 1.85 L x 0.20 W x 0.44 H | x -1.59..0.26, z -1.12..-0.92, y -0.27..0.17 |
+Gaps: flip cover, rear selector lever, bezel/lens detail, logo recess and top grooves are not modelled. In the app the housing bottom must sit about 0.39 in above the rail top (mount block height).
