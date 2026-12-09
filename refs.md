@@ -846,3 +846,10 @@ Method: separate primitives fitted by silhouette (blender/lasers/le321_fit.py, I
 | QD mount block | 1.36 L x 1.18 W x 0.41 H | x -0.51..0.85, y -0.39..0.02 |
 | QD lever block | 1.85 L x 0.20 W x 0.44 H | x -1.59..0.26, z -1.12..-0.92, y -0.27..0.17 |
 Gaps: flip cover, rear selector lever, bezel/lens detail, logo recess and top grooves are not modelled. In the app the housing bottom must sit about 0.39 in above the rail top (mount block height).
+
+### v24b: LE321 top knobs moved side by side
+Measured knob-top centres in three Holosun photos (le321_4, main, le321_3) using the fitted cameras from le321_fit.json, approx ±0.1 in:
+- coin-cap turret (+z): x about -0.35..-0.42, z about +0.51..+0.65
+- button turret (-z): x about -0.35..-0.55, z about -0.50..-0.66
+So the two knobs are side by side across the width, one over each front tube (tube axes z +0.59 / -0.54). v24 had coin (x -0.57, z +0.35) and button (x 0.0, z -0.50), i.e. staggered along the length (the button x had been set by hand).
+v24b: coin (x -0.42, z +0.56), button (x -0.47, z -0.56); both dia 0.60 unchanged (photo diameters about 0.55-0.7, approx). Nothing else changed.
