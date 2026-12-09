@@ -1066,19 +1066,21 @@ function buildModels(K){
       if (o.logo) decal(g, Math.min(L*0.62, 3.4), 0.42, mk(o.logo, o.logoCol), (o.logoX ?? L*0.5), 0, R+0.012, 0, 0, 0);
       return g; }
     const sfLogo = m => [['SUREFIRE',0.06,0.15,0.16,900],[m,0.06,0.33,0.11,700]];
-    X['sf-socom556-rc2']   = () => can({len:6.6, dia:1.5, fin:'anoBlack2', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-RC2')});
-    X['sf-socom556-mini2'] = () => can({len:5.0, dia:1.5, fin:'anoBlack2', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-MINI2')});
-    X['sf-socom556-sb2']   = () => can({len:5.9, dia:1.5, fin:'anoBlack2', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-SB2')});
-    X['sf-socom556-rc4']   = () => can({len:6.3, dia:1.5, fin:'cerakoteGrey', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-RC4'), logoCol:'rgba(40,42,46,.9)'});
+    // v20: suppressors built in Blender (blender/cans.py: traced lathe profiles + deep flutes/teeth/dimples); can() stays as the fallback
+    const glbCan = (v, fin, fb) => glbPart('cans_' + v, fin, {tube:fin, mount:fin, cap:fin, bore:'hole'}) || fb();
+    X['sf-socom556-rc2'] = () => glbCan('rc2', 'anoBlack2', () => can({len:6.4, dia:1.5, fin:'anoBlack2', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-RC2')}));
+    X['sf-socom556-mini2'] = () => glbCan('mini2', 'anoBlack2', () => can({len:5.0, dia:1.5, fin:'anoBlack2', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-MINI2')}));
+    X['sf-socom556-sb2'] = () => glbCan('rc2', 'anoBlack2', () => can({len:6.4, dia:1.5, fin:'anoBlack2', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-SB2')}));
+    X['sf-socom556-rc4'] = () => glbCan('rc4', 'cerakoteGrey', () => can({len:6.3, dia:1.5, fin:'cerakoteGrey', rear:0.6, collar:[0.5,0.85], flats:true, logo:sfLogo('SOCOM556-RC4'), logoCol:'rgba(40,42,46,.9)'}));
     const daLogo = m => [['DEAD AIR',0.06,0.15,0.16,900],[m,0.06,0.33,0.12,800]];
-    X['deadair-sandman-s'] = () => can({len:6.9, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.15,0.75], collarFin:'serrBlack', rings:[5.6], logo:daLogo('SANDMAN-S')});
-    X['deadair-sandman-l'] = () => can({len:9.0, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.15,0.75], collarFin:'serrBlack', rings:[7.6], logo:daLogo('SANDMAN-L')});
-    X['rugged-razor556']   = () => can({len:5.4, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.15,0.6], rings:[3.6,4.3], logo:[['RUGGED',0.06,0.15,0.16,900],['RAZOR556',0.06,0.33,0.12,800]]});
-    X['hux-flow556ti']     = () => can({len:6.8, dia:1.8, fin:'titanium', rear:0.66, collar:[0.2,0.7], collarFin:'knurlBlack', flutes:10, fluteLen:2.8, fluteX:4.9, logo:[['HUXWRX',0.06,0.15,0.16,900],['FLOW 556 TI',0.06,0.33,0.11,700]], logoX:2.2, logoCol:'rgba(30,30,32,.9)'});
-    X['sico-omega300']     = () => can({len:6.98, dia:1.57, fin:'anoBlack', rear:0.66, rings:[0.9], logo:[['SILENCERCO',0.06,0.15,0.15,900],['OMEGA 300',0.06,0.33,0.12,800]]});
-    X['sico-saker556-asr'] = () => can({len:6.8, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.1,0.95], collarFin:'knurlBlack', logo:[['SILENCERCO',0.06,0.15,0.15,900],['SAKER 556',0.06,0.33,0.12,800]]});
-    X['cgs-hyperion']      = () => can({len:9.5, dia:1.75, fin:'titanium', rear:0.66, rings:[1.2,1.8,2.4,3.0,3.6,4.2,4.8,5.4,6.0,6.6,7.2,7.8,8.4], ringFin:'titanium', logo:[['CGS',0.06,0.15,0.17,900],['HYPERION',0.06,0.33,0.12,800]], logoX:4.6, logoCol:'rgba(30,30,32,.9)'});
-    X['kac-mcq1']          = () => can({len:4.43, dia:1.5, fin:'anoBlack2', rear:0.66, collar:[0.1,0.55], logo:[['KAC',0.06,0.15,0.17,900],['MCQ-1',0.06,0.33,0.12,800]]});
+    X['deadair-sandman-s'] = () => glbCan('sands', 'anoBlack', () => can({len:6.8, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.15,0.75], collarFin:'serrBlack', rings:[5.6], logo:daLogo('SANDMAN-S')}));
+    X['deadair-sandman-l'] = () => glbCan('sandl', 'anoBlack', () => can({len:8.9, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.15,0.75], collarFin:'serrBlack', rings:[7.6], logo:daLogo('SANDMAN-L')}));
+    X['rugged-razor556'] = () => glbCan('razor', 'anoBlack', () => can({len:6.4, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.15,0.6], rings:[3.6,4.3], logo:[['RUGGED',0.06,0.15,0.16,900],['RAZOR556',0.06,0.33,0.12,800]]}));
+    X['hux-flow556ti'] = () => glbCan('hux', 'titanium', () => can({len:6.8, dia:1.8, fin:'titanium', rear:0.66, collar:[0.2,0.7], collarFin:'knurlBlack', flutes:10, fluteLen:2.8, fluteX:4.9, logo:[['HUXWRX',0.06,0.15,0.16,900],['FLOW 556 TI',0.06,0.33,0.11,700]], logoX:2.2, logoCol:'rgba(30,30,32,.9)'}));
+    X['sico-omega300'] = () => glbCan('omega', 'anoBlack', () => can({len:6.98, dia:1.57, fin:'anoBlack', rear:0.66, rings:[0.9], logo:[['SILENCERCO',0.06,0.15,0.15,900],['OMEGA 300',0.06,0.33,0.12,800]]}));
+    X['sico-saker556-asr'] = () => glbCan('saker', 'anoBlack', () => can({len:6.8, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.1,0.95], collarFin:'knurlBlack', logo:[['SILENCERCO',0.06,0.15,0.15,900],['SAKER 556',0.06,0.33,0.12,800]]}));
+    X['cgs-hyperion'] = () => glbCan('hyp', 'titanium', () => can({len:9.5, dia:1.75, fin:'titanium', rear:0.66, rings:[1.2,1.8,2.4,3.0,3.6,4.2,4.8,5.4,6.0,6.6,7.2,7.8,8.4], ringFin:'titanium', logo:[['CGS',0.06,0.15,0.17,900],['HYPERION',0.06,0.33,0.12,800]], logoX:4.6, logoCol:'rgba(30,30,32,.9)'}));
+    X['kac-mcq1'] = () => glbCan('mcq', 'anoBlack2', () => can({len:4.43, dia:1.5, fin:'anoBlack2', rear:0.66, collar:[0.1,0.55], logo:[['KAC',0.06,0.15,0.17,900],['MCQ-1',0.06,0.33,0.12,800]]}));
     // ---------- muzzle devices (suppressor mounts) ----------
     function fh(o){ const g = G(), L = o.len, R = o.r, f = o.fin || 'nitride', c = o.collar;
       lathe(g,f,[[0,0],[0,R*0.82],[0.12,R*0.82],[0.16,R],[c,R],[c+0.06,R*0.86],[L,R*0.86],[L,0.24]]);
@@ -1121,11 +1123,13 @@ function buildModels(K){
         for (const z of [-1,1]) cyl(g,'steel',0.06,0.16,x,h+0.08,z*(r+0.12),'y',10); }
       if (o.logo) decal(g,1.5,0.22,mk(o.logo),(b0+b1)/2,0.14,0.556,0,0,0);
       return g; }
-    X['unity-fast-lpvo'] = (h) => ringMount({tube:30, h:2.05, skel:true, cant:true, fin:'anoBlack', logo:[['UNITY FAST',0.05,0.11,0.11,900]]}, h);
-    X['kac-30mm-mount']  = (h) => ringMount({tube:30, h:1.5, fin:'anoBlack', logo:[['KAC',0.05,0.11,0.12,900]]}, h);
-    X['kac-34mm-mount']  = (h) => ringMount({tube:34, h:1.5, fin:'anoBlack', logo:[['KAC',0.05,0.11,0.12,900]]}, h);
-    X['vortex-pec30']    = (h) => ringMount({tube:30, h:1.574, cant:true, fin:'anoBlack', logo:[['VORTEX',0.05,0.11,0.12,900]]}, h);
-    X['vortex-pec34']    = (h) => ringMount({tube:34, h:1.574, cant:true, fin:'anoBlack', logo:[['VORTEX',0.05,0.11,0.12,900]]}, h);
+    // v20: ring mounts built in Blender (blender/mounts.py, published axis heights, same ring stations as ringMount())
+    const glbMount = (v, fb) => glbPart('mounts_' + v, 'anoBlack', {body:'anoBlack', screw:'anoBlack2'}) || fb();
+    X['unity-fast-lpvo'] = (h) => glbMount('unity30', () => ringMount({tube:30, h:2.05, skel:true, cant:true, fin:'anoBlack', logo:[['UNITY FAST',0.05,0.11,0.11,900]]}, h));
+    X['kac-30mm-mount'] = (h) => glbMount('kac30', () => ringMount({tube:30, h:1.5, fin:'anoBlack', logo:[['KAC',0.05,0.11,0.12,900]]}, h));
+    X['kac-34mm-mount'] = (h) => glbMount('kac34', () => ringMount({tube:34, h:1.5, fin:'anoBlack', logo:[['KAC',0.05,0.11,0.12,900]]}, h));
+    X['vortex-pec30'] = (h) => glbMount('pec30', () => ringMount({tube:30, h:1.574, cant:true, fin:'anoBlack', logo:[['VORTEX',0.05,0.11,0.12,900]]}, h));
+    X['vortex-pec34'] = (h) => glbMount('pec34', () => ringMount({tube:34, h:1.574, cant:true, fin:'anoBlack', logo:[['VORTEX',0.05,0.11,0.12,900]]}, h));
     X['holosun-510c-spacer'] = () => { const g = G(); rbox(g,'anoBlack',3.2,0.25,1.25,0.04,0,0.125,0); for (const x of [-1.2,1.2]) cyl(g,'hole',0.08,0.26,x,0.13,0,'y',12); return g; };
     // ---------- back-up sights ----------
     function rearSight(g,f,up,style){ rbox(g,f,1.3,0.3,0.92,0.05,0,0.15,0); box(g,f,0.16,0.1,0.84,0,-0.04,0);
