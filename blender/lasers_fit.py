@@ -44,7 +44,7 @@ class Fit:
         L, H, W = D.EXT[s.laser]; keep = [s_ for s_ in specs if s.laser == 'dbal' or not s_['name'].startswith('mnt')]
         pts = np.vstack([pts_of(q) for q in keep]); e = pts.max(0) - pts.min(0); v = abs(e[0] - L) + abs(e[1] - H) + abs(e[2] - W)
         if s.laser == 'dbal':
-            v += 3 * max(0, P['xs'] + 0.3) + 3 * max(0, P['fh'] - (P['rh'] - 0.15)) + sum(3 * max(0, P['xs'] + 0.2 - P['t%dx' % i]) for i in (1, 2, 3))
+            v += 3 * max(0, P['xs'] + 0.3) + 3 * max(0, P['fh'] - (P['rh'] - 0.15)) + sum(3 * max(0, P['xs'] + 0.2 - P['t%dx' % i]) + 6 * max(0, P['t%dr' % i] - 0.36) for i in (1, 2, 3)) + sum(6 * max(0, P[k] - 0.45) for k in ('pLr', 'pCr', 'aar', 'abr')) + 6 * max(0, P['pRr'] - 0.5)
         for q in specs:
             if q['kind'] == 'box':
                 b = q['b']; v += 3 * sum(max(0, 0.08 - (b[2 * i + 1] - b[2 * i])) for i in range(3))

@@ -897,17 +897,17 @@ Photos (all maker images): LE221 holosun-le221-rd&ir-1/3/4/5/6.webp + holosun-le
 ### dbal
 | primitive | size (in) | position |
 |---|---|---|
-| rear box | 1.30 L x 2.46 W x 1.10 H | x -1.77..-0.47, y 0.00..1.10, z -1.23..1.23 |
-| front box | 1.48 L x 2.46 W x 0.95 H | x -0.47..1.00, y 0.00..0.95, z -1.23..1.23 |
-| portL cyl (x) | dia 0.73 x length 0.43 | axis y 0.52, z 0.72; x 0.90..1.33 |
-| portC cyl (x) | dia 0.72 x length 0.75 | axis y 0.34, z -0.21; x 0.90..1.65 |
-| portR cyl (x) | dia 0.89 x length 0.82 | axis y 0.46, z -0.93; x 0.90..1.73 |
-| adjAR cyl (z) | dia 0.73 x length 0.24 | axis x 0.61, y 0.61; z 1.13..1.37 |
+| rear box | 1.28 L x 2.46 W x 1.10 H | x -1.77..-0.50, y 0.00..1.10, z -1.23..1.23 |
+| front box | 1.50 L x 2.46 W x 0.95 H | x -0.50..1.00, y 0.00..0.95, z -1.23..1.23 |
+| portL cyl (x) | dia 0.82 x length 0.38 | axis y 0.50, z 0.74; x 0.90..1.28 |
+| portC cyl (x) | dia 0.79 x length 0.71 | axis y 0.35, z -0.20; x 0.90..1.61 |
+| portR cyl (x) | dia 0.93 x length 0.82 | axis y 0.44, z -0.87; x 0.90..1.73 |
+| adjAR cyl (z) | dia 0.71 x length 0.24 | axis x 0.56, y 0.61; z 1.13..1.37 |
 | adjBR cyl (z) | dia 0.36 x length 0.22 | axis x 0.20, y 0.40; z 1.13..1.35 |
-| adjAL cyl (z) | dia 0.73 x length 0.24 | axis x 0.61, y 0.61; z -1.37..-1.13 |
+| adjAL cyl (z) | dia 0.71 x length 0.24 | axis x 0.56, y 0.61; z -1.37..-1.13 |
 | adjBL cyl (z) | dia 0.36 x length 0.22 | axis x 0.20, y 0.40; z -1.35..-1.13 |
-| turA cyl (y) | dia 1.14 x length 0.22 | axis x 0.78, z -0.63; y 0.85..1.07 |
-| turB cyl (y) | dia 0.68 x length 0.20 | axis x -0.27, z -0.67; y 0.85..1.05 |
-| turC cyl (y) | dia 0.72 x length 0.22 | axis x 0.49, z 0.78; y 0.85..1.07 |
-| mnt box | 1.39 L x 1.30 W x 0.49 H | x -0.65..0.74, y -0.47..0.02, z -0.65..0.65 |
-| mntlever box | 1.66 L x 0.09 W x 0.59 H | x -1.37..0.30, y -0.49..0.10, z -1.09..-1.00 |
+| turA cyl (y) | dia 0.70 x length 0.22 | axis x 0.78, z -0.63; y 0.85..1.07 |
+| turB cyl (y) | dia 0.71 x length 0.20 | axis x -0.30, z -0.70; y 0.85..1.05 |
+| turC cyl (y) | dia 0.65 x length 0.22 | axis x 0.46, z 0.77; y 0.85..1.07 |
+| mnt box | 1.33 L x 1.38 W x 0.46 H | x -0.59..0.74, y -0.44..0.02, z -0.69..0.69 |
+| mntlever box | 1.50 L x 0.21 W x 0.59 H | x -1.23..0.27, y -0.49..0.10, z -1.12..-0.92 |
