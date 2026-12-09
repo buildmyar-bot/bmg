@@ -551,6 +551,8 @@ function buildModels(K){
   /* PMAG GEN M3 (MAG557 family). Features from Magpul's product page (checked 2026-12-05): over-insertion stop on the spine,
      paint-pen dot matrix panels, aggressive side texturing, slimline flared floorplate, reinforced feed lips. Layout of
      those features (heights along the body) estimated from Magpul's product photos. Local frame = mag() frame. */
+  // v19 Blender magazines (blender/mags.py): PMAG Gen M3 base traced from Magpul's side photo, same mag() frame
+  const glbMag = v => glbPart('mags_' + v, 'polymer', {polymer:'polymer', polyMatte:'polyMatte', smoke:'smoke', brass:'brass', steel:'steel'});
   function pmagM3(o){ const L = o.len, d = 2.5, c = o.curve, w = 0.98, bl = L - 0.35, g = G();
     const fr = quad([d/2,0],[d/2+c*0.15,-bl*0.55],[d/2+c,-bl]), rr = quad([-d/2,0],[-d/2+c*0.1,-bl*0.5],[-d/2+c*1.05,-bl]);
     const xAt = (pts, y) => { for (let i = 1; i < pts.length; i++) if (pts[i][1] <= y) { const a = pts[i-1], b = pts[i], t = (y-a[1])/(b[1]-a[1]); return a[0] + t*(b[0]-a[0]); } return pts[pts.length-1][0]; };
@@ -839,9 +841,9 @@ function buildModels(K){
         extZ(g,'anoBlack',[[-0.95,0.0],[1.35,0.0],[1.2,h-0.55],[-0.8,h-0.55]],0.98,0,[],0.06); box(g,'anoBlack',0.18,0.1,0.84,0.2,-0.04,0);
         for (const x of [-0.5,0.9]) { cyl(g,'steel',0.07,1.2,x,0.2,0,'z',10); cyl(g,'anoBlack2',0.2,0.16,x,0.2,0.62,'z',6); } return g; },
     // ---- Magazines
-    'pmag30-window': () => pmagM3({len:7.6, curve:0.75, window:true, mark:'PMAG 30 AR/M4 GEN M3 WINDOW'}),
-    'pmag30': () => pmagM3({len:7.6, curve:0.75, mark:'PMAG 30 AR/M4 GEN M3  5.56x45'}),
-    'lancer-l5awm': () => mag({len:7.32, depth:2.45, curve:0.72, w:1.02, body:'smoke', lips:'steel', floor:'polymer',
+    'pmag30-window': () => glbMag('p30w') || pmagM3({len:7.5, curve:0.75, window:true, mark:'PMAG 30 AR/M4 GEN M3 WINDOW'}),
+    'pmag30': () => glbMag('p30') || pmagM3({len:7.5, curve:0.75, mark:'PMAG 30 AR/M4 GEN M3  5.56x45'}),
+    'lancer-l5awm': () => glbMag('lancer') || mag({len:7.32, depth:2.45, curve:0.72, w:1.02, body:'smoke', lips:'steel', floor:'polymer',
         extra:(g,L,d,c,w)=>{ for (let i=0;i<14;i++){ const t=i/14, y=-0.4-t*(L-1.2), x=0.55*t*c+0.15*t*t*c+(i%2?0.05:-0.05);
             const cart=G(); cyl(cart,'brass',0.18,1.45,-0.15,0,0,'x',12,0.16); cyl(cart,'copper',0.1,0.4,0.78,0,0,'x',12,0.03); cart.position.set(x-0.05,y,(i%2?0.12:-0.12)); cart.rotation.z=-t*0.25; g.add(cart); }
           }}),
@@ -930,9 +932,9 @@ function buildModels(K){
   X['vortex-razor-g3'] = () => glbLpvo('razor', 1.62, {len:10.8, h:1.62, rs:1.1, fin:'anoBlack'});
   // Magazines
   const ribs = (n, y0) => (g,L,d,c,w) => { box(g,'polyMatte',d+0.05,0.12,w+0.04,0.1,-1.3,0); for (let i=0;i<n;i++) box(g,'polyMatte',0.5,0.08,w+0.05,c*0.7+0.1,y0-i*0.25,0); };
-  X['pmag40'] = () => pmagM3({len:9.5, curve:0.95, mark:'PMAG 40 AR/M4 GEN M3'});
-  X['pmag20'] = () => pmagM3({len:5.6, curve:0.45, mark:'PMAG 20 AR/M4 GEN M3'});
-  X['pmag10'] = () => pmagM3({len:4.4, curve:0.3, mark:'PMAG 10 AR/M4 GEN M3'});
+  X['pmag40'] = () => glbMag('p40') || pmagM3({len:9.7, curve:0.95, mark:'PMAG 40 AR/M4 GEN M3'});
+  X['pmag20'] = () => glbMag('p20') || pmagM3({len:5.6, curve:0.45, mark:'PMAG 20 AR/M4 GEN M3'});
+  X['pmag10'] = () => glbMag('p10') || pmagM3({len:3.6, curve:0.3, mark:'PMAG 10 AR/M4 GEN M3'});
   X['pmag-d60'] = () => d60();
   /* ---- fit-critical parts (gas system, lower parts kit, buffer system, washers). Simple procedural shapes
      generated from each part's spec; part ids are not needed. Units/frames: gas block origin = block centre,

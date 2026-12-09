@@ -6,6 +6,6 @@
 set -e
 cd "$(dirname "$0")/.."
 P=$1; VAR=$2; N=$P${VAR:+_$VAR}; RAW=/tmp/$N.raw.glb
-blender -b --python blender/$P.py -- $RAW $VAR 2>&1 | grep -E "TRIS|WROTE|Error|Traceback" || true
+blender -b --python blender/$P.py -- $RAW $VAR 2>&1 | grep -E "BMG |TRIS|WROTE|Error|Traceback" || true
 ${GLTFPACK:-gltfpack} -i $RAW -o assets/$N.glb -cc -kn -km -vp 14 -vn 10
 ls -l $RAW assets/$N.glb
