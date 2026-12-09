@@ -166,7 +166,7 @@ def aimpro():
     boolean(hs, xprism('hsec', sec, -2.7, -0.4), 'INTERSECT')
     boolean(hs, cyl('pocket', (-1.44, 0.93, 0), 'y', 0.5, 0.2, 40))                  # elevation-cap pocket
     P(hs, 'anoBlack', 0.06, 3, 30)
-    knob('elev', (-1.44, 0.8, 0), (0, 1, 0), 0.4, 0.2, 'knurlBlack', 0.03, 40)     # elevation cap (top ellipse sits in the pocket)
+    knob('elev', (-1.44, 0.8, 0), (0, 1, 0), 0.4, 0.31, 'knurlBlack', 0.03, 40)     # elevation cap (top ellipse sits in the pocket)
     P(cyl('lanyard', (-1.05, 0.98, 0.0), 'z', 0.03, 0.2, 10), 'steel')
     # right side: windage cap with its X slot; top-right rotary / battery cylinder with knurled rings at both ends
     knob('wind', (-1.55, 0.04, 0.86), (0, 0, 1), 0.44, 0.1, 'anoBlack2', 0.025, 40)
