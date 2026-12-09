@@ -703,3 +703,41 @@ muzzle devices (16), gas blocks (10), gas tubes (6), buffer tubes/kits (9), buff
 - v15-v17 were wrong: the front/rear maker photos are shot from above, so the body top surface looked like a tall dome; the "2.0 in overall width" scale on those photos was also off (corrected ~340 px/in => riser 1.0" wide).
 - Build: superellipse tube (n 2.5) intersected with the traced side silhouette; objective ring r 0.57, ribbed rubber eyepiece ring r 0.58; top elevation cap; right windage cap; right battery cap = 1.0" knurled disc (40 ribs) + slotted cap; left raised button pad + 2 buttons; riser = traced shape below the body, 1.0" wide, traced side window, fore-aft tunnel, 2 cross-bolt heads per side, lug.
 - Gaps: top groove / rear step on the body not modelled; riser legs are straight extrusions (real ones have chamfers); no logos/text. Side overlay: render L/H 1.27 vs trace 1.30.
+
+## v19: Blender magazines, charging handles, BCGs and triggers (2026-12-09)
+
+Same pipeline as the v18 Spitfire: true side (or top) views traced with `blender/trace_profile.py`, scaled to a published or measured number, checked with an outline overlay. Sheets are in `previews/v19/`. Anything not published is marked approx.
+
+**Magazines** (`blender/mags.py`, `blender/pmag30_side.json`, assets `mags_*.glb`)
+- Base: Magpul MAG557-BLK gallery image 02 (left side). Rotated -7.4° so the magwell section is vertical, then scaled to Magpul's "Length, max 7.5 in" (141.7 px/in). The photo has a little yaw, so a 15 px rear-face strip was removed and x was divided by 0.98 (approx).
+- Magwell section depth is 2.45 in (approx, photo). Lower body depth is about 2.6 in (approx).
+- The lower body's front and rear edges are fitted quadratics. PMAG 20/40/10 are the same body cut or extended along that curve to Magpul's Length, max of 5.6 / 9.7 / 3.6 in, with the floorplate kept square to the body. This assumes the same curve on every length (approx).
+- Width is 0.98 in (approx; Magpul does not publish it).
+- Features, with positions from Magpul photos (approx): front grip grooves, left mag-catch slot, over-insertion ledge (traced), recessed panels in 3 columns × 1/3/5 rows (20/30/40), dot-matrix panel, flared floorplate. The window mag adds a clear slot with round-count ticks between the centre and rear columns.
+- The procedural fallbacks are corrected to the published lengths: pmag30 7.6 → 7.5, pmag40 9.5 → 9.7, pmag10 4.4 → 3.6.
+- Lancer L5AWM: the same PMAG-traced body at Lancer's 7.32 in length and 1.02 in width. Smoke body, black upper band, steel lips and visible rounds, per Lancer's product photo. Lancer's 2.84 in depth spec is not matched: the model's fore-aft extent is about 3.2 in with the PMAG curve (approx).
+- Not rebuilt: pmag20-lr and pmag-d60 stay procedural.
+
+**Charging handles** (`blender/chandles.py`, `blender/ch/t_*.json`, assets `chandles_*.glb`)
+- Top-view planforms are traced from Aero product photos (mil-spec APRH100000C, BREACH large APRA700101C, BREACH small APRA700100C), a SpiceTac retailer photo of the Radian Raptor R0001, and BCM's Asymmetric MK2 medium photo.
+- Scale anchors:
+  - The SpiceTac measured photo gives a standard AR-15 handle of 2.050 in overall and a Raptor of 2.567 in. Radian says the Raptor is +0.517 in over mil-spec.
+  - The Aero mil-spec trace at 2.050 in gives a 0.40 in shaft. All other photos are scaled from that shaft width, and the overall lengths come out at 6.9–7.2 in.
+  - The Raptor's right lever is the traced left lever ×1.037, which matches the 2.567 in width ("right lever slightly longer").
+- Approx: shaft height 0.22 in and head height 0.30 in. The BCM head traces only 1.45 in wide, possibly because of the photo's angle. The Raptor LT is the Raptor planform with polymer levers. BCM Ambi MK2 is the BCM left latch mirrored.
+- Gaps: Geissele ACH and DD Grip-n-Rip have no usable top view (geissele.com 403, danieldefense.com 401, and the retailer photos found show the SCH, not the ACH). They use the earlier approx lever shapes on the shared Aero body.
+
+**BCG** (`blender/bcg.py`, `blender/bcg/aero_bcg_side.json`, asset `bcg_m16.glb`)
+- Traced from Aero's no-logo phosphate BCG (APRH100399C, right side). Scaled 117.4 px/in from the visible bolt shoulder (0.528 in, a buyer's measurement of a mil-spec bolt).
+- Result: 6.98 in carrier and 0.95 in OD (approx; the same buyer measured a 6.675 in carrier, a 4.6 % disagreement).
+- The carrier is a round bar intersected with the traced outline. It has the key and its screws, the right-side vent flat with 2 vent holes, forward-assist notches, and a bolt with 7 lugs and an extractor.
+- One mesh is used for every brand. Carrier, bolt and key materials map to each brand's finishes (BCM/DD phosphate, Aero/Toolcraft/BCM AST nitride, steel keys). The Aero M5 keeps the 1.12 scale (approx).
+
+**Triggers** (`blender/fcg.py`, `blender/fcg/*.json`, assets `fcg_g2s.glb`, `fcg_qms.glb`)
+- Side views from Aero's G2S and ALG QMS product photos. Each is rotated and scaled so the two pin centres sit on the lower's trigger and hammer pin holes (0.899 in apart, from `blender/m4e1_lower.py`).
+- G2S is the base for every Geissele (SSA, SSA-E, SSA-E LP, G2S, S3G). QMS is the base for ALG QMS/ACT and BCM PNT.
+- Approx: 0.30 in part width. The traced spring legs are solid.
+- Gap: the Geissele shoe differences (S3G flat/curved bow, SSA-E LP large pins) are not modelled separately.
+
+**Barrels:** not rebuilt.
+- Makers publish only the gas-block journal (0.750 in on the BCM/BA pages checked). No maker contour drawings were found for the catalog barrels, so the existing lathe profiles stay.
