@@ -516,6 +516,8 @@ function buildModels(K){
     if (s !== 1) g.scale.setScalar(s); return g; }
 
   /* ---------------- CHARGING HANDLES (origin = rear of upper, top channel) ---------------- */
+  // v19 Blender charging handles (blender/chandles.py): traced top-view planforms, x = 0 at the T-handle front face
+  const glbCH = v => glbPart('chandles_' + v, 'anoBlack', {anoBlack:'anoBlack', polymer:'polymer'});
   function chBase(g,f){ rbox(g,f,6.3,0.22,0.36,0.04,3.15,0,0); rbox(g,f,0.42,0.3,0.68,0.05,-0.2,0,0); }
 
   /* ---------------- OPTICS (origin = rail top, optic center) ---------------- */
@@ -787,16 +789,16 @@ function buildModels(K){
     'toolcraft-bcg': () => bcg({fin:'nitride', boltFin:'nitride', keyFin:'nitride'}),
     'aero-m5-bcg':   () => bcg({fin:'nitride', boltFin:'nitride', scale:1.12}),
     // ---- Charging handles
-    'radian-raptor': () => { const g = G(); chBase(g,'anoBlack');
+    'radian-raptor': () => { const c = glbCH('raptor'); if (c) return c; const g = G(); chBase(g,'anoBlack');
         extY(g,'anoBlack',[[0.05,-0.3],[0.05,-1.25],[-0.25,-1.42],[-0.62,-1.32],[-0.55,0],[-0.62,1.32],[-0.25,1.42],[0.05,1.25],[0.05,0.3]],0.3,0.15);
         for (const s of [-1,1]) for (let i=0;i<4;i++) box(g,'hole',0.04,0.04,0.5,-0.18-i*0.1,0.16,s*1.0); return g; },
-    'radian-raptor-lt': () => { const g = G(); chBase(g,'anoBlack');
+    'radian-raptor-lt': () => { const c = glbCH('raptorlt'); if (c) return c; const g = G(); chBase(g,'anoBlack');
         extY(g,'anoBlack',[[0.05,-0.3],[0.05,-1.2],[-0.22,-1.36],[-0.55,-1.26],[-0.5,0],[-0.55,1.26],[-0.22,1.36],[0.05,1.2],[0.05,0.3]],0.24,0.12,[K.circ(-0.25,-0.95,0.13),K.circ(-0.25,0.95,0.13),K.circ(-0.2,-0.6,0.1),K.circ(-0.2,0.6,0.1)]);
         return g; },
-    'bcm-ch-mod4': () => { const g = G(); chBase(g,'anoBlack');
+    'bcm-ch-mod4': () => { const c = glbCH('bcm'); if (c) return c; const g = G(); chBase(g,'anoBlack');
         extY(g,'anoBlack',[[0.0,-0.3],[0.0,-0.95],[-0.3,-1.02],[-0.55,-0.9],[-0.6,0],[-0.5,0.62],[-0.2,0.66],[0,0.3]],0.28,0.14);
         for (let i=0;i<4;i++) box(g,'hole',0.04,0.04,0.3,-0.12-i*0.11,0.155,-0.82); return g; },
-    'geissele-ach': () => { const g = G(); chBase(g,'anoBlack');
+    'geissele-ach': () => { const c = glbCH('ach'); if (c) return c; const g = G(); chBase(g,'anoBlack');
         extY(g,'anoBlack',[[0.02,-0.3],[0.02,-0.98],[-0.15,-1.08],[-0.48,-1.0],[-0.52,0],[-0.48,1.0],[-0.15,1.08],[0.02,0.98],[0.02,0.3]],0.26,0.13);
         for (const s of [-1,1]) box(g,'anoBlack',0.35,0.22,0.12,-0.3,-0.05,s*1.0,0,0,0); return g; },
     // ---- Optics
@@ -909,18 +911,18 @@ function buildModels(K){
   X['bcm-ast-bcg'] = () => bcg({fin:'nitride', boltFin:'nitride', keyFin:'steel'});
   X['dd-bcg']      = () => bcg({fin:'phosphate', boltFin:'nitride', keyFin:'steel'});
   // Charging handles
-  X['aero-ch'] = () => { const g = G(); chBase(g,'anoBlack');
+  X['aero-ch'] = () => { const c = glbCH('aero'); if (c) return c; const g = G(); chBase(g,'anoBlack');
       extY(g,'anoBlack',[[0.0,-0.3],[0.0,-0.9],[-0.3,-0.98],[-0.58,-0.88],[-0.6,0],[-0.5,0.62],[-0.2,0.66],[0,0.3]],0.28,0.14); return g; };
-  X['aero-ch-ambi'] = () => { const g = G(); chBase(g,'anoBlack');
+  X['aero-ch-ambi'] = () => { const c = glbCH('aeroambi'); if (c) return c; const g = G(); chBase(g,'anoBlack');
       extY(g,'anoBlack',[[0.02,-0.3],[0.02,-1.0],[-0.18,-1.1],[-0.5,-1.02],[-0.54,0],[-0.5,1.02],[-0.18,1.1],[0.02,1.0],[0.02,0.3]],0.26,0.13);
       for (const s of [-1,1]) box(g,'anoBlack',0.35,0.22,0.12,-0.3,-0.05,s*1.0,0,0,0); return g; };
-  X['aero-breach-ambi'] = () => { const g = G(); chBase(g,'anoBlack');
+  X['aero-breach-ambi'] = () => { const c = glbCH('aerosmall'); if (c) return c; const g = G(); chBase(g,'anoBlack');
       extY(g,'anoBlack',[[0.05,-0.3],[0.05,-1.0],[-0.2,-1.1],[-0.55,-1.0],[-0.5,0],[-0.55,1.0],[-0.2,1.1],[0.05,1.0],[0.05,0.3]],0.28,0.14,[K.circ(-0.2,-0.7,0.1),K.circ(-0.2,0.7,0.1)]);
       for (let i=0;i<3;i++) for (const s of [-1,1]) box(g,'hole',0.04,0.04,0.3,-0.2-i*0.1,0.16,s*0.9); return g; };
-  X['bcm-ch-ambi-mk2'] = () => { const g = G(); chBase(g,'anoBlack');
+  X['bcm-ch-ambi-mk2'] = () => { const c = glbCH('bcmambi'); if (c) return c; const g = G(); chBase(g,'anoBlack');
       extY(g,'anoBlack',[[0.0,-0.3],[0.0,-1.0],[-0.3,-1.08],[-0.55,-0.98],[-0.58,0],[-0.55,0.98],[-0.3,1.08],[0.0,1.0],[0.0,0.3]],0.28,0.14);
       for (let i=0;i<4;i++) for (const s of [-1,1]) box(g,'hole',0.04,0.04,0.3,-0.12-i*0.11,0.155,s*0.82); return g; };
-  X['dd-grip-n-rip'] = () => { const g = G(); chBase(g,'anoBlack');
+  X['dd-grip-n-rip'] = () => { const c = glbCH('gnr'); if (c) return c; const g = G(); chBase(g,'anoBlack');
       extY(g,'anoBlack',[[0.05,-0.3],[0.05,-1.35],[-0.3,-1.5],[-0.7,-1.4],[-0.62,0],[-0.7,1.4],[-0.3,1.5],[0.05,1.35],[0.05,0.3]],0.3,0.15);
       for (const s of [-1,1]) for (let i=0;i<5;i++) box(g,'hole',0.04,0.04,0.55,-0.15-i*0.1,0.17,s*1.05); return g; };
   // Optics
