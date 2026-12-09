@@ -744,7 +744,7 @@ Same pipeline as the v18 Spitfire: true side (or top) views traced with `blender
 
 **Barrel weight check (not a rebuild).** BCM's 16" mid-length government barrel is published at 1.75 lb (28 oz, with extension). The existing lathe profile (`govBody`: .750 journal, 0.3125 under the handguard, 0.36 forward) works out to about 31 oz of steel with a 0.22 in bore, roughly 11 % heavy (approx; same check run by hand, bore radius 0.11 in). Likely cause: the forward taper and the extension are too fat. Fixing it needs a published contour drawing, and none was found (BCM, Aero, Ballistic Advantage and DD pages only list journal diameter, length, thread and weight). The ELW (.625 journal) is published at 1 lb 6 oz.
 
-### v20 — weapon lights, suppressors, optic mounts (Blender)
+## v20: Blender weapon lights, suppressors and optic mounts (2026-12-09)
 
 **Lights** (`blender/lights.py`, assets `lights_*.glb`; traces in `blender/lights/`). Lathe bodies with real diamond knurl geometry (0.03–0.035 in deep), ring grooves, wrench flats, bezel scallops, recessed lens + reflector. Catalog len/head updated to published values.
 - SureFire M640DFT-PRO: traced from SureFire's left profile photo (217 px/in from the 5.9 in length; bezel 1.258 in). Side overlay matches.
