@@ -86,9 +86,61 @@ def _flats(x0, x1, rf, n=8, deep=False):
     big = cyl('big', ((x0 + x1) / 2, 0, 0), 'x', 0.9, x1 - x0, 48)
     boolean(big, octo(rf, x0 - 0.01, x1 + 0.01, n)); return big
 
+# ---------------- Cloud Defensive REIN 2.0 ----------------
+def rein():
+    """Tail + body traced from Cloud's REIN side photo (CLDREIN-SK, 203.6 px/in from the gen-1 1.4 in bezel; body 0.86 in like a Scout);
+    head = the same feature stack at the published gen-2 1.2 in bezel, total length 5.96 in (approx split)."""
+    L = 5.96
+    prof = [(0.06, 0.0), (0.06, 0.32), (0.0, 0.34), (0.0, 0.44), (0.05, 0.48), (0.48, 0.48), (0.48, 0.49), (0.98, 0.49), (0.98, 0.48),
+            (1.42, 0.48), (1.45, 0.43), (1.79, 0.43), (1.79, 0.455), (2.67, 0.455), (2.67, 0.43), (3.66, 0.43), (3.92, 0.57), (4.36, 0.57),
+            (4.36, 0.53), (4.40, 0.53), (4.40, 0.58), (4.62, 0.58), (4.62, 0.57), (4.98, 0.57), (4.98, 0.54), (5.03, 0.54), (5.03, 0.6),
+            (L - 0.03, 0.6), (L, 0.58), (L, 0.52), (L - 0.16, 0.52), (L - 0.16, 0.0)]
+    body = lathe_x('body', prof, 64)
+    boolean(body, _flats(1.81, 2.65, 0.43, 8))
+    for i in range(4):                       # segmented four-way slotted tail base
+        a = math.pi / 4 + i * math.pi / 2
+        s = box('sl', 0.52, 0.94, -0.06, 0.06, 0.40, 0.7); s.rotation_euler = (a, 0, 0); apply_all(s); boolean(body, s)
+    for i in range(6):
+        a = 2 * math.pi * i / 6
+        boolean(body, cyl('sc', (L + 0.02, 0.6 * math.cos(a), 0.6 * math.sin(a)), 'x', 0.1, 0.14, 20))
+    P(body, 'body')
+    P(knurl('knurl', 0.06, 0.47, 0.51, 0.03, 44), 'knurl', smooth=False)
+    P(knurl('knurl2', 0.99, 1.41, 0.51, 0.03, 44), 'knurl', smooth=False)
+    P(knurl('knurl3', 4.63, 4.97, 0.60, 0.03, 48), 'knurl', smooth=False)
+    for z in (-1, 1): P(cyl('btn', (0.73, 0.0, z * 0.49), 'z', 0.08, 0.1, 20), 'rubber')
+    P(cyl('btn', (0.07, 0, 0), 'x', 0.27, 0.05, 32), 'rubber')
+    gx = L - 0.16
+    P(lathe_x('refl', [(gx + 0.005, 0.12), (gx + 0.005, 0.51), (gx + 0.02, 0.51), (gx + 0.02, 0.12)], 48), 'reflector')
+    P(cyl('lens', (gx + 0.03, 0, 0), 'x', 0.51, 0.02, 48), 'glass')
+    P(lathe_x('tir', [(gx + 0.04, 0.0), (gx + 0.04, 0.12), (gx + 0.09, 0.08), (gx + 0.11, 0.0)], 32), 'glass')
+
+# ---------------- Streamlight ProTac Rail Mount HL-X ----------------
+def hlx():
+    """Traced from Streamlight's HL-X kit photo (side view, 81 px/in from the published 5.43 in length and 1.72 in height); head 1.42 in over the fins
+    (traced, Streamlight lists no bezel diameter). The integral rail clamp is added in models.js so it can follow the light lift."""
+    L = 5.43
+    prof = [(0.0, 0.0), (0.0, 0.33), (0.10, 0.475), (0.12, 0.47), (1.22, 0.47), (1.22, 0.5), (1.31, 0.5), (1.56, 0.445), (1.93, 0.445),
+            (1.93, 0.36), (1.98, 0.36), (1.98, 0.47), (3.33, 0.47), (3.37, 0.50), (3.70, 0.55), (4.04, 0.648), (4.37, 0.68)]
+    x = 4.37
+    for g in (4.43, 4.56, 4.69, 4.82):        # five cooling fins: 0.06 in deep grooves
+        prof += [(g, 0.71), (g, 0.65), (g + 0.05, 0.65), (g + 0.05, 0.71)]
+    prof += [(L - 0.03, 0.70), (L, 0.67), (L, 0.62), (L - 0.12, 0.62), (L - 0.12, 0.0)]
+    prof[16:17] = [(4.37, 0.71)]
+    body = lathe_x('body', prof, 64)
+    for z in (-1, 1): boolean(body, box('fl', 2.1, 3.25, -0.6, 0.6, z * 0.43, z * 0.8) if z > 0 else box('fl', 2.1, 3.25, -0.6, 0.6, -0.8, -0.43))
+    P(body, 'body')
+    P(knurl('knurl', 0.14, 1.20, 0.5, 0.035, 44), 'knurl', smooth=False)
+    gx = L - 0.12
+    P(lathe_x('refl', [(gx + 0.005, 0.12), (gx + 0.005, 0.61), (gx + 0.02, 0.61), (gx + 0.02, 0.12)], 48), 'reflector')
+    P(cyl('lens', (gx + 0.03, 0, 0), 'x', 0.61, 0.02, 48), 'glass')
+    P(cyl('led', (gx + 0.035, 0, 0), 'x', 0.1, 0.02, 24), 'reflector')
+
 SPEC = {'m640': (5.9, 'turbo'), 'm600df': (5.56, 'df'), 'm300c': (4.1, 'df')}
-L, head = SPEC[VAR]
-scout(L, head)
+if VAR == 'rein2': rein()
+elif VAR == 'hlx': hlx()
+else:
+    L, head = SPEC[VAR]
+    scout(L, head)
 xs = [v.co.x for o in parts for v in o.data.vertices]; zs = [v.co.z for o in parts for v in o.data.vertices]
 print('BMG', VAR, 'x %.3f..%.3f  dia %.3f' % (min(xs), max(xs), max(zs) - min(zs)), 'tris', sum(tris(o) for o in parts))
 export_glb(out, parts); print('WROTE', out)

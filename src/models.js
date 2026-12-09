@@ -1163,11 +1163,13 @@ function buildModels(K){
     // v20: SureFire Scout bodies built in Blender (blender/lights.py, traced + sized to SureFire specs); wlight() stays as the fallback
     const LFIN = {body:'anoBlack', knurl:'anoBlack', glass:'glass', reflector:'steel', rubber:'rubber'};
     const glbLight = (v, fb) => glbPart('lights_' + v, 'anoBlack', LFIN) || fb();
+    const clampLight = (v, x, len, fb) => { const g = glbPart('lights_' + v, 'anoBlack', LFIN); if (!g) return fb(); const lf = OBJ.__lift || 0;   // integral rail clamp bridges the 0.62"+lift gap to the handguard face
+      rbox(g,'anoBlack',len,0.42,0.75+lf,0.05,x,0,-0.245-lf/2); cyl(g,'knurlBlack',0.18,0.22,x+len/2+0.1,0,-0.3,'x',16); return g; };
     X['sf-m600df'] = () => glbLight('m600df', () => wlight({len:5.56, head:1.125, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M600DF',0.05,0.26,0.09,700]]}));
     X['sf-m640dft-pro'] = () => glbLight('m640', () => wlight({len:5.9, head:1.258, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M640DFT-PRO',0.05,0.26,0.09,700]]}));
     X['sf-m300c'] = () => glbLight('m300c', () => wlight({len:4.1, head:1.125, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M300C',0.05,0.26,0.09,700]]}));
-    X['streamlight-hlx']= () => wlight({len:5.7, head:1.25, flats:true, clamp:true, logo:[['STREAMLIGHT',0.05,0.12,0.12,900],['PROTAC HL-X',0.05,0.26,0.09,700]]});
-    X['cloud-rein2']    = () => wlight({len:6.0, head:1.4, clamp:true, logo:[['CLOUD DEFENSIVE',0.05,0.12,0.11,900],['REIN 2.0',0.05,0.26,0.09,700]]});
+    X['streamlight-hlx'] = () => clampLight('hlx', 2.48, 1.26, () => wlight({len:5.7, head:1.25, flats:true, clamp:true, logo:[['STREAMLIGHT',0.05,0.12,0.12,900],['PROTAC HL-X',0.05,0.26,0.09,700]]}));
+    X['cloud-rein2'] = () => clampLight('rein2', 2.2, 1.2, () => wlight({len:6.0, head:1.4, clamp:true, logo:[['CLOUD DEFENSIVE',0.05,0.12,0.11,900],['REIN 2.0',0.05,0.26,0.09,700]]}));
     X['modlite-okw']    = () => wlight({len:6.7, head:1.6, logo:[['MODLITE',0.05,0.12,0.13,900],['OKW-18650',0.05,0.26,0.09,700]]});
     // ---------- light mounts (origin = handguard side surface; light axis at LIGHT_AT[style]) ----------
     function scoutMount(o){ const g = G(), f = o.fin || 'anoBlack', [ly, lz0] = o.style === 'offset' ? [0.55, 0.42] : [0, 0.62], lz = lz0 + (OBJ.__lift || 0);   // lift: big-headed lights ride higher (view3d sets OBJ.__lift)
