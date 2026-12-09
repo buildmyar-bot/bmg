@@ -127,7 +127,7 @@ def spitfire():
     # riser: the traced side shape below the body, 1.14" wide, side window from the trace, fore-aft tunnel for the skeleton look,
     # recoil lug and two cross-bolt heads each side (positions off the trace)
     mt = prism('riser', outer, -0.57, 0.57)
-    boolean(mt, box('keep', -2, 2, -0.2, yb + 0.06, -1, 1), 'INTERSECT')
+    boolean(mt, box('keep', -0.76, 0.84, -0.2, yb + 0.12, -1, 1), 'INTERSECT')
     for hp in T['holes']:
         hh = [tuple(p) for p in hp]
         boolean(mt, prism('win', hh, -1, 1))
