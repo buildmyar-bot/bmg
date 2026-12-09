@@ -822,3 +822,10 @@ Unity's page lists "< 2.0 W x 5.5 L x 2.1 H in", which can't hold a 30 mm ring a
 - Magpul M-LOK hand stop: no published dimensions; traced from Magpul's on-gun photo, short base with a curved forward-curling hook, about 1.45 L x 1.27 H (approx).
 - Note: rounded_poly with corner radii larger than the adjacent edges makes a self-intersecting outline, and booleans then empty the body. Keep fillet radii small on tight corners.
 - Sheet: previews/v22/v22b-compare-foregrips.png
+
+## v23 laser mockups (body silhouette + proportions only; blender/lasers_mock.py, not wired into the app)
+- Holosun LE221: side traced from Holosun gallery image holosun-le221-rd&ir-5.webp (cdn.prod.website-files.com, LE221 product page), scaled to L 3.43 in (Holosun spec 3.43 x 1.77 x 1.34). Front tube layout approx from gallery 3/4 shots.
+- Holosun LE420: side traced from holosun-le420-gr-low-3.webp (near tube only; the photo is slightly elevated), scaled to L 3.66 in (spec 3.66 x 3.07 x 1.46). Twin-tube front section approx.
+- Holosun LE321: no straight-on side photo found on holosun.com (gallery 1-4 + main are all 3/4s) or in the manual (component sketch only). Side hand-drawn from the 3/4 shots, sized to spec 3.7 x 2.24 x 1.46 (holosun.ca): approx.
+- Steiner DBAL-I2: no side photo found (steiner-optics.com has two 3/4s; dealer pages returned 403/429). Sized to 3.5 x 2.75 x 1.59 in incl. mount from the DBAL-I2 Technical Manual Table 2.2 (opticsplanet-hosted PDF; also Steiner spec sheet for 50433). The 3.82 x 2.76 x 1.71 row on steiner-optics.com is for discontinued 504xx models. Side/top shape approx.
+- Unclear whether Holosun "H" includes the QD mount; the LE221 trace gives about 1.34 body + 0.44 mount, LE420 about 1.16 + 0.38 (approx).
