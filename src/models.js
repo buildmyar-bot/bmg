@@ -1160,9 +1160,12 @@ function buildModels(K){
         rbox(g,f,1.4,0.42,0.75+lf,0.05,L*0.55,0,-0.245-lf/2); cyl(g,'knurlBlack',0.18,0.22,L*0.55+0.8,0,-0.3,'x',16); }
       if (o.logo) decal(g,Math.min(2.4,L-2.6),0.32,mk(o.logo),L*0.48,0,br*0.92+0.012,0,0,0);
       return g; }
-    X['sf-m600df']      = () => wlight({len:6.2, head:1.25, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M600DF',0.05,0.26,0.09,700]]});
-    X['sf-m640dft-pro'] = () => wlight({len:6.3, head:1.6, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M640DFT-PRO',0.05,0.26,0.09,700]]});
-    X['sf-m300c']       = () => wlight({len:5.0, head:1.0, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M300C',0.05,0.26,0.09,700]]});
+    // v20: SureFire Scout bodies built in Blender (blender/lights.py, traced + sized to SureFire specs); wlight() stays as the fallback
+    const LFIN = {body:'anoBlack', knurl:'anoBlack', glass:'glass', reflector:'steel', rubber:'rubber'};
+    const glbLight = (v, fb) => glbPart('lights_' + v, 'anoBlack', LFIN) || fb();
+    X['sf-m600df'] = () => glbLight('m600df', () => wlight({len:5.56, head:1.125, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M600DF',0.05,0.26,0.09,700]]}));
+    X['sf-m640dft-pro'] = () => glbLight('m640', () => wlight({len:5.9, head:1.258, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M640DFT-PRO',0.05,0.26,0.09,700]]}));
+    X['sf-m300c'] = () => glbLight('m300c', () => wlight({len:4.1, head:1.125, logo:[['SUREFIRE',0.05,0.12,0.13,900],['M300C',0.05,0.26,0.09,700]]}));
     X['streamlight-hlx']= () => wlight({len:5.7, head:1.25, flats:true, clamp:true, logo:[['STREAMLIGHT',0.05,0.12,0.12,900],['PROTAC HL-X',0.05,0.26,0.09,700]]});
     X['cloud-rein2']    = () => wlight({len:6.0, head:1.4, clamp:true, logo:[['CLOUD DEFENSIVE',0.05,0.12,0.11,900],['REIN 2.0',0.05,0.26,0.09,700]]});
     X['modlite-okw']    = () => wlight({len:6.7, head:1.6, logo:[['MODLITE',0.05,0.12,0.13,900],['OKW-18650',0.05,0.26,0.09,700]]});
