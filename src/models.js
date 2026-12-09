@@ -1222,13 +1222,15 @@ function buildModels(K){
       extZ(g,f,o.prof,o.w || 0.85,0,[],0.08);
       if (o.ribs) for (let i = 0; i < o.ribs; i++) box(g,'polyMatte',0.06,0.04,(o.w || 0.85)+0.02,o.ribX + i*0.18,o.ribY - i*0.04,0);
       return g; }
-    X['magpul-afg-mlok']      = () => grip2({base:2.6, prof:[[-1.6,-0.08],[1.4,-0.08],[0.9,-0.5],[-0.4,-1.05],[-1.6,-0.4]], w:1.05, ribs:5, ribX:-0.9, ribY:-0.75});
-    X['magpul-mvg-mlok']      = () => grip2({base:1.6, prof:[[-0.6,-0.08],[0.6,-0.08],[0.55,-1.0],[0.62,-3.0],[0.45,-3.3],[-0.5,-3.3],[-0.62,-3.0],[-0.5,-1.0]], w:1.1});
-    X['magpul-handstop-mlok'] = () => grip2({base:1.7, prof:[[-0.8,-0.08],[0.8,-0.08],[0.7,-0.7],[0.45,-0.8],[-0.75,-0.25]], w:0.9});
-    X['bcm-vg-mod3-mlok']     = () => grip2({base:1.5, prof:[[-0.6,-0.08],[0.6,-0.08],[0.5,-2.0],[0.3,-2.2],[-0.45,-2.2],[-0.55,-2.0]], w:1.0});
-    X['bcm-kag-mlok']         = () => grip2({base:2.2, prof:[[-1.2,-0.08],[1.1,-0.08],[0.9,-0.55],[0.6,-0.75],[-1.15,-0.3]], w:0.95});
-    X['arisaka-handstop-mlok']= () => grip2({base:1.4, fin:'anoBlack', prof:[[-0.7,-0.08],[0.7,-0.08],[0.62,-0.62],[0.4,-0.72],[-0.68,-0.22]], w:0.75});
-    X['arisaka-vg-mlok']      = () => grip2({base:1.4, fin:'anoBlack', prof:[[-0.55,-0.08],[0.55,-0.08],[0.48,-1.8],[0.3,-1.95],[-0.4,-1.95],[-0.5,-1.8]], w:0.85});
+    // v21: foregrips / hand stops built in Blender (blender/fgrips.py)
+    const glbFG = (v, fin, fb) => glbPart('fgrips_' + v, fin, {body:fin, base:'anoBlack2'}) || fb();
+    X['magpul-afg-mlok']      = () => glbFG('afg', 'polymer', () => grip2({base:2.6, prof:[[-1.6,-0.08],[1.4,-0.08],[0.9,-0.5],[-0.4,-1.05],[-1.6,-0.4]], w:1.05, ribs:5, ribX:-0.9, ribY:-0.75}));
+    X['magpul-mvg-mlok']      = () => glbFG('mvg', 'polymer', () => grip2({base:1.6, prof:[[-0.6,-0.08],[0.6,-0.08],[0.55,-1.0],[0.62,-3.0],[0.45,-3.3],[-0.5,-3.3],[-0.62,-3.0],[-0.5,-1.0]], w:1.1}));
+    X['magpul-handstop-mlok'] = () => glbFG('hs', 'polymer', () => grip2({base:1.7, prof:[[-0.8,-0.08],[0.8,-0.08],[0.7,-0.7],[0.45,-0.8],[-0.75,-0.25]], w:0.9}));
+    X['bcm-vg-mod3-mlok']     = () => glbFG('vg3', 'polymer', () => grip2({base:1.5, prof:[[-0.6,-0.08],[0.6,-0.08],[0.5,-2.0],[0.3,-2.2],[-0.45,-2.2],[-0.55,-2.0]], w:1.0}));
+    X['bcm-kag-mlok']         = () => glbFG('kag', 'polymer', () => grip2({base:2.2, prof:[[-1.2,-0.08],[1.1,-0.08],[0.9,-0.55],[0.6,-0.75],[-1.15,-0.3]], w:0.95}));
+    X['arisaka-handstop-mlok']= () => glbFG('ahs', 'anoBlack', () => grip2({base:1.4, fin:'anoBlack', prof:[[-0.7,-0.08],[0.7,-0.08],[0.62,-0.62],[0.4,-0.72],[-0.68,-0.22]], w:0.75}));
+    X['arisaka-vg-mlok']      = () => glbFG('avg', 'anoBlack', () => grip2({base:1.4, fin:'anoBlack', prof:[[-0.55,-0.08],[0.55,-0.08],[0.48,-1.8],[0.3,-1.95],[-0.4,-1.95],[-0.5,-1.8]], w:0.85}));
     X['kac-fwd-grip']         = () => grip2({base:1.8, prof:[[-0.8,-0.08],[0.8,-0.08],[0.5,-1.0],[0.3,-3.2],[-0.2,-3.35],[-0.75,-3.1],[-0.55,-1.0]], w:1.05, ribs:4, ribX:0.25, ribY:-1.5});
     // ---------- QD sling mounts (origin = handguard side surface, +z out) ----------
     function qdMount(o){ const g = G(), f = o.fin || 'anoBlack';
