@@ -507,6 +507,8 @@ function buildModels(K){
 
   /* ---------------- BCG (origin = bolt face, extends -x) ---------------- */
   function bcg(o){ const g = G(), s = o.scale||1;
+    // v19 Blender M16 BCG (blender/bcg.py): traced side outline, one mesh with carrier / bolt / key materials mapped per brand
+    const gx = glbPart('bcg_m16', o.fin, {carrier:o.fin, bolt:o.boltFin, key:o.keyFin||o.fin}); if (gx) { if (s !== 1) gx.scale.setScalar(s); return gx; }
     lathe(g,o.fin,[[-7.2,0],[-7.2,0.44],[-7.15,0.49],[-3.6,0.49],[-3.55,0.47],[-3.3,0.47],[-3.25,0.49],[-0.5,0.49],[-0.45,0.45],[-0.45,0]],0,0,0,32);
     cyl(g,o.boltFin,0.37,0.75,-0.375,0,0,'x',24);
     for (let i=0;i<7;i++){ const a = i/7*PI*2; rbox(g,o.boltFin,0.18,0.12,0.12,0.02,-0.09,Math.cos(a)*0.36,Math.sin(a)*0.36,a); }
