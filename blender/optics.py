@@ -91,14 +91,16 @@ def spitfire():
     half = [(0.0, 1.405), (0.30, 1.40)] + [(0.30 + 0.48 * _mm.sin(t), 0.62 + 0.78 * _mm.cos(t)) for t in [_mm.radians(d) for d in range(8, 90, 9)]] + \
            [(0.78, 0.62), (0.78, -0.10), (0.74, -0.23), (0.66, -0.30), (0.60, -0.38), (0.55, -0.45), (0.50, -0.52), (0.47, -0.58), (0.47, -0.74)]
     sec = [(z, h + y) for z, y in half] + [(-z, h + y) for z, y in reversed(half[1:])]
-    sh = xprism('shell', sec, -1.2, 1.2); P(sh, 'anoBlack', 0.09, 3, 40)
+    sh = xprism('shell', sec, -1.25, 1.25)
+    side = rounded_poly([(-1.25, h - 0.8), (1.25, h - 0.8), (1.25, h + 1.45), (-1.25, h + 1.45)], [0.0, 0.0, 0.4, 0.55], 8)   # eased top corners seen from the side
+    boolean(sh, prism('sideclip', side, -1.2, 1.2), 'INTERSECT'); P(sh, 'anoBlack', 0.07, 3, 40)
     # raised rear shoulder block on top (the milled step behind the turret) and the front-top facet plate
     P(box('topstep', -1.15, -0.2, h + 1.36, h + 1.42, -0.3, 0.3), 'anoBlack2', 0.02, 1)
     # objective collar (dia 1.37, 0.3 proud of the body) + 21 mm amber lens; ocular ring + green lens
     P(lathe('objring', [(0.95, 0), (0.95, 0.70), (1.40, 0.72), (1.5, 0.67), (1.5, 0.52), (1.1, 0.5), (1.1, 0)], 64, h), 'anoBlack')
     P(cyl('obj', (1.34, h, 0), 'x', 0.5, 0.02, 48), 'ember')
-    P(lathe('ocring', [(-0.95, 0), (-0.95, 0.8), (-1.2, 0.78), (-1.22, 0.74), (-1.3, 0.74), (-1.32, 0.78), (-1.44, 0.78), (-1.5, 0.74), (-1.5, 0.58), (-1.1, 0.58), (-1.1, 0)], 64, h), 'anoBlack')
-    P(cyl('ocu', (-1.3, h, 0), 'x', 0.56, 0.02, 48), 'glass')
+    P(lathe('ocring', [(-0.95, 0), (-0.95, 0.93), (-1.2, 0.91), (-1.22, 0.87), (-1.3, 0.87), (-1.32, 0.91), (-1.44, 0.91), (-1.5, 0.86), (-1.5, 0.7), (-1.1, 0.7), (-1.1, 0)], 64, h), 'anoBlack')
+    P(cyl('ocu', (-1.3, h, 0), 'x', 0.68, 0.02, 48), 'glass')
     # elevation turret (flush serrated disc) near the rear; small windage cap rear-right; BIG knurled illumination dial + slotted cap on the right
     knob('elev', (-0.55, h + 1.37, 0), (0, 1, 0), 0.25, 0.07, 'serrBlack', 0.015, 32)
     knob('wind', (-0.85, h + 0.45, 0.76), (0, 0, 1), 0.2, 0.08, 'serrBlack', 0.015, 28)
