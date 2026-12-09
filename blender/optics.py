@@ -84,44 +84,47 @@ def lpvo(d):
 # rail (Vortex manual, lower-1/3 mount). Length 3.0" (objective ring face to ocular ring face). Buttons on the left, battery cap + windage
 # dial on the right, elevation on top at the rear. No logos or text.
 def spitfire():
-    # v16: re-measured from Vortex's front photo (590 px = 2.0" overall incl. the right-hand dial => 295 px/in, axis 1.54" over the rail bottom).
-    # Body is 1.56" wide (not 1.77), objective collar dia 1.37", dome top 1.40" over the axis; flat side panels, eased dome, narrow neck into the riser.
+    # v17: body is a horizontal tube (Vortex: 3.0" long overall, ~1.8" tall body; front photo scale 295 px/in from the 2.0" overall width).
+    # Section = circle r 0.78 centred 0.62" over the axis (top 1.40, round, only a 0.12" flat), flat side panels from 0.62 down to -0.10, then a skirt
+    # narrowing to the riser at -0.5. Shell runs +-1.35" so only ~0.15" of the rings stands proud; side corners eased with big radii.
     h = 1.575
     import math as _mm
-    half = [(0.0, 1.405), (0.30, 1.40)] + [(0.30 + 0.48 * _mm.sin(t), 0.62 + 0.78 * _mm.cos(t)) for t in [_mm.radians(d) for d in range(8, 90, 9)]] + \
-           [(0.78, 0.62), (0.78, -0.10), (0.74, -0.23), (0.66, -0.30), (0.60, -0.38), (0.55, -0.45), (0.50, -0.52), (0.47, -0.58), (0.47, -0.74)]
+    half = [(0.0, 1.405), (0.12, 1.40)] + [(0.12 + 0.66 * _mm.sin(t), 0.62 + 0.78 * _mm.cos(t)) for t in [_mm.radians(d) for d in range(7, 90, 7)]] + \
+           [(0.78, 0.62), (0.78, -0.08), (0.74, -0.2), (0.66, -0.3), (0.56, -0.4), (0.48, -0.5)]
     sec = [(z, h + y) for z, y in half] + [(-z, h + y) for z, y in reversed(half[1:])]
-    sh = xprism('shell', sec, -1.25, 1.25)
-    side = rounded_poly([(-1.25, h - 0.8), (1.25, h - 0.8), (1.25, h + 1.45), (-1.25, h + 1.45)], [0.0, 0.0, 0.4, 0.55], 8)   # eased top corners seen from the side
-    boolean(sh, prism('sideclip', side, -1.2, 1.2), 'INTERSECT'); P(sh, 'anoBlack', 0.07, 3, 40)
-    # raised rear shoulder block on top (the milled step behind the turret) and the front-top facet plate
-    P(box('topstep', -1.15, -0.2, h + 1.36, h + 1.42, -0.3, 0.3), 'anoBlack2', 0.02, 1)
-    # objective collar (dia 1.37, 0.3 proud of the body) + 21 mm amber lens; ocular ring + green lens
-    P(lathe('objring', [(0.95, 0), (0.95, 0.70), (1.40, 0.72), (1.5, 0.67), (1.5, 0.52), (1.1, 0.5), (1.1, 0)], 64, h), 'anoBlack')
-    P(cyl('obj', (1.34, h, 0), 'x', 0.5, 0.02, 48), 'ember')
-    P(lathe('ocring', [(-0.95, 0), (-0.95, 0.93), (-1.2, 0.91), (-1.22, 0.87), (-1.3, 0.87), (-1.32, 0.91), (-1.44, 0.91), (-1.5, 0.86), (-1.5, 0.7), (-1.1, 0.7), (-1.1, 0)], 64, h), 'anoBlack')
-    P(cyl('ocu', (-1.3, h, 0), 'x', 0.68, 0.02, 48), 'glass')
-    # elevation turret (flush serrated disc) near the rear; small windage cap rear-right; BIG knurled illumination dial + slotted cap on the right
-    knob('elev', (-0.55, h + 1.37, 0), (0, 1, 0), 0.25, 0.07, 'serrBlack', 0.015, 32)
-    knob('wind', (-0.85, h + 0.45, 0.76), (0, 0, 1), 0.2, 0.08, 'serrBlack', 0.015, 28)
-    P(cyl('dial', (0.0, h + 0.25, 0.97), 'z', 0.55, 0.38, 56), 'knurlBlack', 0.025, 2)
-    P(cyl('dialcap', (0.0, h + 0.25, 1.17), 'z', 0.46, 0.04, 48), 'anoBlack2', 0.015, 1)
-    P(box('slot', -0.38, 0.38, h + 0.22, h + 0.28, 1.19, 1.205), 'hole')
-    # left: raised +/- button pad (flat panel with two rubber buttons and a centre divider)
-    P(box('btnpad', -0.4, 0.55, h - 0.12, h + 0.45, -0.89, -0.75), 'anoBlack2', 0.025, 2)
-    for x in (0.0, 0.34): P(box('btn', x - 0.14, x + 0.14, h + 0.0, h + 0.33, -0.93, -0.87), 'rubber', 0.02, 2)
-    # integrated riser: top plate, two arched legs with an open window, lower clamp bar with outer jaws; cross-bolts through both sides
-    P(box('plate', -1.05, 1.05, h - 0.92, h - 0.72, -0.56, 0.56), 'anoBlack2', 0.03, 2)
-    # A-frame legs (side polygons: wide at the plate, narrower at the clamp), window left open between them
+    sh = xprism('shell', sec, -1.38, 1.38)
+    side = rounded_poly([(-1.38, h - 0.55), (1.38, h - 0.55), (1.38, h + 0.98), (0.75, h + 1.05), (0.05, h + 1.45), (-1.38, h + 1.45)], [0.2, 0.2, 0.3, 0.3, 0.3, 0.8], 10)   # top ramps up from the low front to the raised prism hump
+    boolean(sh, prism('sideclip', side, -1.2, 1.2), 'INTERSECT'); P(sh, 'anoBlack', 0.05, 3, 40)
+    # objective bell: full body diameter at the front; ocular ring a bit smaller (rear photo: dia 1.47)
+    P(lathe('objring', [(1.0, 0), (1.0, 0.7), (1.42, 0.73), (1.5, 0.7), (1.5, 0.55), (1.1, 0.53), (1.1, 0)], 64, h), 'anoBlack')
+    P(cyl('obj', (1.38, h, 0), 'x', 0.52, 0.02, 48), 'ember')
+    P(lathe('ocring', [(-1.0, 0), (-1.0, 0.76), (-1.2, 0.75), (-1.22, 0.71), (-1.3, 0.71), (-1.32, 0.75), (-1.44, 0.75), (-1.5, 0.7), (-1.5, 0.58), (-1.1, 0.58), (-1.1, 0)], 64, h), 'anoBlack')
+    P(cyl('ocu', (-1.34, h, 0), 'x', 0.58, 0.02, 48), 'glass')
+    # elevation turret (flush serrated disc) near the rear; small windage cap; BIG knurled illumination disc (36 ribs) + slotted cap on the right
+    knob('elev', (-0.55, h + 1.38, 0), (0, 1, 0), 0.25, 0.06, 'serrBlack', 0.015, 32)
+    knob('wind', (-0.9, h + 0.5, 0.74), (0, 0, 1), 0.2, 0.08, 'serrBlack', 0.015, 28)
+    P(cyl('dial', (0.05, h + 0.25, 0.97), 'z', 0.56, 0.38, 64), 'knurlBlack', 0.02, 2)
+    for k in range(36):
+        a = 2 * _mm.pi * k / 36; cx, cy = 0.05 + 0.57 * _mm.cos(a), h + 0.25 + 0.57 * _mm.sin(a)
+        rb = cyl('rib', (cx, cy, 0.97), 'z', 0.028, 0.38, 6); P(rb, 'knurlBlack')
+    P(cyl('dialcap', (0.05, h + 0.25, 1.17), 'z', 0.46, 0.04, 48), 'anoBlack2', 0.015, 1)
+    P(box('slot', -0.33, 0.43, h + 0.22, h + 0.28, 1.19, 1.205), 'hole')
+    # left: lightly raised +/- button pad (flat panel with two rubber buttons)
+    P(box('btnpad', -0.4, 0.6, h - 0.1, h + 0.45, -0.84, -0.75), 'anoBlack2', 0.025, 2)
+    for x in (0.0, 0.36): P(box('btn', x - 0.14, x + 0.14, h + 0.0, h + 0.33, -0.88, -0.82), 'rubber', 0.02, 2)
+    # slim A-frame riser: shoulder plate under the skirt, two thin legs, open window and side cutouts, clamp with jaws + cross-bolt heads
+    P(box('plate', -1.0, 1.0, h - 0.72, h - 0.5, -0.5, 0.5), 'anoBlack2', 0.03, 2)
     for sx in (1, -1):
-        poly = [(sx * 1.0, h - 0.9), (sx * 0.52, h - 0.9), (sx * 0.34, 0.25), (sx * 0.62, 0.25)]
-        P(prism('leg', poly, -0.5, 0.5), 'anoBlack2', 0.03, 2)
-    P(box('tie', -0.52, 0.52, h - 1.06, h - 0.9, -0.3, 0.3), 'anoBlack2', 0.02, 1)       # thin web across the window
-    P(box('clamp', -0.68, 0.68, 0.0, 0.27, -0.56, 0.56), 'anoBlack2', 0.04, 2)
-    for z0, z1 in ((0.38, 0.56), (-0.56, -0.38)): P(box('jaw', -0.68, 0.68, -0.15, 0.02, z0, z1), 'anoBlack2', 0.03, 2)
+        poly = [(sx * 0.95, h - 0.7), (sx * 0.62, h - 0.7), (sx * 0.34, 0.25), (sx * 0.58, 0.25)]
+        leg = prism('leg', poly, -0.44, 0.44)
+        boolean(leg, box('cut', min(sx * 0.4, sx * 0.62), max(sx * 0.4, sx * 0.62), 0.45, h - 0.95, -0.6, 0.6)) if False else None
+        P(leg, 'anoBlack2', 0.025, 2)
+    P(box('tie', -0.5, 0.5, h - 0.98, h - 0.82, -0.3, 0.3), 'anoBlack2', 0.02, 1)
+    P(box('clamp', -0.66, 0.66, 0.0, 0.27, -0.52, 0.52), 'anoBlack2', 0.04, 2)
+    for z0, z1 in ((0.36, 0.52), (-0.52, -0.36)): P(box('jaw', -0.66, 0.66, -0.15, 0.02, z0, z1), 'anoBlack2', 0.03, 2)
     for x in (-0.3, 0.3):
-        for z in (-0.6, 0.6): P(cyl('bolt', (x, 0.14, z), 'z', 0.085, 0.07, 6), 'steel', 0.01, 1)
-    P(box('lug', -0.09, 0.09, -0.1, 0.0, -0.36, 0.36), 'anoBlack')
+        for z in (-0.56, 0.56): P(cyl('bolt', (x, 0.14, z), 'z', 0.08, 0.07, 6), 'steel', 0.01, 1)
+    P(box('lug', -0.09, 0.09, -0.1, 0.0, -0.34, 0.34), 'anoBlack')
 
 # ======================= Holosun HS510C =======================
 S510 = 198.5; RX, RY = 337.5, 430.0                           # photo calibration: 3.3" long, rail top under the clamp
