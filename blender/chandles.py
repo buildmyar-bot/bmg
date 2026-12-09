@@ -75,7 +75,7 @@ if VAR in ('raptor', 'raptorlt', 'aeroambi', 'aerosmall', 'gnr'):
     rear = min(x for x, z in outer)
     boolean(g, box('rb', rear - 1, rear + 0.06 + 0.25, -1, 1, -3, 3), 'INTERSECT')
     boolean(shaft, g)
-P(shaft, 'anoBlack', 0.02, 2, 35)
+P(shaft, 'anoBlack', 0.02, 1, 35)
 if VAR == 'raptorlt':   # polymer over-moulded levers: colour the outer lever zones
     for s in (1, -1):
         zone = yprism('z', [(-2, s * 0.62), (0.4, s * 0.62), (0.4, s * 3), (-2, s * 3)], -HH - 0.003, HH + 0.003)
