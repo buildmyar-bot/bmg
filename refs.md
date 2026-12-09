@@ -853,3 +853,61 @@ Measured knob-top centres in three Holosun photos (le321_4, main, le321_3) using
 - button turret (-z): x about -0.35..-0.55, z about -0.50..-0.66
 So the two knobs are side by side across the width, one over each front tube (tube axes z +0.59 / -0.54). v24 had coin (x -0.57, z +0.35) and button (x 0.0, z -0.50), i.e. staggered along the length (the button x had been set by hand).
 v24b: coin (x -0.42, z +0.56), button (x -0.47, z -0.56); both dia 0.60 unchanged (photo diameters about 0.55-0.7, approx). Nothing else changed.
+
+## v25 laser mockups: LE221, LE420, DBAL-I2 (blender/lasers_def.py + lasers_fit.py + lasers_prim.py; fits in blender/lasers/*_fit.json; not wired into the app)
+Method as v24b: separate primitives, per-photo orthographic cameras fitted by silhouette overlap (hull of each primitive vs photo mask, IoU 0.81-0.94), overall extents pulled to the published size. Holosun top turrets are tied side by side (same x) with z on the two tube axes (checked on LE321 photos); their x and the DBAL turret x/z were then fitted to turret-top centres picked by eye from the photos (about +-15 px, so +-0.1 in or worse: approx). Frame: x +muzzle, y 0 = housing bottom (mount below), +z right. No fine detail.
+Photos (all maker images): LE221 holosun-le221-rd&ir-1/3/4/5/6.webp + holosun-le-221-gr-main-1300x1200.webp; LE420 holosun-le420-gr-low-1/3/4.webp + holosun-le-420-gr-main-1300x1200.webp (cdn.prod.website-files.com, Holosun product pages); DBAL-I2 the two desert-sand 3/4 PNGs on steiner-optics.com/products/dbal-i2 (photos are desert sand; the mockup is tan, as asked). Sizes: LE221 3.43 x 1.77 x 1.34 and LE420 3.66 x 3.07 x 1.46 (Holosun spec tables; height taken as housing + top turrets, mount excluded: approx); DBAL-I2 3.5 x 2.75 x 1.59 in incl. mount (Steiner DBAL-I2 Technical Manual Table 2.2). Port naming for the DBAL from manual Fig 2-1. Only 2 photos of the DBAL, so its layout is the least certain.
+
+### le221
+| primitive | size (in) | position |
+|---|---|---|
+| house box | 3.07 L x 1.59 W x 0.95 H | x -1.49..1.58, y 0.00..0.95, z -0.82..0.77 |
+| bridge box | 0.30 L x 0.81 W x 0.84 H | x 1.28..1.58, y 0.15..0.99, z -0.44..0.37 |
+| tubeA cyl (x) | dia 0.89 x length 0.12 | axis y 0.54, z 0.37; x 1.28..1.40 |
+| bezA cyl (x) | dia 1.03 x length 0.25 | axis y 0.54, z 0.37; x 1.37..1.62 |
+| lensA cyl (x) | dia 0.69 x length 0.02 | axis y 0.54, z 0.37; x 1.62..1.64 |
+| tubeB cyl (x) | dia 0.74 x length 0.22 | axis y 0.61, z -0.44; x 1.28..1.50 |
+| bezB cyl (x) | dia 0.88 x length 0.25 | axis y 0.61, z -0.44; x 1.47..1.72 |
+| lensB cyl (x) | dia 0.54 x length 0.02 | axis y 0.61, z -0.44; x 1.72..1.74 |
+| coin cyl (y) | dia 0.35 x length 0.49 | axis x -0.51, z 0.37; y 0.85..1.34 |
+| btn cyl (y) | dia 0.35 x length 0.45 | axis x -0.51, z -0.44; y 0.85..1.30 |
+| cap cyl (z) | dia 0.80 x length 0.22 | axis x -0.59, y 0.74; z 0.67..0.89 |
+| knob cyl (x) | dia 0.68 x length 0.30 | axis y 0.57, z 0.36; x -1.69..-1.39 |
+| mnt box | 1.43 L x 1.84 W x 0.32 H | x -0.97..0.45, y -0.30..0.02, z -0.92..0.92 |
+| mntlever box | 1.63 L x 0.41 W x 0.42 H | x -1.38..0.24, y -0.07..0.35, z -1.10..-0.69 |
+
+### le420
+| primitive | size (in) | position |
+|---|---|---|
+| house box | 3.13 L x 2.92 W x 1.16 H | x -1.68..1.46, y 0.00..1.16, z -1.39..1.52 |
+| bridge box | 0.30 L x 1.67 W x 0.65 H | x 1.16..1.46, y 0.15..0.80, z -0.80..0.87 |
+| tubeA cyl (x) | dia 1.25 x length 0.44 | axis y 0.70, z 0.87; x 1.16..1.59 |
+| bezA cyl (x) | dia 1.39 x length 0.25 | axis y 0.70, z 0.87; x 1.56..1.81 |
+| lensA cyl (x) | dia 1.05 x length 0.02 | axis y 0.70, z 0.87; x 1.81..1.83 |
+| tubeB cyl (x) | dia 1.11 x length 0.45 | axis y 0.74, z -0.80; x 1.16..1.61 |
+| bezB cyl (x) | dia 1.25 x length 0.25 | axis y 0.74, z -0.80; x 1.58..1.83 |
+| lensB cyl (x) | dia 0.91 x length 0.02 | axis y 0.74, z -0.80; x 1.83..1.85 |
+| coin cyl (y) | dia 0.52 x length 0.40 | axis x -0.48, z 0.87; y 1.06..1.46 |
+| btn cyl (y) | dia 0.52 x length 0.36 | axis x -0.48, z -0.80; y 1.06..1.42 |
+| cap cyl (z) | dia 0.50 x length 0.22 | axis x -0.20, y 0.55; z 1.42..1.64 |
+| knob cyl (x) | dia 0.92 x length 0.24 | axis y 0.46, z 0.99; x -1.81..-1.58 |
+| mnt box | 0.92 L x 2.05 W x 0.37 H | x -0.39..0.53, y -0.35..0.02, z -1.03..1.03 |
+| mntlever box | 1.43 L x 0.65 W x 0.37 H | x -1.26..0.17, y -0.22..0.15, z -1.62..-0.96 |
+
+### dbal
+| primitive | size (in) | position |
+|---|---|---|
+| rear box | 1.30 L x 2.46 W x 1.10 H | x -1.77..-0.47, y 0.00..1.10, z -1.23..1.23 |
+| front box | 1.48 L x 2.46 W x 0.95 H | x -0.47..1.00, y 0.00..0.95, z -1.23..1.23 |
+| portL cyl (x) | dia 0.73 x length 0.43 | axis y 0.52, z 0.72; x 0.90..1.33 |
+| portC cyl (x) | dia 0.72 x length 0.75 | axis y 0.34, z -0.21; x 0.90..1.65 |
+| portR cyl (x) | dia 0.89 x length 0.82 | axis y 0.46, z -0.93; x 0.90..1.73 |
+| adjAR cyl (z) | dia 0.73 x length 0.24 | axis x 0.61, y 0.61; z 1.13..1.37 |
+| adjBR cyl (z) | dia 0.36 x length 0.22 | axis x 0.20, y 0.40; z 1.13..1.35 |
+| adjAL cyl (z) | dia 0.73 x length 0.24 | axis x 0.61, y 0.61; z -1.37..-1.13 |
+| adjBL cyl (z) | dia 0.36 x length 0.22 | axis x 0.20, y 0.40; z -1.35..-1.13 |
+| turA cyl (y) | dia 1.14 x length 0.22 | axis x 0.78, z -0.63; y 0.85..1.07 |
+| turB cyl (y) | dia 0.68 x length 0.20 | axis x -0.27, z -0.67; y 0.85..1.05 |
+| turC cyl (y) | dia 0.72 x length 0.22 | axis x 0.49, z 0.78; y 0.85..1.07 |
+| mnt box | 1.39 L x 1.30 W x 0.49 H | x -0.65..0.74, y -0.47..0.02, z -0.65..0.65 |
+| mntlever box | 1.66 L x 0.09 W x 0.59 H | x -1.37..0.30, y -0.49..0.10, z -1.09..-1.00 |
