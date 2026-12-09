@@ -1216,11 +1216,11 @@ function buildModels(K){
       if (o.logo) decal(g,L*0.45,0.24,mk(o.logo),L*0.12,y-H*0.18,W/2+0.012,0,0,0);
       return g; }
     // v21: lasers built in Blender (blender/lasers.py, published L x W x H)
-    const glbLaser = (v, fin, fb) => glbPart('lasers_' + v, fin, {body:fin, knurl:'knurlBlack', glass:'glass', lens:'lensCoat', reflector:'steel', screw:'anoBlack2'}) || fb();
+    const glbLaser = (v, fin, fb) => glbPart('lasers_' + v, fin, {body:fin, knurl:'knurlBlack', glass:'glass', lens:'lensCoat', reflector:'steel', screw:'anoBlack2', brass:'brass', amber:'amberLens'}) || fb();
     X['holosun-le321-gr'] = () => glbLaser('le321', 'anoBlack', () => laserBox({l:3.1, h:1.0, w:1.35, apertures:[[0,0.2,0.17],[-0.3,-0.2,0.17],[0.3,-0.2,0.17]], logo:[['HOLOSUN',0.04,0.12,0.11,900]]}));
-    X['holosun-le221-gr'] = () => glbLaser('le221', 'titanium', () => laserBox({l:2.3, h:0.75, w:1.0, fin:'titanium', apertures:[[-0.2,0,0.15],[0.2,0,0.15]], logo:[['HOLOSUN',0.04,0.12,0.1,900]]}));
+    X['holosun-le221-gr'] = () => glbLaser('le221', 'anoBlack', () => laserBox({l:2.3, h:0.75, w:1.0, fin:'titanium', apertures:[[-0.2,0,0.15],[0.2,0,0.15]], logo:[['HOLOSUN',0.04,0.12,0.1,900]]}));
     X['holosun-le420-gr'] = () => glbLaser('le420', 'anoBlack', () => laserBox({l:3.4, h:1.15, w:1.45, apertures:[[0,0.22,0.3],[-0.35,-0.25,0.15],[0.35,-0.25,0.15]], logo:[['HOLOSUN',0.04,0.12,0.11,900]]}));
-    X['steiner-dbal-i2']  = () => glbLaser('dbal', 'anoBlack2', () => laserBox({l:3.6, h:1.2, w:1.5, fin:'anoBlack2', apertures:[[0,0.25,0.22],[-0.35,-0.25,0.14],[0.35,-0.25,0.14]], logo:[['STEINER',0.04,0.12,0.11,900],['DBAL-I2',0.6,0.12,0.09,700]]}));
+    X['steiner-dbal-i2']  = () => glbLaser('dbal', 'ddc', () => laserBox({l:3.6, h:1.2, w:1.5, fin:'anoBlack2', apertures:[[0,0.25,0.22],[-0.35,-0.25,0.14],[0.35,-0.25,0.14]], logo:[['STEINER',0.04,0.12,0.11,900],['DBAL-I2',0.6,0.12,0.09,700]]}));
     // ---------- foregrips / hand stops (origin = handguard bottom, -y down) ----------
     function grip2(o){ const g = G(), f = o.fin || 'polymer';
       extZ(g,'anoBlack2',[[-o.base/2,0],[o.base/2,0],[o.base/2,-0.12],[-o.base/2,-0.12]],0.5,0,[],0.02);

@@ -67,3 +67,11 @@ FAM = {'le221': holo, 'le420': holo, 'dbal': dbal}
 KP = {'le221': [('main', 'coin', 396, 334), ('main', 'btn', 636, 289), ('p4', 'coin', 663, 327), ('p4', 'btn', 517, 370), ('p5', 'coin', 650, 305), ('p5', 'btn', 640, 365)],
       'le420': [('p3', 'coin', 574, 288), ('p3', 'btn', 603, 376), ('p4', 'coin', 409, 391), ('p4', 'btn', 418, 294), ('main', 'coin', 393, 460), ('main', 'btn', 705, 385)],
       'dbal': [('d1', 'turB', 1057, 665), ('d1', 'turA', 1272, 752), ('d1', 'turC', 875, 950), ('d2', 'turB', 887, 880), ('d2', 'turA', 645, 694), ('d2', 'turC', 1040, 573)]}
+
+def params(laser):
+    """Full parameter dict for a laser (LE321's v24b fit lacks the keys added later: fill them with the v24 values)."""
+    import json
+    P = json.load(open(__file__.rsplit('/', 1)[0] + '/lasers/%s_fit.json' % laser))['P']
+    if laser == 'le321': P = dict(HOLO0, **dict(P, hb=0.07, lax=0.0, brl=0.9, brh=0.95, tr=0.3, ctop=1.46, sr=0.28, knurlB=False))
+    return P
+FAM['le321'] = holo
