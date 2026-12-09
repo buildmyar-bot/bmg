@@ -1146,12 +1146,15 @@ function buildModels(K){
       if (o.offset) { const r = G(); r.rotation.x = PI/4; r.position.z = 0.25; g.add(r); rearSight(r,f,true); const fo = G(); fo.rotation.x = PI/4; fo.position.z = 0.25; fr.add(fo); frontSight(fo,f,true); }
       else { rearSight(g,f,o.up,o.style); frontSight(fr,f,o.up); }
       fr.position.x = 6; g.add(fr); return g; }
-    X['magpul-mbus3-rear']   = () => { const g = G(); rearSight(g,'polymer',true,'polymer'); return g; };
-    X['magpul-mbuspro-rear'] = () => { const g = G(); rearSight(g,'anoBlack',true,'steel'); return g; };
+    // v21: BUIS built in Blender (blender/buis.py, aperture 1.42 in over the rail)
+    const glbSight = (v, fin) => glbPart('buis_' + v, fin, {body:fin, knob:'knurlBlack', steel:'steel'});
+    const glbSet = (v, fin, fb) => { const r = glbSight(v, fin), f = glbSight(v + 'f', fin); if (!r || !f) return fb(); const g = G(); g.add(r); f.name = 'front'; f.position.x = 6; g.add(f); return g; };
+    X['magpul-mbus3-rear']   = () => glbSight('mbus3', 'polymer') || (() => { const g = G(); rearSight(g,'polymer',true,'polymer'); return g; })();
+    X['magpul-mbuspro-rear'] = () => glbSight('mbuspro', 'anoBlack') || (() => { const g = G(); rearSight(g,'anoBlack',true,'steel'); return g; })();
     X['magpul-mbus3-front']  = () => { const g = G(); frontSight(g,'polymer',true); return g; };
     X['magpul-mbuspro-front']= () => { const g = G(); frontSight(g,'anoBlack',true); return g; };
-    X['scalarworks-peak01']  = () => sightSet({up:true, fin:'anoBlack'});
-    X['scalarworks-peak02']  = () => sightSet({up:true, fin:'anoBlack2'});
+    X['scalarworks-peak01']  = () => glbSet('peak01', 'anoBlack', () => sightSet({up:true, fin:'anoBlack'}));
+    X['scalarworks-peak02']  = () => glbSet('peak02', 'anoBlack2', () => sightSet({up:true, fin:'anoBlack2'}));
     X['kac-45-offset']       = () => sightSet({offset:true, fin:'anoBlack'});
     // ---------- weapon lights ----------
     function wlight(o){ const g = G(), L = o.len, hr = o.head/2, br = o.body ?? 0.5, f = o.fin || 'anoBlack';
