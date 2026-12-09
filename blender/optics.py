@@ -157,30 +157,33 @@ def aimpro():
     # front hood + tube + lens recess
     P(lathe('front', [(1.86, 0), (1.86, 0.66), (2.1, 0.68), (2.13, 0.72), (2.13, 0.8), (2.0, 0.82), (1.4, 0.82), (1.36, 0.75), (1.2, 0.72), (0.88, 0.71),
                       (0.6, 0.59), (-0.7, 0.59), (-0.7, 0)], 64), 'anoBlack')
-    P(cyl('flens', (1.88, 0, 0), 'x', 0.66, 0.02, 40), 'lensCoat')
+    P(cyl('flens', (1.88, 0, 0), 'x', 0.66, 0.02, 40), 'ember')
     # housing: side outline extruded across 1.76", rounded all round
-    pts = [(-0.65, -0.69), (-2.49, -0.69), (-2.49, 1.20), (-0.65, 1.20)]
-    hs = prism('hsg', rounded_poly(pts, [0.2, 0.55, 0.45, 0.08], 8), -0.88, 0.88)
-    boolean(hs, cyl('pocket', (-1.44, 1.2, 0), 'y', 0.5, 0.28, 40))                 # elevation-cap pocket
-    boolean(hs, box('notch', -2.6, -0.5, 0.92, 1.4, 0.3, 1.0))                        # top-right notch the rotary cylinder sits in
-    P(hs, 'anoBlack', 0.2, 4, 30)
-    knob('elev', (-1.44, 1.02, 0), (0, 1, 0), 0.4, 0.1, 'knurlBlack', 0.03, 40)     # elevation cap (top ellipse sits in the pocket)
-    P(cyl('lanyard', (-1.05, 1.12, 0.0), 'z', 0.03, 0.2, 10), 'steel')
+    pts = [(-0.65, -0.69), (-2.49, -0.69), (-2.49, 0.93), (-0.65, 0.93)]
+    hs = prism('hsg', rounded_poly(pts, [0.2, 0.5, 0.4, 0.08], 8), -0.88, 0.88)
+    # round the section: superellipse (half width 0.88, half height 0.81, centre y 0.12), so the housing reads as a tube, not a box
+    sec = [(0.88 * _m.copysign(abs(_m.cos(a)) ** 0.8, _m.cos(a)), 0.12 + 0.81 * _m.copysign(abs(_m.sin(a)) ** 0.8, _m.sin(a))) for a in [i * _m.pi / 20 for i in range(40)]]
+    boolean(hs, xprism('hsec', sec, -2.7, -0.4), 'INTERSECT')
+    boolean(hs, cyl('pocket', (-1.44, 0.93, 0), 'y', 0.5, 0.2, 40))                  # elevation-cap pocket
+    P(hs, 'anoBlack', 0.06, 3, 30)
+    knob('elev', (-1.44, 0.8, 0), (0, 1, 0), 0.4, 0.2, 'knurlBlack', 0.03, 40)     # elevation cap (top ellipse sits in the pocket)
+    P(cyl('lanyard', (-1.05, 0.98, 0.0), 'z', 0.03, 0.2, 10), 'steel')
     # right side: windage cap with its X slot; top-right rotary / battery cylinder with knurled rings at both ends
     knob('wind', (-1.55, 0.04, 0.86), (0, 0, 1), 0.44, 0.1, 'anoBlack2', 0.025, 40)
     for a in (45, -45):
         ca, sa = _m.cos(_m.radians(a)), _m.sin(_m.radians(a)); hw, hl = 0.025, 0.36
         q = [(-1.55 + ca * x - sa * y, 0.04 + sa * x + ca * y) for x, y in [(-hl, -hw), (hl, -hw), (hl, hw), (-hl, hw)]]
         P(prism('slot', q, 0.955, 0.965), 'hole')
-    P(cyl('batt', (-1.55, 0.95, 0.58), 'x', 0.3, 2.05, 32), 'anoBlack', 0.02, 2)
-    for xr in (-0.52, -2.56):
-        P(cyl('ring', (xr, 1.0, 0.58), 'x', 0.46, 0.24, 36), 'knurlBlack', 0.025, 2)
+    # four short knurled hinge barrels (dia 0.38, 0.2 long) at the top front and top rear edges of the housing, as in the side photo
+    for xb in (-0.55, -2.55):
+        for zb in (-0.5, 0.5): P(cyl('hinge', (xb, 0.99, zb), 'x', 0.16, 0.2, 24), 'knurlBlack', 0.02, 2)
     # rear hood
     P(lathe('rear', [(-2.4, 0), (-2.4, 0.7), (-2.8, 0.7), (-2.93, 0.66), (-2.98, 0.58), (-2.98, 0.5), (-2.9, 0.5), (-2.78, 0.48), (-2.78, 0)], 64), 'anoBlack')
     P(cyl('rglass', (-2.79, 0, 0), 'x', 0.5, 0.02, 40), 'glass')
     # hinge ears and the two flip covers, shown open like the maker's product photo (front solid, rear a dark translucent smoke)
     for xh, dx in ((1.98, 1), (-2.62, -1)):
         for z in (-0.28, 0.28): P(box('ear', xh - 0.17, xh + 0.17, 0.66, 1.08, z - 0.08, z + 0.08), 'anoBlack', 0.04, 2)
+    for xh, yh in ((1.98, 1.0), (-2.66, 1.03)): P(cyl('barrel', (xh, yh, 0), 'z', 0.07, 0.56, 14), 'anoBlack', 0.01, 1)
     disc('fcap', (1.93, 1.0), (-0.866, 0.5), 0.92, 0.2, 'rubber')          # front cover: opens to the rear, 30 deg above horizontal
     disc('rcap', (-2.66, 1.03), (0.79, 0.61), 0.78, 0.2, 'smoke')          # rear cover: opens forward, 38 deg above horizontal
 def box_(name, x0, x1, y0, y1, z0, z1): return box(name, x0, x1, y0, y1, z0, z1)
@@ -190,11 +193,12 @@ def lrp():
     # mount frame: x = 0 at the clamp centre, y = 0 at the rail top. Photo: optic axis 1.536 above the rail top, body ring zone 0.80 forward.
     h = 1.536; xr = 0.80
     # top ring block clamping the tube (1.24 long, top 0.73 above the axis) with a cross-slot band and two cross-bolt heads
-    rb = box('ringblk', xr - 0.62, xr + 0.62, 0.62, h + 0.73, -0.72, 0.72); P(rb, 'anoBlack', 0.05, 3, 30)
+    rsec = rounded_poly([(-0.72, 0.62), (0.72, 0.62), (0.72, h + 0.73), (-0.72, h + 0.73)], [0.08, 0.08, 0.5, 0.5], 8)
+    rb = xprism('ringblk', rsec, xr - 0.62, xr + 0.62); P(rb, 'anoBlack', 0.05, 3, 30)
     P(box('band', xr - 0.6, xr + 0.6, h - 0.14, h + 0.1, -0.76, 0.76), 'anoBlack2', 0.015, 1)
     for x in (xr + 0.17, xr - 0.1): P(cyl('bolt', (x, h + 0.62, -0.66), 'z', 0.065, 0.08, 14), 'steel')
     # spacer / base plate with the row of 8 lightening holes
-    pl = box('plate', -1.39, 1.39, 0.11, 0.74, -0.62, 0.62)
+    pl = box('plate', -1.44, 1.44, 0.11, 0.74, -0.62, 0.62)
     for k in range(8): boolean(pl, cyl('hole', (-0.805 + 0.23 * k, 0.37, 0), 'z', 0.065, 1.4, 16))
     P(pl, 'anoBlack', 0.03, 2)
     # clamp body around the rail: outer jaws only (|z| 0.44..0.72) so nothing sits inside the rail; lug at the centre
@@ -202,7 +206,7 @@ def lrp():
         P(box('jaw', -1.44, 1.44, -0.5, 0.12, sg * 0.44 if sg > 0 else -0.72, 0.72 if sg > 0 else -0.44), 'anoBlack', 0.04, 2)
     P(box('lug', -0.09, 0.09, -0.12, 0.0, -0.42, 0.42), 'anoBlack')
     # throw lever (FDE) on the left side, pivot forward, tail past the rear of the clamp; hex clamp nut at the front
-    lv = prism('lever', [(1.0, -0.17), (0.6, -0.2), (-0.8, -0.14), (-1.55, -0.1), (-1.9, -0.14), (-1.92, -0.48), (-1.4, -0.52), (-0.5, -0.5), (0.6, -0.5), (1.0, -0.45)], -0.84, -0.7)
+    lv = prism('lever', rounded_poly([(1.0, -0.17), (0.6, -0.2), (-0.8, -0.14), (-1.55, -0.1), (-1.9, -0.14), (-1.92, -0.48), (-1.4, -0.52), (-0.5, -0.5), (0.6, -0.5), (1.0, -0.45)], [0.1, 0, 0, 0, 0.14, 0.14, 0, 0, 0, 0.1], 6), -0.84, -0.7)
     P(lv, 'fde', 0.02, 2)
     for k in range(5): P(box('rib', -1.15 - 0.1 * k, -1.1 - 0.1 * k, -0.52, -0.1, -0.86, -0.83), 'fde')
     P(cyl('nut', (1.11, -0.08, -0.78), 'z', 0.16, 0.14, 6), 'steel', 0.015, 1)
