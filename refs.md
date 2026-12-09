@@ -741,3 +741,5 @@ Same pipeline as the v18 Spitfire: true side (or top) views traced with `blender
 
 **Barrels:** not rebuilt.
 - Makers publish only the gas-block journal (0.750 in on the BCM/BA pages checked). No maker contour drawings were found for the catalog barrels, so the existing lathe profiles stay.
+
+**Barrel weight check (not a rebuild).** BCM's 16" mid-length government barrel is published at 1.75 lb (28 oz, with extension). The existing lathe profile (`govBody`: .750 journal, 0.3125 under the handguard, 0.36 forward) works out to about 31 oz of steel with a 0.22 in bore, roughly 11 % heavy (approx; same check run by hand, bore radius 0.11 in). Likely cause: the forward taper and the extension are too fat. Fixing it needs a published contour drawing, and none was found (BCM, Aero, Ballistic Advantage and DD pages only list journal diameter, length, thread and weight). The ELW (.625 journal) is published at 1 lb 6 oz.
