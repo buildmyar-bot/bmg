@@ -26,6 +26,7 @@ function init3D(){
   Object.assign(key.shadow.camera, {left:-26, right:26, top:16, bottom:-16, near:1, far:90}); key.target.position.set(7, -3, 0); scene.add(key, key.target);
   const fill = new THREE.DirectionalLight(0xc8d8ff, 0.7); fill.position.set(-6, 6, 20); scene.add(fill);
   const rim = new THREE.DirectionalLight(0xbfd4ff, 1.6); rim.position.set(-14, 10, -16); scene.add(rim);
+  const fillL = new THREE.DirectionalLight(0xe6ecf5, 0.55); fillL.position.set(6, 6, -20); scene.add(fillL);   // soft fill for the left side
   const top = new THREE.DirectionalLight(0xffffff, 0.6); top.position.set(10, 30, -4); scene.add(top);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 90), new THREE.ShadowMaterial({opacity:0.32}));
   floor.rotation.x = -Math.PI/2; floor.position.y = -9; floor.receiveShadow = true; scene.add(floor);
@@ -41,27 +42,27 @@ function init3D(){
   const CLIP_SLOTS = {mag:1, trigger:1, stock:1, grip:1};
   // polymer furniture that changes with the chosen factory color (metal hardware, rubber pads, windows and logos keep theirs)
   const RECOLOR = {polymer:1, polyMatte:1, gripTex:1, softTouch:1};
-  function clipToLower(mat, k){
-    mat.userData.lowerK = k;
+  function clipToLower(mat, k, mx, foot){
+    mat.userData.lowerK = k; mat.userData.magX = mx; mat.userData.magFoot = foot;
     mat.customProgramCacheKey = () => 'lower-interior-clip';
     mat.onBeforeCompile = shader => {
-      shader.uniforms.uLowerK = { value: mat.userData.lowerK };
+      shader.uniforms.uLowerK = { value: mat.userData.lowerK }; shader.uniforms.uMagX = { value: mat.userData.magX }; shader.uniforms.uMagFoot = { value: new THREE.Vector2(...mat.userData.magFoot) };
       shader.vertexShader = shader.vertexShader
         .replace('#include <project_vertex>', '#include <project_vertex>\nvLowerP = (modelMatrix * vec4(transformed, 1.0)).xyz;')
         .replace('void main() {', 'varying vec3 vLowerP;\nvoid main() {');
       shader.fragmentShader = shader.fragmentShader
-        .replace('void main() {', 'varying vec3 vLowerP;\nuniform float uLowerK;\nvoid main() {')
+        .replace('void main() {', 'varying vec3 vLowerP;\nuniform float uLowerK;\nuniform float uMagX;\nuniform vec2 uMagFoot;\nvoid main() {')
         .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         {
-          float k = uLowerK; vec3 p = vLowerP;
-          float yTop = -0.48*k, yMouth = -2.92*k, xMid = 5.62*k;
-          float xIn = 1.22*k, xFoot = 1.90*k, zFoot = 0.95*k;
+          float k = uLowerK; vec3 p = vLowerP + vec3(0.0, 0.15*k, 0.0);   // lower-group frame (pins at -0.72)
+          float yTop = -0.48*k, yMouth = -2.92*k, xMid = uMagX*k;
+          float xIn = 1.22*k, zFoot = 0.95*k;
           float zIn = p.y > -1.02*k ? 0.40*k : 0.51*k;
-          bool magBand = p.y < yTop && p.y > yMouth && abs(p.x-xMid) < xFoot && abs(p.z) < zFoot;
+          bool magBand = p.y < yTop && p.y > yMouth && p.x > xMid - uMagFoot.x*k && p.x < xMid + uMagFoot.y*k && abs(p.z) < zFoot;
           bool magCav  = abs(p.x-xMid) < xIn && abs(p.z) < zIn;
           if (magBand && !magCav) discard;
-          bool bufBand = p.x > -0.85*k && p.x < 0.35*k && abs(p.y) < 0.80*k && abs(p.z) < 0.80*k;
-          bool bufCav  = length(p.yz) < 0.52*k;
+          bool bufBand = p.x > -0.85*k && p.x < 0.35*k && abs(vLowerP.y) < 0.80*k && abs(p.z) < 0.80*k;   // buffer tower: about the bore
+          bool bufCav  = length(vLowerP.yz) < 0.52*k;
           if (bufBand && !bufCav) discard;
           bool trgBand = p.y < -0.55*k && p.y > -1.58*k && p.x > 1.70*k && p.x < 4.55*k && abs(p.z) < 0.58*k;
           bool trgCav  = abs(p.z) < 0.22*k;
@@ -74,12 +75,20 @@ function init3D(){
   }
   function tag(obj, slot, id){ const k = part('lower')?.spec.platform === 'ar10' ? 1.12 : 1;
     const fc = finishHex(id);
-    obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (CLIP_SLOTS[slot]) clipToLower(o.material, k);
+    obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (CLIP_SLOTS[slot]) clipToLower(o.material, k, magX(), magFoot());
       if (fc != null && RECOLOR[o.material.name]) o.material.color.setHex(fc);
       if (!o.material.transparent) { o.castShadow = true; o.receiveShadow = true; }
       o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; meshes.push(o); } }); }
   function dispose(group){ group.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); group.clear(); }
-  function frame(k){ return {front:7.1*k, boltFace:5.6*k, railTop:0.97*k, rear:-0.62*k, grip:[1.5*k,-1.95*k], trig:[2.95*k,-1.2*k], mag:[5.62*k,-0.62*k], chY:0.84*k, optX:3.0*k, sel:[1.55*k,-0.95*k]}; }
+  const lowerFrame = () => MODELS.frames?.[part('lower')?.id] || {};   // a receiver can move the magwell / selector to where they really are
+  const magX = () => lowerFrame().mag?.[0] ?? 5.62;
+  const magFoot = () => lowerFrame().magFoot || [1.90, 1.90];   // magwell outer extent behind / ahead of the magazine centre
+  // Real-world frame (v10): bore centreline y 0; the lower group (lower, grip, trigger, mag, selector, LPK) is modelled with its
+  // pins at y -0.72 and is placed LOWER_DY lower, so the takedown/pivot pins sit 0.87" below the bore as on a real AR-15.
+  // Flat-top rail top 1.17" above the bore (rail base 0.803"); charging handle centred 1.04".
+  const LOWER_DY = -0.15;
+  function frame(k){ const lf = lowerFrame(), mag = lf.mag || [5.62,-0.62], sel = lf.sel || [1.55,-0.95], ly = LOWER_DY*k;
+    return {front:7.1*k, boltFace:5.6*k, railTop:1.17*k, rear:-0.62*k, ly, grip:[1.5*k,-1.95*k+ly], trig:[2.95*k,-1.2*k+ly], mag:[mag[0]*k,mag[1]*k+ly], chY:1.04*k, optX:3.0*k, sel:[sel[0]*k,sel[1]*k+ly]}; }
   // Handguard envelope (filled in rebuild after the handguard is placed) so rail accessories sit on its real faces
   let HG = null;
   const PI = Math.PI;
@@ -108,10 +117,10 @@ function init3D(){
     const bl = part('barrel')?.spec.length ?? 16, muzzleX0 = F.boltFace + bl - 0.6,   // thread shoulder: devices and direct-thread cans cover the 0.6" of threads
       H = HG || {end:F.front + 13, z:0.8, bot:-0.8, top:F.railTop},
       muzzleX = HG ? Math.max(muzzleX0, HG.end + 0.03) : muzzleX0;   // a handguard that runs past the thread shoulder pushes the device out beyond its end
-    const pos = {lower:[0,0], upper:[0,0], barrel:[F.boltFace,0], bcg:[F.boltFace,0], handguard:[F.front,0], stock:[F.rear,0],
+    const pos = {lower:[0,F.ly], upper:[0,0], barrel:[F.boltFace,0], bcg:[F.boltFace,0], handguard:[F.front,0], stock:[F.rear,0],
       grip:F.grip, trigger:F.trig, charging:[0,F.chY], optic:[F.optX,F.railTop], mag:F.mag, muzzle:[muzzleX, 0], selector:F.sel, mount:[F.optX,F.railTop],
       gasblock:[F.boltFace + 1.5 + GASPOS[part('barrel')?.spec.gas || 'mid'], 0], gastube:[F.boltFace, 0], barrelnut:[F.front, 0],
-      lpk:[0,0], bufftube:[F.rear,0], buffer:[F.rear,0], bufferspring:[F.rear,0], castlenut:[F.rear,0], endplate:[F.rear,0], washer:[muzzleX, 0]}[slot];
+      lpk:[0,F.ly], bufftube:[F.rear,0], buffer:[F.rear,0], bufferspring:[F.rear,0], castlenut:[F.rear,0], endplate:[F.rear,0], washer:[muzzleX, 0]}[slot];
     if (slot === 'barrel') for (const n of ['gasblockB','gastubeB']) m.getObjectByName(n)?.removeFromParent();   // the chosen gas block / tube parts are drawn instead
     if (pos) m.position.set(pos[0], pos[1], 0);
     if (slot === 'mag') m.rotation.z = -0.04;
@@ -126,7 +135,8 @@ function init3D(){
     if (slot === 'light') { const at = LIGHT_AT[lm?.spec.style] || [0, 0.62]; m.position.set(lightX, -0.05 + at[0], H.z + at[1] + LIFT); }
     if (slot === 'lightmount') m.position.set(lightX + (light?.spec.len ?? 6)*0.42, -0.05, H.z);
     if (slot === 'switch') m.position.set(F.front + SWX, 0.18, H.z);
-    if (slot === 'laser') { const L = {s:2.3, l:3.3}[p.spec.size] || 3; m.position.set(H.end - L/2 - (part('buis') || part('buisf') ? 1.5 : 0.25), H.top, 0); }   // leave the front-sight base its spot
+    if (slot === 'laser') { m.position.set(0, 0, 0); m.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m), L = bb.max.x - bb.min.x || 3.85;   // v26: real model length; y = 0 is the rail top, jaws sit in the rail slot
+      m.position.set(H.end - L/2 - (bb.max.x + bb.min.x)/2 - (part('buis') || part('buisf') ? 1.5 : 0.25), H.top, 0); }   // leave the front-sight base its spot
     if (slot === 'foregrip') m.position.set(F.front + Math.min(4.2, (H.end - F.front)*0.45), H.bot, 0);
     if (slot === 'qd') { if (p.spec.iface === 'endplate') m.position.set(F.rear - 0.12, -0.15, 0.55); else m.position.set(F.front + 1.1, -0.3, H.z); }
     if (slot === 'railcover') m.position.set(F.front + (part('switch') ? 6.1 : 4.9), -0.3, H.z);   // clear of the pressure switch
@@ -135,7 +145,16 @@ function init3D(){
   function extras(F){
     const out = [], sw = part('switch'), light = part('light'), sl = part('sling'), rc = part('railcover'), H = HG;
     if (sw && light && H) { const lx = lightPosX(F, H, light.spec.len), at = LIGHT_AT[part('lightmount')?.spec.style] || [0, 0.62];
-      const c = new THREE.CatmullRomCurve3([new THREE.Vector3(F.front + SWX + 0.7, 0.18, H.z + 0.2), new THREE.Vector3(F.front + SWX + 1.6, 0.0, H.z + 0.12), new THREE.Vector3(lx - 0.6, -0.05 + at[0], H.z + at[1] + lightLift() - 0.3), new THREE.Vector3(lx - 0.15, -0.05 + at[0], H.z + at[1] + lightLift())]);
+      // Short handguards push the light forward past the switch, so the spline's control points are out of x order and it loops forward into the light
+      // body. Then route the cable as straight runs with rounded corners instead: forward beside the rail, back to 0.7" behind the tail, in to the tail plug.
+      const cp = [new THREE.Vector3(F.front + SWX + 0.7, 0.18, H.z + 0.2), new THREE.Vector3(F.front + SWX + 1.6, 0.0, H.z + 0.12),
+        new THREE.Vector3(lx - 0.6, -0.05 + at[0], H.z + at[1] + lightLift() - 0.3), new THREE.Vector3(lx - 0.15, -0.05 + at[0], H.z + at[1] + lightLift())];
+      let c;
+      if (lx - 0.15 < F.front + SWX + 1.6 + 0.3) {
+        const ym = -0.05 + at[0], xf = Math.min(F.front + SWX + 1.6, lx - 0.45), poly = [cp[0], new THREE.Vector3(xf, ym, H.z + 0.12), new THREE.Vector3(Math.min(lx - 0.7, xf), ym, H.z + 0.12), cp[3]];
+        c = new THREE.CurvePath();
+        for (let i = 0; i + 1 < poly.length; i++) c.add(new THREE.LineCurve3(poly[i], poly[i + 1]));
+      } else c = new THREE.CatmullRomCurve3(cp);
       out.push(['switch', sw.id, new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.06, 8, false), new THREE.MeshStandardMaterial({color:0x111111, roughness:0.8}))]); }
     if (rc && rc.spec.kind !== 'kac' && H) { if (!light) { const m = MODELS[rc.id](); m.position.set(F.front + 7.4, -0.3, H.z); out.push(['railcover', rc.id, m]); }   // the light and its mount own this stretch of the side rail
      
@@ -234,6 +253,6 @@ function init3D(){
   renderer.setAnimationLoop(() => { controls.update(); if (dirty > 0) { renderer.render(scene, camera); dirty--; } });
   scene3d = {rebuild, highlight, compare, exitCompare, redraw, reset, get comparing(){ return compareSlot; }};
   window.__ar15 = scene3d;   // test hook
-  window.__ar15dbg = {THREE, camera, controls, show, gun, renderer};   // screenshot hook (headless renders)
+  window.__ar15dbg = {THREE, camera, controls, show, gun, renderer, magX, magFoot};   // screenshot hook (headless renders)
   rebuild();
 }

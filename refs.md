@@ -565,3 +565,358 @@ Factory colors (FINISHES in src/template.html): only colors the maker lists for 
 - Swatch colors are approximations of Magpul/BCM color names (FDE 8e7a5a, ODG 4c5139, Stealth Gray 5a5e62, MCB 6a5642, MCT 9b8763, Plum 5b2c47).
 PMAG GEN M3 model (pmagM3 in src/models.js; 10/20/30/40 and 30 Window): features from Magpul's PMAG 30 GEN M3 page: over-insertion stop on the spine, paint-pen dot matrix panels, aggressive side texturing, slimline flared floorplate, reinforced feed lips. Feature heights estimated from Magpul product photos; body length/curve unchanged from v3.
 Rendering: PBR (MeshPhysical clearcoat on anodize/nitride/phosphate), studio three-point light + RoomEnvironment IBL, soft PCF shadows on a shadow-catcher floor, render-on-demand loop.
+
+## v7 — accuracy pass (branch accuracy-v7)
+
+### Aero Precision M4E1 stripped lower (aero-m4e1-lower) — done, awaiting Chad's review
+- Product page: https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black
+- Ref photos: .../media/catalog/product/a/p/apar600001c-m4e1-stripped-lower-receiver-black-1.jpg (right), -2.jpg (left); features callout .../media/wysiwyg/Product_Pages/Features/M4E1-Black-2x.png; specs .../catalog/product/p/p/pp_specs_m4e1.png. Copies in previews/ref-aero-m4e1-lower-*.
+- Specs: 7075-T6 forged, hardcoat Type III anodized black; integrated V-bottom trigger guard; threaded rear takedown detent; threaded bolt-catch roll pin; mag-catch fence; flared magwell.
+- Traced from the left photo (grid scale ~121 px/in): buffer tower top ≈0.79" above bore, flat-sided block with rounded crown; concave relief sweep under tower to grip tang; mag-catch pillar ≈0.6" wide on both sides; left horizontal relief slot ≈1.2" x 0.15"; guard opening pentagon with apex ≈2.25" below bore; magwell mouth angled (front higher than rear).
+- Model: m4e1Lower() in src/models.js. No logos/roll-mark text; safety pictograms only.
+- Compromises: real pivot lug sits ~0.4" ahead of magwell front (model keeps magwell flush because mag/upper anchors are fixed); sloped grip-mating block behind the guard omitted (would collide with level-top grip models). Small clip overlaps: tower vs charging handle 0.09", rear relief vs grip 0.06".
+
+### v8 — Aero M4E1 lower rebuilt in Blender (replaces the code-built v7 receiver)
+- Same references as v7 (Aero product photos -1/-2/-3/-4, feature callout, specs image). Scale: 121.3 px/in from the 6.20" takedown->pivot spacing.
+- Silhouette + trigger-guard opening traced automatically from the left photo (`blender/trace_profile.py`, OpenCV threshold + contour, 1.2 px simplify) into `blender/m4e1_lower_profile.json` (model inches).
+- Measured from the trace (model frame): deck -0.50 below bore; tower top +0.80 traced (flattened to +0.67 so it clears the charging-handle latch), tower x -0.56..-0.02; magwell front x 6.49, rear 3.97 (inner 2.44" -> magazine centre x 5.19, not the app's generic 5.62); mouth angled -2.55 (front) to -2.99 (rear); pivot lug reaches x 6.96; guard opening x 2.03..3.83, apex -2.97; grip tang bottom face slopes 33 deg from (1.53,-2.66) to (0.46,-1.97); through holes: trigger/hammer (3.25,-1.08)/(2.41,-1.40) r .08, selector (1.35,-1.18) r .19, mag-catch (3.74,-1.28).
+- Widths (bottom/3/4 photos + mil-spec): body 0.86, magwell 1.06 flaring to 1.17 at the mouth, guard 0.58, grip tang 0.86 with 0.16 rounded edges and a flat pad, buffer ring 1.52 wide (r 0.80 round top with flats). Walls 0.10; FCG pocket 0.66 wide; upper-lug slots 0.51 (front) / 0.456 (rear).
+- Modelled: front pivot ears with the upper-lug slot, rear takedown ears, open FCG pocket + trigger slot, through magwell with flared/chamfered angled mouth, integrated V guard with traced pentagon opening, sloped grip tang with grip-screw + tension-screw holes, ring with 1-3/16-16 thread sleeve (16 TPI) and entrance chamfer, left bolt-catch recess + slot, left raised pillar + mag-catch relief slot (left magwell block flush with the body behind the pillar), right recessed mag-button pocket + counterbore, chamfers along the magwell block top/rear edges, forging draft on the magwell (1.2 deg) and guard (1.0 deg) sides so each face catches light differently, rounded guard opening/outline (replaces the jagged trace), right recessed side panel (no logo), all pin holes; 0.03" 2-segment angle-limited bevel on every hard edge with hardened normals (all faces smooth; replaced Weighted Normal, which streaked the drafted faces). 13,674 tris, assets/m4e1_lower.glb 73 KB (meshopt).
+- Finish: own `anoForged` finish (0x2f3135, metal 0.30, rough 0.46, grain) so the GLB lower reads charcoal with highlights like Aero's photo; other parts keep `anoBlack`. In the rifle it reads a little lighter than a darker upper.
+- Not modelled: roll marks / logos (by rule), the threaded takedown-detent set-screw hole, the two lightening slots seen in the bottom photo, exact internal FCG pocket contours.
+- App changes: magazine sits at x 5.19 for this lower (MODELS.frames: mag/magFoot/sel overrides; clip shader + test-clip read them), selector at the real hole (1.35,-1.18). Grips keep their level top at y -1.95; the real sloped tang hangs inside the grip's top (as a real grip wraps the tang).
+
+### Blender pipeline (for other parts)
+1. Blender 4.2 LTS, headless (`/workspace/tools-blender/blender-4.2.23-linux-x64/blender`, symlinked to ~/.local/bin/blender). gltfpack 0.24 via npm in `/workspace/tools-blender/npm`.
+2. Trace a side photo: `python3 blender/trace_profile.py <photo> blender/<part>_profile.json --ppi <px/in> --origin PX PY X Y [--flip]` (pick the scale from a known spec dimension).
+3. Write `blender/<part>.py` using `blender/bmg.py` helpers (model frame inches, +x muzzle, +y up, +z right; V() maps to Blender). Build from region-limited extrusions of the silhouette, union, then booleans (exact solver, one cutter at a time), then set all faces smooth and one angle-limited bevel with harden_normals (Weighted Normal streaks on drafted faces). Keep neighbouring pieces either clearly overlapping or meeting on one shared plane: near-coincident faces make the exact solver leave internal faces (check with `BMG_DEBUG=1`, prints non-manifold counts per step). Threads etc. go in as separate joined meshes, not booleans.
+4. `GLTFPACK="npx --prefix /workspace/tools-blender/npm gltfpack" blender/build_part.sh <part>` -> `assets/<part>.glb` (meshopt, 14-bit positions, 10-bit normals). Quick look: `blender -b --python blender/render_views.py -- <glb> /tmp/prefix left,right,3q`.
+5. `python3 build.py` embeds every `assets/*.glb` as base64 (`window.BMG_GLB`); `glbPart(key, fin)` in models.js returns the decoded part with the app's finish (async decode; the procedural model shows until it is ready, then the scene rebuilds).
+
+### v9 — Aero M4E1 Threaded + Enhanced stripped uppers rebuilt in Blender
+- References (Aero product pages, Dec 2026): Threaded APAR700201C right `apar700201c-m4e1-threaded-stripped-upper-receiver-black-1.jpg`, left `...-black-2.jpg`; Enhanced stripped right `s/t/stripped_enhanced_black.jpg`, Enhanced assembled left `apar600201ac-m4e1-enhanced-assembled-upper-receiver-black-4_2.jpg`. No top or 3/4 photo is published for either stripped upper. Saved as previews/ref-aero-m4e1-{thr-1,thr-2,enh-1,enh-asm-4}.jpg.
+- Aero's text: Threaded "DOES NOT include port door or forward assist", "Includes threaded forward assist roll pin", barrel nut torque 50 ft-lb; Enhanced "will NOT ship with a barrel nut", fits Enhanced/Quantum and most BAR-system handguards, 55 ft-lb. Both have the forward-assist housing and port-door provisions; the app shows a closed door and the FA plunger (group `upkParts`, hidden by STRIPPED=1 in shots-one.js).
+- Scale: 122.3 px/in from the 6.20" takedown->pivot spacing (Enhanced photo 103.7 px/in). Check: the traced thread OD is 1.178" (1-3/16-16 = 1.1875").
+- Measured (real, bore-relative): rail top +1.15..1.18, body bottom -0.58, pin holes -0.87, front face x ~7.02, ejection port x 3.42..6.45 and y -0.08..+0.49, deflector x 2.41..3.39, port-door hinge tabs x 2.96..3.46 / 6.48..6.67, threads x 7.02..7.40, Enhanced collar x 7.06..8.36. Rail: flat rear section x 0..1.60 (with the charging-handle notch under it, to x 0.62), then 14 slots / 14 lugs on 0.394" pitch to the front face.
+- **Frame mismatch (needs a global decision):** the app puts the bore 0.72" above the pins and the rail top at 0.967". The real receiver is ~0.87" and ~1.17". The GLB keeps the app frame so the uppers mate with every lower, handguard, optic and charging handle: x positions and the Picatinny section are real, but heights between the bore and the rail are squeezed about 0.78x (0.86x below the bore). Fixing this properly means moving every part (lowers, handguards, stocks, optics) to the real frame at the same time.
+- Modelled: angular body section (upper chamfer band, flat side, lower chamfer); MIL-STD-1913 rail section (0.835" top, 45 deg dovetail, 0.206" slots 0.118" deep); rear rail overhang and charging-handle notch; carrier tunnel, gas-key channel and open bottom; forward-assist housing with its bore and plunger; brass deflector; recessed port panel with a chamfered port and hinge tabs; closed port door with a rib and latch bump, plus the hinge rod; raised left tab; left lower pocket; left rear oval relief; takedown and pivot lugs with 0.25" holes; Threaded: a 16 TPI thread sleeve to x 7.48. Enhanced: an octagonal collar to x 8.35 with 7 indexing ribs, 4 screw holes per side, side relief flats and a 1-3/16 bore. The collar is kept inside the app's Enhanced handguard (top <= 0.50), so it is smaller than the real one.
+- Not modelled: roll marks (by rule), the left-side lower pocket's exact outline, the front-face gas tube hole (the app's gas tube sits at y 0.6, where the thread is), the Enhanced collar's front face screws and the real collar height.
+- Sizes: thr 12,508 tris / 63,184 B GLB, enh 13,628 tris / 62,452 B (meshopt). Build: `blender/build_part.sh m4e1_upper thr|enh`.
+- Comparisons (photo left, model right): previews/v9-compare-m4e1-thr-{right,left}.png, v9-compare-m4e1-enh-right.png, and v9-compare-m4e1-enh-left.png (assembled 3/4 photo vs a front-left model view; Aero has no stripped left or 3/4 shot). Full-rifle: previews/v9-hero-{thr,enh}-{side,close,front,left}.png.
+
+### v10 — real-world vertical scale (inches) + full-size Enhanced collar
+- Frame now matches the real receiver: bore y 0, takedown/pivot pins y -0.87, flat-top rail top +1.17 (rail base +0.803), charging-handle centre 1.04, body bottom about -0.64. Scale is 1 unit = 1 inch.
+- Method: the lower group (lower, lower parts kit, grip, trigger, mag, selector) stays modelled with pins at -0.72 and is placed 0.15 lower (`LOWER_DY` in view3d.js `frame()`), so pins land at -0.87. Older procedural uppers and handguard profiles are remapped by vertex (`remapY`, `HGY` in models.js): 0..0.6 stretches to 0..0.803, above 0.6 moves up 0.203. Optics, BUIS, mounts and the charging handle follow `F.railTop`/`F.chY`. Stocks, buffer tubes, barrels, gas parts and BCGs were already bore-centred and did not move.
+- Clip shader and test-clip.js offset by the same 0.15 (grip seating measured against -2.10).
+- Lower GLB rebuilt: buffer-tube ring centred at bore +0.15 in the lower's frame (r 0.66), tower top at +0.80. Upper GLBs rewritten at real heights (rail top 1.17, port y -0.08..0.49, hinge tabs, charging notch y 0.68..1.0).
+- Enhanced collar (x 7.05..8.36): octagon, sides +-0.78, top 0.73 with 7 indexing teeth to 0.86, bottom -0.89, 0.30 chamfers, 12 front-rim scallops, side relief flats, 4 clamp-screw holes, 1.24" bore. `aero-enh-15` handguard is now a real-frame profile (octagon 1.84 wide, top 1.0, bottom -1.05, octagonal hole fitting the collar, 4 screw heads per side). The collar is hidden inside the handguard when built together, as on the real part.
+- Not done: the scallop pattern is approximate (counted from a 3/4 photo), no screw-head details on the collar itself, other Enhanced handguard sizes not checked, lower's logo area and lightening slots still unmodelled.
+- Images: previews/v10-compare-m4e1-{lower-right,thr-right,enh-left}.png, v10-{thr,enh}-hero-*.png, v10-before-after-{thr,enh}-side.png (v9 left, v10 right).
+
+### v11 — BCM MCMR 10 / 13 / 15 handguards rebuilt in Blender (real inch frame)
+- References (bravocompanyusa.com product pages, Dec 2026): `bcm-mcmr-{10,13,15}-m-lok-compatible-modular-rail`; photos saved as previews/ref-bcm-mcmr-{10,13,15}-{2,3}.jpg (+ `-side` crops). Specs from the pages: 1.3" ID, 1.5" wide, 6061-T6, Type III hard-coat, **length to the flare 10.5 / 13.4 / 15.0** (the app had 10.4 / 13.4 / 15.4 guesses), weight 6.6 / 8.2 / 9.2 oz, patented clamp nut + 12 o'clock mechanical index. BCM's KMR-clamp drawing gave the cross-section (octagon 1.5 wide, neck about 0.6 wide under the rail).
+- Calibration: Picatinny lug pitch 0.394 measured by FFT on the side photos (30.4 px) -> 77 px/in for the 13. Measured: M-LOK slot pitch 1.575 (= 4 lugs) in all three lengths, slot window about 1.15 long x 0.28 wide, **upper row 7 / 7 / 8 slots (15 -> 8, 13 -> 7, 10 -> 5)**, first slot starts 2.3 from the rear flare. Lower row has the same count shifted 0.37 toward the muzzle. Both rows straddle the octagon's two side corners (y +0.28 and -0.30), so they are cut along the corner bisector (22.5 deg). 6 o'clock row in the same phase as the upper row. Teardrop / round lightening holes on the upper 45 deg faces, one per lug pitch, alternating shapes.
+- Rear (x 0..2.295): flat label panel (no text), 12 o'clock index slot through the neck (the anti-rotation key for the clamp nut), two clamp-screw holes on each upper face at x 1.24 / 1.44, sloped rear end of the rail, chamfered end ring. Front: chamfered end ring; the rail stops at the last slot cycle.
+- Frame: bore y 0, rail top 1.17 (flange 0.8350 wide, 45 deg dovetail, 0.206 slots 0.118 deep), octagon +-0.75 wide, top join 0.73, bottom -0.76, bore r 0.65 (walls 0.10).
+- Lean GLB: one file `assets/bcm_mcmr.glb` (about 47 KB, 8.6k tris) holds four pieces: rear, mid (one 1.575 slot cycle), fill (plain 1" sleeve, scaled in x) and front. models.js `mcmr(n)` clones `mid` 5 / 7 / 8 times (shared geometry), adds the fill only for the 10 (10.5 is longer than five cycles), and identifies the pieces by length because gltfpack drops node names. Pieces overlap by 1.5 mil and their end caps are removed so no seam shows. Built with `blender/build_part.sh bcm_mcmr`.
+- Not modelled / differences: no logos or marks (by rule; the real parts have a laser-etched logo, patent text and rail numbers), no integral QD sockets (the real MCMR has none; sling mounts go in the M-LOK slots), no barrel nut here (the app's separate nut part), no M-LOK slot undercut recess, lower slot row sits about 0.06" lower than the photo, rear lip is a plain chamfer, rear rail end is simplified.
+- Comparisons (photo above / left, model below / right): previews/v11-compare-mcmr{10,13,15}-side.png, v11-compare-mcmr{13,15}-3q.png (rear-left 3/4). Heroes: previews/v11-mcmr{10,13,15}-hero-{side,close,front,left}.png.
+
+### v12 — Magpul MOE SL stock + MOE / MOE SL grips rebuilt in Blender (real inch frame)
+- References (magpul.com product pages, Dec 2026): MOE SL Carbine Stock, Mil-Spec (`moe-sl-carbine-stock-mil-spec.html`) 7.3 L × 5.3 H × 1.7 W in, 9.3 oz; MOE Grip (`moe-grip-ar15-m4.html`) 25°, 4.0 in, 1.2 in thick, 2.8 oz; MOE SL Grip (`moeslgrip-ar15-m4.html`) 17°, 4.0 in, 1.1 in thick, 2.8 oz. Official photos saved as previews/ref-magpul-sl-stock-01..05.jpg, ref-magpul-moe-grip-01..05.jpg, ref-magpul-sl-grip-01..05.jpg. No logos or trademark text on the models.
+- Stock calibration: side photo bbox matches the published 7.3 × 5.3 at 122 px/in both ways (blender/magpul_stock_trace.py → magpul_sl_profile.json). Stock-group frame: front about x -2.55, tube axis y 0, top y +0.714, bottom -4.59, back x -9.85. The procedural buffer tube, castle nut and end plate stay in models.js (`bufferTube(g,false)`); stock positions are unchanged.
+- Stock modelled (`assets/magpul_sl_stock.glb`, ~42 KB / 6,649 tris after meshopt): polymer shroud + open-web frame (traced silhouette and pocket), through sling slots, QD sockets both sides (steel rings, mapped to nitride), left-side lock lever with serrated thumb tab, ribbed rubber butt pad. Materials recolor with the app's factory colors (Black/FDE/ODG etc.) via RECOLOR on polymer.
+- Grips modelled in the grip-mount frame (origin = grip screw boss, level top on the tang, front of the top ≤ 0.40, top slice ≤ 1.0" wide — same seat rules as `grip()`): `assets/magpul_grip_moe.glb` (~21 KB / 3,060 tris) 25° / 1.18" thick, textured side panels, rear-strap grooves, tang pocket, toe storage door + latch; `assets/magpul_grip_sl.glb` (~18 KB / 2,485 tris) 17° / 1.10" thick, pebble side panels, open storage core, tang pocket. `magpul-moe-sl-grip` was previously an alias of the 25° MOE and is now its own 17° model.
+- App: `glbPart` for `magpul-moe-sl` / `magpul-moe-grip` / `magpul-moe-sl-grip`. Single-part studio shots clone the material so the lower-interior clip shader (which keys off world position) does not punch holes in a part parked at the origin. shots-hero.js gained `full` / `fullL` / `rear34` / `grip34` cameras for full-rifle and 3/4 heroes.
+- Not modelled / remaining gaps: no logos or marks (by rule; the real stock has MAGPUL + CAGE/patent text, the real grips have MOE / MOE SL). Stock: cheek-weld and shroud section are a simplified chamfered prism (the real shroud is more rounded in rear view); lever geometry is approximate; web pockets and QD boss are traced but not filleted to the photo's exact radii; pad ribs are a triangle wave, not the molded rubber profile; no ambidextrous lever (the real SL lever is left-side only, which is what we built). Grips: no official side product photo (only 3/4), so the side profile is from published angle/height/thickness plus the prior procedural outline — the beaver-tail / palm shelf and toe flare are present but still blockier than the photo; SL pebble texture and MOE rubberized panel are bump-mapped flats, not molded 3D texture; beaver-tail wrap under the trigger guard is only a short horn, not the full hooked shelf; storage-core walls and the MOE door latch are simplified. A few leftover non-manifold edges in the SL grip strap-panel booleans (visual only).
+- Comparisons (photo left, model right): previews/v12/v12-compare-stock-side.png (ref-03, left side), v12-compare-stock-3q.png (ref-02, rear-left 3/4), v12-compare-slgrip-side.png and v12-compare-slgrip-3q.png (official 3/4 photo vs model left / rear-left; Magpul has no isolated side shot), also v12-compare-moegrip-3q-b.png. Heroes: previews/v12-hero-{moe,sl}-hero-{full,fullL,rear34,grip34,side,close,left}.png (PICK stock=magpul-moe-sl, grip=magpul-moe-grip or magpul-moe-sl-grip, handguard=bcm-mcmr-13).
+
+### v13 — MOE / MOE SL grips: side profile traced from real side views
+- New references (saved in previews/): `ref-magpul-moe-grip-side-lineart-fde.jpg` / `-blk.jpg` — the maker's SIDE drawing of the MOE grip on a lower (from the Desert Tactical Solutions / Magpul product gallery, 400×250; the FDE one has the grip filled tan, which makes a clean mask); `ref-magpul-sl-grip-side-01.jpg` / `-02.jpg` — SL grip near-side product photo (slightly from above, not used for the trace); `ref-magpul-sl-grip-02.jpg` (existing) is a true level side view of the SL grip on a rifle and is the SL trace source; `ref-magpul-moe-grip-hires-3q.jpg` (1200 px official 3/4); `ref-magpul-sl-grip-gis.pdf` (Magpul spec sheet, 3/4 only). Brownells blocks fetches (403); OpticsPlanet / Primary Arms galleries are script-loaded and gave no image URLs.
+- Calibration: MOE drawing 193 px/in at 4× upscale, SL photo 140 px/in; both put the 4.0" height (pad level to toe) and the 1.2 / 1.1" parts of the tang pad in the same place, and independent checks agree: the buffer tube OD in the SL photo (1.146") gives the same 140 px/in, and the two traces overlay each other within ~0.05" (horn tip at x -1.9..-2.0, y +0.65..+0.68 in both). Frame: origin = grip screw boss, y 0 = tang pad level at the top-front corner (x 0.40 = the seat rule).
+- Pipeline: `blender/trace_profile.py` (MOE `--flip --ppi 193 --origin 548 186 0.40 0`, SL `--ppi 140 --origin 768 552 0.40 0`) → `magpul_moe_profile.json`, `magpul_sl_grip_profile.json` → `blender/magpul_grip_profile.py` smooths (Gaussian σ 0.045") and writes `magpul_moe_side.json` / `magpul_sl_side.json`. The SL photo hides the horn behind the lower, so SL = SL trace below y -0.35 plus the MOE horn/pad above it, shifted 0.17" to meet the SL rear edge (the two horns look the same in the 3/4 photos).
+- `blender/magpul_grip.py` now builds the body from that traced polygon (no shear/Bezier chains): beavertail horn rising 0.68" above the pad and hooking back (the palm shelf), flat front shelf (x ≤ 0.40 down to y -1.2), front strap curve into the toe lip, rear strap, bottom face perpendicular to the handle axis (fit from the outline, ~22-25°), and the MOE bottom door recess (taken from the outline; the matte door plate + latch sit in it). Width: horn ≤ 0.88" and top slice ≤ 1.0", full 1.18 / 1.10" from y -0.45, 18% taper at the toe. The blank is beveled 0.26" ×4 BEFORE the tang pocket, core cavity and ribs are cut (crowned straps, soft horn); ribs: MOE 20 per side on the front strap + 15 per side on the rear strap (the maker's drawing and the 3/4 photo show ridges on both). Texture panels: rounded rectangle with a top edge that rises toward the rear (checked against the drawing's panel lines); SL pebble panel + two fine-rib strips. SL open storage core is now cut square to the tilted bottom face.
+- Fit change vs the drawing: the app's M4E1 tang ends at grip-frame x -1.04, the drawing's lower ends at about -0.84, so the horn's front wall is clamped to x <= -1.06 above the pad (pad is flat to there). Without it the SL horn overlapped the tang (3 unexpected test-clip findings).
+- Kept: narrow tang pocket (rrect -0.48..0.22 × z ±0.20) so the bearing rims at |z| 0.3 stay at y 0 (test-clip seating = 0); no logos. Horn sits under the M4E1's web curve (0 unexpected overlaps in test-clip).
+- Comparison sheets: previews/v13/v13-compare-moegrip-side.png (drawing | model | model outline over drawing), v13-compare-slgrip-side.png (rifle photo | model | outline over photo), v13-compare-moegrip-3q.png / v13-compare-slgrip-3q.png (official 3/4 vs model). Heroes: previews/v13-{moe,sl}-hero-*.png.
+- Remaining gaps: SL horn comes from the MOE drawing (the SL photo hides it); texture is bump-mapped flats, not molded TSP/stipple; no embossed MOE / MOE SL text (rule); rear-strap ribs on the SL and the exact rib pitch are approximate; cross-section crown is a constant-radius bevel, not measured from a rear/top photo (no true rear or top view exists); the MOE door latch and SL core walls are simplified; M4E1's sloped 33° tang still sits in the grip pocket (known rule in test-clip), the app grips keep a level top pad.
+
+### v14 — Detail priority (popularity ranking of the visible catalog)
+Ranked by how often a builder picks/sees the slot, then the most common parts in it. Full = Blender model traced from maker photos + real dims; Light = correct real dims/silhouette, simple procedural or low-poly Blender, no fine texture.
+
+**Full detail (in order):**
+1. Lower — aero-m4e1-lower, bcm-lower, psa-lower, aero-m5-lower, ba-lower/ba-enh-lower
+2. Upper / complete uppers — aero-m4e1-thr/enh, bcm-upper, aero-ar15-upper, bcm-urg-*, dd-urg-ddm4v7, aero-urg-m4e1-rone
+3. Handguard — geissele-mk16-13/9, bcm-mcmr-13/15/10, aero-atlas-s1-15, bcm-raider-m13, aero-r-one-*, dd-mfr-15, aero-enh-15
+4. Optic — holosun-510c/he510c-gr, vortex-se16/se18, aimpoint-pro-lrp/fast, vortex-spitfire3, venom16, pst16, razor-g3
+5. Stock — magpul-moe-sl, magpul-ctr, bcm-stock-mod0, magpul-sl-k, magpul-str, magpul-prs-g3, bcm-stock-mod3, moe-sl-s, aero-a2-stock
+6. Grip — magpul-moe-grip, bcm-grip-mod3, magpul-k2, magpul-moe-sl-grip, bcm-grip-mod4/mod2, k2-plus, dd-grip, bcm-jc-mod4
+7. Magazine — pmag30-window, pmag30, lancer-l5awm, pmag20/40/10, pmag20-lr, pmag-d60
+8. Barrel (exposed profile only) — bcm-16-mid, aero-16-mid-556, bcm-14-5-mid, bcm-11-5, dd-16-gov, ba-18-rifle, others
+9. Charging handle — radian-raptor/raptor-lt, bcm-ch-mod4, geissele-ach, aero-ch/ch-ambi/breach-ambi, bcm-ch-ambi-mk2, dd-grip-n-rip
+10. Trigger (visible bow/shoe) — geissele-ssae/ssa/ssae-lp/g2s/s3g, bcm-pnt, alg-act/qms
+11. BCG (seen in ejection port) — bcm-bcg, aero-bcg, toolcraft-bcg, bcm-ast-bcg, dd-bcg, aero-m5-bcg
+12. Weapon light — sf-m600df, modlite-okw, sf-m640dft-pro, cloud-rein2, sf-m300c, streamlight-hlx
+13. Suppressor — sf-socom556-rc2, hux-flow556ti, deadair-sandman-s/l, rugged-razor556, sico-*, cgs-hyperion, kac-mcq1, sf mini2/sb2/rc4
+14. Optic mount — unity-fast-lpvo, vortex-pec30/34, kac-30/34mm, holosun-510c-spacer
+15. BUIS rear — magpul-mbus3-rear, mbuspro-rear, scalarworks-peak01/02, kac-45-offset
+16. Foregrip / handstop — magpul-afg/mvg/handstop, bcm-vg-mod3/kag, arisaka-handstop/vg, kac-fwd-grip
+17. Laser — holosun-le321-gr/le221-gr/le420-gr, steiner-dbal-i2
+18. Selector — radian-talon, bad-elite-ambi, fcd-sf50q/sf90
+
+**Light detail (real dims, simple shape):**
+muzzle devices (16), gas blocks (10), gas tubes (6), buffer tubes/kits (9), buffers (9), buffer springs (4), castle nuts (3), end plates (4), barrel nuts (3), crush washers/shims (5), LPKs (4), front BUIS (2), light mounts (6), pressure switches (8), QD mounts (4), rail covers (3), slings (6).
+
+### v14 — Optics rebuilt in Blender (real inch frame, one shared script)
+- Script: `blender/optics.py <variant>` → `assets/optics_<variant>.glb`; wired in models.js through `glbOptic(v, y)` (procedural models stay as fallback). Materials are named after app finishes (OPT_FIN). No logos or text.
+- Shared geometry: one `lpvo()` builder drives Strike Eagle 1-6 / 1-8, Venom, Viper PST Gen II and Razor HD Gen III (same parts, only Vortex's L/H dimensions change); one Aimpoint PRO body GLB (`optics_aimpro`) is reused by both the LRP and FAST items, with the mount as its own GLB (`optics_lrp`, `optics_fast`); HE510C-GR reuses the HS510C model.
+- Vortex dimension tables (inches; L1 overall, L2 front tube, L3 rear tube, L4 mounting length, L6 eyepiece, H1 objective, H2 eyepiece), from vortexoptics.com product pages / manuals:
+  - Strike Eagle 1-6x24: 10.5 / 2.9 / 2.1 / 6.6 / 3.9, H1 1.2, H2 1.7, 30 mm, 18.5 oz
+  - Strike Eagle 1-8x24: 10.0 / 2.9 / 1.9 / 6.4 / 3.5, H1 1.2, H2 1.7, 30 mm, 17.4 oz
+  - Venom 1-6x24: 10.3 / 2.8 / 2.3 / 6.7 / (3.5 derived), H1 1.2, H2 1.8, 30 mm, 19.5 oz
+  - Viper PST Gen II 1-6x24: 10.83 / 3.0 / 2.19 / 6.85 / 3.44, L5 0.5, H1 1.29, H2 1.81, 30 mm, 22.7 oz
+  - Razor HD Gen III 1-10x24: 10.1, mounting length 6.3 (front 2.0, rear 2.5), eyepiece 3.4, objective 0.4, H 1.3 / 1.8, 34 mm, 21.5 oz (manual M-00274)
+  - Turret cap heights are not published: estimated from the maker 3/4 photos (approx).
+- Spitfire HD Gen II 3x: 3.0" long, 9.3 oz, 21 mm objective (Vortex). Width 1.92", top 1.46" above the axis, 1.42" clamp: measured from the maker front photo (scale from the rail, approx). Axis kept at catalog 1.6".
+- Holosun HS510C: 3.3 x 1.68 x 1.78 in, 4.94 oz, window 0.91 x 1.26, 1.41" dot height (holosun.com). Side outline traced by hand from the maker right-side photo at 198.5 px/in (3.3" length).
+- Aimpoint PRO: optic 115 x 55 x 55 mm (w/o covers); LRP + standard spacer = 39 mm (1.535") axis → catalog height changed 1.5 → 1.535. Unity FAST PRO: 2.26" axis, under 1.9 W x 1.4 L x 3.1 H in, two cross-bolts, built-in adjustable rear BUIS (unitytactical.com). LRP mount shape is approx (no published drawing).
+- Refs: previews/ref-vtx-*.jpg (Vortex 3/4 product shots), ref-holosun-510c-side-{r,l}.jpg, ref-holosun-510c-3q.jpg, ref-aimpoint-pro-{side-l,side-r,3q,side-caps}.jpg. Compare sheets: previews/v14/v14-compare-*.png.
+- Gaps: turret saddles are simple cylinders (real Vortex saddles are blended castings); no knurl/serration geometry (finish only); Spitfire body is a rounded extrusion, not the real faceted shell; HS510C lacks the side screw/rail details and the QD lever is a plain bar; Aimpoint photos show the QRP2 mount, not LRP/FAST, so mount shapes are from specs only; Razor is modelled black (maker photos are burnt bronze).
+
+## v15: Aimpoint PRO + LRP, FAST, Vortex Spitfire HD Gen II 3x (branch accuracy-v7)
+- **PRO + LRP** (photos: Aimpoint official left view, Streichers x4; previews/ref-aimpoint-pro-lrp-*). Calibrated from the 131 mm system length: 195 px/in, optical axis 1.536 in (39 mm) above the rail top. Old model had the body about 1.1 in off along the rail, controls on the wrong sides, closed flip caps and a generic mount.
+  Now: tube + front hood, rounded-rect housing, elevation knob, windage cap with slots on the right, battery/rotary cylinder on top-right with knurled rings, front/rear hinge ears, flip caps shown open like the maker photo, LRP block with 8 lightening holes, FDE lever + ribs + hex nut.
+  Gaps: lever is a plain bar (real one is curved with a pocket); no logos (intentional); mount side slots simplified; rear housing slightly boxy; covers open makes the optic taller than the closed one.
+- **FAST**: Unity photos show one ring + angled post + top plate with two holes, not two rings + BUIS leaf. Rebuilt that way (spec height 2.26 unchanged). Body carries the same PRO fixes.
+- **Vortex Spitfire HD Gen II 3x** (ref-vortex-spitfire-fl/fr/bl.jpg, ref-spitfire-gen2-3x-retail-fl.jpg; manual M-00289): length 3.0, width ~2.0 at the objective ring, axis 1.575 in above rail top. Built as a faceted shell (mirrored half-section, extruded X -1.18..1.22), separate objective/ocular rings, elevation turret on top, windage dial left-rear on the right side, battery cap on the right, +/- buttons on the left, integrated 2-leg QD mount with two bolts on the right jaw.
+  Gaps: shell facets are simpler than the real one; mount legs are blocky (real is arched, open window); amber lens reads tan, the real one is orange-red; no logos or engraving; X positions of controls estimated from 3/4 photos (no clean side photo).
+
+### v16 second pass (previews/v16/)
+- **Spitfire**: v15 was scaled ~1.2x too wide. Re-measured the Vortex front photo (590 px = 2.0" overall incl. the right-hand dial => 295 px/in): body 1.56" wide, objective collar dia ~1.4", dome top 1.40" over the axis, dial dia 1.1" centred 0.25" above the axis, riser 1.12" wide x 0.82" tall below the body neck. Body section is a plateau + elliptical dome with flat side panels. Right: big knurled dial + slotted cap, small windage cap. Left: raised +/- pad. Riser: top plate, two A-frame legs with open window, clamp with jaws and 4 cross-bolt heads. Lens uses new `ember` app material (orange-red).
+- **PRO**: housing top is 0.93" over the axis (v15 had 1.20); housing section is a superellipse (round tube feel); the "top-right cylinder" of v15 was wrong: the photo shows short knurled hinge barrels (dia 0.38) at the top front/rear edges, so 4 barrels replace it. Turret cap is taller (top 1.11" over the axis) with tether loop. LRP: ring block has rounded top section, plate flush with the jaws (+-1.44), lever rear end rounded.
+- Compare sheets use the new `pfl/pfr/prl/prr` camera presets in shots-one.js (40 deg off the optic axis, 17 deg up) to match the maker photo angle; 3/4 sheets use the default wide lens, the side sheets use TELE=1.
+- Gaps: PRO lever still a plain bar (real is curved with a pocket), no logos/text, mount side slots simplified; FAST post is a straight slab (real one is curved with big cutouts); Spitfire has no side photo so control X positions are estimates, button pad is simpler than the real recessed pad.
+
+### v18 Spitfire rebuild (previews/v18/)
+- Source: true left side view in Vortex's manual M-00289 (the 'Power/Illumination Buttons' image), saved as previews/ref-vortex-spitfire-side-manual.png and traced with blender/trace_profile.py -> blender/spitfire_side.json. Scale: 910 px = published 3.0" length (manual + vortexoptics.com) => 303 px/in; axis at the ring centres = 40 mm over the base (manual, lower-1/3 mount).
+- Side view: body tube 1.32" tall (+0.70 / -0.62 about the axis), ~2.25x as long as tall; riser 0.96" tall with an open window. Manual: buttons on the left, battery compartment on the right.
+- v15-v17 were wrong: the front/rear maker photos are shot from above, so the body top surface looked like a tall dome; the "2.0 in overall width" scale on those photos was also off (corrected ~340 px/in => riser 1.0" wide).
+- Build: superellipse tube (n 2.5) intersected with the traced side silhouette; objective ring r 0.57, ribbed rubber eyepiece ring r 0.58; top elevation cap; right windage cap; right battery cap = 1.0" knurled disc (40 ribs) + slotted cap; left raised button pad + 2 buttons; riser = traced shape below the body, 1.0" wide, traced side window, fore-aft tunnel, 2 cross-bolt heads per side, lug.
+- Gaps: top groove / rear step on the body not modelled; riser legs are straight extrusions (real ones have chamfers); no logos/text. Side overlay: render L/H 1.27 vs trace 1.30.
+
+## v19: Blender magazines, charging handles, BCGs and triggers (2026-12-09)
+
+Same pipeline as the v18 Spitfire: true side (or top) views traced with `blender/trace_profile.py`, scaled to a published or measured number, checked with an outline overlay. Sheets are in `previews/v19/`. Anything not published is marked approx.
+
+**Magazines** (`blender/mags.py`, `blender/pmag30_side.json`, assets `mags_*.glb`)
+- Base: Magpul MAG557-BLK gallery image 02 (left side). Rotated -7.4° so the magwell section is vertical, then scaled to Magpul's "Length, max 7.5 in" (141.7 px/in). The photo has a little yaw, so a 15 px rear-face strip was removed and x was divided by 0.98 (approx).
+- Magwell section depth is 2.45 in (approx, photo). Lower body depth is about 2.6 in (approx).
+- The lower body's front and rear edges are fitted quadratics. PMAG 20/40/10 are the same body cut or extended along that curve to Magpul's Length, max of 5.6 / 9.7 / 3.6 in, with the floorplate kept square to the body. This assumes the same curve on every length (approx).
+- Width is 0.98 in (approx; Magpul does not publish it).
+- Features, with positions from Magpul photos (approx): front grip grooves, left mag-catch slot, over-insertion ledge (traced), recessed panels in 3 columns × 1/3/5 rows (20/30/40), dot-matrix panel, flared floorplate. The window mag adds a clear slot with round-count ticks between the centre and rear columns.
+- The procedural fallbacks are corrected to the published lengths: pmag30 7.6 → 7.5, pmag40 9.5 → 9.7, pmag10 4.4 → 3.6.
+- Lancer L5AWM: the same PMAG-traced body at Lancer's 7.32 in length and 1.02 in width. Smoke body, black upper band, steel lips and visible rounds, per Lancer's product photo. Lancer's 2.84 in depth spec is not matched: the model's fore-aft extent is about 3.2 in with the PMAG curve (approx).
+- Not rebuilt: pmag20-lr and pmag-d60 stay procedural.
+
+**Charging handles** (`blender/chandles.py`, `blender/ch/t_*.json`, assets `chandles_*.glb`)
+- Top-view planforms are traced from Aero product photos (mil-spec APRH100000C, BREACH large APRA700101C, BREACH small APRA700100C), a SpiceTac retailer photo of the Radian Raptor R0001, and BCM's Asymmetric MK2 medium photo.
+- Scale anchors:
+  - The SpiceTac measured photo gives a standard AR-15 handle of 2.050 in overall and a Raptor of 2.567 in. Radian says the Raptor is +0.517 in over mil-spec.
+  - The Aero mil-spec trace at 2.050 in gives a 0.40 in shaft. All other photos are scaled from that shaft width, and the overall lengths come out at 6.9–7.2 in.
+  - The Raptor's right lever is the traced left lever ×1.037, which matches the 2.567 in width ("right lever slightly longer").
+- Approx: shaft height 0.22 in and head height 0.30 in. The BCM head traces only 1.45 in wide, possibly because of the photo's angle. The Raptor LT is the Raptor planform with polymer levers. BCM Ambi MK2 is the BCM left latch mirrored.
+- Gaps: Geissele ACH and DD Grip-n-Rip have no usable top view (geissele.com 403, danieldefense.com 401, and the retailer photos found show the SCH, not the ACH). They use the earlier approx lever shapes on the shared Aero body.
+
+**BCG** (`blender/bcg.py`, `blender/bcg/aero_bcg_side.json`, asset `bcg_m16.glb`)
+- Traced from Aero's no-logo phosphate BCG (APRH100399C, right side). Scaled 117.4 px/in from the visible bolt shoulder (0.528 in, a buyer's measurement of a mil-spec bolt).
+- Result: 6.98 in carrier and 0.95 in OD (approx; the same buyer measured a 6.675 in carrier, a 4.6 % disagreement).
+- The carrier is a round bar intersected with the traced outline. It has the key and its screws, the right-side vent flat with 2 vent holes, forward-assist notches, and a bolt with 7 lugs and an extractor.
+- One mesh is used for every brand. Carrier, bolt and key materials map to each brand's finishes (BCM/DD phosphate, Aero/Toolcraft/BCM AST nitride, steel keys). The Aero M5 keeps the 1.12 scale (approx).
+
+**Triggers** (`blender/fcg.py`, `blender/fcg/*.json`, assets `fcg_g2s.glb`, `fcg_qms.glb`)
+- Side views from Aero's G2S and ALG QMS product photos. Each is rotated and scaled so the two pin centres sit on the lower's trigger and hammer pin holes (0.899 in apart, from `blender/m4e1_lower.py`).
+- G2S is the base for every Geissele (SSA, SSA-E, SSA-E LP, G2S, S3G). QMS is the base for ALG QMS/ACT and BCM PNT.
+- Approx: 0.30 in part width. The traced spring legs are solid.
+- Gap: the Geissele shoe differences (S3G flat/curved bow, SSA-E LP large pins) are not modelled separately.
+
+**Barrels:** not rebuilt.
+- Makers publish only the gas-block journal (0.750 in on the BCM/BA pages checked). No maker contour drawings were found for the catalog barrels, so the existing lathe profiles stay.
+
+**Barrel weight check (not a rebuild).** BCM's 16" mid-length government barrel is published at 1.75 lb (28 oz, with extension). The existing lathe profile (`govBody`: .750 journal, 0.3125 under the handguard, 0.36 forward) works out to about 31 oz of steel with a 0.22 in bore, roughly 11 % heavy (approx; same check run by hand, bore radius 0.11 in). Likely cause: the forward taper and the extension are too fat. Fixing it needs a published contour drawing, and none was found (BCM, Aero, Ballistic Advantage and DD pages only list journal diameter, length, thread and weight). The ELW (.625 journal) is published at 1 lb 6 oz.
+
+## v20: Blender weapon lights, suppressors and optic mounts (2026-12-09)
+
+**Lights** (`blender/lights.py`, assets `lights_*.glb`; traces in `blender/lights/`). Lathe bodies with real diamond knurl geometry (0.03–0.035 in deep), ring grooves, wrench flats, bezel scallops, recessed lens + reflector. Catalog len/head updated to published values.
+- SureFire M640DFT-PRO: traced from SureFire's left profile photo (217 px/in from the 5.9 in length; bezel 1.258 in). Side overlay matches.
+- SureFire M600DF (5.56 in, 1.125 in bezel) and M300C (4.1 in, 1.125 in): same tail/body as the M640 trace with the Dual-Fuel head. Head/body split from SureFire 3/4 photos (approx; no side view published).
+- Streamlight HL-X: traced from Streamlight's kit photo (81 px/in from the published 5.43 in length; 1.72 in height checks). Head is 1.42 in over the fins (traced; Streamlight lists no bezel diameter). The integral clamp is drawn in models.js.
+- Cloud REIN 2.0: 5.96 in, 1.2 in bezel (Cloud Defensive). Tail and body traced from Cloud's gen-1 side photo (203.6 px/in), with the gen-2 head scaled to 1.2 in (approx split). Kit Picatinny mount is drawn in models.js.
+- Modlite OKW-18650: traced from a dealer side photo (OKWFDE-2), 159 px/in from the published 30 mm head. That gives 5.62 in for the Scout-lug rifle body (approx; Modlite lists 5 3/8 in for the handheld package).
+
+**Suppressors** (`blender/cans.py`, assets `cans_*.glb`; traces in `blender/cans/`). Each has a rear mount socket (0.55 in deep) and a recessed front face.
+- SureFire SOCOM556: traced from SureFire's SB2 profile.
+  - Published lengths: RC2 6.4 in (was 6.6), SB2 6.4 in (was 5.9), Mini2 5.0 in, RC4 6.3 in; all 1.5 in diameter.
+  - RC2 and SB2 share one GLB.
+  - Detail: Fast-Attach ratchet ring (30 teeth, 0.06 in deep), collar flats, latch pocket.
+- Dead Air Sandman-S (6.8 in, was 6.9) and Sandman-L (8.9 in, was 9.0): traced from Dead Air side renders. Castellated KeyMo nut, ten flutes (0.075 in deep), plain front.
+- Rugged Razor556: traced from Rugged's render. Rugged's page says 6.4 in (catalog had 5.4), 1.5 in diameter; the photo's aspect suggests ~7 in, so x is scaled to 6.4 and r to 1.5. Detail: oval scallops, ring grooves, front-cap tines.
+- KAC MCQ-1: traced from KAC's side photo (110.6 px/in from 4.43 in; the body reads 1.48 in). Detail: flatted QDC collar, neck, 98 dimples (0.06 in deep), toothed cone.
+- These are not traced (approx shapes):
+  - HUXWRX Flow 556 Ti: from published dims (6.8 in, 1.8 in) with 18 front ports and 8 panels.
+  - SilencerCo Omega 300 (6.98 in / 1.57 in, kept from catalog) and Saker 556 ASR (6.8 in; SilencerShop lists 6.4–7.3 in): silencerco.com fetch got a 403.
+  - CGS Hyperion: 9.5 in, 1.75 in, per CGS.
+
+**Mounts** (`blender/mounts.py`, assets `mounts_*.glb`). The base sits on the rail top (y = 0), with clamp jaws beside the rail. Ring stations are the same as `ringMount()` (x = −0.6 / 3.1). Tube axis is at the published height:
+- Unity FAST LPVO: 2.05 in.
+- Vortex PEC 30/34: 1.574 in (40 mm).
+- KAC 30/34: 1.5 in.
+
+No side drawings are published, so shapes are from maker 3/4 photos (approx). Details:
+- Ring split lines (0.04 gap).
+- Counterbored cap screws with hex sockets.
+- Cross bolts.
+- Unity skeleton windows and riser lightening holes.
+- PEC chamfered blocks and side pockets.
+- KAC round rings and knurled thumb nuts.
+
+Unity's page lists "< 2.0 W x 5.5 L x 2.1 H in", which can't hold a 30 mm ring at a 2.05 in axis; the model follows the axis height.
+
+**Gaps:**
+- Holosun 510C spacer is still the procedural plate (Holosun lists no added height).
+- Unity 34 mm ring not built (the catalog uses 30).
+- Light mounts (Scout/M75) unchanged.
+- REIN head split, M600DF/M300C head split, OKW length, and Razor length/diameter conflict are approx.
+- Hyperion's milled pattern is simplified.
+
+## v21: optic mounts reworked; Blender BUIS, foregrips, lasers, selectors (2026-12-09)
+- Mounts (blender/mounts.py): axis heights unchanged (Unity FAST LPVO 2.05", Vortex PEC 1.574", KAC 1.5"), ring stations x -0.6 / 3.1.
+  - Unity: side-profile web with tapered towers (front view flares from a 0.68" web to the ring), filleted beam, 5 through-windows, side-facet cap screws, clamp bar with 3 cross screws. Outline from Unity 3/4 photos: approx.
+  - PEC: chamfered octagon rings with a 0.42" bottom chamfer, stepped cantilever arm with angled front end, side pockets. Approx.
+  - KAC: round rings with split ears, narrow web and base, 2 knurled thumb nuts on the left. Approx.
+- Lasers (blender/lasers.py), published L x W x H: Holosun LE321-GR 3.7 x 2.24 x 1.46", LE221-GR 3.43 x 1.77 x 1.34", LE420-GR 3.66 x 3.07 x 1.46" (holosun.com); Steiner DBAL-I2 3.82 x 2.76 x 1.71" (steiner-optics.com table, 504xx models; the page lists several models, so treat as approx). Emitter/cap layout from 3/4 photos: approx. Laser placement now uses real lengths (s 3.45, l 3.85).
+- Rear BUIS (blender/buis.py): Magpul MBUS 3 rear aperture centre 1.42" over the rail, ~0.55" stowed; MBUS Pro rear aperture 1.42", 2.1" long stowed, ~0.38" stowed height (magpul.com). Scalarworks PEAK/01 and PEAK/02 sets: no published drawing; A-frame / folding-leaf outlines from photos, 1.42" height to match (approx).
+- Foregrips (blender/fgrips.py): Magpul MVG length 3.0" (magpul.com); Arisaka Hand Stop 1.4 L x 1.3 H x 0.625 W"; Arisaka VG 2.5 H x 1.3 W" (arisakadefense.com). AFG, Magpul hand stop, BCM VG Mod 3 and KAG sizes approx (no published dimensions).
+- Selectors (blender/selectors.py): lever reach kept from the catalog figures (approx); outlines from maker photos. Drum is not modelled (hidden in the lower).
+- Gaps: no true side drawings for any of these, so outlines are traced from 3/4 photos; Radian page image was a small thumbnail; DBAL-I2 dimension row is ambiguous; KAC 45-degree offset BUIS and the front-only sights (MBUS fronts) are still JS.
+- Sheets: previews/v21/v21-compare-mounts.png, -lasers.png, -buis.png, -foregrips.png, -selectors.png.
+
+## v22: lasers and foregrips rebuilt (2026-12-09)
+- New shared helper organic() in blender/bmg.py: voxel remesh + volume-preserving Laplacian smooth + decimate, so joined primitives fuse into one moulded skin with filleted junctions; crisp cuts and hardware are added afterward.
+- Lasers (blender/lasers.py), same published L x W x H as v21 (DBAL row approx).
+  - Holosun LE321/LE221/LE420: moulded housing with a raised rear hump, top ridge and emitter shrouds; raised side battery cap with a coin slot; open flip cover with a thumb tab and hinge knuckle on the laser aperture; illuminator/light heads with a deep ribbed bezel and reflector; coin-slot top cap, fluted top knob and button; knurled rear port; QD clamp with a flat tension lever. In the Holosun 3/4 photos the battery cap is on the same side as the emitter that has the flip cover, which puts it on the right (+z) in our frame. Layout approx.
+  - DBAL-I2: squared housing with an angled top and a stepped lower front; two knurled aperture rings; small laser windows; battery tube with a knurled cap on the left; rotary selector with a fin, two guarded toggles and adjusters; QD clamp. Layout approx.
+- Foregrips (blender/fgrips.py): outlines traced from maker photos, deep end forward. Published sizes as in v21; AFG, Magpul hand stop, VG Mod 3 and KAG remain approx.
+  - AFG: hooked front with 3 lattice slots, 3 side flutes, edge ribs and 2 thumb holes.
+  - KAG: through scoop window and 16 underside serrations.
+  - Magpul hand stop: ribbed ramp and lip pockets.
+  - MVG: curved front, waisted taper, and a 0.045" dimple field ray-cast onto the surface.
+  - VG Mod 3: crosshatch side panels and edge serrations.
+  - Arisaka HS: constant-thickness hook, 7-hole flower, slot through the hook.
+  - Arisaka VG: raised rounded ring ribs.
+- blender/selectors.py renamed to blender/safeties.py (assets safeties_*.glb): the old name shadowed Python's stdlib `selectors` module and broke Blender's glTF exporter for every later script.
+- Sheets: previews/v22/v22-compare-lasers.png, previews/v22/v22-compare-foregrips.png (3/4 from below + left side per grip).
+
+## v22b: AFG, KAG, Magpul hand stop re-proportioned (2026-12-09)
+- Magpul M-LOK AFG: 3.93 x 1.72 x 1.04 in (dealer listing, Black Rifle Depot) and ~3.9 L x ~1.8 H in (International Shooting Supplies); modelled 3.9 L x 1.75 H. Steep wedge, raised rear lip, two large through-holes on the sloped face, 3 lattice slots in the front end.
+- BCM KAG: no published dimensions; traced from BCM's side photo, L/H about 1.35 (2.3 L x 1.7 H, approx). Deep front leg with a large teardrop window through the side, serrated ramp.
+- Magpul M-LOK hand stop: no published dimensions; traced from Magpul's on-gun photo, short base with a curved forward-curling hook, about 1.45 L x 1.27 H (approx).
+- Note: rounded_poly with corner radii larger than the adjacent edges makes a self-intersecting outline, and booleans then empty the body. Keep fillet radii small on tight corners.
+- Sheet: previews/v22/v22b-compare-foregrips.png
+
+## v23 laser mockups (body silhouette + proportions only; blender/lasers_mock.py, not wired into the app)
+- Holosun LE221: side traced from Holosun gallery image holosun-le221-rd&ir-5.webp (cdn.prod.website-files.com, LE221 product page), scaled to L 3.43 in (Holosun spec 3.43 x 1.77 x 1.34). Front tube layout approx from gallery 3/4 shots.
+- Holosun LE420: side traced from holosun-le420-gr-low-3.webp (near tube only; the photo is slightly elevated), scaled to L 3.66 in (spec 3.66 x 3.07 x 1.46). Twin-tube front section approx.
+- Holosun LE321: no straight-on side photo found on holosun.com (gallery 1-4 + main are all 3/4s) or in the manual (component sketch only). Side hand-drawn from the 3/4 shots, sized to spec 3.7 x 2.24 x 1.46 (holosun.ca): approx.
+- Steiner DBAL-I2: no side photo found (steiner-optics.com has two 3/4s; dealer pages returned 403/429). Sized to 3.5 x 2.75 x 1.59 in incl. mount from the DBAL-I2 Technical Manual Table 2.2 (opticsplanet-hosted PDF; also Steiner spec sheet for 50433). The 3.82 x 2.76 x 1.71 row on steiner-optics.com is for discontinued 504xx models. Side/top shape approx.
+- Unclear whether Holosun "H" includes the QD mount; the LE221 trace gives about 1.34 body + 0.44 mount, LE420 about 1.16 + 0.38 (approx).
+
+## v24 Holosun LE321 primitive mockup (blender/lasers_le321.py, dims in blender/lasers/le321_fit.json; not wired into the app)
+Method: separate primitives fitted by silhouette (blender/lasers/le321_fit.py, IoU 0.89-0.94) against four Holosun gallery photos (holosun-le321-rd-low-1/3/4 and the 1300x1200 main image, cdn.prod.website-files.com, LE321 page), ortho cameras fitted per photo, total extents forced to the published 3.7 x 2.24 x 1.46 in (holosun.ca; 1.46 taken as housing + top bosses, mount excluded: approx). No straight-on side/front photo exists, so every dimension below is approx (about +-0.1 in). Frame: x +muzzle, y 0 = housing bottom, +z right (cap/flip-cover side); the logo side is -z.
+| primitive | size (in) | position |
+|---|---|---|
+| rear housing, box, bevel 0.07 | 1.97 L x 1.92 W x 1.21 H | x -1.52..0.45, z -1.01..0.91 |
+| front lobe over the white-light tube, box | 1.16 L x 0.79 W x 0.97 H | x 0.35..1.51, z -1.01..-0.22 |
+| bridge between tubes, box | 1.2 L x 1.13 W x 0.75 H | x 0.15..1.35, y 0.2..0.95 |
+| laser / IR tube A (+z), cylinder along x | dia 1.04, length to x 1.85 (sticks out 1.40 past the housing) + bezel ring dia 1.18 x 0.25 | axis y 0.59, z 0.59 |
+| white-light tube B (-z), cylinder along x | dia 0.90, to x 1.85 (out 0.34 past its lobe) + bezel ring dia 1.04 x 0.25 | axis y 0.63, z -0.54 |
+| coin-cap turret, cylinder along y | dia 0.60, top y 1.46 | x -0.57, z 0.35 |
+| button turret, cylinder along y | dia 0.60, top y 1.42 | x 0.0, z -0.5 (set by hand from the photos) |
+| side battery-cap boss, cylinder along z | dia 0.56, out 0.12 beyond +z face | x -0.2, y 0.62 |
+| rear focus knob, cylinder along x | dia 0.68, from x -1.85 to -1.42 | y 0.64, z 0.64 |
+| QD mount block | 1.36 L x 1.18 W x 0.41 H | x -0.51..0.85, y -0.39..0.02 |
+| QD lever block | 1.85 L x 0.20 W x 0.44 H | x -1.59..0.26, z -1.12..-0.92, y -0.27..0.17 |
+Gaps: flip cover, rear selector lever, bezel/lens detail, logo recess and top grooves are not modelled. In the app the housing bottom must sit about 0.39 in above the rail top (mount block height).
+
+### v24b: LE321 top knobs moved side by side
+Measured knob-top centres in three Holosun photos (le321_4, main, le321_3) using the fitted cameras from le321_fit.json, approx ±0.1 in:
+- coin-cap turret (+z): x about -0.35..-0.42, z about +0.51..+0.65
+- button turret (-z): x about -0.35..-0.55, z about -0.50..-0.66
+So the two knobs are side by side across the width, one over each front tube (tube axes z +0.59 / -0.54). v24 had coin (x -0.57, z +0.35) and button (x 0.0, z -0.50), i.e. staggered along the length (the button x had been set by hand).
+v24b: coin (x -0.42, z +0.56), button (x -0.47, z -0.56); both dia 0.60 unchanged (photo diameters about 0.55-0.7, approx). Nothing else changed.
+
+## v25 laser mockups: LE221, LE420, DBAL-I2 (blender/lasers_def.py + lasers_fit.py + lasers_prim.py; fits in blender/lasers/*_fit.json; not wired into the app)
+Method as v24b: separate primitives, per-photo orthographic cameras fitted by silhouette overlap (hull of each primitive vs photo mask, IoU 0.81-0.94), overall extents pulled to the published size. Holosun top turrets are tied side by side (same x) with z on the two tube axes (checked on LE321 photos); their x and the DBAL turret x/z were then fitted to turret-top centres picked by eye from the photos (about +-15 px, so +-0.1 in or worse: approx). Frame: x +muzzle, y 0 = housing bottom (mount below), +z right. No fine detail.
+Photos (all maker images): LE221 holosun-le221-rd&ir-1/3/4/5/6.webp + holosun-le-221-gr-main-1300x1200.webp; LE420 holosun-le420-gr-low-1/3/4.webp + holosun-le-420-gr-main-1300x1200.webp (cdn.prod.website-files.com, Holosun product pages); DBAL-I2 the two desert-sand 3/4 PNGs on steiner-optics.com/products/dbal-i2 (photos are desert sand; the mockup is tan, as asked). Sizes: LE221 3.43 x 1.77 x 1.34 and LE420 3.66 x 3.07 x 1.46 (Holosun spec tables; height taken as housing + top turrets, mount excluded: approx); DBAL-I2 3.5 x 2.75 x 1.59 in incl. mount (Steiner DBAL-I2 Technical Manual Table 2.2). Port naming for the DBAL from manual Fig 2-1. Only 2 photos of the DBAL, so its layout is the least certain.
+
+### le221
+| primitive | size (in) | position |
+|---|---|---|
+| house box | 3.07 L x 1.59 W x 0.95 H | x -1.49..1.58, y 0.00..0.95, z -0.82..0.77 |
+| bridge box | 0.30 L x 0.81 W x 0.84 H | x 1.28..1.58, y 0.15..0.99, z -0.44..0.37 |
+| tubeA cyl (x) | dia 0.89 x length 0.12 | axis y 0.54, z 0.37; x 1.28..1.40 |
+| bezA cyl (x) | dia 1.03 x length 0.25 | axis y 0.54, z 0.37; x 1.37..1.62 |
+| lensA cyl (x) | dia 0.69 x length 0.02 | axis y 0.54, z 0.37; x 1.62..1.64 |
+| tubeB cyl (x) | dia 0.74 x length 0.22 | axis y 0.61, z -0.44; x 1.28..1.50 |
+| bezB cyl (x) | dia 0.88 x length 0.25 | axis y 0.61, z -0.44; x 1.47..1.72 |
+| lensB cyl (x) | dia 0.54 x length 0.02 | axis y 0.61, z -0.44; x 1.72..1.74 |
+| coin cyl (y) | dia 0.35 x length 0.49 | axis x -0.51, z 0.37; y 0.85..1.34 |
+| btn cyl (y) | dia 0.35 x length 0.45 | axis x -0.51, z -0.44; y 0.85..1.30 |
+| cap cyl (z) | dia 0.80 x length 0.22 | axis x -0.59, y 0.74; z 0.67..0.89 |
+| knob cyl (x) | dia 0.68 x length 0.30 | axis y 0.57, z 0.36; x -1.69..-1.39 |
+| mnt box | 1.43 L x 1.84 W x 0.32 H | x -0.97..0.45, y -0.30..0.02, z -0.92..0.92 |
+| mntlever box | 1.63 L x 0.41 W x 0.42 H | x -1.38..0.24, y -0.07..0.35, z -1.10..-0.69 |
+
+### le420
+| primitive | size (in) | position |
+|---|---|---|
+| house box | 3.13 L x 2.92 W x 1.16 H | x -1.68..1.46, y 0.00..1.16, z -1.39..1.52 |
+| bridge box | 0.30 L x 1.67 W x 0.65 H | x 1.16..1.46, y 0.15..0.80, z -0.80..0.87 |
+| tubeA cyl (x) | dia 1.25 x length 0.44 | axis y 0.70, z 0.87; x 1.16..1.59 |
+| bezA cyl (x) | dia 1.39 x length 0.25 | axis y 0.70, z 0.87; x 1.56..1.81 |
+| lensA cyl (x) | dia 1.05 x length 0.02 | axis y 0.70, z 0.87; x 1.81..1.83 |
+| tubeB cyl (x) | dia 1.11 x length 0.45 | axis y 0.74, z -0.80; x 1.16..1.61 |
+| bezB cyl (x) | dia 1.25 x length 0.25 | axis y 0.74, z -0.80; x 1.58..1.83 |
+| lensB cyl (x) | dia 0.91 x length 0.02 | axis y 0.74, z -0.80; x 1.83..1.85 |
+| coin cyl (y) | dia 0.52 x length 0.40 | axis x -0.48, z 0.87; y 1.06..1.46 |
+| btn cyl (y) | dia 0.52 x length 0.36 | axis x -0.48, z -0.80; y 1.06..1.42 |
+| cap cyl (z) | dia 0.50 x length 0.22 | axis x -0.20, y 0.55; z 1.42..1.64 |
+| knob cyl (x) | dia 0.92 x length 0.24 | axis y 0.46, z 0.99; x -1.81..-1.58 |
+| mnt box | 0.92 L x 2.05 W x 0.37 H | x -0.39..0.53, y -0.35..0.02, z -1.03..1.03 |
+| mntlever box | 1.43 L x 0.65 W x 0.37 H | x -1.26..0.17, y -0.22..0.15, z -1.62..-0.96 |
+
+### dbal
+| primitive | size (in) | position |
+|---|---|---|
+| rear box | 1.28 L x 2.46 W x 1.10 H | x -1.77..-0.50, y 0.00..1.10, z -1.23..1.23 |
+| front box | 1.50 L x 2.46 W x 0.95 H | x -0.50..1.00, y 0.00..0.95, z -1.23..1.23 |
+| portL cyl (x) | dia 0.82 x length 0.38 | axis y 0.50, z 0.74; x 0.90..1.28 |
+| portC cyl (x) | dia 0.79 x length 0.71 | axis y 0.35, z -0.20; x 0.90..1.61 |
+| portR cyl (x) | dia 0.93 x length 0.82 | axis y 0.44, z -0.87; x 0.90..1.73 |
+| adjAR cyl (z) | dia 0.71 x length 0.24 | axis x 0.56, y 0.61; z 1.13..1.37 |
+| adjBR cyl (z) | dia 0.36 x length 0.22 | axis x 0.20, y 0.40; z 1.13..1.35 |
+| adjAL cyl (z) | dia 0.71 x length 0.24 | axis x 0.56, y 0.61; z -1.37..-1.13 |
+| adjBL cyl (z) | dia 0.36 x length 0.22 | axis x 0.20, y 0.40; z -1.35..-1.13 |
+| turA cyl (y) | dia 0.70 x length 0.22 | axis x 0.78, z -0.63; y 0.85..1.07 |
+| turB cyl (y) | dia 0.71 x length 0.20 | axis x -0.30, z -0.70; y 0.85..1.05 |
+| turC cyl (y) | dia 0.65 x length 0.22 | axis x 0.46, z 0.77; y 0.85..1.07 |
+| mnt box | 1.33 L x 1.38 W x 0.46 H | x -0.59..0.74, y -0.44..0.02, z -0.69..0.69 |
+| mntlever box | 1.50 L x 0.21 W x 0.59 H | x -1.23..0.27, y -0.49..0.10, z -1.12..-0.92 |
+
+## v26 lasers: detail pass (Holosun LE321-GR, LE221-GR, LE420-GR, Steiner DBAL-I2)
+Detail pass on the layouts Chad approved ("close enough") in v24b/v25. Main primitives, fitted positions and sizes are unchanged (blender/lasers/*_fit.json, specs in blender/lasers_def.py; sources and published sizes are in the v23-v25 sections above). `blender/lasers.py` (replaces the v22 builder, kept as lasers_v22.py) builds `assets/lasers_<le321|le221|le420|dbal>.glb`: `sh blender/build_part.sh lasers <variant>`.
+- Method: body, lobes, tubes, bezels and turret bosses are fused and softened (voxel remesh + smoothing, about 0.08 in fillets, same silhouette), then recesses, slots and grooves are cut, then small parts added.
+- Holosun: lens recess + lens + front glass in each tube; LE321/LE420 white-light tube has a reflector cone; LE221 second tube is a knurled cap (24 grooves). Flip cover (open, on the +z flank of tube A) with hinge pin. Top turrets: slotted brass coin in a recess, button with 7 dimples. Side cap: slotted brass coin. Rear: grooved knob, selector disc + fin, window (amber on LE221, clear on LE321/LE420). Clamp: base plate with a 0.86 in rail slot, pivot pins, slim lever (max 1.0 in long, 0.11 in thick) on the -z side.
+- DBAL-I2: tan body (FDE finish), black turrets (A grooved, C cap with slotted insert, B tan pad), black left/centre port tubes with bezels and lenses, tan right port with bezel and lens, knurled disc on the front face, grooved side adjusters, black tether loop on the right port.
+- Not modelled: logos, text, engraved markings, small screws, battery-door seams, exact hole patterns on the top plate. Turret and port positions are only about 0.1 in accurate (fit by silhouette, not measured).
+- Seating (app frame): y = 0 is the rail top; the clamp jaws sit 0.14 in below it and the slot is cut 0.14 in deep, so the unit sits on the rail (checked in the app at 4.5 in zoom: no gap on the LE321; the fit's mount bottom, -0.39 in the fit frame, is shifted to -0.14). Model is centred on x, and view3d.js places it by its real length (3.70 / 3.41 / 3.64 / 3.50 in for LE321 / LE221 / LE420 / DBAL).
+- Finishes: Holosuns all anoBlack (LE221 was titanium in v22), DBAL ddc (FDE), brass coins, knurlBlack grooved parts.

@@ -30,7 +30,12 @@ const KNOWN = {
   // A rear BUIS and a red dot both want the rear of the top rail; the model keeps the optic where its mount puts it and the sight at the rear.
   'full|buis|FULL|buis in optic': 'rear BUIS and optic share the rear top-rail stretch (real builds offset the sight 45 degrees or run it in front of the optic)',
   'full|buis|FULL|optic in buis': 'same overlap, seen from the optic side',
+  // Aero M4E1 (Blender model): its magwell is drawn where the real one is (centre x 5.19), so the oversized AR-10 PMAG reaches the trigger when forced into this AR-15 lower.
+  'mag|trigger|pmag20-lr|trigger in mag': 'AR-10 magazine in an AR-15 lower (not a real combination)',
 };
+// Aero M4E1 (Blender model): the real tang slopes down 33 degrees; real grips have an angled pocket that wraps it, the app grips have a level top at y -1.95.
+const KNOWN_RULE = f => (f.dir === 'lower in grip' || f.dir === 'grip in lower') && f.at && f.at[1] < -2.05 && f.at[0] > 0.3 && f.at[0] < 2.1 && f.max <= 0.45
+  ? 'M4E1 sloped grip tang sits in the grip pocket (real grips wrap it)' : null;
 
 const PAGE = function(){
   const {THREE, gun} = window.__ar15dbg;
@@ -41,11 +46,14 @@ const PAGE = function(){
   const SKIP_SLOTS = {lpk:1, bufftube:1, buffer:1, bufferspring:1, castlenut:1, endplate:1, barrelnut:1};   // only drawn when selected (hidden otherwise)
   function lowerK(){ return part('lower')?.spec.platform === 'ar10' ? 1.12 : 1; }
   function clipped(p, k){   // JS copy of the clipToLower fragment test (view3d.js)
-    const magBand = p.y < -0.48*k*0 - 0.48*k && p.y > -2.92*k && Math.abs(p.x - 5.62*k) < 1.90*k && Math.abs(p.z) < 0.95*k;
+    const b = p; p = {x: p.x, y: p.y + 0.15*k, z: p.z};   // lower-group frame (pins at -0.72; the group sits 0.15" lower)
+    const mx = window.__ar15dbg.magX?.() ?? 5.62;   // per-lower magwell centre (MODELS.frames)
+    const [fr, ff] = window.__ar15dbg.magFoot?.() ?? [1.90, 1.90];
+    const magBand = p.y < -0.48*k*0 - 0.48*k && p.y > -2.92*k && p.x > (mx - fr)*k && p.x < (mx + ff)*k && Math.abs(p.z) < 0.95*k;
     const zIn = p.y > -1.02*k ? 0.40*k : 0.51*k;
-    if (magBand && !(Math.abs(p.x - 5.62*k) < 1.22*k && Math.abs(p.z) < zIn)) return true;
-    const bufBand = p.x > -0.85*k && p.x < 0.35*k && Math.abs(p.y) < 0.80*k && Math.abs(p.z) < 0.80*k;
-    if (bufBand && !(Math.hypot(p.y, p.z) < 0.52*k)) return true;
+    if (magBand && !(Math.abs(p.x - mx*k) < 1.22*k && Math.abs(p.z) < zIn)) return true;
+    const bufBand = p.x > -0.85*k && p.x < 0.35*k && Math.abs(b.y) < 0.80*k && Math.abs(p.z) < 0.80*k;
+    if (bufBand && !(Math.hypot(b.y, p.z) < 0.52*k)) return true;
     const trgBand = p.y < -0.55*k && p.y > -1.58*k && p.x > 1.70*k && p.x < 4.55*k && Math.abs(p.z) < 0.58*k;
     if (trgBand && !(Math.abs(p.z) < 0.22*k)) return true;
     const grpBand = p.y < -0.55*k && p.y > -1.55*k && p.x > 0.80*k && p.x < 2.20*k && Math.abs(p.z) < 0.55*k;
@@ -142,13 +150,13 @@ const PAGE = function(){
       setCfg(plat, {optic:'holosun-510c', mount:'unity-fast-lpvo' , light:'modlite-okw', lightmount:'arisaka-inline-mlok', switch:'unity-axon', laser:'holosun-le221-gr', foregrip:'magpul-handstop-mlok', qd:'magpul-mlok-qd', railcover:'magpul-mlok-cover-t1', sling:'magpul-ms4-qd', buis:'kac-45-offset', buisf:null, suppressor:'sf-socom556-rc2', muzzle:'sf-socom-3prong'});
       return audit(null, TOL_, MINP_, NEST_, false).map(f => ({plat, id: 'FULL', slot: 'full', ctx: {}, ...f}));
     },
-    // every grip on every lower: top face must bear on the lower's tang pad (y = -1.95*k) with no gap and no sink-in
+    // every grip on every lower: top face must bear on the lower's tang pad (y = -2.10*k in the rifle) with no gap and no sink-in
     seating(plat){
       const out = [];
       for (const l of ids('lower')) for (const g of ids('grip')) { setCfg(plat, {lower: l, grip: g});
         const k = lowerK(), by = collect(); let top = -1e9;   // highest grip surface under the tang pad: ray down at x 1.1/1.3/1.5, off-centre (clear of the screw)
         for (const x of [1.1, 1.3, 1.5]) for (const z of [-0.3, 0.3]) { ray.set(new THREE.Vector3(x*k, 1, z), new THREE.Vector3(0, -1, 0)); const h = ray.intersectObjects(by.grip || [], false); if (h.length && h[0].point.y > top) top = h[0].point.y; }
-        const gap = +(top - (-1.95*k)).toFixed(3);
+        const gap = +(top - (-2.10*k)).toFixed(3);   // tang pad -1.95 in the lower frame, 0.15 lower in the rifle
         if (Math.abs(gap) > 0.02) out.push({lower: l, grip: g, gap}); }
       return out;
     },
@@ -182,7 +190,7 @@ const PAGE = function(){
   for (const f of all) { const k = `${f.plat} ${f.slot} vs ${f.a === f.slot ? f.b : f.a}`; (sum[k] ||= {parts: new Set(), max: 0, worst: null}); sum[k].parts.add(f.id); if (f.max > sum[k].max) { sum[k].max = f.max; sum[k].worst = f; } }
   for (const [k, v] of Object.entries(sum).sort()) console.log(k.padEnd(34), String(v.parts.size).padStart(4), 'parts  max depth', v.max, ' e.g.', v.worst.id, JSON.stringify(v.worst.ctx), v.worst.dir, 'n=' + v.worst.n, 'at', JSON.stringify(v.worst.at));
   if (opt('json')) require('fs').writeFileSync(opt('json'), JSON.stringify(all, null, 1));
-  const kn = f => { const o = f.a === f.slot ? f.b : f.a, k = `${f.slot}|${o}|${f.id}`; return KNOWN[k] || KNOWN[k + '|' + f.dir]; };
+  const kn = f => { const o = f.a === f.slot ? f.b : f.a, k = `${f.slot}|${o}|${f.id}`; return KNOWN[k] || KNOWN[k + '|' + f.dir] || KNOWN_RULE(f); };
   const unexpected = all.filter(f => !kn(f));
   console.log('ERRORS:', JSON.stringify(errs), ' findings:', all.length, ' unexpected:', unexpected.length, ' grip seating issues:', seatBad.length);
   await b.close();
