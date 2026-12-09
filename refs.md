@@ -787,3 +787,15 @@ Unity's page lists "< 2.0 W x 5.5 L x 2.1 H in", which can't hold a 30 mm ring a
 - Light mounts (Scout/M75) unchanged.
 - REIN head split, M600DF/M300C head split, OKW length, and Razor length/diameter conflict are approx.
 - Hyperion's milled pattern is simplified.
+
+## v21: optic mounts reworked; Blender BUIS, foregrips, lasers, selectors (2026-12-09)
+- Mounts (blender/mounts.py): axis heights unchanged (Unity FAST LPVO 2.05", Vortex PEC 1.574", KAC 1.5"), ring stations x -0.6 / 3.1.
+  - Unity: side-profile web with tapered towers (front view flares from a 0.68" web to the ring), filleted beam, 5 through-windows, side-facet cap screws, clamp bar with 3 cross screws. Outline from Unity 3/4 photos: approx.
+  - PEC: chamfered octagon rings with a 0.42" bottom chamfer, stepped cantilever arm with angled front end, side pockets. Approx.
+  - KAC: round rings with split ears, narrow web and base, 2 knurled thumb nuts on the left. Approx.
+- Lasers (blender/lasers.py), published L x W x H: Holosun LE321-GR 3.7 x 2.24 x 1.46", LE221-GR 3.43 x 1.77 x 1.34", LE420-GR 3.66 x 3.07 x 1.46" (holosun.com); Steiner DBAL-I2 3.82 x 2.76 x 1.71" (steiner-optics.com table, 504xx models; the page lists several models, so treat as approx). Emitter/cap layout from 3/4 photos: approx. Laser placement now uses real lengths (s 3.45, l 3.85).
+- Rear BUIS (blender/buis.py): Magpul MBUS 3 rear aperture centre 1.42" over the rail, ~0.55" stowed; MBUS Pro rear aperture 1.42", 2.1" long stowed, ~0.38" stowed height (magpul.com). Scalarworks PEAK/01 and PEAK/02 sets: no published drawing; A-frame / folding-leaf outlines from photos, 1.42" height to match (approx).
+- Foregrips (blender/fgrips.py): Magpul MVG length 3.0" (magpul.com); Arisaka Hand Stop 1.4 L x 1.3 H x 0.625 W"; Arisaka VG 2.5 H x 1.3 W" (arisakadefense.com). AFG, Magpul hand stop, BCM VG Mod 3 and KAG sizes approx (no published dimensions).
+- Selectors (blender/selectors.py): lever reach kept from the catalog figures (approx); outlines from maker photos. Drum is not modelled (hidden in the lower).
+- Gaps: no true side drawings for any of these, so outlines are traced from 3/4 photos; Radian page image was a small thumbnail; DBAL-I2 dimension row is ambiguous; KAC 45-degree offset BUIS and the front-only sights (MBUS fronts) are still JS.
+- Sheets: previews/v21/v21-compare-mounts.png, -lasers.png, -buis.png, -foregrips.png, -selectors.png.
