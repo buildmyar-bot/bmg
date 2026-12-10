@@ -8,6 +8,10 @@ glbs = {os.path.basename(f)[:-4]: base64.b64encode(open(f, 'rb').read()).decode(
 glbjs = 'window.BMG_GLB = ' + _json.dumps(glbs) + ';\n'
 t = t.replace('/*__VIEW3D__*/', glbjs + models + '\n' + view)
 t = t.replace('/*__THREE_BUNDLE__*/', bundle)
+# first-screen rifle render and the subset woff2 fonts (src/fonts, OFL: Barlow, Barlow Condensed, IBM Plex Mono) embedded as data URIs
+import re
+t = t.replace('/*__HOME_RIFLE__*/', 'data:image/webp;base64,' + base64.b64encode(open('src/home-rifle.webp', 'rb').read()).decode())
+t = re.sub(r'url\(fonts/([\w-]+\.woff2)\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode(open('src/fonts/' + m.group(1), 'rb').read()).decode() + ')', t)
 assert '</script' not in bundle
 open('index.html', 'w').write(t)
 print('index.html', len(t))

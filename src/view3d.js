@@ -30,7 +30,7 @@ function init3D(){
   const top = new THREE.DirectionalLight(0xffffff, 0.6); top.position.set(10, 30, -4); scene.add(top);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 90), new THREE.ShadowMaterial({opacity:0.32}));
   floor.rotation.x = -Math.PI/2; floor.position.y = -9; floor.receiveShadow = true; scene.add(floor);
-  const grid = new THREE.GridHelper(120, 60, 0x3c4450, 0x2a3038); grid.position.y = -9.01; grid.material.transparent = true; grid.material.opacity = 0.35; scene.add(grid);
+  const grid = new THREE.GridHelper(120, 60, 0x3d4237, 0x2a2e26); grid.position.y = -9.01; grid.material.transparent = true; grid.material.opacity = 0.35; scene.add(grid);
   const gun = new THREE.Group(), show = new THREE.Group(); scene.add(gun, show);
   let dirty = 4; const redraw = () => { dirty = Math.max(dirty, 2); };
   controls.addEventListener('change', redraw);
