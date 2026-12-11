@@ -18,7 +18,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
 
   // Select BCM complete lower
   await p.click('[data-tab="build"]');
-  await p.evaluate(s => { secTab = slotSec(s); renderAll(); }, 'lower').then(() => p.click('[data-toggle="lower"]'));
+  await p.evaluate(s => { secTab = slotSec(s); activeSlot = ''; renderAll(); }, 'lower').then(() => p.click('[data-toggle="lower"]'));
   await p.click('[data-pick="lower:bcm-lower"]');
   await p.waitForTimeout(500);
   const after = await p.evaluate(() => ({
@@ -39,7 +39,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
   const totalNum = Number(after.total.replace(/[$,]/g,''));
   assert(totalNum < 2500, 'total looks wrong: ' + after.total);
   // Opening trigger slot should show $0.00 for PNT
-  await p.evaluate(s => { secTab = slotSec(s); renderAll(); }, 'trigger').then(() => p.click('[data-toggle="trigger"]'));
+  await p.evaluate(s => { secTab = slotSec(s); activeSlot = ''; renderAll(); }, 'trigger').then(() => p.click('[data-toggle="trigger"]'));
   await p.waitForTimeout(200);
   const pntPrice = await p.locator('[data-pick="trigger:bcm-pnt"] .p').innerText();
   assert(/Included/.test(pntPrice) && !/\$[1-9]/.test(pntPrice), 'PNT should show Included instead of a price, got ' + pntPrice);
@@ -98,7 +98,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
 
   // Switch to Aero lower: clear remaining includes, keep SSA-E
   await p.click('[data-tab="build"]');
-  await p.evaluate(s => { secTab = slotSec(s); renderAll(); }, 'lower').then(() => p.click('[data-toggle="lower"]'));
+  await p.evaluate(s => { secTab = slotSec(s); activeSlot = ''; renderAll(); }, 'lower').then(() => p.click('[data-toggle="lower"]'));
   await p.click('[data-pick="lower:aero-m4e1-lower"]');
   await p.waitForTimeout(300);
   const cleared = await p.evaluate(() => ({sel: JSON.parse(localStorage.getItem('ar15.selection')), incl: JSON.parse(localStorage.getItem('ar15.included')||'{}')}));

@@ -15,7 +15,7 @@ const base = process.argv[2] || 'http://localhost:8123/index.html';
   out.pbar = await p.textContent('#menuLive');
   out.saleBadgesInList = await p.$$eval('.sale-b', e => e.length);
   // open the barrel slot and a details block
-  await p.click('[data-toggle="barrel"]'); await p.click('[data-pick="barrel:bcm-16-mid"] .info').catch(e => out.detailsErr = String(e).slice(0,80));   // details panel: price history, sale, MSRP
+  await p.click('[data-sec="upper"]'); await p.click('[data-toggle="barrel"]'); await p.click('[data-pick="barrel:bcm-16-mid"] .info').catch(e => out.detailsErr = String(e).slice(0,80));   // details panel: price history, sale, MSRP
   out.detailsHasHistory = await p.evaluate(() => /Price history/.test(document.querySelector('[data-det="bcm-16-mid"]')?.textContent || ''));
   await p.screenshot({path:'shots-live/'+(process.argv[3]||'build')+'-barrel-sales.png'});
   out.barrelStillSelected = await p.evaluate(() => JSON.parse(localStorage.getItem('ar15.selection')).barrel);

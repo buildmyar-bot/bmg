@@ -23,15 +23,16 @@
 // First screen: decided before first paint. Shared links, #builder/#guide/#saved links, saved sessions and automated browsers (tests) go straight to the builder.
 // ?home=1 or #home forces it; ?home=auto runs the real rules even in an automated browser.
 (function(){
-  var h = location.hash, q = (location.search.match(/[?&]home=([^&]*)/) || [])[1], direct = /^#(b=|builder$|guide$|saved$)/.test(h), on;
+  var h = location.hash, q = (location.search.match(/[?&]home=([^&]*)/) || [])[1], direct = /^#(b=|builder$|guide$|saved$)/.test(h), on, ret = false;
   try {
     var ls = window.localStorage, has = function(k){ var v = ls.getItem(k); return v !== null && v !== '{}' && v !== 'null'; };
+    ret = has('bmg.entered') || has('ar15.selection') || has('ar15.builds') || has('ar15.watch');
     if (q === '1' || h === '#home') on = true;
     else if (q === undefined && navigator.webdriver) on = false;
     else if (direct) on = false;
     else on = !(has('bmg.entered') || has('ar15.selection') || has('ar15.builds') || has('ar15.watch'));
   } catch (e) { on = !direct && !(q === undefined && navigator.webdriver); }
-  window.BMG_HOME = {on: on};
+  window.BMG_HOME = {on: on, returning: ret};
   if (on) document.documentElement.classList.add('home-on');
 })();
 </script>
@@ -90,6 +91,10 @@
   main{display:grid;grid-template-columns:minmax(0,1fr) 440px;flex:1;min-height:0}
   #view{position:relative;min-height:300px;overflow:hidden;background:radial-gradient(80% 70% at 50% 42%,#2b2f28 0%,#1a1c18 50%,#0e0f0d 100%)}
   #view canvas{display:block;width:100%;height:100%;touch-action:none}
+  #rotateTip{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;background:rgba(12,13,11,.86);border:1px solid var(--line2);padding:8px 14px;font-family:var(--mono);font-size:12px;color:var(--text);white-space:nowrap;pointer-events:none;transition:opacity .5s;opacity:1;max-width:calc(100% - 24px)}
+  #rotateTip::before{content:'';display:inline-block;width:7px;height:7px;background:var(--acc);margin-right:10px}
+  #rotateTip[hidden]{display:none}#rotateTip.out{opacity:0}
+  #rotateTip .tp-m{display:none}
   #exitCompare{position:absolute;right:16px;top:16px;display:none;z-index:3}
   #glFail{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--mute);padding:20px;text-align:center}
   aside{display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--panel);min-height:0}
@@ -159,6 +164,10 @@
   .slot.sel .slot-h .pr{display:none}
   .slot.sel .slot-h{grid-template-columns:minmax(0,1fr) 14px}
   .slot.sel .slot-h .cur{display:none}
+  .slot-h .back{display:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--khaki);margin-bottom:3px}
+  .slot.sel .slot-h .back{display:block}
+  .slot.sel .slot-h:hover .back{text-decoration:underline}
+  #slots.focus .slot:not(.sel),#slots.focus .optfold{display:none}
   .slot.sel .slot-h .incl{display:none}
   .slot-h .incl{margin-top:2px;padding:0;background:none;font-weight:500;font-size:12px;color:var(--khaki)}
   .opt .s .incl{margin-left:8px;padding:0;background:none;font-size:12px}
@@ -324,7 +333,9 @@
     .step .c .lg{display:none}.step .c .sh{display:inline}
     .step .c{font-size:12.5px;color:var(--mute);margin-left:-2px}
     .pane{overflow:visible;padding:12px}
-    .slot{scroll-margin-top:calc(var(--hh) + max(38vh,230px) + 8px)}
+    #rotateTip .tp-d{display:none}#rotateTip .tp-m{display:inline}
+    #pane-build{scroll-margin-top:calc(var(--hh) + max(38vh,230px) + 4px)}
+    #secbar{scroll-margin-top:calc(var(--hh) + max(38vh,230px) + 4px)}
     .ogrp .sort select{min-height:32px}
     .opt{padding:12px 2px}
     .opt .info{width:30px;height:30px}
@@ -394,6 +405,7 @@
 </div>
 <main>
   <section id="view">
+    <div id="rotateTip" role="status" hidden><span class="tp-d">Drag to rotate · scroll to zoom · tap a part to select it</span><span class="tp-m">Drag to rotate · pinch to zoom</span></div>
     <button class="btn pri" id="exitCompare">← Back to rifle</button>
     <div id="glFail">3D view could not start (WebGL unavailable). The builder still works.</div>
   </section>
@@ -4970,7 +4982,9 @@ function setFinish(id, c){ if (c === 'Black') delete finish[id]; else finish[id]
 const STEPS = [['lower','Lower'],['upper','Upper'],['acc','Accessories']];   // rail slots live under Accessories
 const slotSec = id => CAT.slots.find(s => s.id === id)?.section || 'upper';
 const stepOf = id => { const sec = slotSec(id); return sec === 'rail' ? 'acc' : sec; };
-let secTab = 'upper';          // current step: lower | upper | acc (rail is folded into acc; 'all' only for scripts)
+const STEP_KEY = 'bmg.step';
+let secTab = (() => { try { const v = localStorage.getItem(STEP_KEY); return ['lower','upper','acc'].includes(v) && HOME.returning ? v : 'lower'; } catch { return 'lower'; } })();   // current step: lower | upper | acc (rail is folded into acc; 'all' only for scripts). Fresh sessions start on Lower; returning ones get their last step back.
+const rememberStep = () => { try { if (['lower','upper','acc'].includes(secTab)) localStorage.setItem(STEP_KEY, secTab); } catch {} };
 let infoOpen = '';             // part id whose details panel is open
 const optOpen = {acc: true};   // step -> list the empty optional slots (Accessories is all optional, so it starts open)
 const part = slot => sel[slot] ? byId[sel[slot]] : null;
@@ -5634,7 +5648,7 @@ function renderSlots(warns){
     const cur = p ? esc(p.brand + ' ' + p.name) + (finishOf(p.id) && finishOf(p.id) !== 'Black' ? ' · ' + esc(finishOf(p.id)) : '') : (s.required ? '<span style="color:var(--warn)">Not picked</span>' : 'None');
     return `<div class="slot ${activeSlot===s.id?'sel':''} ${hid?'hid':''}" data-slot="${s.id}" data-section="${s.section}">
       <div class="slot-h" data-toggle="${s.id}">
-        <span class="lab"><span class="nm">${s.label}${fl ? ` <span class="fitflag ${fl.level === 'error' ? 'err' : 'warn'}" title="${esc(fl.title)}">${fl.level === 'error' ? '✖ Doesn\'t fit' : '⚠ Check fit'}</span>` : ''}${p ? nfaIcon(p, s.id) : ''}</span>
+        <span class="lab"><span class="back">‹ Back to list</span><span class="nm">${s.label}${fl ? ` <span class="fitflag ${fl.level === 'error' ? 'err' : 'warn'}" title="${esc(fl.title)}">${fl.level === 'error' ? '✖ Doesn\'t fit' : '⚠ Check fit'}</span>` : ''}${p ? nfaIcon(p, s.id) : ''}</span>
         <span class="cur">${cur}</span>${inc ? `<span class="incl">Included with ${esc(hostLabel(included[s.id]))}</span>` : ''}</span>
         <span class="pr">${priceCol}</span>
       </div>
@@ -5649,7 +5663,10 @@ function renderSlots(warns){
     out.push(...extra.map(s => slotHTML(s, !here || !open)));
   }
   $('#slots').innerHTML = out.join('');
+  syncFocus();
 }
+// focus mode: while a slot of this step is open, the other rows (and the Optional parts row) are hidden
+function syncFocus(){ const f = !!activeSlot && (secTab === 'all' || stepOf(activeSlot) === (secTab === 'rail' ? 'acc' : secTab)); $('#slots').classList.toggle('focus', f); }
 
 function renderSecBar(flagged){
   const top = secTab === 'rail' ? 'acc' : secTab;
@@ -5660,7 +5677,7 @@ function renderSecBar(flagged){
   }).join('') + '</nav>';
 }
 function showSection(sec){
-  secTab = sec === 'rail' ? 'acc' : sec;
+  secTab = sec === 'rail' ? 'acc' : sec; rememberStep();
   if (secTab !== 'all' && activeSlot && stepOf(activeSlot) !== secTab) activeSlot = '';
   renderAll(); scene3d?.highlight();
 }
@@ -5817,9 +5834,10 @@ function selectSlot(id, scroll){
   activeSlot = id;
   const row = id && document.querySelector(`.slot[data-slot="${id}"]`);
   const stale = id && (stepOf(id) !== (secTab === 'rail' ? 'acc' : secTab) && secTab !== 'all' || !row || row.classList.contains('hid'));
-  if (stale) secTab = stepOf(id);
+  if (stale) { secTab = stepOf(id); rememberStep(); }
   if (stale || (changed && infoOpen)) { if (changed) infoOpen = ''; renderSlots(checkBuild()); }
   document.querySelectorAll('.slot').forEach(e => e.classList.toggle('sel', e.dataset.slot === id));
+  syncFocus();
   updateMenu(total(), totalMsrp(), CAT.slots.filter(s => part(s.id) && live(part(s.id).id)).length);
   scene3d?.highlight();
   if (scroll) { showTab('build'); document.querySelector(`.slot[data-slot="${id}"]`)?.scrollIntoView({behavior:'smooth', block:'nearest'}); }
@@ -5838,7 +5856,7 @@ document.addEventListener('change', e => {
 });
 /* ---- More menu ---- */
 function setMenu(on){ const m = $('#moreMenu'), b = $('#moreBtn'); m.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#moreMenu').hidden) { setMenu(false); $('#moreBtn').focus(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#moreMenu').hidden) { setMenu(false); $('#moreBtn').focus(); } else if (activeSlot && !e.target.closest('input,select,textarea')) selectSlot(''); });
 function goToFit(){
   showTab('build'); const w = checkBuild().filter(x => x.level !== 'info');
   if (!w.length) return toast('No fit problems found. All selected parts are compatible.', 2600);
@@ -5865,7 +5883,7 @@ document.addEventListener('click', e => {
   if (el.id === 'exitCompare') return scene3d?.exitCompare();
   if (el.dataset.tab) return showTab(el.dataset.tab);
   if (el.dataset.watch) { e.stopPropagation(); const id = el.dataset.watch; if (watch[id]) delete watch[id]; else watch[id] = new Date().toISOString(); save(LS.watch, watch); toast(watch[id] ? 'Watching for sales' : 'Removed from watch list'); return renderAll(); }
-  if (el.dataset.toggle) { const id = el.dataset.toggle, opening = activeSlot !== id; selectSlot(opening ? id : ''); if (opening) requestAnimationFrame(() => document.querySelector(`.slot[data-slot="${id}"]`)?.scrollIntoView({block:'start'})); return; }
+  if (el.dataset.toggle) { const id = el.dataset.toggle, opening = activeSlot !== id; selectSlot(opening ? id : ''); const pane = $('#pane-build'); pane.scrollTop = 0; if (opening && innerWidth <= 820) requestAnimationFrame(() => $('#secbar').scrollIntoView({block:'start'})); return; }
   if (el.dataset.pick !== undefined) { if (e.target.closest('a,details')) return; const [slot, id] = el.dataset.pick.split(':'); return pickPart(slot, id || ''); }
   if (el.dataset.preset) { viewingShared = false; shareNotices = []; applyPreset(el.dataset.preset); toast('Loaded ' + el.dataset.preset); return renderAll(); }
   if (el.dataset.loadb) { viewingShared = false; shareNotices = []; const b = load(LS.builds, {})[el.dataset.loadb]; sel = {...b.sel}; included = {...(b.included || {})}; spare = {...(b.spare || {})}; migrateIncludes(sel, included); sanitizeBundles(); toast('Loaded ' + el.dataset.loadb); return renderAll(); }
@@ -7432,6 +7450,15 @@ addEventListener('hashchange', () => {
 });
 /* ===== first screen: enter the builder, or come back to the first screen ===== */
 const SECTION_TAB = {'#builder':'build', '#guide':'guide', '#saved':'saves'};
+/* one-time "drag to rotate" tip: first-time visitors only (not returning sessions, not automated browsers unless ?tip=1) */
+const TIP_KEY = 'bmg.tip';
+const tipWanted = () => { try { if (/[?&]tip=1\b/.test(location.search)) return true; return !HOME.returning && !navigator.webdriver && !localStorage.getItem(TIP_KEY); } catch { return false; } };
+function hideTip(){ const t = $('#rotateTip'); if (!t || t.hidden) return; clearTimeout(hideTip.h); try { localStorage.setItem(TIP_KEY, '1'); } catch {} t.classList.add('out'); setTimeout(() => { t.hidden = true; }, 500); }
+function showTip(){
+  const t = $('#rotateTip'); if (!t || !t.hidden || HOME.on || !tipWanted()) return;
+  t.classList.remove('out'); t.hidden = false; clearTimeout(hideTip.h); hideTip.h = setTimeout(hideTip, 8000);
+}
+for (const ev of ['pointerdown', 'wheel', 'touchstart', 'keydown']) $('#view').addEventListener(ev, hideTip, {passive: true});
 function setHome(on){
   HOME.on = on;
   document.documentElement.classList.toggle('home-on', on);
@@ -7443,7 +7470,7 @@ function enterBuilder(tab){
   try { store.setItem('bmg.entered', '1'); } catch {}
   setHome(false);
   if (tab) showTab(tab);
-  renderAll();   // from here on the build is saved like before
+  renderAll(); showTip();   // from here on the build is saved like before
   window.scrollTo(0, 0); scene3d?.redraw?.();
 }
 $('#home').addEventListener('click', e => {
@@ -7461,6 +7488,7 @@ addEventListener('hashchange', () => {
   if (h.startsWith('#b=') && HOME.on) setHome(false);
 });
 setHome(HOME.on);
+showTip();
 if (!HOME.on && SECTION_TAB[location.hash]) showTab(SECTION_TAB[location.hash]);
 window.__share = {encodeBuild, decodeBuild, shareUrl, parseShareHash, currentBuild, get viewingShared(){ return viewingShared; }, get notices(){ return shareNotices; }};
 </script>

@@ -43,7 +43,7 @@ const UPPERS = {
   }
   // Shot: BCM complete upper auto-filled
   await p.evaluate(() => pickPart('upper','bcm-urg-16-mid-mcmr15')); await p.waitForTimeout(1200);
-  await p.evaluate(s => { secTab = slotSec(s); renderAll(); }, 'handguard').then(() => p.click('[data-toggle="handguard"]')).catch(()=>{});
+  await p.evaluate(s => { secTab = slotSec(s); activeSlot = ''; renderAll(); }, 'handguard').then(() => p.click('[data-toggle="handguard"]')).catch(()=>{});
   await p.screenshot({path:'shots-upper/bcm-complete-upper.png'});
   // Switching complete uppers clears the old host's parts
   await p.evaluate(() => pickPart('upper','aero-urg-m4e1-rone')); await p.waitForTimeout(400);
