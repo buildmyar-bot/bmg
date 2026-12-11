@@ -8,6 +8,8 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
   const errs = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && !/favicon|prices\.json|history\.json/.test(m.text())) errs.push(m.text()); });
+  // options of a slot in list order, without the "Your pick" row (a real part shown on top); a None pick stays in place
+  await p.addInitScript(() => { window.optEls = slot => { const r = [...document.querySelectorAll(`[data-slot="${slot}"] .opt`)]; const i = r.findIndex(e => e.classList.contains('on') && e.dataset.pick.split(':')[1]); if (i >= 0) r.splice(i, 1); return r; }; });
   await p.goto(url, {timeout:90000});
   await p.evaluate(() => { localStorage.clear(); });
   await p.reload(); await p.waitForTimeout(2000);
@@ -51,22 +53,22 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
   assert(def.every(s => s.selected === 'price-asc' && s.defaultSort === 'price-asc'), 'default should be price-asc: ' + JSON.stringify(def.filter(s => s.selected !== 'price-asc')));
 
   const barrelPrices = await p.evaluate(() => {
-    const ids = [...document.querySelectorAll('[data-slot="barrel"] .opt')].map(e => e.dataset.pick.split(':')[1]);
+    const ids = optEls('barrel').map(e => e.dataset.pick.split(':')[1]);
     return ids.map(id => unitPrice(byId[id]));
   });
   const barrelSorted = barrelPrices.slice().sort((a,b) => a-b);
   assert(JSON.stringify(barrelPrices) === JSON.stringify(barrelSorted), 'barrel not price-asc: ' + barrelPrices);
 
-  const supIds = await p.evaluate(() => [...document.querySelectorAll('[data-slot="suppressor"] .opt')].map(e => e.dataset.pick.split(':')[1]));
+  const supIds = await p.evaluate(() => optEls('suppressor').map(e => e.dataset.pick.split(':')[1]));
   assert(supIds[0] === '', 'None should be first on suppressor, got ' + supIds[0]);
-  const supPrices = await p.evaluate(() => [...document.querySelectorAll('[data-slot="suppressor"] .opt')].slice(1).map(e => unitPrice(byId[e.dataset.pick.split(':')[1]])));
+  const supPrices = await p.evaluate(() => optEls('suppressor').slice(1).map(e => unitPrice(byId[e.dataset.pick.split(':')[1]])));
   assert(JSON.stringify(supPrices) === JSON.stringify(supPrices.slice().sort((a,b)=>a-b)), 'suppressor parts not price-asc after None');
 
   // Biggest discount: largest % off first, then no-discount / no-live-price by price-asc; None stays first
   await p.waitForFunction(() => typeof liveState !== 'undefined' && liveState !== 'loading', {timeout:15000});
   await setSort('barrel', 'discount', 'upper');
   const disc = await p.evaluate(() => {
-    const rows = [...document.querySelectorAll('[data-slot="barrel"] .opt')].map(e => {
+    const rows = optEls('barrel').map(e => {
       const p = byId[e.dataset.pick.split(':')[1]];
       return {id:p.id, amt:discountAmt(p), price:unitPrice(p), badge:salePct(p)};
     });
@@ -82,7 +84,7 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
 
   await setSort('suppressor', 'discount', 'upper');
   const supDisc = await p.evaluate(() => {
-    const ids = [...document.querySelectorAll('[data-slot="suppressor"] .opt')].map(e => e.dataset.pick.split(':')[1]);
+    const ids = optEls('suppressor').map(e => e.dataset.pick.split(':')[1]);
     const rows = ids.slice(1).map(id => ({id, amt:discountAmt(byId[id]), price:unitPrice(byId[id])}));
     const expected = rows.slice().sort((a,b) => (b.amt - a.amt) || (a.price - b.price));
     return {none: ids[0], ok: JSON.stringify(rows.map(r => r.id)) === JSON.stringify(expected.map(r => r.id))};
@@ -92,23 +94,23 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
 
   // Brand A-Z
   await setSort('barrel', 'brand', 'upper');
-  const brands = await p.evaluate(() => [...document.querySelectorAll('[data-slot="barrel"] .opt .s')].map(e => e.textContent.split(' · ')[0]));
+  const brands = await p.evaluate(() => optEls('barrel').map(e => e.querySelector('.s').textContent.split(' · ')[0]));
   const brandsSorted = brands.slice().sort((a,b) => a.localeCompare(b, undefined, {sensitivity:'base'}));
   assert(JSON.stringify(brands) === JSON.stringify(brandsSorted), 'barrel brand sort failed: ' + brands);
 
   // Length on barrels
   await setSort('barrel', 'length', 'upper');
-  const lens = await p.evaluate(() => [...document.querySelectorAll('[data-slot="barrel"] .opt')].map(e => byId[e.dataset.pick.split(':')[1]].spec.length));
+  const lens = await p.evaluate(() => optEls('barrel').map(e => byId[e.dataset.pick.split(':')[1]].spec.length));
   assert(JSON.stringify(lens) === JSON.stringify(lens.slice().sort((a,b)=>a-b)), 'barrel length sort failed: ' + lens);
 
   // Capacity on mags
   await setSort('mag', 'capacity', 'lower');
-  const caps = await p.evaluate(() => [...document.querySelectorAll('[data-slot="mag"] .opt')].map(e => byId[e.dataset.pick.split(':')[1]].spec.rounds));
+  const caps = await p.evaluate(() => optEls('mag').map(e => byId[e.dataset.pick.split(':')[1]].spec.rounds));
   assert(JSON.stringify(caps) === JSON.stringify(caps.slice().sort((a,b)=>a-b)), 'mag capacity sort failed: ' + caps);
 
   // Magnification on optics: None first, then 1x dots, then 3x, then 6/8/10
   await setSort('optic', 'mag', 'upper');
-  const mags = await p.evaluate(() => [...document.querySelectorAll('[data-slot="optic"] .opt')].map(e => {
+  const mags = await p.evaluate(() => optEls('optic').map(e => {
     const id = e.dataset.pick.split(':')[1];
     return id ? opticMag(byId[id]) : 'NONE';
   }));
@@ -138,7 +140,7 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
     barrel: document.querySelector('[data-sort="barrel"]').value,
     mag: document.querySelector('[data-sort="mag"]').value,
     optic: document.querySelector('[data-sort="optic"]').value,
-    lens: [...document.querySelectorAll('[data-slot="barrel"] .opt')].map(e => unitPrice(byId[e.dataset.pick.split(':')[1]])),
+    lens: optEls('barrel').map(e => unitPrice(byId[e.dataset.pick.split(':')[1]])),
   }));
   assert(after.barrel === 'price-desc', 'barrel sort not restored: ' + after.barrel);
   assert(after.mag === 'capacity' && after.optic === 'mag', 'other slots not restored');

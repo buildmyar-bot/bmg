@@ -9,21 +9,28 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
   await p.goto(url); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(3000);
   const vis = () => p.$$eval('#slots .slot', els => els.filter(e => e.offsetParent).map(e => e.dataset.slot));
   const warns = () => p.evaluate(() => checkBuild().map(w => w.level + ':' + w.title));
-  // --- tabs
-  assert(JSON.stringify(await p.$$eval('.secs:not(.sub) button', e => e.map(x => x.dataset.sec))) === '["lower","upper","acc","all"]', 'top section tabs');
+  // --- steps (Lower > Upper > Accessories); empty optional slots fold into "+ Optional parts"; rail slots live under Accessories
+  assert(JSON.stringify(await p.$$eval('.steps .step', e => e.map(x => x.dataset.sec))) === '["lower","upper","acc"]', 'build steps');
   await p.click('[data-sec="lower"]'); let v = await vis();
-  assert(['lower','trigger','grip','selector','stock','mag'].every(s => v.includes(s)) && !v.includes('barrel'), 'lower tab slots: ' + v);
-  assert(!(await p.$('.secs.sub')), 'Rail sub-tab only shows under Upper');
+  assert(['lower','trigger','grip','stock','mag'].every(s => v.includes(s)) && !v.includes('barrel'), 'lower step slots: ' + v);
+  assert(!v.includes('selector'), 'empty optional selector should be folded: ' + v);
+  await p.click('[data-optfold="lower"]'); v = await vis(); assert(v.includes('selector'), 'selector appears when Optional parts is opened');
+  assert(!(await p.$('.secs')), 'old category chips are gone');
   await p.click('[data-sec="upper"]'); v = await vis();
-  assert(['upper','barrel','handguard','muzzle','suppressor','bcg','charging','optic','mount','buis','buisf'].every(s => v.includes(s)) && !v.includes('light'), 'upper tab slots: ' + v);
-  await p.click('[data-sec="rail"]'); v = await vis();
-  assert(JSON.stringify(v) === JSON.stringify(['light','lightmount','switch','laser','foregrip','qd','railcover']), 'rail sub-tab slots: ' + v);
-  assert(await p.$eval('.secs:not(.sub) [data-sec="upper"]', e => e.classList.contains('on')), 'Upper stays lit while on Rail');
-  await p.click('[data-sec="acc"]'); assert(JSON.stringify(await vis()) === '["sling"]', 'accessories tab');
-  await p.click('[data-sec="all"]'); assert((await vis()).length === (await p.evaluate(() => CAT.slots.length)), 'all tab shows every slot');
-  // clicking a part in 3D / selectSlot jumps to its section
+  assert(['upper','barrel','handguard','muzzle','bcg','charging','optic'].every(s => v.includes(s)) && !v.includes('light'), 'upper step slots: ' + v);
+  assert(!['suppressor','mount','buis','buisf'].some(s => v.includes(s)), 'empty optional upper slots should be folded: ' + v);
+  await p.click('[data-optfold="upper"]'); v = await vis();
+  assert(['suppressor','mount','buis','buisf'].every(s => v.includes(s)), 'folded upper slots appear when opened: ' + v);
+  await p.click('[data-sec="acc"]'); v = await vis();
+  assert(['light','lightmount','switch','laser','foregrip','qd','railcover','sling'].every(s => v.includes(s)) && v.length === 8, 'accessories step (rail + sling): ' + v);
+  assert(await p.$eval('.steps [data-sec="acc"]', e => e.classList.contains('on')), 'Accessories step lit');
+  // every slot is still reachable through the three steps
+  const reach = new Set();
+  for (const st of ['lower','upper','acc']) { await p.click(`[data-sec="${st}"]`); (await vis()).forEach(x => reach.add(x)); }
+  assert(reach.size === (await p.evaluate(() => CAT.slots.length)), 'every slot reachable via the steps: ' + reach.size);
+  // clicking a part in 3D / selectSlot jumps to its step
   await p.click('[data-sec="lower"]'); await p.evaluate(() => selectSlot('laser', true)); await p.waitForTimeout(300);
-  assert((await vis()).includes('laser'), 'selectSlot should switch to the Rail tab');
+  assert((await vis()).includes('laser') && await p.$eval('.steps [data-sec="acc"]', e => e.classList.contains('on')), 'selectSlot should switch to the Accessories step');
   // None option on optional accessory slots
   for (const s of ['suppressor','light','laser','sling','selector','mount']) assert(await p.$(`[data-pick="${s}:"]`), 'None option missing for ' + s);
   // --- counts
@@ -97,8 +104,8 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
   assert(['Suppressor','Rail accessories','Sling','Back-up iron sights'].every(t => g.includes(t)), 'guide steps: ' + g);
   // mobile: tabs fit, no page-wide horizontal overflow
   const m = await b.newPage({viewport:{width:390,height:844}}); await m.goto(url); await m.waitForTimeout(2500);
-  const mo = await m.evaluate(() => ({over: document.documentElement.scrollWidth - innerWidth, tabs: [...document.querySelectorAll('.secs button')].every(b => b.offsetHeight > 0 && b.offsetHeight < 44)}));
-  assert(mo.over <= 1 && mo.tabs, 'mobile layout: ' + JSON.stringify(mo));
+  const mo = await m.evaluate(() => ({over: document.documentElement.scrollWidth - innerWidth, tabs: [...document.querySelectorAll('.steps .step')].every(b => b.offsetHeight > 0 && b.offsetHeight < 44), accLabel: document.querySelector('.steps [data-sec="acc"]').innerText.replace(/\s+/g,' ').trim()}));
+  assert(mo.over <= 1 && mo.tabs && /\(opt\.\)/.test(mo.accLabel), 'mobile layout (steps fit, "(opt.)" readable): ' + JSON.stringify(mo));
   assert(!errs.length, 'page errors: ' + errs.join(' | '));
   console.log('test-v5 PASS', JSON.stringify({sample: pay.slice(0, 80) + '…'}));
   await b.close();

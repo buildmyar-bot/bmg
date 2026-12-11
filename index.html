@@ -59,10 +59,25 @@
   header h1{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;font-size:18px;font-weight:600;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
   header h1 small{color:var(--faint);font-family:var(--mono);font-weight:400;letter-spacing:.04em;text-transform:none;margin-left:10px;font-size:12px}
   .hsum{display:flex;align-items:center;gap:14px}
-  .tot{text-align:right;line-height:1.05}
-  header .total{font-family:var(--disp);font-size:32px;font-weight:700;color:var(--text);letter-spacing:.01em;font-variant-numeric:tabular-nums}
-  .tmsrp{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:2px}
-  #shareBtn{flex:none;white-space:nowrap}
+  .tot{text-align:right;line-height:1}
+  .tlabel{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;color:var(--mute);margin-bottom:1px}
+  header .total{font-family:var(--disp);font-size:32px;font-weight:700;color:var(--text);letter-spacing:.01em;font-variant-numeric:tabular-nums;line-height:1}
+  .badge[hidden]{display:none}
+  .btn.more{width:42px;height:40px;padding:0;display:grid;place-items:center;font-size:22px;letter-spacing:1px;line-height:1;flex:none}
+  .btn.more[aria-expanded=true]{border-color:var(--khaki);background:var(--panel3)}
+  /* More menu */
+  .menu{position:absolute;right:14px;top:calc(var(--hh) - 4px);width:min(320px,calc(100vw - 28px));background:#141613;border:1px solid var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.55);z-index:40}
+  .menu[hidden],.menu [hidden]{display:none}
+  .menu .mi{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;padding:12px 16px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font-size:15px;text-align:left;cursor:pointer}
+  .menu button.mi:hover,.menu button.mi:focus-visible{background:var(--panel3)}
+  .menu .mi.static{cursor:default}
+  .menu .mi .sub{color:var(--mute);font-size:13px;text-align:right}
+  .menu .mi .sub.ok{color:var(--ok)}
+  .menu .mi.stack{flex-direction:column;align-items:flex-start;gap:2px}.menu .mi.stack .sub{text-align:left}
+  .menu .mi.bad .sub{color:var(--warn)}.menu .mi.bad.err .sub{color:var(--err)}
+  .menu .mi.off{opacity:.5}
+  .menu .mg{padding:12px 16px 6px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .menu .mi:first-child{border-top:0}
   .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 4px;border-radius:0;font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer;border:1px solid transparent}
   .badge::before{content:'';width:7px;height:7px;border-radius:0;background:currentColor}
   .b-err{background:#e5604f1f;color:var(--err);border-color:#e5604f66}.b-warn{background:#e3b04b1c;color:var(--warn);border-color:#e3b04b66}.b-ok{background:#86a86a14;color:var(--ok);border-color:#86a86a66}
@@ -75,10 +90,6 @@
   main{display:grid;grid-template-columns:minmax(0,1fr) 440px;flex:1;min-height:0}
   #view{position:relative;min-height:300px;overflow:hidden;background:radial-gradient(80% 70% at 50% 42%,#2b2f28 0%,#1a1c18 50%,#0e0f0d 100%)}
   #view canvas{display:block;width:100%;height:100%;touch-action:none}
-  #viewSel{position:absolute;left:16px;top:16px;max-width:calc(100% - 180px);background:rgba(12,13,11,.78);border:1px solid var(--line);padding:6px 11px;border-radius:0;font-family:var(--mono);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #viewHint{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;color:var(--faint);font-family:var(--mono);font-size:11px;pointer-events:none;background:none;padding:0;border-radius:0;white-space:nowrap}
-  .vtools{position:absolute;right:16px;top:16px;display:flex;gap:6px;z-index:2}
-  .vtools .btn{background:rgba(12,13,11,.78);padding:6px 12px;font-size:15px}
   #exitCompare{position:absolute;right:16px;top:16px;display:none;z-index:3}
   #glFail{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--mute);padding:20px;text-align:center}
   aside{display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--panel);min-height:0}
@@ -91,6 +102,7 @@
   .pane.on{display:block}
   /* compatibility: one compact status line, problems listed under it */
   .warns{margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
+  .warns:empty{display:none}
   .w{padding:8px 12px;border-radius:0;font-size:14px;border:1px solid;border-left-width:3px;line-height:1.4}
   .w.error{background:#e5604f12;border-color:#e5604f66}
   .w.warn{background:#e3b04b0f;border-color:#e3b04b55}
@@ -98,6 +110,11 @@
   .w.ok{background:#86a86a14;border-color:#86a86a66;color:#c9d6bd}
   .w b{display:block;margin-bottom:1px;font-size:15px;color:var(--text)}
   .w.error b{color:#ff8e7e}.w.warn b{color:var(--warn)}.w.ok b{color:var(--ok);display:inline;margin-right:6px}
+  .fitbanner{display:flex;flex-direction:column;gap:2px;padding:10px 14px;margin-bottom:8px;border:1px solid;border-left-width:4px;font-size:14px}
+  .fitbanner b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:19px;font-weight:700}
+  .fitbanner span{color:#d9d7cb}
+  .fitbanner.err{background:#e5604f1c;border-color:#e5604f;}.fitbanner.err b{color:#ff8e7e}
+  .fitbanner.warn{background:#e3b04b17;border-color:#e3b04b}.fitbanner.warn b{color:var(--warn)}
   details.w{padding:7px 12px}
   details.w summary{cursor:pointer;list-style:none}
   details.w summary::-webkit-details-marker{display:none}
@@ -109,62 +126,92 @@
   details.notes>summary::-webkit-details-marker{display:none}
   details.notes[open]>summary{margin-bottom:5px}
   details.notes .w{margin-bottom:5px}
-  /* build sections */
-  .secs{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .secs::-webkit-scrollbar{display:none}
-  .secs button{flex:1 0 auto;padding:6px 12px 5px;border-radius:0;border:1px solid var(--line2);background:none;cursor:pointer;white-space:nowrap;font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:16px;font-weight:600;color:var(--mute)}
-  .secs button:hover{color:var(--text)}
-  .secs button.on{background:var(--khaki);border-color:var(--khaki);color:#16140e}
-  .secs.sub{margin-top:-2px}
-  .secs.sub button{flex:0 0 auto;padding:3px 10px 2px;font-size:14px;border-radius:0}
-  .secs.sub button.on{background:#d9743a22;color:var(--acc2);border-color:#d9743a99}
-  .secs .cnt{opacity:.65;font-weight:500;margin-left:5px;font-size:13px}
-  .secs .dot{color:var(--err);margin-left:3px}
+  /* build steps: Lower > Upper > Accessories */
+  .steps{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:2px 0 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .step{display:flex;align-items:center;gap:7px;flex:none;background:none;border:0;padding:2px 0;cursor:pointer;font-family:var(--disp);text-transform:uppercase;letter-spacing:.07em;font-weight:600;font-size:17px;color:var(--mute);white-space:nowrap}
+  .step:hover{color:var(--text)}
+  .step{border-bottom:2px solid transparent}
+  .step.on{border-bottom-color:var(--acc)}
+  .step .n{width:24px;height:24px;border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);font-size:12px;letter-spacing:0;font-weight:500}
+  .step.done{color:var(--text)}.step.done .n{border-color:var(--ok);color:var(--ok)}
+  .step.on{color:var(--text)}.step.on .n{background:var(--acc);border-color:var(--acc);color:#15110c}
+  .step.on.done .n{background:none;border-color:var(--ok);color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+  .step .c{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:0;text-transform:none;font-weight:400}
+  .step .c .sh{display:none}
+  .step .dot{width:8px;height:8px;background:var(--err);display:inline-block}.step .dot.warn{background:var(--warn)}
+  .steps .arrow{color:var(--faint);font-size:16px;flex:none}
   .slot.hid{display:none}
   .sechint{display:none}
   tr.sech td{background:var(--panel2);font-family:var(--disp);font-weight:700;color:var(--acc2);font-size:14px;text-transform:uppercase;letter-spacing:.1em}
-  /* category list -> part choice */
+  /* slot rows: slot name, part name, price. Opening one shows "Your pick" and the other options */
   .slot{border:1px solid var(--line);border-radius:0;margin-bottom:6px;background:var(--panel2);transition:border-color .15s}
   .slot:hover{border-color:var(--line2)}
-  .slot.sel{border-color:var(--acc);background:var(--panel2);box-shadow:none}
-  .slot-h{display:grid;grid-template-columns:4px minmax(0,1fr) auto 14px;align-items:center;gap:12px;padding:9px 12px;cursor:pointer;min-height:54px}
+  .slot.sel{border-color:var(--acc)}
+  .slot-h{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;align-items:center;gap:12px;padding:9px 14px;cursor:pointer;min-height:54px}
   .slot-h::after{content:'›';color:var(--faint);font-size:20px;transition:transform .15s;text-align:center}
   .slot.sel .slot-h::after{transform:rotate(90deg);color:var(--acc)}
-  .swatch{width:4px;height:30px;border-radius:0;flex:none;background:var(--line2)}
-  .slot.sel .swatch{background:var(--acc)}
   .slot-h .lab{min-width:0;display:flex;flex-direction:column}
   .slot-h .nm{font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;font-weight:600;font-size:19px;line-height:1.15}
   .slot-h .cur{min-width:0;color:var(--mute);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .slot-h .pr{font-family:var(--disp);font-weight:700;font-size:22px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-  .opts{display:none;padding:0 12px 12px;border-top:1px solid var(--line);background:#141613}
+  .slot-h .pr small{display:block;font-family:Barlow,sans-serif;font-size:12.5px;color:var(--khaki);font-weight:500;letter-spacing:0;line-height:1.2}
+  .slot.sel .slot-h .pr{display:none}
+  .slot.sel .slot-h{grid-template-columns:minmax(0,1fr) 14px}
+  .slot.sel .slot-h .cur{display:none}
+  .slot.sel .slot-h .incl{display:none}
+  .slot-h .incl{margin-top:2px;padding:0;background:none;font-weight:500;font-size:12px;color:var(--khaki)}
+  .opt .s .incl{margin-left:8px;padding:0;background:none;font-size:12px}
+  .fitflag{display:inline-block;margin-left:8px;padding:0 6px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.02em;vertical-align:2px;text-transform:none;border:1px solid}
+  .fitflag.err{color:#ff8e7e;border-color:#e5604f88;background:#e5604f18}.fitflag.warn{color:var(--warn);border-color:#e3b04b77;background:#e3b04b14}
+  .nfa{display:inline-flex;align-items:center;margin-left:6px;padding:0 5px;border:1px solid #e3b04b88;background:#e3b04b14;color:var(--warn);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.02em;cursor:pointer;vertical-align:1px;line-height:1.5;border-radius:0}
+  .nfa::before{content:'\26A0';margin-right:3px;font-size:10px}
+  .slot-h .nfa{cursor:inherit}
+  .optfold{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;border:1px dashed var(--line2);background:none;color:var(--mute);margin:4px 0 8px;font-size:14px;text-align:left;cursor:pointer}
+  .optfold:hover{border-color:var(--khaki);color:var(--text)}
+  .optfold b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:17px;color:var(--text);white-space:nowrap}
+  .optfold span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+  .optfold.hid{display:none}
+  .opts{display:none;padding:2px 12px 12px;border-top:1px solid var(--line);background:#141613}
   .slot.sel .opts{display:block}
-  .opts-tools{display:flex;align-items:center;gap:8px;margin:12px 0 4px}
-  .sort{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-width:0;flex:1}
-  .sort select{background:var(--panel);border:1px solid var(--line2);border-radius:0;padding:5px 8px;min-height:34px;max-width:100%;color:var(--text);flex:1}
-  .cmp{white-space:nowrap;font-size:15px}
-  .finishes{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 2px;font-size:13px;color:var(--mute)}
+  .ogrp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 4px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .ogrp .sort{display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;letter-spacing:0;text-transform:none;font-size:12px;color:var(--mute)}
+  .ogrp .sort select{background:none;border:0;border-bottom:1px solid var(--line2);border-radius:0;padding:2px 0;min-height:26px;max-width:170px;color:var(--khaki);font-family:var(--mono);font-size:12px;cursor:pointer}
+  .ogrp .sort select option{background:var(--panel);color:var(--text)}
+  .finishes{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 2px;font-size:13px;color:var(--mute)}
   .fin{width:24px;height:24px;border-radius:0;border:2px solid var(--line2);cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px #141613}
   .fin.on{border-color:var(--acc)}
   .finishes .fn{color:var(--text);font-weight:600}
-  .opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:0;margin-top:6px;cursor:pointer;background:var(--panel)}
-  .opt:hover{border-color:var(--line2)}
-  .opt.on{border-color:var(--acc);background:linear-gradient(0deg,#d9743a12,#d9743a12),var(--panel)}
+  .opt{display:grid;grid-template-columns:18px minmax(0,1fr) auto 26px;gap:10px;align-items:center;padding:11px 4px;border-top:1px solid var(--line);cursor:pointer}
+  .ogrp + .optw .opt,.ogrp + .optw.first .opt{border-top:0}
+  .opt:hover{background:#ffffff06}
+  .opt .rd{width:16px;height:16px;border:1px solid var(--line2);border-radius:50%}
+  .opt.on .rd{border-color:var(--acc);background:radial-gradient(circle,var(--acc) 0 5px,transparent 6px)}
   .opt .t{font-weight:500;font-size:15px;line-height:1.3}
-  .opt.on .t::before{content:'✓ ';color:var(--acc)}
-  .opt .s{color:var(--mute);font-size:13px;grid-column:1}
-  .opt .p{text-align:right;font-family:var(--disp);font-weight:700;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
-  .opt .act{grid-column:1/3;display:flex;gap:10px;justify-content:flex-start;align-items:center;margin-top:5px}
+  .opt .s{color:var(--mute);font-size:13px;margin-top:1px}
+  .opt .p{text-align:right;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .opt .p small{display:block;font-family:Barlow,sans-serif;font-size:12px;font-weight:500;letter-spacing:0;color:var(--khaki)}
+  .opt .info{width:24px;height:24px;padding:0;border:1px solid var(--line2);background:none;display:grid;place-items:center;font-family:Georgia,serif;font-style:italic;font-size:13px;color:var(--khaki);cursor:pointer;border-radius:0;line-height:1}
+  .opt .info:hover{border-color:var(--khaki)}
+  .opt .info[aria-expanded=true]{background:var(--khaki);color:#16140e;border-color:var(--khaki)}
+  .det{margin:0 0 8px 28px;padding:10px 14px 12px;border-left:2px solid var(--khaki);background:#181a16;font-size:13.5px}
+  .det .specs{color:#c9c8bd}
+  .det .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin-top:8px}
+  .det .kv div:nth-child(odd){color:var(--mute)}
+  .det .kv .sale{color:var(--ok)}
+  .det .dnote{margin-top:8px;color:var(--mute);font-size:12.5px}
+  .det .dnote.warn{color:var(--warn)}
+  .det .dh{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .det .hist{margin-top:6px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mute);line-height:1.5}
+  .det .hist svg{background:var(--bg);border:1px solid var(--line);border-radius:0;flex:none}
+  .det .dacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .det .dacts .btn{padding:5px 10px 4px;font-size:14px;letter-spacing:.06em;white-space:nowrap;text-decoration:none;display:inline-block}
+  .det .dacts .watch.on{border-color:var(--acc);color:var(--acc2)}
   .approx{font-family:var(--mono);font-size:11px;color:var(--warn);font-weight:500}
   .now{font-weight:700}.now.sale{color:var(--ok)}
   .msrp{font-family:var(--mono);font-size:11.5px;color:var(--mute);font-weight:400}
   .sale-b{display:inline-block;background:#86a86a24;color:var(--ok);border:1px solid #86a86a55;border-radius:0;padding:0 5px;font-family:var(--mono);font-size:11.5px;font-weight:500}
   .stk{font-size:12.5px;font-weight:600}.stk.in{color:var(--ok)}.stk.out{color:#d98a73}
-  .pbar{font-family:var(--mono);font-size:11px;color:var(--faint);margin:12px 2px 2px}
-  .opt details{grid-column:1/3;font-size:13px;color:var(--mute)}
-  .opt summary{cursor:pointer;color:var(--khaki);display:inline-block}
-  .opt .hist{margin-top:4px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  .opt .hist svg{background:var(--bg);border:1px solid var(--line);border-radius:0}
-  .opt .pnote{font-size:12.5px;color:var(--mute);grid-column:1/3;margin-top:2px}
   .incl{display:inline-block;background:#b9ab8622;color:var(--khaki);border-radius:0;padding:0 6px;font-size:12.5px;font-weight:600}
   td.r .incl{display:none}   /* the part cell already says 'Included with ...' */
   .tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:0;font-family:var(--mono);font-size:11.5px;font-weight:500;vertical-align:1px;white-space:nowrap}
@@ -172,8 +219,6 @@
   .tag.fix{background:rgba(150,160,150,.14);color:#aab0a0;border:1px solid rgba(150,160,150,.4)}
   .spare{font-size:13px;color:var(--mute);margin:4px 0 0;grid-column:1/3}
   .saved.hot{border-left:3px solid var(--ok);padding-left:8px;background:#86a86a12}
-  .opt a{color:var(--khaki);font-size:13px;text-decoration:none}
-  .opt a:hover{text-decoration:underline}
   .watch{background:none;border:1px solid var(--line2);border-radius:0;padding:1px 10px;font-family:var(--mono);font-size:12px;cursor:pointer;color:var(--khaki)}
   .watch:hover{border-color:var(--khaki)}
   .watch.on{border-color:var(--acc);color:var(--acc2)}
@@ -187,7 +232,12 @@
   ol.guide{padding-left:22px;margin:0}
   ol.guide li{margin-bottom:14px}
   ol.guide li::marker{font-family:var(--mono);color:var(--acc);font-size:13px}
-  ol.guide .tool{color:var(--mute);font-size:13px}
+  ol.guide .tool{color:var(--mute);font-size:13px;margin-top:3px}
+  ol.guide .tool summary{cursor:pointer;color:var(--khaki);list-style:none;display:inline-block}
+  ol.guide .tool summary::-webkit-details-marker{display:none}
+  ol.guide .tool summary::after{content:' ›'}
+  ol.guide .tool[open] summary{margin-bottom:2px}
+  details.notes.adv{margin-top:14px}
   .safety{background:#e5604f10;border:1px solid #e5604f55;border-left-width:3px;border-radius:0;padding:9px 12px;margin:6px 0;font-size:14px}
   .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
   .btn{background:transparent;border:1px solid var(--line2);border-radius:0;padding:7px 14px 6px;cursor:pointer;font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:16px;color:var(--text);line-height:1.2}
@@ -206,7 +256,7 @@
   #home::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
   html.home-on #home{display:flex}
   html.home-on body{overflow:hidden}
-  html.home-on header,html.home-on main,html.home-on #shareBar{visibility:hidden}
+  html.home-on header,html.home-on main,html.home-on #shareBar,html.home-on #moreMenu{visibility:hidden}
   #home>*{position:relative}
   .h-nav{display:flex;align-items:center;gap:14px;height:76px;padding:0 clamp(18px,4.4vw,64px);border-bottom:1px solid var(--line);flex:none}
   .h-nav .logo{height:34px;font-size:26px;padding:3px 11px 0;text-decoration:none}
@@ -240,7 +290,9 @@
   .h-feat h3{font-size:26px;letter-spacing:.04em;margin:6px 0 6px;color:var(--text)}
   .h-feat p{margin:0;color:var(--mute);font-size:15px;max-width:260px}
 
-  @media (max-width:1100px){ main{grid-template-columns:minmax(0,1fr) 400px} }
+  @media (max-width:1100px){ main{grid-template-columns:minmax(0,1fr) 400px}
+    .step .c .lg{display:none}.step .c .sh{display:inline}.step .c{font-size:12.5px;color:var(--mute)}
+    .step{font-size:16px;gap:6px;letter-spacing:.05em}.steps{gap:6px} }
   @media (max-width:900px){
     .h-hero{grid-template-columns:minmax(0,1fr);min-height:0}
     .h-copy{padding-bottom:8px}
@@ -259,29 +311,32 @@
     header{position:sticky;top:0;gap:8px;padding:0 12px}
     header h1{display:none}
     .logo{height:28px;font-size:20px}
-    header .total{font-size:24px}
-    .tmsrp{font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:.02em}
+    header .total{font-size:26px}
     .hsum{gap:8px}
     .badge{padding:4px 8px 3px;font-size:14px;gap:5px}
-    #shareBtn{padding:6px 10px 5px;font-size:15px}
+    .btn.more{width:40px;height:38px}
     main{display:block}
     #view{position:sticky;top:var(--hh);height:38vh;min-height:230px;z-index:3;border-bottom:1px solid var(--line)}
     aside{border-left:0}
     .tabs button{font-size:17px;letter-spacing:.08em}
-    .secs{gap:4px}
-    .secs button{padding:6px 9px 5px;font-size:15px;letter-spacing:.04em}
+    .steps{gap:7px}
+    .step{font-size:16px;gap:6px;letter-spacing:.05em}
+    .step .c .lg{display:none}.step .c .sh{display:inline}
+    .step .c{font-size:12.5px;color:var(--mute);margin-left:-2px}
     .pane{overflow:visible;padding:12px}
-    #viewHint{display:none}
-    #viewSel{left:10px;top:10px;max-width:calc(100% - 120px);font-size:11.5px}
-    .vtools{right:8px;top:8px}
-    .opts-tools{flex-wrap:wrap}
-    .sort select{min-height:38px}
+    .slot{scroll-margin-top:calc(var(--hh) + max(38vh,230px) + 8px)}
+    .ogrp .sort select{min-height:32px}
+    .opt{padding:12px 2px}
+    .opt .info{width:30px;height:30px}
+    .opt{grid-template-columns:18px minmax(0,1fr) auto 30px}
+    .det{margin-left:12px}
     .h-nav{height:62px}
     .h-nav nav,.h-nav .nm{display:none}
     .h-nav .btn{margin-left:auto}
     .h-copy h2{font-size:clamp(56px,17vw,80px)}
     .h-cta .btn{width:100%;justify-content:center;height:54px}
   }
+  @media (max-width:400px){ .step{font-size:15px;gap:5px;letter-spacing:.03em}.steps{gap:5px}.step .n{width:22px;height:22px} }
 </style>
 </head>
 <body>
@@ -312,13 +367,25 @@
   </div>
 </div>
 <header>
-  <div class="brand"><button type="button" class="logo" data-home title="Back to the first screen" aria-label="BMG home">BMG</button><h1>AR-15 Builder <small>3D parts planner</small></h1></div>
+  <div class="brand"><button type="button" class="logo" data-home title="Back to the first screen" aria-label="BMG home">BMG</button><h1>AR-15 Builder</h1></div>
   <div class="hsum">
-    <span id="warnBadge" class="badge b-ok" role="button" tabindex="0" title="Compatibility">Fits</span>
-    <div class="tot"><div class="total" id="total">$0</div><div class="tmsrp" id="totalMsrp"></div></div>
+    <span id="warnBadge" class="badge b-ok" role="button" tabindex="0" title="Fit problems" hidden>Fits</span>
+    <div class="tot"><div class="tlabel">Total</div><div class="total" id="total">$0</div></div>
   </div>
-  <button class="btn" type="button" id="shareBtn">Share</button>
+  <button class="btn more" type="button" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu" aria-label="More">⋯</button>
 </header>
+<div id="moreMenu" class="menu" role="menu" aria-label="More" hidden>
+  <button type="button" class="mi" role="menuitem" id="shareBtn"><span>Share this build</span><span class="sub">copy link</span></button>
+  <button type="button" class="mi" role="menuitem" data-menu="saves"><span>Save / saved builds</span><span class="sub">Saved tab</span></button>
+  <button type="button" class="mi" role="menuitem" data-menu="fit"><span>Fit check</span><span class="sub" id="menuFit"></span></button>
+  <div class="mg">Price details</div>
+  <div class="mi static"><span>MSRP total</span><span class="sub num" id="menuMsrp"></span></div>
+  <div class="mi static" id="menuSaveRow"><span>You save</span><span class="sub num ok" id="menuSave"></span></div>
+  <div class="mi static stack"><span>Live prices</span><span class="sub" id="menuLive"></span></div>
+  <div class="mg">3D view</div>
+  <button type="button" class="mi" role="menuitem" id="resetView"><span>Reset view</span><span class="sub"></span></button>
+  <button type="button" class="mi" role="menuitem" id="menuCompare"><span>Compare parts in 3D</span><span class="sub" id="menuCompareSub"></span></button>
+</div>
 <div id="shareBar" class="sharebar" hidden>
   <b>Viewing a shared build</b>
   <span id="shareNotes" class="notes"></span>
@@ -327,9 +394,6 @@
 </div>
 <main>
   <section id="view">
-    <div id="viewSel"></div>
-    <div id="viewHint">Drag to rotate · scroll/pinch to zoom · tap a part to select it</div>
-    <div class="vtools"><button class="btn" type="button" id="resetView" title="Reset the camera">Reset view</button></div>
     <button class="btn pri" id="exitCompare">← Back to rifle</button>
     <div id="glFail">3D view could not start (WebGL unavailable). The builder still works.</div>
   </section>
@@ -340,7 +404,7 @@
       <button data-tab="guide">Guide</button>
       <button data-tab="saves">Saved</button>
     </nav>
-    <div class="pane on" id="pane-build"><div class="warns" id="warns"></div><div id="secbar"></div><div id="slots"></div><div class="pbar" id="pbar"></div></div>
+    <div class="pane on" id="pane-build"><div id="secbar"></div><div class="warns" id="warns"></div><div id="slots"></div></div>
     <div class="pane" id="pane-list"></div>
     <div class="pane" id="pane-guide"></div>
     <div class="pane" id="pane-saves"></div>
@@ -4867,7 +4931,7 @@ let watch = load(LS.watch, {});
 let included = load(LS.incl, {}) || {};
 let spare = load(LS.spare, {}) || {};
 let slotSort = load(LS.sort, {}) || {};
-let activeSlot = 'barrel';
+let activeSlot = '';   // the slot that is open (focus mode); '' = all rows closed
 /* Build-pane section tabs: Lower | Upper (sub-tabs: Upper parts | Rail) | Accessories | All */
 /* ===== factory colors: only colors the maker lists for that exact product (Magpul: same page and same price, checked 2026-12-05;
    BCM: separate FDE product page). Color is a 3D preview; the price and link shown stay those of the listed SKU unless a url is given. ===== */
@@ -4903,11 +4967,12 @@ let finish = (() => { try { return JSON.parse(localStorage.getItem('ar15.finish'
 function finishOf(id){ const c = finish[id]; return finishList(id).some(f => f.c === c) ? c : null; }
 function finishHex(id){ const c = finishOf(id); return c && c !== 'Black' ? FINISH_HEX[c] : null; }
 function setFinish(id, c){ if (c === 'Black') delete finish[id]; else finish[id] = c; try { localStorage.setItem('ar15.finish', JSON.stringify(finish)); } catch {} }
-const SECTIONS = [['lower','Lower'],['upper','Upper'],['acc','Accessories'],['all','All']];
-const SUBSECTIONS = [['upper','Upper parts'],['rail','Rail']];
-const SEC_HINT = {lower:'Lower receiver, parts kit, fire controls, buffer system, stock and magazine.', upper:'Upper, barrel, gas system, handguard, muzzle, suppressor, BCG, optic and sights.', rail:'Things that bolt onto the handguard: light, switch, laser, grip, sling mount, covers.', acc:'Gear that goes with the rifle.', all:'Every slot on one page.'};
+const STEPS = [['lower','Lower'],['upper','Upper'],['acc','Accessories']];   // rail slots live under Accessories
 const slotSec = id => CAT.slots.find(s => s.id === id)?.section || 'upper';
-let secTab = slotSec(activeSlot);
+const stepOf = id => { const sec = slotSec(id); return sec === 'rail' ? 'acc' : sec; };
+let secTab = 'upper';          // current step: lower | upper | acc (rail is folded into acc; 'all' only for scripts)
+let infoOpen = '';             // part id whose details panel is open
+const optOpen = {acc: true};   // step -> list the empty optional slots (Accessories is all optional, so it starts open)
 const part = slot => sel[slot] ? byId[sel[slot]] : null;
 
 /* Bundled / "included with" parts: any catalog part may declare includes:[{slot, part}].
@@ -4985,7 +5050,7 @@ pickPart.quiet = function(slot, id){
   activeSlot = slot;
 };
 
-if (!Object.keys(sel).length) { applyPreset('Starter build'); activeSlot = 'barrel'; }
+if (!Object.keys(sel).length) { applyPreset('Starter build'); activeSlot = ''; }
 migrateIncludes(sel, included);
 sanitizeBundles();
 
@@ -5357,28 +5422,48 @@ function stockTag(e){ return e.inStock === true ? '<div class="stk in">In stock<
 const adjPill = p => p?.spec && p.spec.adj != null ? ` <span class="tag ${p.spec.adj ? 'adj' : 'fix'}">${p.spec.adj ? 'Adjustable' : 'Fixed'}</span>` : '';
 function inclTag(slot){ return bundled(slot, sel[slot]) ? `<div class="incl">Included with ${esc(hostLabel(included[slot]))}</div>` : ''; }
 function spareNote(slot){ const sp = spare[slot], p = sp && byId[sp.partId]; return p ? `<div class="spare">The included ${esc(p.brand + ' ' + p.name)} is spare and not refunded.</div>` : ''; }
-function priceHTML(o, slot){ slot = slot || o.slot;
-  if (bundled(slot, o.id)) return `$0.00${inclTag(slot)}<div class="msrp">covered (MSRP ${fmt(o.price)})</div>`;
-  const e = live(o.id), pct = salePct(o), ap = o.approx ? '<div class="approx">approx</div>' : '';
-  if (!e) return fmt(o.price) + ap;
-  return `<span class="now ${pct?'sale':''}">${fmt(e.price)}</span>` + (pct ? `<div class="msrp"><s>${fmt(o.price)}</s> <span class="sale-b">−${pct}%</span></div>` : `<div class="msrp">MSRP ${fmt(o.price)}</div>`) + (o.approx ? ap : '') + stockTag(e);
+const NFA_TIP = 'Under 16": a rifle built with this barrel is a short-barreled rifle (SBR), an NFA item. Open Fit check for the current federal status.';
+function nfaLen(o, slot){ slot = slot || o.slot; if (slot === 'barrel') return o.spec?.length; if (slot === 'upper') return includedBarrelLen(o); return null; }
+const isSBR = (o, slot) => { const l = nfaLen(o, slot); return typeof l === 'number' && l > 0 && l < 16; };
+const nfaIcon = (o, slot) => isSBR(o, slot) ? `<button type="button" class="nfa" data-nfa title="${esc(NFA_TIP)}" aria-label="SBR / NFA item. ${esc(NFA_TIP)}">SBR/NFA</button>` : '';
+// the price shown on a row: live price if we have one, else MSRP; "Included" when a host part covers it
+function optPrice(o, slot){
+  if (bundled(slot, o.id)) return '<small>Included</small>';
+  const e = live(o.id);
+  return fmt(e ? e.price : o.price) + (o.approx ? '<small class="approx">approx</small>' : '') + (e && e.inStock === false ? '<small class="stk out">Out of stock</small>' : '');
 }
 function sparkSVG(days){
-  const W = 140, H = 34, v = days.map(d => d[1]), lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1;
+  const W = 110, H = 30, v = days.map(d => d[1]), lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1;
   const pts = days.map((d, i) => [days.length < 2 ? W/2 : 3 + i * (W - 6) / (days.length - 1), H - 4 - (d[1] - lo) / r * (H - 8)]);
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-label="price history"><polyline fill="none" stroke="#d9743a" stroke-width="1.6" points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>${pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" fill="#f0a830"/>`).join('')}</svg>`;
 }
-function histHTML(o){
+function histPanel(o){
   if (liveState !== 'ok') return '';
   const st = LIVE.parts[o.id]; if (!st) return '';
   const src = `<a href="${esc(st.url || o.url)}" target="_blank" rel="noopener">source ↗</a>`;
-  if (st.status !== 'ok') return `<details><summary>Price tracking</summary><div class="note">${st.status === 'blocked' ? 'This retailer blocks automated price checks, so only the MSRP is shown.' : st.note && /not tracked/.test(st.note) ? 'Not tracked live: no single product page the checker can read (see the note on this part).' : 'No live price could be read from this page.'} ${src}</div></details>`;
+  if (st.status !== 'ok') return `<div class="dh">Price tracking</div><div class="dnote">${st.status === 'blocked' ? 'This retailer blocks automated price checks, so only the MSRP is shown.' : st.note && /not tracked/.test(st.note) ? 'Not tracked live: no single product page the checker can read (see the note on this part).' : 'No live price could be read from this page.'} ${src}</div>`;
   const h = HIST[o.id], days = h?.days || [];
-  return `<details><summary>Price history${h?.low ? ' · low ' + fmt(h.low.price) : ''}</summary>
-    <div class="hist">${days.length >= 2 ? sparkSVG(days) : ''}<div>
-      ${h?.low ? `Lowest seen: <b>${fmt(h.low.price)}</b> (${ctDay(h.low.date)})<br>` : ''}
+  return `<div class="dh">Price history</div><div class="hist">${days.length >= 2 ? sparkSVG(days) : ''}<div>
+      ${h?.low ? `Lowest seen <b>${fmt(h.low.price)}</b> (${ctDay(h.low.date)})<br>` : ''}
       ${days.length < 2 ? 'History started ' + (days[0] ? ctDay(days[0][0]) : 'today') + '; the chart fills in as days pass.<br>' : days.slice(-5).reverse().map(d => `${ctDay(d[0])}: ${fmt(d[1])}`).join(' · ') + '<br>'}
-      Checked ${ctTime(st.checkedAt)} · ${src}</div></div></details>`;
+      Checked ${ctTime(st.checkedAt)} · ${src}</div></div>`;
+}
+// details panel (opened with the "i" button): specs, price and sale, MSRP, stock, history, Watch, Maker page, Compare in 3D
+function detHTML(o, slot){
+  const e = live(o.id), pct = salePct(o, slot), inc = bundled(slot, o.id), sp = specLine({...o, slot});
+  const priceRow = inc ? `Included <span class="msrp">(covered; MSRP ${fmt(o.price)})</span>` : e ? `${fmt(e.price)}${pct ? ` <span class="sale">−${pct}% sale</span>` : ''}` : `${fmt(o.price)} <span class="msrp">(MSRP; no live price)</span>`;
+  const stock = e ? (e.inStock === true ? '<span class="stk in">In stock</span>' : e.inStock === false ? '<span class="stk out">Out of stock</span>' : '—') : '—';
+  return `<div class="det" data-det="${o.id}">
+    ${sp ? `<div class="specs">${esc(o.brand)} · ${esc(sp)}</div>` : ''}
+    <div class="kv"><div>Price now</div><div class="num">${priceRow}</div><div>MSRP</div><div class="num">${pct ? `<s>${fmt(o.price)}</s>` : fmt(o.price)}${o.approx ? ' <span class="approx">approx</span>' : ''}</div><div>Stock</div><div>${stock}</div></div>
+    ${isSBR(o, slot) ? `<div class="dnote warn">${esc(NFA_TIP)}</div>` : ''}
+    ${o.note ? `<div class="dnote">${esc(o.note)}</div>` : ''}
+    ${histPanel(o)}
+    <div class="dacts">
+      ${o.spec?.incOnly ? '' : `<button type="button" class="btn watch ${watch[o.id]?'on':''}" data-watch="${o.id}" title="Tag this part to watch for sales">${watch[o.id]?'★ Watching':'☆ Watch for sales'}</button>`}
+      <a class="btn" href="${o.url}" target="_blank" rel="noopener">Maker page ↗</a>
+      <button type="button" class="btn" data-compare="${slot}" title="Compare all ${esc((CAT.slots.find(x => x.id === slot)?.label || slot).toLowerCase())} options in 3D">Compare in 3D</button>
+    </div></div>`;
 }
 
 const MOUNT_NAMES = {socom:'SureFire SOCOM', keymo:'Dead Air KeyMo', rugged:'Rugged', hux:'HUXWRX QD', asr:'SilencerCo ASR', kac:'KAC QDC', direct:'direct thread'};
@@ -5503,68 +5588,99 @@ function sortedParts(slot){
   return list;
 }
 
+function flagMap(warns){
+  // slot -> {level, title} for the worst non-info warning on it
+  const m = new Map();
+  for (const w of warns) { if (w.level === 'info') continue; for (const sid of w.slots || []) { const c = m.get(sid); if (!c || (w.level === 'error' && c.level !== 'error')) m.set(sid, {level: w.level, title: w.title}); } }
+  return m;
+}
+function stepSlots(step){ return CAT.slots.filter(s => stepOf(s.id) === step); }
+function stepStatus(step){
+  const ss = stepSlots(step), missing = ss.filter(s => s.required && !part(s.id));
+  // a step shows a check only when every required slot is filled; Accessories has none, so it needs at least one pick
+  const done = step === 'acc' ? ss.some(s => part(s.id)) : missing.length === 0;
+  return {done, missing};
+}
+
+function optHTML(s, o, on){
+  const inc = bundled(s.id, o.id);
+  return `<div class="optw"><div class="opt ${on?'on':''}" data-pick="${s.id}:${o.id}" role="radio" aria-checked="${on}">
+      <span class="rd"></span>
+      <div><div class="t">${esc(o.name)}${nfaIcon(o, s.id)}</div><div class="s">${esc(o.brand)}${s.id === 'gasblock' ? adjPill(o) : ''}${inc ? `<span class="incl">Included with ${esc(hostLabel(included[s.id]))}</span>` : ''}</div></div>
+      <div class="p">${optPrice(o, s.id)}</div>
+      <button type="button" class="info" data-info="${o.id}" aria-expanded="${infoOpen === o.id}" aria-label="Details for ${esc(o.brand + ' ' + o.name)}">i</button>
+    </div>${infoOpen === o.id ? detHTML(o, s.id) : ''}</div>`;
+}
+function noneHTML(s, on){
+  return `<div class="optw"><div class="opt ${on?'on':''}" data-pick="${s.id}:" role="radio" aria-checked="${on}"><span class="rd"></span><div><div class="t">None</div><div class="s">Leave this slot empty</div></div><div class="p"></div><span></span></div></div>`;
+}
+
 function renderSlots(warns){
-  const flagged = new Set(warns.filter(w => w.level !== 'info').flatMap(w => w.slots));
+  const flagged = flagMap(warns);
   renderSecBar(flagged);
-  $('#slots').innerHTML = CAT.slots.map(s => {
-    const p = part(s.id);
-    const mode = sortKey(s.id);
-    const sortBar = `<div class="opts-tools"><label class="sort">Sort <select data-sort="${s.id}" aria-label="Sort ${esc(s.label)} by">${sortModes(s.id).map(m => `<option value="${m.id}"${m.id===mode?' selected':''}>${m.label}</option>`).join('')}</select></label><button class="btn cmp" data-compare="${s.id}" title="Compare all ${esc(s.label.toLowerCase())} options in 3D">Compare in 3D</button></div>`;
-    const fl = p ? finishList(p.id) : [], fc = p ? (finishOf(p.id) || 'Black') : '', fu = fl.find(f => f.c === fc)?.url;
-    const finBar = fl.length > 1 ? `<div class="finishes">Color <span class="fn">${esc(fc)}</span>${fl.map(f => `<button type="button" class="fin ${f.c===fc?'on':''}" data-finish="${p.id}|${esc(f.c)}" title="${esc(f.c)}" aria-label="${esc(f.c)}" style="background:${hex(FINISH_HEX[f.c])}"></button>`).join('')}${fu ? ` <a href="${fu}" target="_blank" rel="noopener">${esc(fc)} page ↗</a>` : ''}<span style="flex-basis:100%;font-size:11px;color:var(--faint)">3D preview of the maker's listed colors. Price shown is for the listed SKU.</span></div>` : '';
-    const none = s.required ? '' : `<div class="opt ${!sel[s.id]?'on':''}" data-pick="${s.id}:"><div class="t">None</div><div class="p">$0.00</div></div>`;
-    const opts = sortBar + finBar + none + sortedParts(s.id).map(o => `
-      <div class="opt ${sel[s.id]===o.id?'on':''}" data-pick="${s.id}:${o.id}">
-        <div><div class="t">${esc(o.name)}${s.id === 'gasblock' ? adjPill(o) : ''}</div><div class="s">${esc(o.brand)} · ${esc(specLine({...o, slot:s.id}))}</div></div>
-        <div class="p">${priceHTML(o, s.id)}</div>
-        ${o.note ? `<div class="pnote">${esc(o.note)}</div>` : ''}
-        ${sel[s.id]===o.id ? spareNote(s.id) : ''}
-        ${histHTML(o)}
-        <div class="act">
-          ${o.spec?.incOnly ? '' : `<button class="watch ${watch[o.id]?'on':''}" data-watch="${o.id}" title="Tag this part to watch for sales">${watch[o.id]?'★ Watching':'☆ Watch'}</button>`}
-          <a href="${o.url}" target="_blank" rel="noopener">Maker page ↗</a>
-        </div>
-      </div>`).join('');
-    const hid = secTab !== 'all' && s.section !== secTab;
+  const step = secTab === 'rail' ? 'acc' : secTab, all = step === 'all';
+  const isCore = s => s.required || !!part(s.id) || activeSlot === s.id;
+  function slotHTML(s, hid){
+    const p = part(s.id), mode = sortKey(s.id), fl = flagged.get(s.id), inc = p && bundled(s.id, p.id);
+    const picked = sel[s.id] || '';
+    const others = sortedParts(s.id).filter(o => o.id !== picked);
+    const fl_ = p ? finishList(p.id) : [], fc = p ? (finishOf(p.id) || 'Black') : '', fu = fl_.find(f => f.c === fc)?.url;
+    const finBar = fl_.length > 1 ? `<div class="finishes">Color <span class="fn">${esc(fc)}</span>${fl_.map(f => `<button type="button" class="fin ${f.c===fc?'on':''}" data-finish="${p.id}|${esc(f.c)}" title="${esc(f.c)}" aria-label="${esc(f.c)}" style="background:${hex(FINISH_HEX[f.c])}"></button>`).join('')}${fu ? ` <a href="${fu}" target="_blank" rel="noopener">${esc(fc)} page ↗</a>` : ''}<span style="flex-basis:100%;font-size:11px;color:var(--faint)">3D preview of the maker's listed colors. Price shown is for the listed SKU.</span></div>` : '';
+    const sortSel = others.length > 1 ? `<label class="sort">Sort: <select data-sort="${s.id}" aria-label="Sort ${esc(s.label)} by">${sortModes(s.id).map(m => `<option value="${m.id}"${m.id===mode?' selected':''}>${m.label}</option>`).join('')}</select></label>` : '';
+    const pickRow = p ? optHTML(s, p, true) : s.required ? '' : noneHTML(s, true);
+    const opts = `<div class="ogrp"><span>${p || !s.required ? 'Your pick' : 'Pick one'}</span></div>${pickRow}${p ? finBar + spareNote(s.id) : ''}
+      <div class="ogrp"><span>Other options</span>${sortSel}</div>${p && !s.required ? noneHTML(s, false) : ''}${others.map(o => optHTML(s, o, false)).join('')}`;
+    const priceCol = p ? (inc ? '<small>Included</small>' : fmt(nowPrice(p)) + (live(p.id)?.inStock === false ? '<small class="stk out">Out of stock</small>' : '')) : '';
+    const cur = p ? esc(p.brand + ' ' + p.name) + (finishOf(p.id) && finishOf(p.id) !== 'Black' ? ' · ' + esc(finishOf(p.id)) : '') : (s.required ? '<span style="color:var(--warn)">Not picked</span>' : 'None');
     return `<div class="slot ${activeSlot===s.id?'sel':''} ${hid?'hid':''}" data-slot="${s.id}" data-section="${s.section}">
       <div class="slot-h" data-toggle="${s.id}">
-        <span class="swatch"></span>
-        <span class="lab"><span class="nm">${s.label}${flagged.has(s.id)?' <span style="color:var(--err)">●</span>':''}</span>
-        <span class="cur">${p ? esc(p.brand + ' ' + p.name) + (finishOf(p.id) && finishOf(p.id) !== 'Black' ? ' · ' + esc(finishOf(p.id)) : '') + (s.id === 'gasblock' ? adjPill(p) : '') : (s.required ? '<span style="color:var(--warn)">Not picked</span>' : 'None')}</span></span>
-        <span class="pr">${p ? (bundled(s.id, p.id) ? `$0.00 ${inclTag(s.id)}` : fmt(nowPrice(p)) + (salePct(p) ? ` <span class="sale-b">−${salePct(p)}%</span>` : '')) : ''}</span>
+        <span class="lab"><span class="nm">${s.label}${fl ? ` <span class="fitflag ${fl.level === 'error' ? 'err' : 'warn'}" title="${esc(fl.title)}">${fl.level === 'error' ? '✖ Doesn\'t fit' : '⚠ Check fit'}</span>` : ''}${p ? nfaIcon(p, s.id) : ''}</span>
+        <span class="cur">${cur}</span>${inc ? `<span class="incl">Included with ${esc(hostLabel(included[s.id]))}</span>` : ''}</span>
+        <span class="pr">${priceCol}</span>
       </div>
       <div class="opts">${opts}</div></div>`;
-  }).join('');
+  }
+  const out = [];
+  for (const [sid] of STEPS) {
+    const ss = stepSlots(sid), core = ss.filter(isCore), extra = ss.filter(s => !isCore(s));
+    const here = all || step === sid, open = all || !!optOpen[sid];
+    out.push(...core.map(s => slotHTML(s, !here)));
+    if (extra.length && !all) out.push(`<button type="button" class="optfold ${here ? '' : 'hid'}" data-optfold="${sid}" aria-expanded="${open}"><b>${open ? '− ' : '+ '}Optional parts</b><span>${open ? 'hide the empty ones' : esc(extra.map(s => s.label.replace(/ \/.*$/, '').toLowerCase()).join(', '))}</span></button>`);
+    out.push(...extra.map(s => slotHTML(s, !here || !open)));
+  }
+  $('#slots').innerHTML = out.join('');
 }
 
 function renderSecBar(flagged){
-  const inSec = sec => CAT.slots.filter(s => sec === 'all' || s.section === sec || (sec === 'upper' && s.section === 'rail'));
-  const btn = ([id, label], on, sub) => { const ss = sub ? CAT.slots.filter(s => s.section === id) : inSec(id);
-    const n = ss.filter(s => part(s.id)).length, bad = ss.some(s => flagged.has(s.id));
-    return `<button type="button" data-sec="${id}" class="${on ? 'on' : ''}">${label}<span class="cnt">${n}</span>${bad ? '<span class="dot">●</span>' : ''}</button>`; };
-  const top = secTab === 'rail' ? 'upper' : secTab;
-  $('#secbar').innerHTML = `<nav class="secs" aria-label="Build sections">${SECTIONS.map(s => btn(s, s[0] === top)).join('')}</nav>`
-    + (top === 'upper' ? `<nav class="secs sub" aria-label="Upper sub-sections">${SUBSECTIONS.map(s => btn(s, s[0] === secTab, true)).join('')}</nav>` : '')
-    + `<div class="sechint">${SEC_HINT[secTab]}</div>`;
+  const top = secTab === 'rail' ? 'acc' : secTab;
+  $('#secbar').innerHTML = `<nav class="steps" aria-label="Build steps">` + STEPS.map(([id, label], i) => {
+    const st = stepStatus(id), lv = stepSlots(id).map(s => flagged.get(s.id)?.level).filter(Boolean), bad = lv.includes('error') ? 'err' : lv.length ? 'warn' : '';
+    const tip = st.done ? 'Complete' : id === 'acc' ? 'Optional' : `${st.missing.length} required part${st.missing.length > 1 ? 's' : ''} not picked`;
+    return (i ? '<span class="arrow" aria-hidden="true">›</span>' : '') + `<button type="button" class="step ${top === id ? 'on' : ''} ${st.done ? 'done' : ''}" data-sec="${id}" title="${tip}"${top === id ? ' aria-current="step"' : ''}><span class="n">${st.done ? '✓' : i + 1}</span>${label}${id === 'acc' ? '<span class="c"><span class="lg">optional</span><span class="sh">(opt.)</span></span>' : ''}${bad ? `<span class="dot ${bad === 'err' ? '' : 'warn'}" title="Fit problem in this step"></span>` : ''}</button>`;
+  }).join('') + '</nav>';
 }
 function showSection(sec){
-  secTab = sec;
-  if (sec !== 'all' && slotSec(activeSlot) !== sec) activeSlot = CAT.slots.find(s => s.section === sec)?.id || activeSlot;
+  secTab = sec === 'rail' ? 'acc' : sec;
+  if (secTab !== 'all' && activeSlot && stepOf(activeSlot) !== secTab) activeSlot = '';
   renderAll(); scene3d?.highlight();
 }
 
 function renderWarns(warns){
-  // compact: one status line when everything fits; errors stay open, warnings fold to their title, info notes fold into one line
+  // nothing is shown while everything fits. Problems get a banner (errors open, warnings folded); info notes fold into one line.
   const bad = warns.filter(w => w.level !== 'info'), info = warns.filter(w => w.level === 'info');
+  const e = warns.filter(w => w.level === 'error').length, wn = warns.filter(w => w.level === 'warn').length;
   const card = w => w.level === 'error' ? `<div class="w error"><b>✖ ${esc(w.title)}</b>${esc(w.msg)}</div>`
     : w.level === 'warn' ? `<details class="w warn"><summary><b>⚠ ${esc(w.title)}</b></summary>${esc(w.msg)}</details>`
     : `<details class="w info"><summary><b>ℹ ${esc(w.title)}</b></summary>${esc(w.msg)}</details>`;
-  $('#warns').innerHTML = (bad.length ? bad.map(card).join('') : '<div class="w ok"><b>✓ No fit problems found</b>All selected parts are compatible.</div>')
+  const banner = bad.length ? `<div class="fitbanner ${e ? 'err' : 'warn'}" role="alert"><b>${e ? '✖' : '⚠'} ${bad.length} fit problem${bad.length > 1 ? 's' : ''}</b><span>${[e && e + ' error' + (e > 1 ? 's' : ''), wn && wn + ' warning' + (wn > 1 ? 's' : '')].filter(Boolean).join(', ')}. The parts involved are marked in the list below.</span></div>` : '';
+  $('#warns').innerHTML = banner + bad.map(card).join('')
     + (info.length ? `<details class="notes"><summary>ℹ ${info.length} build note${info.length>1?'s':''} ›</summary>${info.map(card).join('')}</details>` : '');
-  const e = warns.filter(w=>w.level==='error').length, wn = warns.filter(w=>w.level==='warn').length;
   const b = $('#warnBadge');
   b.className = 'badge ' + (e ? 'b-err' : wn ? 'b-warn' : 'b-ok');
   b.textContent = e ? `${e} error${e>1?'s':''}` : wn ? `${wn} warning${wn>1?'s':''}` : 'Fits';
+  b.hidden = !bad.length;   // the header badge only appears when something is wrong
+  const mf = $('#menuFit'); mf.textContent = bad.length ? `${[e && e + ' error' + (e > 1 ? 's' : ''), wn && wn + ' warning' + (wn > 1 ? 's' : '')].filter(Boolean).join(', ')} · view` : '✓ No problems';
+  mf.parentElement.classList.toggle('bad', !!bad.length); mf.parentElement.classList.toggle('err', !!e);
 }
 
 function bomNote(){
@@ -5576,23 +5692,27 @@ function bomNote(){
   return parts.join(' ');
 }
 
+let sumMsrp = false;   // Summary: show the MSRP column next to the current price
 function renderList(){
-  const lv = liveState === 'ok';
+  const lv = liveState === 'ok', cols = lv ? (sumMsrp ? 4 : 3) : 3;
   const SEC_LABEL = {lower:'Lower', upper:'Upper', rail:'Rail', acc:'Accessories'};
+  const msrpCell = (p, s) => `<td class="r">${fmt(p.price)}${p.approx?'<div class="approx">approx</div>':''}${bundled(s.id, p.id)?'<div class="msrp">covered</div>':''}</td>`;
   let lastSec = '';
   const rows = CAT.slots.map(s => { const p = part(s.id); if (!p && !s.required) return '';
-    const head = s.section !== lastSec ? `<tr class="sech"><td colspan="${lv ? 4 : 3}">${SEC_LABEL[s.section]}</td></tr>` : ''; lastSec = s.section;
+    const head = s.section !== lastSec ? `<tr class="sech"><td colspan="${cols}">${SEC_LABEL[s.section]}</td></tr>` : ''; lastSec = s.section;
     return head + rowFor(s, p); }).join('');
-  function rowFor(s, p){ if (!p) return `<tr><td>${s.label}</td><td style="color:var(--mute)">None</td><td class="r">—</td>${lv ? '<td></td>' : ''}</tr>`;
+  function rowFor(s, p){ if (!p) return `<tr><td>${s.label}</td><td style="color:var(--mute)">None</td><td class="r">—</td>${lv && sumMsrp ? '<td></td>' : ''}</tr>`;
     const inc = bundled(s.id, p.id) ? inclTag(s.id) : '';
-    const now = bundled(s.id, p.id) ? `$0.00${inc}` : live(p.id) ? `<span class="now ${salePct(p)?'sale':''}">${fmt(nowPrice(p))}</span>${salePct(p) ? `<div><span class="sale-b">−${salePct(p)}%</span></div>` : ''}` : '<span style="color:var(--mute)">—</span>';
-    return `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a>${s.id === 'gasblock' ? adjPill(p) : ''}${inc}${spareNote(s.id)}</td><td class="r">${fmt(p.price)}${p.approx?'<div class="approx">approx</div>':''}${bundled(s.id, p.id)?'<div class="msrp">covered</div>':''}</td>${lv ? `<td class="r">${now}</td>` : ''}</tr>`; }
+    const priceCell = !lv ? msrpCell(p, s) : bundled(s.id, p.id) ? '<td class="r">Included</td>' : live(p.id) ? `<td class="r"><span class="now ${salePct(p)?'sale':''}">${fmt(nowPrice(p))}</span>${salePct(p) ? `<div><span class="sale-b">−${salePct(p)}%</span></div>` : ''}</td>` : `<td class="r" style="color:var(--mute)">${fmt(p.price)}<div class="approx" style="color:var(--faint)">MSRP</div></td>`;
+    return `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a>${s.id === 'gasblock' ? adjPill(p) : ''}${inc}${spareNote(s.id)}</td>${priceCell}${lv && sumMsrp ? msrpCell(p, s) : ''}</tr>`; }
   const approxN = CAT.slots.filter(s => part(s.id)?.approx).length;
   const nLive = CAT.slots.filter(s => part(s.id) && live(part(s.id).id)).length, nSel = CAT.slots.filter(s => part(s.id)).length;
-  $('#pane-list').innerHTML = `<table><thead><tr><th>Slot</th><th>Part</th><th class="r">MSRP</th>${lv ? '<th class="r">Now</th>' : ''}</tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr><td colspan="2">Total</td><td class="r">${fmt(totalMsrp())}</td>${lv ? `<td class="r">${fmt(total())}</td>` : ''}</tr></tfoot></table>
+  $('#pane-list').innerHTML = `${lv ? `<div class="row" style="justify-content:flex-end;margin:0 0 4px"><button type="button" class="btn" data-sumtoggle aria-pressed="${sumMsrp}">${sumMsrp ? 'Hide MSRP' : 'Show MSRP'}</button></div>` : ''}
+    <table><thead><tr><th>Slot</th><th>Part</th><th class="r">${lv ? 'Now' : 'MSRP'}</th>${lv && sumMsrp ? '<th class="r">MSRP</th>' : ''}</tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td colspan="2">Total</td><td class="r">${fmt(lv ? total() : totalMsrp())}</td>${lv && sumMsrp ? `<td class="r">${fmt(totalMsrp())}</td>` : ''}</tr></tfoot></table>
+    <details class="notes"><summary>ℹ About these prices ›</summary>
     ${lv ? `<p class="note">"Now" is the retailer's current price where we could read it (${nLive} of ${nSel} selected parts); the rest use MSRP in the Now total. Last checked ${LIVE.generatedAt ? ctTime(LIVE.generatedAt) : 'unknown'}.</p>` : `<p class="note">${liveState === 'loading' ? 'Loading live prices…' : 'Live prices unavailable here (offline or opened as a file), so MSRP is shown.'}</p>`}
-    <p class="note">${approxN} price${approxN===1?'':'s'} marked approx (not verified on a maker or retailer page). ${bomNote()}</p>`;
+    <p class="note">${approxN} price${approxN===1?'':'s'} marked approx (not verified on a maker or retailer page). ${bomNote()}</p></details>`;
 }
 
 function renderGuide(){
@@ -5630,7 +5750,7 @@ function renderGuide(){
     ['Function check (UNLOADED)', `Pin the upper to the lower. With no ammo in the room: (1) SAFE: pull the trigger; the hammer must not fall. (2) FIRE: pull; hammer falls. (3) Hold the trigger back, cycle the charging handle, release slowly; you should hear and feel the reset. (4) Seat an empty ${n('mag')} and make sure the bolt locks back. If any step fails, don't fire it.`, 'Snap caps (optional)'],
   );
   $('#pane-guide').innerHTML = `<div class="safety"><b>Safety:</b> This is a general order of operations, not a replacement for each maker's instructions. If you're not sure about a step, have a gunsmith check the build before live fire. Wear eye and ear protection on your first range trip.</div>
-    <ol class="guide">${steps.map(([t,d,tool]) => `<li><b>${t}</b><br>${d}<div class="tool">Tools: ${tool}</div></li>`).join('')}</ol>`;
+    <ol class="guide">${steps.map(([t,d,tool]) => `<li><b>${t}</b><br>${d}${/^none$/i.test(tool) ? '' : `<details class="tool"><summary>Tools</summary>${tool}</details>`}</li>`).join('')}</ol>`;
 }
 
 function accessorySteps(n){
@@ -5662,7 +5782,7 @@ function renderSaves(){
     ${Object.entries(builds).map(([k,v]) => `<div class="saved"><span>${esc(k)} <span class="note">· ${fmt(totalOf(v.sel, v.included || {}, true))} · ${new Date(v.at).toLocaleDateString()}</span></span><button class="btn" data-shareb="${esc(k)}">Share</button><button class="btn" data-loadb="${esc(k)}">Load</button><button class="btn" data-delb="${esc(k)}">✕</button></div>`).join('') || '<p class="note">No saved builds yet.</p>'}
     <h3 style="margin:18px 0 4px">Watching for sales (${watched.length})${hot ? ` · <span style="color:var(--ok)">${hot} on sale now</span>` : ''}</h3>
     ${watched.map(id => { const b = byId[id], pc = salePct(b), e = live(id); return `<div class="saved ${pc?'hot':''}"><span>${pc ? `<span class="sale-b">SALE −${pc}%</span> ` : ''}${esc(b.brand)} ${esc(b.name)} <span class="note">· MSRP ${fmt(b.price)}${e ? ` · now <b style="color:${pc?'var(--ok)':'inherit'}">${fmt(e.price)}</b>${e.inStock === false ? ' (out of stock)' : ''}` : (LIVE.parts[id]?.status === 'blocked' ? ' · retailer blocks price checks' : '')}</span></span><button class="btn" data-watch="${id}">Remove</button></div>`; }).join('') || '<p class="note">Tap "Watch for sales" on any part to tag it.</p>'}
-    <div class="row"><button class="btn pri" id="exportWatch">Download JSON</button><button class="btn" id="copyWatch">Copy JSON</button></div>
+    <details class="notes adv"><summary>Advanced: export the watch list ›</summary><div class="row"><button class="btn pri" id="exportWatch">Download JSON</button><button class="btn" id="copyWatch">Copy JSON</button></div></details>
     <p class="note">Tags are saved in this browser. ${liveState === 'ok' ? `Prices are checked daily; last check ${LIVE.generatedAt ? ctTime(LIVE.generatedAt) : 'unknown'}. Alerts by email or push come later.` : 'Open the website to see which watched parts are on sale.'}</p>`;
 }
 
@@ -5670,29 +5790,37 @@ function watchJSON(){
   return JSON.stringify({exportedAt: new Date().toISOString(), category: CAT.name,
     parts: Object.entries(watch).filter(([id]) => byId[id]).map(([id, at]) => ({id, slot: byId[id].slot, brand: byId[id].brand, name: byId[id].name, msrp: byId[id].price, msrpApprox: !!byId[id].approx, currentPrice: live(id)?.price ?? null, url: byId[id].url, watchedSince: at}))}, null, 2);
 }
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 1800); }
+function toast(msg, ms){ const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', ms || 1800); }
 
+function updateMenu(tn, tm, nSelLive){
+  const onSale = CAT.slots.filter(s => part(s.id) && salePct(part(s.id))).length, nPick = CAT.slots.filter(s => part(s.id)).length;
+  $('#menuMsrp').textContent = fmt(tm);
+  const save = nSelLive && tn < tm - 0.005 ? tm - tn : 0;
+  $('#menuSaveRow').hidden = !save; $('#menuSave').textContent = save ? fmt(save) : '';
+  $('#menuLive').innerHTML = liveState === 'ok' ? `Checked ${LIVE.generatedAt ? ctTime(LIVE.generatedAt) : 'recently'} · ${nSelLive} of ${nPick} picked parts have a live price${onSale ? ` · <span style="color:var(--ok)">${onSale} on sale</span>` : ''}` : liveState === 'loading' ? 'Loading live prices…' : 'Showing MSRP only (live prices need the website and a connection).';
+  const sl = CAT.slots.find(s => s.id === activeSlot);
+  $('#menuCompareSub').textContent = sl ? sl.label : 'open a part first';
+  $('#menuCompare').classList.toggle('off', !sl);
+}
 function renderAll(){
   const warns = checkBuild();
   const tn = total(), tm = totalMsrp(), nSelLive = CAT.slots.filter(s => part(s.id) && live(part(s.id).id)).length;
   $('#total').textContent = fmt(tn);
-  $('#totalMsrp').textContent = nSelLive ? (tn < tm - 0.005 ? `MSRP ${fmt(tm)} · save ${fmt(tm - tn)}` : `MSRP ${fmt(tm)}`) : '';
-  const onSale = CAT.slots.filter(s => part(s.id) && salePct(part(s.id))).length;
-  $('#pbar').innerHTML = liveState === 'ok' ? `Live prices checked ${LIVE.generatedAt ? ctTime(LIVE.generatedAt) : 'recently'} · ${nSelLive} of ${CAT.slots.filter(s => part(s.id)).length} picked parts have a live price${onSale ? ` · <span style="color:var(--ok)">${onSale} on sale</span>` : ''}` : liveState === 'loading' ? 'Loading live prices…' : 'Showing MSRP only (live prices need the website and a connection).';
-  renderWarns(warns); renderSlots(warns); renderList(); renderGuide(); renderSaves();
-  const sl = CAT.slots.find(s => s.id === activeSlot), p = part(activeSlot);
-  $('#viewSel').innerHTML = sl ? `<span style="color:${hex(sl.color)}">■</span> ${sl.label}: ${p ? esc(p.name) : 'None'}` : ''; $('#viewSel').style.display = sl ? '' : 'none';
+  renderWarns(warns); renderSlots(warns); renderList(); renderGuide(); renderSaves(); updateMenu(tn, tm, nSelLive);
   if (!viewingShared && !HOME.on) { save(LS.sel, sel); save(LS.incl, included); save(LS.spare, spare); }
   renderShareBar();
   scene3d?.rebuild();
 }
 
 function selectSlot(id, scroll){
+  const changed = id !== activeSlot;
   activeSlot = id;
-  if (id && secTab !== 'all' && slotSec(id) !== secTab) { secTab = slotSec(id); renderSlots(checkBuild()); }
+  const row = id && document.querySelector(`.slot[data-slot="${id}"]`);
+  const stale = id && (stepOf(id) !== (secTab === 'rail' ? 'acc' : secTab) && secTab !== 'all' || !row || row.classList.contains('hid'));
+  if (stale) secTab = stepOf(id);
+  if (stale || (changed && infoOpen)) { if (changed) infoOpen = ''; renderSlots(checkBuild()); }
   document.querySelectorAll('.slot').forEach(e => e.classList.toggle('sel', e.dataset.slot === id));
-  const sl = CAT.slots.find(s => s.id === id), p = part(id);
-  $('#viewSel').innerHTML = sl ? `<span style="color:${hex(sl.color)}">■</span> ${sl.label}: ${p ? esc(p.name) : 'None'}` : ''; $('#viewSel').style.display = sl ? '' : 'none';
+  updateMenu(total(), totalMsrp(), CAT.slots.filter(s => part(s.id) && live(part(s.id).id)).length);
   scene3d?.highlight();
   if (scroll) { showTab('build'); document.querySelector(`.slot[data-slot="${id}"]`)?.scrollIntoView({behavior:'smooth', block:'nearest'}); }
 }
@@ -5708,18 +5836,36 @@ document.addEventListener('change', e => {
   save(LS.sort, slotSort);
   renderAll();
 });
+/* ---- More menu ---- */
+function setMenu(on){ const m = $('#moreMenu'), b = $('#moreBtn'); m.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#moreMenu').hidden) { setMenu(false); $('#moreBtn').focus(); } });
+function goToFit(){
+  showTab('build'); const w = checkBuild().filter(x => x.level !== 'info');
+  if (!w.length) return toast('No fit problems found. All selected parts are compatible.', 2600);
+  $('#pane-build').scrollTop = 0; $('#warns').scrollIntoView({block:'nearest'});
+}
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-finish],#warnBadge,#resetView,[data-sec],[data-compare],#exitCompare,[data-tab],[data-toggle],[data-pick],[data-watch],[data-preset],[data-loadb],[data-delb],[data-shareb],#saveBuild,#exportWatch,#copyWatch,#shareBtn,#saveShared,#backToMine');
+  if (!e.target.closest('#moreMenu,#moreBtn')) setMenu(false);
+  const el = e.target.closest('[data-finish],#warnBadge,#resetView,[data-sec],[data-compare],#exitCompare,[data-tab],[data-toggle],[data-pick],[data-watch],[data-preset],[data-loadb],[data-delb],[data-shareb],#saveBuild,#exportWatch,#copyWatch,#shareBtn,#saveShared,#backToMine,#moreBtn,[data-menu],#menuCompare,[data-optfold],[data-info],[data-nfa],[data-sumtoggle]');
   if (!el) return;
+  if (el.closest('#moreMenu') && !el.classList.contains('static')) setMenu(false);
+  if (el.id === 'moreBtn') { setMenu($('#moreMenu').hidden); return; }
+  if (el.dataset.nfa !== undefined) { e.stopPropagation(); return toast(NFA_TIP, 5000); }
+  if (el.dataset.menu === 'saves') return showTab('saves');
+  if (el.dataset.menu === 'fit') return goToFit();
+  if (el.id === 'menuCompare') { if (!activeSlot) return toast('Open a part slot first, then choose Compare in 3D.', 2600); showTab('build'); return scene3d?.compare(activeSlot); }
+  if (el.dataset.optfold) { optOpen[el.dataset.optfold] = !optOpen[el.dataset.optfold]; return renderSlots(checkBuild()); }
+  if (el.dataset.info) { e.stopPropagation(); infoOpen = infoOpen === el.dataset.info ? '' : el.dataset.info; return renderSlots(checkBuild()); }
+  if (el.dataset.sumtoggle !== undefined) { sumMsrp = !sumMsrp; return renderList(); }
   if (el.dataset.finish) { e.stopPropagation(); const [id, c] = el.dataset.finish.split('|'); setFinish(id, c); return renderAll(); }
-  if (el.id === 'warnBadge') { showTab('build'); $('#pane-build').scrollTop = 0; $('#warns').scrollIntoView({block:'nearest'}); return; }
+  if (el.id === 'warnBadge') return goToFit();
   if (el.id === 'resetView') return scene3d?.reset?.();
   if (el.dataset.sec) return showSection(el.dataset.sec);
   if (el.dataset.compare) { selectSlot(el.dataset.compare); return scene3d?.compare(el.dataset.compare); }
   if (el.id === 'exitCompare') return scene3d?.exitCompare();
   if (el.dataset.tab) return showTab(el.dataset.tab);
   if (el.dataset.watch) { e.stopPropagation(); const id = el.dataset.watch; if (watch[id]) delete watch[id]; else watch[id] = new Date().toISOString(); save(LS.watch, watch); toast(watch[id] ? 'Watching for sales' : 'Removed from watch list'); return renderAll(); }
-  if (el.dataset.toggle) { const id = el.dataset.toggle; return selectSlot(activeSlot === id ? '' : id); }
+  if (el.dataset.toggle) { const id = el.dataset.toggle, opening = activeSlot !== id; selectSlot(opening ? id : ''); if (opening) requestAnimationFrame(() => document.querySelector(`.slot[data-slot="${id}"]`)?.scrollIntoView({block:'start'})); return; }
   if (el.dataset.pick !== undefined) { if (e.target.closest('a,details')) return; const [slot, id] = el.dataset.pick.split(':'); return pickPart(slot, id || ''); }
   if (el.dataset.preset) { viewingShared = false; shareNotices = []; applyPreset(el.dataset.preset); toast('Loaded ' + el.dataset.preset); return renderAll(); }
   if (el.dataset.loadb) { viewingShared = false; shareNotices = []; const b = load(LS.builds, {})[el.dataset.loadb]; sel = {...b.sel}; included = {...(b.included || {})}; spare = {...(b.spare || {})}; migrateIncludes(sel, included); sanitizeBundles(); toast('Loaded ' + el.dataset.loadb); return renderAll(); }
@@ -7289,7 +7435,8 @@ const SECTION_TAB = {'#builder':'build', '#guide':'guide', '#saved':'saves'};
 function setHome(on){
   HOME.on = on;
   document.documentElement.classList.toggle('home-on', on);
-  for (const el of document.querySelectorAll('header, main, #shareBar')) el.inert = on;
+  for (const el of document.querySelectorAll('header, main, #shareBar, #moreMenu')) el.inert = on;
+  if (on) setMenu(false);
   if (on) { const h = $('#home'); if (h) h.scrollTop = 0; }
 }
 function enterBuilder(tab){
