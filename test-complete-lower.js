@@ -18,16 +18,16 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
 
   // Select BCM complete lower
   await p.click('[data-tab="build"]');
-  await p.evaluate(s => { secTab = slotSec(s); renderAll(); }, 'lower').then(() => p.click('[data-toggle="lower"]'));
+  await p.evaluate(s => { secTab = slotSec(s); activeSlot = ''; renderAll(); }, 'lower').then(() => p.click('[data-toggle="lower"]'));
   await p.click('[data-pick="lower:bcm-lower"]');
   await p.waitForTimeout(500);
   const after = await p.evaluate(() => ({
     sel: JSON.parse(localStorage.getItem('ar15.selection')),
     incl: JSON.parse(localStorage.getItem('ar15.included')),
     total: document.querySelector('#total').textContent,
-    totalMsrp: document.querySelector('#totalMsrp').textContent,
+    totalMsrp: document.querySelector('#menuMsrp').textContent,   // MSRP total now lives in the More menu
     tags: [...document.querySelectorAll('.incl')].map(e => e.textContent),
-    pbar: document.querySelector('#pbar')?.textContent,
+    pbar: document.querySelector('#menuLive')?.textContent,
   }));
   assert(after.sel.lower === 'bcm-lower', 'lower should be bcm-lower');
   assert(after.sel.trigger === 'bcm-pnt', 'auto-fill trigger, got ' + after.sel.trigger);
@@ -39,11 +39,12 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
   const totalNum = Number(after.total.replace(/[$,]/g,''));
   assert(totalNum < 2500, 'total looks wrong: ' + after.total);
   // Opening trigger slot should show $0.00 for PNT
-  await p.evaluate(s => { secTab = slotSec(s); renderAll(); }, 'trigger').then(() => p.click('[data-toggle="trigger"]'));
+  await p.evaluate(s => { secTab = slotSec(s); activeSlot = ''; renderAll(); }, 'trigger').then(() => p.click('[data-toggle="trigger"]'));
   await p.waitForTimeout(200);
   const pntPrice = await p.locator('[data-pick="trigger:bcm-pnt"] .p').innerText();
-  assert(pntPrice.includes('$0.00'), 'PNT should show $0.00, got ' + pntPrice);
-  assert(/Included with BCM lower/i.test(pntPrice), 'PNT should be tagged included: ' + pntPrice);
+  assert(/Included/.test(pntPrice) && !/\$[1-9]/.test(pntPrice), 'PNT should show Included instead of a price, got ' + pntPrice);
+  const pntRow = await p.locator('[data-pick="trigger:bcm-pnt"]').innerText();
+  assert(/Included with BCM lower/i.test(pntRow), 'PNT should be tagged included: ' + pntRow);
 
   await p.screenshot({path: 'shots-live/' + shot + '-included.png'});
 
@@ -57,7 +58,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
   await p.click('[data-tab="list"]');
   const list = await p.evaluate(() => document.querySelector('#pane-list').innerText);
   assert(/Included with BCM lower/.test(list), 'parts list missing tag');
-  assert(/\$0\.00/.test(list), 'parts list missing $0');
+  assert(/Included/.test(list), 'parts list should show Included for covered parts');
 
   // Swap trigger → full price + spare note
   await p.click('[data-tab="build"]');
@@ -67,7 +68,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
     sel: JSON.parse(localStorage.getItem('ar15.selection')),
     incl: JSON.parse(localStorage.getItem('ar15.included')||'{}'),
     spare: JSON.parse(localStorage.getItem('ar15.spare')||'{}'),
-    note: document.querySelector('[data-pick="trigger:geissele-ssae"] .spare')?.textContent,
+    note: document.querySelector('[data-slot="trigger"] .spare')?.textContent,
     trigPr: document.querySelector('.slot[data-slot="trigger"] .pr')?.innerText,
   }));
   assert(swapped.sel.trigger === 'geissele-ssae', 'swap failed');
@@ -97,7 +98,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
 
   // Switch to Aero lower: clear remaining includes, keep SSA-E
   await p.click('[data-tab="build"]');
-  await p.evaluate(s => { secTab = slotSec(s); renderAll(); }, 'lower').then(() => p.click('[data-toggle="lower"]'));
+  await p.evaluate(s => { secTab = slotSec(s); activeSlot = ''; renderAll(); }, 'lower').then(() => p.click('[data-toggle="lower"]'));
   await p.click('[data-pick="lower:aero-m4e1-lower"]');
   await p.waitForTimeout(300);
   const cleared = await p.evaluate(() => ({sel: JSON.parse(localStorage.getItem('ar15.selection')), incl: JSON.parse(localStorage.getItem('ar15.included')||'{}')}));
@@ -110,6 +111,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
   assert(/error/i.test(badge) || /Missing/i.test(await p.locator('#warns').innerText()), 'cleared required slots should warn, badge=' + badge);
 
   // Compare view still works on lowers, and pickPart from compare
+  await p.click('[data-pick="lower:aero-m4e1-lower"] .info');   // Compare in 3D lives in the details panel (and the More menu)
   await p.click('[data-compare="lower"]');
   await p.waitForTimeout(1200);
   const cmp = await p.evaluate(() => ({vis: !!document.querySelector('#exitCompare')?.offsetParent, models: window.__ar15?.comparing}));

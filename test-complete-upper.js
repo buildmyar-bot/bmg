@@ -43,7 +43,7 @@ const UPPERS = {
   }
   // Shot: BCM complete upper auto-filled
   await p.evaluate(() => pickPart('upper','bcm-urg-16-mid-mcmr15')); await p.waitForTimeout(1200);
-  await p.evaluate(s => { secTab = slotSec(s); renderAll(); }, 'handguard').then(() => p.click('[data-toggle="handguard"]')).catch(()=>{});
+  await p.evaluate(s => { secTab = slotSec(s); activeSlot = ''; renderAll(); }, 'handguard').then(() => p.click('[data-toggle="handguard"]')).catch(()=>{});
   await p.screenshot({path:'shots-upper/bcm-complete-upper.png'});
   // Switching complete uppers clears the old host's parts
   await p.evaluate(() => pickPart('upper','aero-urg-m4e1-rone')); await p.waitForTimeout(400);
@@ -68,7 +68,7 @@ const UPPERS = {
   guide = await p.evaluate(() => [...document.querySelectorAll('ol.guide li')].map(li => li.innerText));
   assert(!guide.some(t => t.startsWith('Bolt carrier group and charging handle')), 'DD: BCG step should be skipped');
   await p.click('[data-tab="list"]');
-  const list = await p.evaluate(() => document.querySelector('#pane-list').innerText);
+  const list = await p.evaluate(() => document.querySelector('#pane-list').textContent);   // textContent: the price notes are folded into <details>
   assert(/Included with Daniel Defense upper/.test(list) && /already includes the assembled barrel/.test(list), 'DD: list tag/note missing');
   // Non-BCG complete upper warns when no BCG/charging handle is picked
   await p.click('[data-tab="build"]');

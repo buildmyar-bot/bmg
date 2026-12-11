@@ -12,7 +12,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
   await p.goto(base); await p.waitForTimeout(3000);
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(3000);
   const W = () => p.evaluate(() => checkBuild().map(w => w.level + ':' + w.title));
-  const S = () => p.evaluate(() => ({sel: {...sel}, inc: {...included}, spare: JSON.parse(JSON.stringify(spare)), badge: document.querySelector('#warnBadge').textContent, total: document.querySelector('#total').textContent}));
+  const S = () => p.evaluate(() => ({sel: {...sel}, inc: {...included}, spare: JSON.parse(JSON.stringify(spare)), badge: document.querySelector('#warnBadge').textContent, badgeHidden: document.querySelector('#warnBadge').hidden, total: document.querySelector('#total').textContent}));
   const has = (w, x) => w.includes(x);
 
   // 1. catalog: slots and counts
@@ -26,7 +26,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
 
   // 2. Starter build fits and the kit auto-fills
   let s = await S(), w = await W();
-  assert(s.badge === 'Fits' && !w.some(x => /^(error|warn)/.test(x)), 'starter should fit: ' + s.badge + ' ' + w);
+  assert(s.badge === 'Fits' && s.badgeHidden && !w.some(x => /^(error|warn)/.test(x)), 'starter should fit: ' + s.badge + ' ' + w);
   assert(s.sel.buffer === 'aero-buf-carbine' && s.inc.buffer === 'aero-enh-kit' && s.inc.bufferspring === 'aero-enh-kit', 'Aero kit includes buffer + spring: ' + JSON.stringify(s.inc));
   assert(s.inc.barrelnut === 'bcm-mcmr-13' && /barrel nut/.test(await p.evaluate(() => byId[sel.barrelnut].name)), 'handguard includes barrel nut');
   const t0 = await p.evaluate(() => total());
@@ -34,7 +34,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
 
   // 3. required-part warnings, Fits off
   await p.evaluate(() => pickPart('lpk', null)); w = await W(); s = await S();
-  assert(has(w, 'error:Missing lower parts kit') && /error/.test(s.badge), 'stripped lower with no LPK: ' + w + s.badge);
+  assert(has(w, 'error:Missing lower parts kit') && /error/.test(s.badge) && !s.badgeHidden, 'stripped lower with no LPK: ' + w + s.badge);
   await p.evaluate(() => pickPart('lpk', 'at3-lpk-bare'));
   await p.evaluate(() => { for (const x of ['bufftube','castlenut','endplate','buffer','bufferspring']) pickPart(x, null); }); w = await W();
   assert(has(w, 'error:No buffer system'), 'no buffer system: ' + w);
@@ -42,7 +42,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
   assert(has(w, 'error:Buffer system incomplete'), 'buffer system incomplete: ' + w);
   await p.evaluate(() => { pickPart('bufftube', 'aero-enh-kit'); pickPart('castlenut', 'aero-castle'); pickPart('endplate', 'bcm-endplate'); });
   await p.evaluate(() => { pickPart('gasblock', null); pickPart('gastube', null); }); w = await W(); s = await S();
-  assert(has(w, 'error:No gas block or gas tube') && /error/.test(s.badge), 'bare barrel: ' + w);
+  assert(has(w, 'error:No gas block or gas tube') && /error/.test(s.badge) && !s.badgeHidden, 'bare barrel: ' + w);
   await p.evaluate(() => pickPart('gasblock', 'bcm-gb-750')); w = await W(); assert(has(w, 'error:Missing gas tube'), 'missing tube only: ' + w);
   await p.evaluate(() => pickPart('gastube', 'bcm-gt-mid')); w = await W(); assert(!w.some(x => /^error/.test(x)), 'gas system complete: ' + w);
   await p.evaluate(() => pickPart('barrelnut', null)); w = await W(); assert(has(w, 'error:Missing barrel nut'), 'barrel nut missing: ' + w);
@@ -75,14 +75,15 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
 
   // 6. UI: tabs, tags, sort
   await p.click('[data-tab="build"]'); await p.click('[data-sec="upper"]');
-  await p.evaluate(() => { activeSlot = 'gasblock'; renderAll(); document.querySelector('[data-slot="gasblock"] .slot-h').click(); });
+  await p.evaluate(() => { activeSlot = ''; renderAll(); document.querySelector('[data-slot="gasblock"] .slot-h').click(); });   // open the Gas block slot
   await p.waitForTimeout(300);
   const tags = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-slot="gasblock"] .opt[data-pick]')].filter(o => o.querySelector('.tag')).map(o => [o.dataset.pick.split(':')[1], o.querySelector('.tag').textContent])));
   assert(tags['sa-agb-750'] === 'Adjustable' && tags['bcm-gb-750'] === 'Fixed' && tags['seekins-select-750'] === 'Adjustable', 'card tags: ' + JSON.stringify(tags));
-  const spec = await p.evaluate(() => document.querySelector('[data-pick="gasblock:sa-agb-750"] .s').textContent);
+  await p.click('[data-pick="gasblock:sa-agb-750"] .info');   // specs live in the details panel now
+  const spec = await p.evaluate(() => document.querySelector('[data-det="sa-agb-750"] .specs').textContent);
   assert(/Adjustable/.test(spec) && /\.750"/.test(spec), 'spec line: ' + spec);
   await p.evaluate(() => { slotSort.gasblock = 'adjustable'; renderAll(); });
-  const order = await p.evaluate(() => [...document.querySelectorAll('[data-slot="gasblock"] .opt[data-pick]')].map(o => o.dataset.pick.split(':')[1]).filter(Boolean));
+  const order = await p.evaluate(() => [...document.querySelectorAll('[data-slot="gasblock"] .opt[data-pick]:not(.on)')].map(o => o.dataset.pick.split(':')[1]).filter(Boolean));   // the pick is listed separately as Your pick
   const firstFixed = await p.evaluate(o => o.findIndex(id => !byId[id].spec.adj), order), lastAdj = await p.evaluate(o => o.map(id => !!byId[id].spec.adj).lastIndexOf(true), order);
   assert(lastAdj < firstFixed, 'Adjustable first sort: ' + order);
   await p.evaluate(() => { slotSort.gasblock = 'price-asc'; renderAll(); });

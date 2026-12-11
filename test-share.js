@@ -27,14 +27,20 @@ const same = (a, b) => canon(a) === canon(b);
 
   // Share button visible on desktop
   const deskShare = p.locator('#shareBtn');
-  assert(await deskShare.isVisible(), 'Share button should be visible on desktop');
+  assert(!(await deskShare.isVisible()), 'Share should be tucked into the More menu (closed by default)');
+  await p.click('#moreBtn');
+  assert(await deskShare.isVisible(), 'Share this build should be visible in the More menu on desktop');
   await p.screenshot({path: shotDir + '/share-button-desktop.png'});
+  await p.keyboard.press('Escape');
+  assert(!(await deskShare.isVisible()), 'Escape closes the More menu');
 
   // And on a phone-sized viewport
   await p.setViewportSize({width:390, height:844});
   await p.waitForTimeout(200);
-  assert(await deskShare.isVisible(), 'Share button should be visible on mobile');
+  await p.click('#moreBtn');
+  assert(await deskShare.isVisible(), 'Share this build should be visible in the More menu on mobile');
   await p.screenshot({path: shotDir + '/share-button-mobile.png'});
+  await p.keyboard.press('Escape');
   await p.setViewportSize({width:1400, height:900});
 
   // Build: BCM complete lower, then swap the trigger (spare PNT, other includes stay)
@@ -75,7 +81,8 @@ const same = (a, b) => canon(a) === canon(b);
   assert(round.spare.trigger && round.spare.trigger.partId === 'bcm-pnt' && round.spare.trigger.hostId === 'bcm-lower', 'decode spare: ' + JSON.stringify(round.spare));
 
   // Click Share → copy toast (no native share sheet in this Chrome)
-  await p.click('#shareBtn');
+  await p.click('#moreBtn'); await p.click('#shareBtn');
+  assert(!(await deskShare.isVisible()), 'menu closes after choosing Share');
   await p.waitForTimeout(400);
   const toast = await p.evaluate(() => document.querySelector('#toast')?.textContent || document.querySelector('.toast')?.textContent || [...document.querySelectorAll('body *')].find(e => /Link copied/i.test(e.textContent||'') && e.childElementCount < 3)?.textContent);
   // toast function likely uses #toast or a class

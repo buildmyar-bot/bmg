@@ -22,7 +22,7 @@ const HTML = fs.readFileSync('/workspace/ar15-builder/index.html');
     const st = await f.evaluate(() => ({canvas: !!document.querySelector('#view canvas'), fail: getComputedStyle(document.querySelector('#glFail')).display,
       total: document.querySelector('#total').textContent}));
     // pick a part + save a build (exercises storage fallback in sandbox)
-    await f.click('[data-pick="barrel:bcm-11-5"]'); await f.click('[data-tab="saves"]'); await f.click('#saveBuild');
+    await f.click('[data-sec="upper"]'); await f.click('[data-toggle="barrel"]'); await f.click('[data-pick="barrel:bcm-11-5"]'); await f.click('[data-tab="saves"]'); await f.click('#saveBuild');
     const saved = await f.$$eval('.saved', e => e.length);
     if (setup) await setup(p, f);
     console.log(label, JSON.stringify({...st, savedBuilds: saved, requests: [...new Set(reqs)], blocked, errors: errs}));
@@ -33,7 +33,7 @@ const HTML = fs.readFileSync('/workspace/ar15-builder/index.html');
     await f.click('[data-preset="Starter build"]'); await f.click('[data-tab="build"]');
     await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(3000);
     await p.mouse.click(420, 425); await p.waitForTimeout(500);
-    console.log('raycast select ->', await p.textContent('#viewSel'));
+    console.log('raycast select ->', await p.evaluate(() => activeSlot));
     await p.reload(); await p.waitForTimeout(3000);
     await p.screenshot({path:'/workspace/ar15-builder/screenshot.png'});
   });

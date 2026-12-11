@@ -30,5 +30,5 @@ Compatibility checks are guidance, not gunsmithing advice. NFA and state laws ar
 
 ## Share a build
 
-The Share button (desktop and mobile) copies a link whose hash encodes the current parts and any included or swapped complete-lower parts, for example `#b=v1;lower=bcm-lower;...;inc=grip,stock;sp=trigger:bcm-pnt`. There is no server: opening the link loads that build in the 3D view with current prices. A visitor's in-progress build in this browser is left alone until they hit **Back to my build** or **Save to my builds**. Saved builds have their own Share button. On phones the native share sheet is used when the browser provides it.
+Share this build (in the ⋯ More menu at the top right, desktop and mobile) copies a link whose hash encodes the current parts and any included or swapped complete-lower parts, for example `#b=v1;lower=bcm-lower;...;inc=grip,stock;sp=trigger:bcm-pnt`. There is no server: opening the link loads that build in the 3D view with current prices. A visitor's in-progress build in this browser is left alone until they hit **Back to my build** or **Save to my builds**. Saved builds have their own Share button. On phones the native share sheet is used when the browser provides it.
 
