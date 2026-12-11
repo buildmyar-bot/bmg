@@ -280,7 +280,9 @@
   .h-eyebrow::before{content:"";width:28px;height:2px;background:var(--acc)}
   .h-copy h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(56px,7.2vw,104px);line-height:.88;margin:22px 0 24px;letter-spacing:-.005em}
   .h-copy h2 em{font-style:normal;color:var(--acc)}
-  .h-lead{font-size:clamp(19px,1.6vw,24px);line-height:1.4;letter-spacing:.01em;color:#c9c8bd;max-width:500px;margin:0 0 34px}
+  .h-copy h2,.h-copy h2 em{white-space:nowrap}   /* "Before you buy it." stays on one line */
+  @media (min-width:901px){ .h-copy h2{font-size:clamp(44px,5vw,67px)} }   /* sized so the longer second line clears the rifle and its tag */
+  .h-lead{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#c9c8bd;max-width:500px;margin:0 0 34px}
   .h-cta{display:flex;gap:14px;flex-wrap:wrap}
   .h-cta .btn{height:58px;padding:0 30px;font-size:21px;display:inline-flex;align-items:center;text-decoration:none}
   .h-rifle{position:relative;align-self:center;justify-self:start;width:calc(100% + 3vw);max-width:880px;margin-left:-3vw;z-index:1}
@@ -344,7 +346,7 @@
     .h-nav{height:62px}
     .h-nav nav,.h-nav .nm{display:none}
     .h-nav .btn{margin-left:auto}
-    .h-copy h2{font-size:clamp(56px,17vw,80px)}
+    .h-copy h2{font-size:clamp(40px,12.2vw,80px)}   /* keeps "Before you buy it." on one line down to ~330px wide */
     .h-cta .btn{width:100%;justify-content:center;height:54px}
   }
   @media (max-width:400px){ .step{font-size:15px;gap:5px;letter-spacing:.03em}.steps{gap:5px}.step .n{width:22px;height:22px} }
@@ -360,8 +362,8 @@
   <div class="h-hero">
     <div class="h-copy">
       <div class="h-eyebrow">3D AR-15 parts planner</div>
-      <h2>Plan your build.<br><em>See it in 3D.</em></h2>
-      <p class="h-lead">Design it before you buy it.</p>
+      <h2>Design it.<br><em>Before you buy it.</em></h2>
+      <p class="h-lead">We provide part selection, pricing, and compatibility guidance for anyone building their own rifle.</p>
       <div class="h-cta"><a class="btn pri" href="#builder" data-enter="build" id="startBuilding">Start building →</a><a class="btn" href="#guide" data-enter="guide">Open build guide</a></div>
     </div>
     <div class="h-rifle">
