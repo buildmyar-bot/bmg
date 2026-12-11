@@ -214,21 +214,24 @@
   .det .hist{margin-top:6px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mute);line-height:1.5}
   .det .hist svg{background:var(--bg);border:1px solid var(--line);border-radius:0;flex:none}
   .det .offers{margin-top:6px;border:1px solid var(--line)}
-  .det .offer{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 12px;align-items:center;padding:7px 10px;border-top:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13.5px}
+  .det .offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;padding:7px 10px;border-top:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13.5px}
   .det .offer:first-child{border-top:0}
   .det .offer:hover{background:#1d201a}
   .det .offer .rn{min-width:0;display:flex;align-items:center;gap:8px}
   .det .offer .rt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .det .offer .lowest{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#0b0c09;background:#7fd08a;padding:2px 7px;font-weight:700;line-height:1.3}
+  .det .offer .lowest{margin:0;flex:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#0b0c09;background:#7fd08a;padding:1px 6px;font-weight:700;line-height:1.3}
   .det .offer .op{font-family:var(--disp);font-weight:700;font-size:17px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .det .offer .op s{font-family:Barlow,sans-serif;font-weight:400;font-size:12px;color:var(--faint)}
   .det .offer .on{font-family:Barlow,sans-serif;font-weight:400;font-size:12px;color:var(--mute)}
-  .det .offer .os{min-width:74px;text-align:right;font-size:12px}
-  .det .offer .ob{font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
+  .det .offer .os{grid-column:1;grid-row:2;display:flex;align-items:center;gap:8px;font-size:12px;min-height:16px}
+  .det .offer .ob{grid-column:2;grid-row:2;text-align:right;font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
+  .det .offer .rn{grid-column:1;grid-row:1}.det .offer .op{grid-column:2;grid-row:1}
   .det .offer.best{background:#1b2118;box-shadow:inset 3px 0 0 var(--ok)}
   .det .offer.best .op{color:var(--ok)}
   .det .offer.best .ob{color:var(--ok)}
   .det .offer.dim{color:var(--mute)}
+  .det .offer .os:empty{display:none}
+  .det .offer.dim .op{grid-column:1;grid-row:2;text-align:left;font-family:Barlow,sans-serif;font-weight:400;font-size:12px}
   .opt .p small.stores,.slot-h .pr small.stores{color:var(--mute)}
   .det .dacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .det .dacts .btn{padding:5px 10px 4px;font-size:14px;letter-spacing:.06em;white-space:nowrap;text-decoration:none;display:inline-block}
@@ -360,7 +363,6 @@
     .opt .info{width:30px;height:30px}
     .opt{grid-template-columns:18px minmax(0,1fr) auto 30px}
     .det{margin-left:12px}
-    .det .offer{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.det .offer .op{grid-column:2;grid-row:1}.det .offer .rn{grid-column:1;grid-row:1}.det .offer .os{grid-column:1;grid-row:2;min-width:0;text-align:left;min-height:14px}.det .offer .ob{grid-column:2;grid-row:2;text-align:right}
     .h-nav{height:62px}
     .h-nav nav,.h-nav .nm{display:none}
     .h-nav .btn{margin-left:auto}
@@ -1795,9 +1797,9 @@ function offersPanel(o){
     const stock = !ok ? '' : x.inStock === true ? '<span class="stk in">In stock</span>' : x.inStock === false ? '<span class="stk out">Out of stock</span>' : '';
     const note = ok ? '' : `<span class="on">${x.status === 'blocked' ? 'price not readable (site blocks automated checks)' : 'no live price'}</span>`;
     return `<a class="offer ${isBest ? 'best' : ''} ${ok ? '' : 'dim'}" href="${esc(x.url)}" target="_blank" rel="noopener" title="${x.checkedAt ? 'Checked ' + ctTime(x.checkedAt) : 'Not checked yet'}">
-      <span class="rn"><span class="rt">${esc(x.retailer)}</span>${isBest ? '<b class="lowest">Lowest</b>' : ''}</span>
+      <span class="rn"><span class="rt">${esc(x.retailer)}</span></span>
       <span class="op">${ok ? fmt(x.price) + (x.regular && x.regular > x.price ? ` <s>${fmt(x.regular)}</s>` : '') : note}</span>
-      <span class="os">${stock}</span><span class="ob">${isBest ? 'Buy ↗' : 'Visit ↗'}</span></a>`;
+      <span class="os">${isBest ? '<b class="lowest">Lowest</b>' : ''}${stock}</span><span class="ob">${isBest ? 'Buy ↗' : 'Visit ↗'}</span></a>`;
   }).join('');
   return `<div class="dh">Where to buy · ${liveOffers(o.id).length} ${liveOffers(o.id).length === 1 ? "store" : "stores"}</div><div class="offers">${rows}</div>`;
 }
