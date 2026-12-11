@@ -22,6 +22,8 @@ Optional: `npm install` is only needed for local tooling (bundling Three.js or t
 
 Run it by hand: `python3 tools/check_prices.py` (add `--no-write` to try it without saving, `--only id1,id2` to check a few parts). Check the page in a headless browser: serve the folder (`python3 -m http.server 8123`) and run `node test-live.js`.
 
+Multi-retailer prices: a part in `data/sources.json` may also list `links` (`[{retailer, url, opts?}]`, first entry = the baseline `url`). On top of that, `tools/check_prices.py` searches the stores enabled in `data/retailers.json` (only their own public search pages, only where robots.txt allows) and keeps up to 5 extra stores per part, accepting a result only when its MPN matches the part. Found pages are cached in `data/offers-candidates.json`; each day re-checks the cached pages and searches a rotating slice of 24 parts. `data/prices.json` keeps the old top-level fields (now the best offer: lowest in-stock price) and adds an `offers` array for parts with more than one store. The job waits at least 1 s between requests to the same store, stops starting new requests after `--max-minutes` (24 in the workflow, job timeout 30), and keeps the previous data for anything not checked. Tests: `python3 tools/test_check_prices.py` and `node test-multi.js`.
+
 When you change a part's url in `src/template.html`, change it in `data/sources.json` too. `build.py` stops if they don't match.
 
 ## Disclaimer

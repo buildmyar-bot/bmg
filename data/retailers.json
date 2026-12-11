@@ -1,0 +1,122 @@
+{
+ "_note": "Retailers the daily job may search for extra offers. Only a store's own public search page is used, and only when its robots.txt allows it. enabled:false entries are kept with the reason they are off.",
+ "retailers": [
+  {
+   "id": "at3",
+   "name": "AT3 Tactical",
+   "host": "www.at3tactical.com",
+   "enabled": true,
+   "search": "https://www.at3tactical.com/?s={q}&post_type=product",
+   "link_re": "href=\"(https://www\\.at3tactical\\.com/products/[^\"?#]+)\""
+  },
+  {
+   "id": "sportsmans",
+   "name": "Sportsman's Warehouse",
+   "host": "www.sportsmans.com",
+   "enabled": true,
+   "search": "https://www.sportsmans.com/search?q={q}",
+   "link_re": "href=\"((?:https://www\\.sportsmans\\.com)?/[^\"#?]+/p/\\d+)\""
+  },
+  {
+   "id": "tsusa",
+   "name": "Target Sports USA",
+   "host": "www.targetsportsusa.com",
+   "enabled": false,
+   "skuPrefix": "TS",
+   "search": "https://www.targetsportsusa.com/search?q={q}",
+   "link_re": "href=\"(/products/[^\"?#]+-p-\\d+)",
+   "why": "robots.txt disallows its search URLs (/*?q=*), so we do not query it"
+  },
+  {
+   "id": "kygunco",
+   "name": "KYGunCo",
+   "host": "www.kygunco.com",
+   "enabled": false,
+   "why": "search works but product pages have no machine-readable price/MPN markup (script-rendered), so a strict match is not possible"
+  },
+  {
+   "id": "brownells",
+   "name": "Brownells",
+   "host": "www.brownells.com",
+   "enabled": false,
+   "why": "403 to automated requests (not bypassed)"
+  },
+  {
+   "id": "psa",
+   "name": "Palmetto State Armory",
+   "host": "palmettostatearmory.com",
+   "enabled": false,
+   "why": "403 to automated requests (not bypassed)"
+  },
+  {
+   "id": "midway",
+   "name": "MidwayUSA",
+   "host": "www.midwayusa.com",
+   "enabled": false,
+   "why": "403 to automated requests (not bypassed)"
+  },
+  {
+   "id": "rainier",
+   "name": "Rainier Arms",
+   "host": "www.rainierarms.com",
+   "enabled": false,
+   "why": "403 to automated requests (not bypassed)"
+  },
+  {
+   "id": "grabagun",
+   "name": "GrabAGun",
+   "host": "www.grabagun.com",
+   "enabled": false,
+   "why": "403 to automated requests (not bypassed)"
+  },
+  {
+   "id": "gunbuyer",
+   "name": "GunBuyer",
+   "host": "www.gunbuyer.com",
+   "enabled": false,
+   "why": "bot challenge page (not bypassed)"
+  },
+  {
+   "id": "opticsplanet",
+   "name": "OpticsPlanet",
+   "host": "www.opticsplanet.com",
+   "enabled": false,
+   "why": "redirects automated requests to a 'Before we continue' block page (not bypassed)"
+  },
+  {
+   "id": "primaryarms",
+   "name": "Primary Arms",
+   "host": "www.primaryarms.com",
+   "enabled": false,
+   "why": "robots.txt disallows /search, and results are script-rendered"
+  },
+  {
+   "id": "bauer",
+   "name": "Bauer Precision",
+   "host": "www.bauer-precision.com",
+   "enabled": false,
+   "why": "robots.txt disallows /search.php"
+  },
+  {
+   "id": "soss",
+   "name": "Sportsman's Outdoor Superstore",
+   "host": "www.sportsmansoutdoorsuperstore.com",
+   "enabled": false,
+   "why": "robots.txt disallows /search.cfm"
+  },
+  {
+   "id": "ctd",
+   "name": "Cheaper Than Dirt",
+   "host": "www.cheaperthandirt.com",
+   "enabled": false,
+   "why": "robots.txt disallows /catalogsearch/"
+  },
+  {
+   "id": "sgammo",
+   "name": "SGAmmo",
+   "host": "www.sgammo.com",
+   "enabled": false,
+   "why": "search results are script-rendered (no product links in the page)"
+  }
+ ]
+}
