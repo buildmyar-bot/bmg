@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T18:31:58Z",
+ "generatedAt": "2026-12-11T22:50:41Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -30,8 +30,11 @@
   },
   "aero-a2-stock": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "APRH100297C"
   },
   "aero-accu-kit": {
@@ -92,9 +95,20 @@
    "mpn": "APRH100009C"
   },
   "aero-breach-ambi": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 84.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/aero-precision-breach-charging-handle-for-ar-15"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "APRA700100C"
   },
   "aero-bt-carbine": {
@@ -123,14 +137,20 @@
   },
   "aero-ch": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "APRH100000C"
   },
   "aero-ch-ambi": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "APRH100388C"
   },
   "aero-crush": {
@@ -294,9 +314,20 @@
    "mpn": "APAR308503C"
   },
   "aero-r-one-10-3": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 184.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/aero-precision-atlas-r-one-m-lok-handguard-for-ar-15-full-top-rail"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "APRA500703A"
   },
   "aero-r-one-12-7": {
@@ -358,8 +389,11 @@
   },
   "alg-qms": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "APRH101685"
   },
   "arisaka-handstop-mlok": {
@@ -536,8 +570,11 @@
   },
   "bcm-a2-fh": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "FLASH-HIDER-A2"
   },
   "bcm-ast-bcg": {
@@ -616,14 +653,20 @@
   },
   "bcm-comp-mod2": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "BCM-GFC-MOD-2-556"
   },
   "bcm-comp-mod4": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "BCM-GFC-MOD-4-556"
   },
   "bcm-crush-556": {
@@ -652,8 +695,11 @@
   },
   "bcm-grip-mod2": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "BCM-GFG-MOD-2-BLK"
   },
   "bcm-grip-mod3": {
@@ -708,8 +754,11 @@
   },
   "bcm-jc-mod4": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "BCM-GFG-MOD-4JC-BLK"
   },
   "bcm-kag-mlok": {
@@ -753,7 +802,7 @@
   "bcm-mcmr-13": {
    "cands": [
     {
-     "fails": 1,
+     "fails": 0,
      "name": "AT3 Tactical",
      "price": 224.95,
      "retailer": "at3",
@@ -854,9 +903,20 @@
    "mpn": "BCM-GFS-MOD-0-BLK"
   },
   "bcm-stock-mod3": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 49.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/bcm-mod-3-ar-15-stock"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "BCM-GFS-MOD-3-BLK"
   },
   "bcm-upper": {
@@ -997,8 +1057,11 @@
   },
   "geissele-g2s": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "APRH100361"
   },
   "geissele-mk16-13": {
@@ -1015,8 +1078,11 @@
   },
   "geissele-s3g": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "APRH101680"
   },
   "geissele-ssa": {
@@ -1061,9 +1127,20 @@
    "mpn": "510C-SPACER"
   },
   "holosun-he510c-gr": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 339.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/holosun-510c-open-reflex-sight-with-solar-backup-for-rifles"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "HE510C-GR"
   },
   "holosun-le221-gr": {
@@ -1267,19 +1344,19 @@
    "cands": [
     {
      "fails": 0,
-     "name": "AT3 Tactical",
-     "price": 20.85,
-     "retailer": "at3",
-     "since": "2026-12-11",
-     "url": "https://www.at3tactical.com/products/mag522-magpul-magpul-moe-k2-ar-grip"
-    },
-    {
-     "fails": 0,
      "name": "Sportsman's Warehouse",
      "price": 19.99,
      "retailer": "sportsmans",
      "since": "2026-12-11",
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/rifle-grips/magpul-moe-k2-ar15m4-grip-black/p/1571181"
+    },
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 20.85,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/mag522-magpul-magpul-moe-k2-ar-grip"
     }
    ],
    "discoveredAt": "2026-12-11",
@@ -1287,9 +1364,20 @@
    "mpn": "MAG522"
   },
   "magpul-k2-plus": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 17.78,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/magpul-moe-k2-pistol-grip-ar15-m4-mag532"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "MAG532"
   },
   "magpul-mbus3-front": {
@@ -1369,15 +1457,37 @@
    "mpn": "MAG347"
   },
   "magpul-moe-sl-grip": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 20.85,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/magpul-moe-slim-line-pistol-grip-ar-15-m4-mag539"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "MAG539"
   },
   "magpul-moe-sl-s": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 90.2,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/magpul-moe-sl-s-stock-mil-spec-ar15-m4-mag653"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "MAG653"
   },
   "magpul-ms1": {
@@ -1431,19 +1541,19 @@
    "cands": [
     {
      "fails": 0,
-     "name": "AT3 Tactical",
-     "price": 47.45,
-     "retailer": "at3",
-     "since": "2026-12-11",
-     "url": "https://www.at3tactical.com/products/magpul-moe-sl-k-stock-mil-spec-ar15-m4-mag626"
-    },
-    {
-     "fails": 0,
      "name": "Sportsman's Warehouse",
      "price": 42.99,
      "retailer": "sportsmans",
      "since": "2026-12-11",
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/magpul-moe-sl-k-mil-spec-ar-15m4-rifle-stock-black/p/1571197"
+    },
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 47.45,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/magpul-moe-sl-k-stock-mil-spec-ar15-m4-mag626"
     }
    ],
    "discoveredAt": "2026-12-11",
@@ -1451,9 +1561,20 @@
    "mpn": "MAG626"
   },
   "magpul-str": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 90.2,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/mag470-magpul-magpul-str-carb-stk-milspec"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "MAG470"
   },
   "pmag-d60": {
@@ -1527,7 +1648,7 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
-     "price": null,
+     "price": 19.99,
      "retailer": "sportsmans",
      "since": "2026-12-11",
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/magazines-clips/rifle-magazines/magpul-pmag-gen-m3-window-arm4-platform-223556-rifle-magazine-30-rounds/p/1374008"
@@ -1538,9 +1659,20 @@
    "mpn": "MAG556"
   },
   "pmag40": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 22.75,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/mag233-magpul-magpul-pmag-m3-5-56-40rd"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "MAG233"
   },
   "psa-lower": {
@@ -1853,14 +1985,20 @@
   },
   "vortex-pst16": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "PST-GEN-II-1-6X24"
   },
   "vortex-razor-g3": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
    "mpn": "RZR-HD-GEN-III-1-10X24"
   },
   "vortex-se16": {
@@ -1873,8 +2011,25 @@
    "mpn": "SE-1624-2"
   },
   "vortex-se18": {
-   "cands": [],
-   "discoveredAt": null,
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 399.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/vortex-strike-eagle-1-8x24-sfp-rifle-scope"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 339.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-11",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/vortex-strike-eagle-1-8x-24mm-rifle-scope-ar-bdc3/p/1644198"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
    "misses": {},
    "mpn": "SE-1824-2"
   },
@@ -1888,19 +2043,30 @@
    "mpn": "SPR-300"
   },
   "vortex-venom16": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 254.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-11",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/vortex-venom-1-6x-24mm-rifle-scope-illuminated-ar-bdc3-moa/p/1863868"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11"
+   },
    "mpn": "VEN-1601"
   }
  },
  "retailers": {
   "at3": {
-   "checkedAt": "2026-12-11T18:31:58Z",
+   "checkedAt": "2026-12-11T22:50:41Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-11T18:31:58Z",
+   "checkedAt": "2026-12-11T22:50:41Z",
    "note": "ok"
   }
  }
