@@ -1,5 +1,5 @@
 {
-  "_note": "One entry per part id. url = exact product page. track:false = shown with a link but never price-checked. opts picks a variant on configurable Aero pages.",
+  "_note": "One entry per part id. url = exact product page. track:false = shown with a link but never price-checked. opts picks a variant on configurable Aero pages. links = optional extra retailer pages for a part: [{retailer, url, opts?}]; the first entry must equal url (the baseline, always checked). Extra stores are also found automatically (see tools/discover.py, data/retailers.json).",
   "parts": {
     "aero-m4e1-lower": {
       "url": "https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black"
@@ -56,7 +56,17 @@
       "url": "https://bravocompanyusa.com/bcm-raider-m13-rail-m-lok-compatible-mounting-slots/"
     },
     "bcm-mcmr-13": {
-      "url": "https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/"
+      "url": "https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/",
+      "links": [
+        {
+          "retailer": "Bravo Company USA",
+          "url": "https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/"
+        },
+        {
+          "retailer": "Bauer Precision",
+          "url": "https://www.bauer-precision.com/bcm-mcmr-13-m-lok-compatible-modular-rail/"
+        }
+      ]
     },
     "aero-atlas-s1-15": {
       "url": "https://www.aeroprecisionusa.com/ar15-s-one-mlok-handguard",
@@ -86,7 +96,17 @@
       "url": "https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-762-5%2F8-24"
     },
     "magpul-moe-sl": {
-      "url": "https://magpul.com/moe-sl-carbine-stock-mil-spec.html"
+      "url": "https://magpul.com/moe-sl-carbine-stock-mil-spec.html",
+      "links": [
+        {
+          "retailer": "Magpul",
+          "url": "https://magpul.com/moe-sl-carbine-stock-mil-spec.html"
+        },
+        {
+          "retailer": "Bauer Precision",
+          "url": "https://www.bauer-precision.com/magpul-moe-sl-carbine-stock-mil-spec/"
+        }
+      ]
     },
     "magpul-ctr": {
       "url": "https://magpul.com/ctr-carbine-stock-mil-spec.html"
@@ -167,7 +187,17 @@
       "url": "https://magpul.com/pmag-30-ar-m4-gen-m3-window.html"
     },
     "pmag30": {
-      "url": "https://magpul.com/pmag-30-ar-m4-gen-m3.html"
+      "url": "https://magpul.com/pmag-30-ar-m4-gen-m3.html",
+      "links": [
+        {
+          "retailer": "Magpul",
+          "url": "https://magpul.com/pmag-30-ar-m4-gen-m3.html"
+        },
+        {
+          "retailer": "Primary Arms",
+          "url": "https://www.primaryarms.com/magpul-pmag-30-ar15-m4-gen-m3-5.56-nato-magazine-black-polymer"
+        }
+      ]
     },
     "lancer-l5awm": {
       "url": "https://lancer-systems.com/product/l5awm-30-magazine/"
@@ -322,7 +352,17 @@
       "url": "https://www.aeroprecisionusa.com/ar15-breach-ambi-charging-handle-w-small-lever-black"
     },
     "bcm-ch-ambi-mk2": {
-      "url": "https://bravocompanyusa.com/bcm-ambidextrous-mk2-charging-handle-medium-latch-5-56mm-223/"
+      "url": "https://bravocompanyusa.com/bcm-ambidextrous-mk2-charging-handle-medium-latch-5-56mm-223/",
+      "links": [
+        {
+          "retailer": "Bravo Company USA",
+          "url": "https://bravocompanyusa.com/bcm-ambidextrous-mk2-charging-handle-medium-latch-5-56mm-223/"
+        },
+        {
+          "retailer": "Primary Arms",
+          "url": "https://www.primaryarms.com/bravo-company-manufacturing-gunfighter-mk2-ambidextrous-charging-handle-medium-latch"
+        }
+      ]
     },
     "dd-grip-n-rip": {
       "url": "https://danieldefense.com/grip-n-rip-ar15-charging-handle.html",
@@ -535,7 +575,17 @@
       "url": "https://magpul.com/m-lok-handstop-kit.html"
     },
     "bcm-vg-mod3-mlok": {
-      "url": "https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/"
+      "url": "https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/",
+      "links": [
+        {
+          "retailer": "Bravo Company USA",
+          "url": "https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/"
+        },
+        {
+          "retailer": "Primary Arms",
+          "url": "https://www.primaryarms.com/bcm-gunfighter-mod-3-vertical-grip-m-lok-black"
+        }
+      ]
     },
     "bcm-kag-mlok": {
       "url": "https://bravocompanyusa.com/bcm-kag-black-m-lok-compatible/"

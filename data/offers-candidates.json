@@ -1,0 +1,1907 @@
+{
+ "generatedAt": "2026-12-11T18:31:58Z",
+ "parts": {
+  "aero-11-5-gov": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APBA100421C"
+  },
+  "aero-16-mid-556": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APBA100060C"
+  },
+  "aero-a2": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APRH100111C"
+  },
+  "aero-a2-stock": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100297C"
+  },
+  "aero-accu-kit": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100050"
+  },
+  "aero-agb-625": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH101613C"
+  },
+  "aero-ar15-upper": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APAR501603C"
+  },
+  "aero-atlas-s1-15": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APPG500002"
+  },
+  "aero-bcg": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APRH100019C"
+  },
+  "aero-bn-atlas": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH101629C"
+  },
+  "aero-bn-bar": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100268"
+  },
+  "aero-bn-std": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100009C"
+  },
+  "aero-breach-ambi": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRA700100C"
+  },
+  "aero-bt-carbine": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APPG102354C"
+  },
+  "aero-buf-carbine": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100080C"
+  },
+  "aero-buf-rifle": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100285C"
+  },
+  "aero-castle": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100082C"
+  },
+  "aero-ch": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100000C"
+  },
+  "aero-ch-ambi": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100388C"
+  },
+  "aero-crush": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100010C"
+  },
+  "aero-endplate": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100081C"
+  },
+  "aero-enh-15": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APPG100002"
+  },
+  "aero-enh-kit": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH101240"
+  },
+  "aero-gb-750": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APPG100530"
+  },
+  "aero-gt-carbine": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APPG100027"
+  },
+  "aero-gt-mid": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APPG100027"
+  },
+  "aero-gt-rifle": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APPG100027"
+  },
+  "aero-lpk-moe": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APPG100980"
+  },
+  "aero-m4e1-enh": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APAR600201C"
+  },
+  "aero-m4e1-lower": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 139.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/aero-precision-m4e1-lower-receiver"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APAR600001C"
+  },
+  "aero-m4e1-thr": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 134.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/aero-precision-stripped-m4e1-threaded-upper-for-ar-15"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APAR700201C"
+  },
+  "aero-m5-16": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APBA100117C"
+  },
+  "aero-m5-bcg": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 234.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/aero-precision-308-7-62-black-nitride-bolt-carrier-group-for-ar-10"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APRH308186C"
+  },
+  "aero-m5-lower": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 209.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/aero-precision-m5-308-stripped-ar-10-lower-receiver"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APAR308003C"
+  },
+  "aero-m5-upper": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 169.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/aero-precision-m5-308-stripped-upper-receiver-for-ar-10"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APAR308503C"
+  },
+  "aero-r-one-10-3": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRA500703A"
+  },
+  "aero-r-one-12-7": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APPG500602"
+  },
+  "aero-r-one-15": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APPG500602"
+  },
+  "aero-spring-carbine": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100504C"
+  },
+  "aero-spring-rifle": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100277C"
+  },
+  "aero-urg-m4e1-rone": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "APPG700604P7"
+  },
+  "aimpoint-pro-fast": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "aimpoint-pro-lrp": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "alg-act": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "alg-qms": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH101685"
+  },
+  "arisaka-handstop-mlok": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "arisaka-inline-mlok": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "arisaka-inline-pic": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "arisaka-offset-mlok": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "arisaka-vg-mlok": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "at3-lpk-bare": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "ba-10-5-gov": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 142.5,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/ballistic-advantage-5-56-10-5-ar-15-barrel-government-profile-carbine-length-modern-series"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BABL556005M"
+  },
+  "ba-18-rifle": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 209.0,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/ballistic-advantage-premium-series-ar-15-barrel-18-223-wylde-spr-ops-12-profile-rifle-length-18-twist"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BABL223021P"
+  },
+  "ba-enh-lower": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 139.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-enhanced-lower-receiver"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BAPA100083"
+  },
+  "ba-enh-upper": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 159.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-enhanced-upper-receiver"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BAPA100084"
+  },
+  "ba-lower": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 119.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-lower-receiver"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BAPA100039"
+  },
+  "bad-elite-ambi": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-11-5": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-BRL-s-11-STD"
+  },
+  "bcm-14-5-mid": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-BRL-s-MID-14-STD"
+  },
+  "bcm-16-m4": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-BRL-s-M4-16-STD"
+  },
+  "bcm-16-mid": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-BRL-s-MID-16-STD"
+  },
+  "bcm-16-mid-elw-bfh": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-BRL-MID-16-ELW-BFH"
+  },
+  "bcm-a2-fh": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "FLASH-HIDER-A2"
+  },
+  "bcm-ast-bcg": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-bcg": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-bfh-16-mid": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-BRL-s-MID-16-BFH"
+  },
+  "bcm-buf-h": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-buf-std": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-castle": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "CASTLE-NUT-AR15"
+  },
+  "bcm-ch-ambi-mk2": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-GFH-MK2-MED-AMBI"
+  },
+  "bcm-ch-mod4": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-GFH-MK2-MED"
+  },
+  "bcm-comp-mod0": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 89.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/bcm-compensator-mod0-556-blk-1-2x28-bcm-gfc-mod-0-556"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-GFC-MOD-0-556"
+  },
+  "bcm-comp-mod2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "BCM-GFC-MOD-2-556"
+  },
+  "bcm-comp-mod4": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "BCM-GFC-MOD-4-556"
+  },
+  "bcm-crush-556": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "Crush-Washer-556"
+  },
+  "bcm-endplate": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-gb-625": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "BCM-LGB-625"
+  },
+  "bcm-gb-750": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "BCM-LGB-750"
+  },
+  "bcm-grip-mod2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "BCM-GFG-MOD-2-BLK"
+  },
+  "bcm-grip-mod3": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-GFG-Mod-3-BLK"
+  },
+  "bcm-grip-mod4": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 17.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/bcm-mod-4-ar-15-pistol-grip"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-GFG-MOD-4-BLK"
+  },
+  "bcm-gt-carbine": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-gt-mid": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-gt-rifle": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-hw-kit": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-jc-mod4": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "BCM-GFG-MOD-4JC-BLK"
+  },
+  "bcm-kag-mlok": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-lower": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "LRG-STK-MOD-0-BLK"
+  },
+  "bcm-lpk-enh": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-mcmr-10": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 214.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/bcm-gunfighter-mcmr-556-rail-mlok"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-MCMR-10-556-BLK"
+  },
+  "bcm-mcmr-13": {
+   "cands": [
+    {
+     "fails": 1,
+     "name": "AT3 Tactical",
+     "price": 224.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/bcm-gunfighter-mcmr-556-rail-mlok"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-MCMR-13-556-BLK"
+  },
+  "bcm-mcmr-15": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 234.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/bcm-gunfighter-mcmr-556-rail-mlok"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-MCMR-15-556-BLK"
+  },
+  "bcm-mcmr-sm": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-pnt": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 65.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/bcm-pnt-ar-15-trigger-assembly"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-PNT-TA1"
+  },
+  "bcm-qd-endplate": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "BCM-EPM4-QD"
+  },
+  "bcm-raider-m13": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 249.0,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/bcm-raider-m-free-float-m-lok-handguard"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-RAIDER-M13-556-BLK"
+  },
+  "bcm-spring-carbine": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "bcm-stock-mod0": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 55.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/bcm-gunfighter-ar-15-stock-mod-0-mil-spec"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-GFS-MOD-0-BLK"
+  },
+  "bcm-stock-mod3": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "BCM-GFS-MOD-3-BLK"
+  },
+  "bcm-upper": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 139.0,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/bravo-company-mil-spec-ar-15-upper-receiver"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM4-UR-M4"
+  },
+  "bcm-urg-11-5-mcmr10": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-URG-11-MCMR10"
+  },
+  "bcm-urg-14-5-mid-mcmr13": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-URG-MID-14-MCMR-13"
+  },
+  "bcm-urg-16-mid-mcmr15": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-URG-MID-16-MCMR-15"
+  },
+  "bcm-urg-bfh-16-mid-mcmr15": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-URG-MID-16-BFH-MCMR-15"
+  },
+  "bcm-vg-mod3-mlok": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 18.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/bcm-gunfighter-vertical-grip-mod-3-mlok"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "BCM-VG-MCMR-MOD-3-BLK"
+  },
+  "bfg-vickers": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "VCAS-125"
+  },
+  "bfg-vickers-padded": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "VCAS-200-"
+  },
+  "cgs-hyperion": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "cloud-rein2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "dd-grip": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "deadair-keymo-gov": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "DA301GOVWS"
+  },
+  "deadair-sandman-l": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SML762"
+  },
+  "deadair-sandman-s": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SMS762"
+  },
+  "fcd-sf50q": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SF-50Q"
+  },
+  "fcd-sf90": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SF-90"
+  },
+  "geissele-ach": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "geissele-g2s": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH100361"
+  },
+  "geissele-mk16-13": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "geissele-mk16-9": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "geissele-s3g": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "APRH101680"
+  },
+  "geissele-ssa": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "geissele-ssae": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "geissele-ssae-lp": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "holosun-510c": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 309.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/holosun-510c-open-reflex-sight-with-solar-backup-for-rifles"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "HS510C"
+  },
+  "holosun-510c-spacer": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "510C-SPACER"
+  },
+  "holosun-he510c-gr": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "HE510C-GR"
+  },
+  "holosun-le221-gr": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "LE221-GR"
+  },
+  "holosun-le321-gr": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "LE321-GR"
+  },
+  "holosun-le420-gr": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "LE420-GR"
+  },
+  "hux-fhqd-556": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "hux-flow556ti": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "hux-mbqd-556": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kac-30mm-mount": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kac-34mm-mount": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kac-45-offset": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kac-fwd-grip": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kac-mcq1": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kac-mlok-qd": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kac-mlok-scout": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kac-qdc-fe": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kac-rail-panel-11": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kak-bt-a2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kak-bt-a5": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "kak-bt-carbine": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "AR-LP-150"
+  },
+  "kak-buf-h1": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "AR15-H1-CARBINE-BUFFER-GREY-TOP"
+  },
+  "kak-buf-h2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MO-521-0604-001"
+  },
+  "kak-buf-h3": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MO-521-0604-002"
+  },
+  "kak-crush-half": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "1-2-CRUSH-WASHER-STAINLESS"
+  },
+  "kak-gb-750": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "AR15-UP-001"
+  },
+  "kak-h2-kit": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MILSPEC-H2-BUFFER-TUBE-KIT"
+  },
+  "kak-shim-half": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MO-419-2601-001"
+  },
+  "kak-spring-carbine": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "AR15-KT-015"
+  },
+  "lancer-l5awm": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "magpul-afg-mlok": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG598"
+  },
+  "magpul-asap-qd": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG529"
+  },
+  "magpul-ctr": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 66.45,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/mag310-magpul-magpul-ctr-carb-stk-milspec"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "MAG310"
+  },
+  "magpul-handstop-mlok": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG608"
+  },
+  "magpul-k2": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 20.85,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/mag522-magpul-magpul-moe-k2-ar-grip"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 19.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-11",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/rifle-grips/magpul-moe-k2-ar15m4-grip-black/p/1571181"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {},
+   "mpn": "MAG522"
+  },
+  "magpul-k2-plus": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG532"
+  },
+  "magpul-mbus3-front": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG1166"
+  },
+  "magpul-mbus3-rear": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG1167"
+  },
+  "magpul-mbuspro-front": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG275"
+  },
+  "magpul-mbuspro-rear": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG276"
+  },
+  "magpul-mlok-cover-t1": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG602"
+  },
+  "magpul-mlok-cover-t2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG603"
+  },
+  "magpul-mlok-qd": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG606"
+  },
+  "magpul-moe-grip": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 20.85,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/mag415-magpul-magpul-moe-ar-grip"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "MAG415"
+  },
+  "magpul-moe-sl": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 66.45,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/magpul-moe-slim-line-carbine-stock-mil-spec-ar15-m4-mag347"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "MAG347"
+  },
+  "magpul-moe-sl-grip": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG539"
+  },
+  "magpul-moe-sl-s": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG653"
+  },
+  "magpul-ms1": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG513"
+  },
+  "magpul-ms1-qdm": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG939"
+  },
+  "magpul-ms3-gen2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG514"
+  },
+  "magpul-ms4-qd": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG518"
+  },
+  "magpul-mvg-mlok": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG597"
+  },
+  "magpul-prs-g3": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 246.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/magpul-prs-gen3-precision-adjustable-stock-mil-spec-for-ar-15-and-308"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "MAG672"
+  },
+  "magpul-sl-k": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 47.45,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/magpul-moe-sl-k-stock-mil-spec-ar15-m4-mag626"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 42.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-11",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/magpul-moe-sl-k-mil-spec-ar-15m4-rifle-stock-black/p/1571197"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {},
+   "mpn": "MAG626"
+  },
+  "magpul-str": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG470"
+  },
+  "pmag-d60": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG576"
+  },
+  "pmag10": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG559"
+  },
+  "pmag20": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG560"
+  },
+  "pmag20-lr": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 22.75,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/magpul-m3-20-rd-magazine-308-win-7-62nato-caliber-fits-dpms-sr25-larue-obr-mag291"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "MAG291"
+  },
+  "pmag30": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 14.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-11",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/magazines-clips/rifle-magazines/magpul-pmag-gen-m3-arm4-223556-rifle-magazine-30-rounds/p/1316651"
+    },
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 15.15,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/mag557-magpul-magpul-pmag-m3-5-56-30rd"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {},
+   "mpn": "MAG557"
+  },
+  "pmag30-window": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 18.0,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/mag556-magpul-magpul-pmag-m3-5-56-window-30rd"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": null,
+     "retailer": "sportsmans",
+     "since": "2026-12-11",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/magazines-clips/rifle-magazines/magpul-pmag-gen-m3-window-arm4-platform-223556-rifle-magazine-30-rounds/p/1374008"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {},
+   "mpn": "MAG556"
+  },
+  "pmag40": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "MAG233"
+  },
+  "psa-lower": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "radian-raptor": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 129.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/radian-weapons-raptor-ambidextrous-charging-handle"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "R0005"
+  },
+  "radian-raptor-lt": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 74.95,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/radian-weapons-raptor-lt-ambidextrous-charging-handle"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "R0148"
+  },
+  "radian-talon": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "R0018"
+  },
+  "rugged-m2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "rugged-r3": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "FH001"
+  },
+  "rugged-razor556": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sa-agb-625": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SABO-DI-625CM"
+  },
+  "sa-agb-750": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SABO-DI-750CM"
+  },
+  "scalarworks-peak01": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SW1010"
+  },
+  "scalarworks-peak02": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SW2000"
+  },
+  "seekins-select-750": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-ds-sr07": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-m-1913-s": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-m-mlok-s": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-m300c": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-m600df": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-m640dft-pro": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-socom-3prong": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-socom556-mini2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-socom556-rc2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-socom556-rc4": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-socom556-sb2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "sf-st07": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "ST07"
+  },
+  "sf-warcomp-556": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 152.0,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/surefire-warcomp-ar-15-flash-hider-compensator-for-5-56-1-2x28-thread"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "WARCOMP-556-1/2-28"
+  },
+  "sf-warcomp-762": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 152.0,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/surefire-warcomp-ar-10-flash-hider-compensator-for-7-62-5-8x24-thread"
+    }
+   ],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "WARCOMP-762-5/8-24"
+  },
+  "sf-xm07": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "XM07"
+  },
+  "slr-jet-750": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "JT7-S-GASBLOCK"
+  },
+  "slr-sentry7-750": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SA7-CM"
+  },
+  "steiner-dbal-i2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "toolcraft-bcg": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "unity-axon": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "unity-axon-sl": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "unity-axon-xl": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "unity-fast-lpvo": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "unity-hot-button": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "unity-modbutton-lite": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "vltor-a5-kit": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "RE-A5"
+  },
+  "vltor-a5h1": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "A5H1"
+  },
+  "vltor-a5h2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "A5H2"
+  },
+  "vltor-castle": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "V2-1069-M3"
+  },
+  "vltor-lockplate": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "V2-1069-M1"
+  },
+  "vortex-pec30": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "CM-530"
+  },
+  "vortex-pec34": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "CM-534"
+  },
+  "vortex-pst16": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "PST-GEN-II-1-6X24"
+  },
+  "vortex-razor-g3": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "RZR-HD-GEN-III-1-10X24"
+  },
+  "vortex-se16": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "SE-1624-2"
+  },
+  "vortex-se18": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SE-1824-2"
+  },
+  "vortex-spitfire3": {
+   "cands": [],
+   "discoveredAt": "2026-12-11",
+   "misses": {
+    "at3": "2026-12-11",
+    "sportsmans": "2026-12-11"
+   },
+   "mpn": "SPR-300"
+  },
+  "vortex-venom16": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "VEN-1601"
+  }
+ },
+ "retailers": {
+  "at3": {
+   "checkedAt": "2026-12-11T18:31:58Z",
+   "note": "ok"
+  },
+  "sportsmans": {
+   "checkedAt": "2026-12-11T18:31:58Z",
+   "note": "ok"
+  }
+ }
+}

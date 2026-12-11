@@ -17,16 +17,16 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Check prices (about 1 request per second, one try per part)
-        run: python3 tools/check_prices.py
+      - name: Check prices (at most 1 request per second per store, one try per URL; stops starting new requests after 24 minutes)
+        run: python3 tools/check_prices.py --max-minutes 24
       - name: Commit changed data
         run: |
           git config user.name "buildmyar-bot"
           git config user.email "buildmyar-bot@users.noreply.github.com"
-          git add data/prices.json data/history.json
+          git add data/prices.json data/history.json data/offers-candidates.json
           if git diff --cached --quiet; then
             echo "No data changes."
           else

@@ -213,6 +213,22 @@
   .det .dh{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
   .det .hist{margin-top:6px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mute);line-height:1.5}
   .det .hist svg{background:var(--bg);border:1px solid var(--line);border-radius:0;flex:none}
+  .det .offers{margin-top:6px;border:1px solid var(--line)}
+  .det .offer{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 12px;align-items:center;padding:7px 10px;border-top:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13.5px}
+  .det .offer:first-child{border-top:0}
+  .det .offer:hover{background:#1d201a}
+  .det .offer .rn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .det .offer .lowest{margin-left:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#10110e;background:var(--ok);padding:1px 6px;font-weight:600}
+  .det .offer .op{font-family:var(--disp);font-weight:700;font-size:17px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .det .offer .op s{font-family:Barlow,sans-serif;font-weight:400;font-size:12px;color:var(--faint)}
+  .det .offer .on{font-family:Barlow,sans-serif;font-weight:400;font-size:12px;color:var(--mute)}
+  .det .offer .os{min-width:74px;text-align:right;font-size:12px}
+  .det .offer .ob{font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
+  .det .offer.best{background:#1b2118;box-shadow:inset 3px 0 0 var(--ok)}
+  .det .offer.best .op{color:var(--ok)}
+  .det .offer.best .ob{color:var(--ok)}
+  .det .offer.dim{color:var(--mute)}
+  .opt .p small.stores,.slot-h .pr small.stores{color:var(--mute)}
   .det .dacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .det .dacts .btn{padding:5px 10px 4px;font-size:14px;letter-spacing:.06em;white-space:nowrap;text-decoration:none;display:inline-block}
   .det .dacts .watch.on{border-color:var(--acc);color:var(--acc2)}
@@ -343,6 +359,7 @@
     .opt .info{width:30px;height:30px}
     .opt{grid-template-columns:18px minmax(0,1fr) auto 30px}
     .det{margin-left:12px}
+    .det .offer{grid-template-columns:minmax(0,1fr) auto auto}.det .offer .ob{display:none}.det .offer .os{min-width:0}
     .h-nav{height:62px}
     .h-nav nav,.h-nav .nm{display:none}
     .h-nav .btn{margin-left:auto}
@@ -1510,6 +1527,11 @@ function saveBuildNamed(name){
    Falls back to the built-in MSRPs when the files can't be loaded (offline, file://). */
 let LIVE = {generatedAt:null, parts:{}}, HIST = {}, liveState = 'loading';
 const live = id => { const e = LIVE.parts[id]; return e && e.status === 'ok' && e.price > 0 ? e : null; };
+// several retailers: prices.json keeps the BEST offer in the old top-level fields (so live(), totals and sale % need no change)
+// and lists every store in offers[]. Parts with a single store have no offers[] and look exactly as before.
+const offersOf = id => { const o = LIVE.parts[id]?.offers; return Array.isArray(o) && o.length > 1 ? o : []; };
+const liveOffers = id => offersOf(id).filter(o => o.status === 'ok' && o.price > 0);
+const storesHint = id => { const n = liveOffers(id).length; return n > 1 ? `<small class="stores" title="Lowest price of ${n} stores">${n} stores</small>` : ''; };
 const unitPrice = p => live(p.id)?.price ?? p.price;
 const nowPrice = (p, slot) => bundled(slot || p.slot, p.id) ? 0 : unitPrice(p);
 const salePct = (p, slot) => { if (bundled(slot || p.slot, p.id)) return 0; const e = live(p.id); return e && e.price < p.price * 0.99 ? Math.round((1 - e.price / p.price) * 100) : 0; };
@@ -1755,12 +1777,28 @@ const nfaIcon = (o, slot) => isSBR(o, slot) ? `<button type="button" class="nfa"
 function optPrice(o, slot){
   if (bundled(slot, o.id)) return '<small>Included</small>';
   const e = live(o.id);
-  return fmt(e ? e.price : o.price) + (o.approx ? '<small class="approx">approx</small>' : '') + (e && e.inStock === false ? '<small class="stk out">Out of stock</small>' : '');
+  return fmt(e ? e.price : o.price) + (o.approx ? '<small class="approx">approx</small>' : '') + (e ? storesHint(o.id) : '') + (e && e.inStock === false ? '<small class="stk out">Out of stock</small>' : '');
 }
 function sparkSVG(days){
   const W = 110, H = 30, v = days.map(d => d[1]), lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1;
   const pts = days.map((d, i) => [days.length < 2 ? W/2 : 3 + i * (W - 6) / (days.length - 1), H - 4 - (d[1] - lo) / r * (H - 8)]);
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-label="price history"><polyline fill="none" stroke="#d9743a" stroke-width="1.6" points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>${pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" fill="#f0a830"/>`).join('')}</svg>`;
+}
+// "Where to buy": one line per store, the lowest in-stock price highlighted and linked (parts with a single store skip this)
+function offersPanel(o){
+  const all = offersOf(o.id); if (!all.length) return '';
+  const best = live(o.id)?.url;
+  const rank = x => x.url === best ? 0 : x.status === 'ok' ? 1 : 2;
+  const rows = [...all].sort((a, b) => rank(a) - rank(b) || (a.price || 1e9) - (b.price || 1e9)).map(x => {
+    const ok = x.status === 'ok' && x.price > 0, isBest = x.url === best && ok;
+    const stock = !ok ? '' : x.inStock === true ? '<span class="stk in">In stock</span>' : x.inStock === false ? '<span class="stk out">Out of stock</span>' : '';
+    const note = ok ? '' : `<span class="on">${x.status === 'blocked' ? 'price not readable (site blocks automated checks)' : 'no live price'}</span>`;
+    return `<a class="offer ${isBest ? 'best' : ''} ${ok ? '' : 'dim'}" href="${esc(x.url)}" target="_blank" rel="noopener" title="${x.checkedAt ? 'Checked ' + ctTime(x.checkedAt) : 'Not checked yet'}">
+      <span class="rn">${esc(x.retailer)}${isBest ? '<b class="lowest">Lowest</b>' : ''}</span>
+      <span class="op">${ok ? fmt(x.price) + (x.regular && x.regular > x.price ? ` <s>${fmt(x.regular)}</s>` : '') : note}</span>
+      <span class="os">${stock}</span><span class="ob">${isBest ? 'Buy ↗' : 'Visit ↗'}</span></a>`;
+  }).join('');
+  return `<div class="dh">Where to buy · ${liveOffers(o.id).length} ${liveOffers(o.id).length === 1 ? "store" : "stores"}</div><div class="offers">${rows}</div>`;
 }
 function histPanel(o){
   if (liveState !== 'ok') return '';
@@ -1781,6 +1819,7 @@ function detHTML(o, slot){
   return `<div class="det" data-det="${o.id}">
     ${sp ? `<div class="specs">${esc(o.brand)} · ${esc(sp)}</div>` : ''}
     <div class="kv"><div>Price now</div><div class="num">${priceRow}</div><div>MSRP</div><div class="num">${pct ? `<s>${fmt(o.price)}</s>` : fmt(o.price)}${o.approx ? ' <span class="approx">approx</span>' : ''}</div><div>Stock</div><div>${stock}</div></div>
+    ${inc ? '' : offersPanel(o)}
     ${isSBR(o, slot) ? `<div class="dnote warn">${esc(NFA_TIP)}</div>` : ''}
     ${o.note ? `<div class="dnote">${esc(o.note)}</div>` : ''}
     ${histPanel(o)}
@@ -1955,7 +1994,7 @@ function renderSlots(warns){
     const pickRow = p ? optHTML(s, p, true) : s.required ? '' : noneHTML(s, true);
     const opts = `<div class="ogrp"><span>${p || !s.required ? 'Your pick' : 'Pick one'}</span></div>${pickRow}${p ? finBar + spareNote(s.id) : ''}
       <div class="ogrp"><span>Other options</span>${sortSel}</div>${p && !s.required ? noneHTML(s, false) : ''}${others.map(o => optHTML(s, o, false)).join('')}`;
-    const priceCol = p ? (inc ? '<small>Included</small>' : fmt(nowPrice(p)) + (live(p.id)?.inStock === false ? '<small class="stk out">Out of stock</small>' : '')) : '';
+    const priceCol = p ? (inc ? '<small>Included</small>' : fmt(nowPrice(p)) + (live(p.id) ? storesHint(p.id) : '') + (live(p.id)?.inStock === false ? '<small class="stk out">Out of stock</small>' : '')) : '';
     const cur = p ? esc(p.brand + ' ' + p.name) + (finishOf(p.id) && finishOf(p.id) !== 'Black' ? ' · ' + esc(finishOf(p.id)) : '') : (s.required ? '<span style="color:var(--warn)">Not picked</span>' : 'None');
     return `<div class="slot ${activeSlot===s.id?'sel':''} ${hid?'hid':''}" data-slot="${s.id}" data-section="${s.section}">
       <div class="slot-h" data-toggle="${s.id}">
