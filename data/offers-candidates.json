@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T22:50:41Z",
+ "generatedAt": "2026-12-12T13:03:35Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -1021,32 +1021,47 @@
   },
   "deadair-keymo-gov": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "DA301GOVWS"
   },
   "deadair-sandman-l": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "SML762"
   },
   "deadair-sandman-s": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "SMS762"
   },
   "fcd-sf50q": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "SF-50Q"
   },
   "fcd-sf90": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "SF-90"
   },
   "geissele-ach": {
@@ -1122,8 +1137,11 @@
   },
   "holosun-510c-spacer": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "510C-SPACER"
   },
   "holosun-he510c-gr": {
@@ -1145,20 +1163,29 @@
   },
   "holosun-le221-gr": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "LE221-GR"
   },
   "holosun-le321-gr": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "LE321-GR"
   },
   "holosun-le420-gr": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "LE420-GR"
   },
   "hux-fhqd-556": {
@@ -1381,26 +1408,82 @@
    "mpn": "MAG532"
   },
   "magpul-mbus3-front": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 37.95,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/magpul-mbus-gen-3-front-back-up-sight-mag1166"
+    }
+   ],
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "MAG1166"
   },
   "magpul-mbus3-rear": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 56.95,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/magpul-mbus-gen-3-rear-back-up-sight-mag1167"
+    }
+   ],
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "MAG1167"
   },
   "magpul-mbuspro-front": {
-   "cands": [],
-   "discoveredAt": null,
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 99.7,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/mag275-magpul-magpul-mbus-pro-frnt-flip-sight"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 94.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-12",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/gun-sights-lasers/magpul-mbus-pro-back-up-front-sight/p/1385313"
+    }
+   ],
+   "discoveredAt": "2026-12-12",
    "misses": {},
    "mpn": "MAG275"
   },
   "magpul-mbuspro-rear": {
-   "cands": [],
-   "discoveredAt": null,
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 118.7,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/mag276-magpul-magpul-mbus-pro-rear-flip-sight"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 114.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-12",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/gun-sights-lasers/magpul-mbus-pro-rear-back-up-sight/p/1385294"
+    }
+   ],
+   "discoveredAt": "2026-12-12",
    "misses": {},
    "mpn": "MAG276"
   },
@@ -1578,21 +1661,60 @@
    "mpn": "MAG470"
   },
   "pmag-d60": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 132.95,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/magpul-pmag-d-60-60-round-drum-magazine-223-5-56-nato"
+    }
+   ],
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "MAG576"
   },
   "pmag10": {
-   "cands": [],
-   "discoveredAt": null,
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 15.15,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/magpul-pmag-10-round-magazine-223-5-56-nato-black-mag559-blk"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 14.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-12",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/magazines-clips/rifle-magazines/magpul-pmag-gen-m3-arm4-223556-rifle-magazine-10-rounds/p/1385291"
+    }
+   ],
+   "discoveredAt": "2026-12-12",
    "misses": {},
    "mpn": "MAG559"
   },
   "pmag20": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 15.15,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/magpul-pmag-20-round-magazine-223-5-56-nato-black-mag560-blk"
+    }
+   ],
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "MAG560"
   },
   "pmag20-lr": {
@@ -1717,8 +1839,11 @@
   },
   "radian-talon": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "R0018"
   },
   "rugged-m2": {
@@ -1729,8 +1854,11 @@
   },
   "rugged-r3": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "FH001"
   },
   "rugged-razor556": {
@@ -1753,14 +1881,20 @@
   },
   "scalarworks-peak01": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "SW1010"
   },
   "scalarworks-peak02": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "SW2000"
   },
   "seekins-select-750": {
@@ -1836,8 +1970,25 @@
    "mpn": null
   },
   "sf-st07": {
-   "cands": [],
-   "discoveredAt": null,
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 60.0,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/surefire-st07-weapon-light-tape-switch-for-scout-lights"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 67.0,
+     "retailer": "sportsmans",
+     "since": "2026-12-12",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/weapon-lights/surefire-st07-weaponlight-tape-switch/p/1764649"
+    }
+   ],
+   "discoveredAt": "2026-12-12",
    "misses": {},
    "mpn": "ST07"
   },
@@ -1877,8 +2028,11 @@
   },
   "sf-xm07": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "XM07"
   },
   "slr-jet-750": {
@@ -1973,14 +2127,28 @@
   },
   "vortex-pec30": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12",
+    "sportsmans": "2026-12-12"
+   },
    "mpn": "CM-530"
   },
   "vortex-pec34": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 195.49,
+     "retailer": "sportsmans",
+     "since": "2026-12-12",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/scope-rings-bases/vortex-optics-34mm-precision-extended-cantilever-mount/p/1623821"
+    }
+   ],
+   "discoveredAt": "2026-12-12",
+   "misses": {
+    "at3": "2026-12-12"
+   },
    "mpn": "CM-534"
   },
   "vortex-pst16": {
@@ -2014,19 +2182,19 @@
    "cands": [
     {
      "fails": 0,
-     "name": "AT3 Tactical",
-     "price": 399.99,
-     "retailer": "at3",
-     "since": "2026-12-11",
-     "url": "https://www.at3tactical.com/products/vortex-strike-eagle-1-8x24-sfp-rifle-scope"
-    },
-    {
-     "fails": 0,
      "name": "Sportsman's Warehouse",
      "price": 339.99,
      "retailer": "sportsmans",
      "since": "2026-12-11",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/vortex-strike-eagle-1-8x-24mm-rifle-scope-ar-bdc3/p/1644198"
+    },
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 399.99,
+     "retailer": "at3",
+     "since": "2026-12-11",
+     "url": "https://www.at3tactical.com/products/vortex-strike-eagle-1-8x24-sfp-rifle-scope"
     }
    ],
    "discoveredAt": "2026-12-11",
@@ -2062,11 +2230,11 @@
  },
  "retailers": {
   "at3": {
-   "checkedAt": "2026-12-11T22:50:41Z",
+   "checkedAt": "2026-12-12T13:03:35Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-11T22:50:41Z",
+   "checkedAt": "2026-12-12T13:03:35Z",
    "note": "ok"
   }
  }
