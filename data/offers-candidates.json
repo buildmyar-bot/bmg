@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T13:03:35Z",
+ "generatedAt": "2026-12-13T13:06:35Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -44,9 +44,20 @@
    "mpn": "APRH100050"
   },
   "aero-agb-625": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 71.99,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/aero-precision-click-adjustable-ar-15-gas-block"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "APRH101613C"
   },
   "aero-ar15-upper": {
@@ -182,20 +193,29 @@
   },
   "aero-gb-750": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "at3": "2026-12-13",
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "APPG100530"
   },
   "aero-gt-carbine": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "at3": "2026-12-13",
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "APPG100027"
   },
   "aero-gt-mid": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "at3": "2026-12-13",
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "APPG100027"
   },
   "aero-gt-rifle": {
@@ -682,15 +702,37 @@
    "mpn": null
   },
   "bcm-gb-625": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 44.95,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/bcm-low-profile-gas-block-625-bbl-bcm-lgb-625"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "BCM-LGB-625"
   },
   "bcm-gb-750": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 44.95,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/bcm-low-profile-gas-block-750-bbl-bcm-lgb-750"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "BCM-LGB-750"
   },
   "bcm-grip-mod2": {
@@ -991,14 +1033,20 @@
   },
   "bfg-vickers": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "at3": "2026-12-13",
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "VCAS-125"
   },
   "bfg-vickers-padded": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "at3": "2026-12-13",
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "VCAS-200-"
   },
   "cgs-hyperion": {
@@ -1303,9 +1351,20 @@
    "mpn": "1-2-CRUSH-WASHER-STAINLESS"
   },
   "kak-gb-750": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 21.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-13",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/gas-blocks/kak-industry-low-profile-gas-black-750in-gas-block/p/1955220"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "at3": "2026-12-13"
+   },
    "mpn": "AR15-UP-001"
   },
   "kak-h2-kit": {
@@ -1333,14 +1392,42 @@
    "mpn": null
   },
   "magpul-afg-mlok": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 25.6,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/magpul-angled-foregrip-fits-m-lok-hand-guard-mag598"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "MAG598"
   },
   "magpul-asap-qd": {
-   "cands": [],
-   "discoveredAt": null,
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 28.45,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/magpul-quick-detach-ambidextrous-sling-attachment-point-mag529"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 28.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-13",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/slings-swivels/magpul-asap-qd-ambidextrous-sling-attachment-point-qd/p/1441905"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
    "misses": {},
    "mpn": "MAG529"
   },
@@ -1362,8 +1449,25 @@
    "mpn": "MAG310"
   },
   "magpul-handstop-mlok": {
-   "cands": [],
-   "discoveredAt": null,
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 23.7,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/magpul-m-lok-hand-stop-kit-mag608"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 23.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-13",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/rifle-grips/magpul-m-lok-hand-stop-kit/p/1440137"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
    "misses": {},
    "mpn": "MAG608"
   },
@@ -1445,19 +1549,19 @@
    "cands": [
     {
      "fails": 0,
-     "name": "AT3 Tactical",
-     "price": 99.7,
-     "retailer": "at3",
-     "since": "2026-12-12",
-     "url": "https://www.at3tactical.com/products/mag275-magpul-magpul-mbus-pro-frnt-flip-sight"
-    },
-    {
-     "fails": 0,
      "name": "Sportsman's Warehouse",
      "price": 94.99,
      "retailer": "sportsmans",
      "since": "2026-12-12",
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/gun-sights-lasers/magpul-mbus-pro-back-up-front-sight/p/1385313"
+    },
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 99.7,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/mag275-magpul-magpul-mbus-pro-frnt-flip-sight"
     }
    ],
    "discoveredAt": "2026-12-12",
@@ -1468,19 +1572,19 @@
    "cands": [
     {
      "fails": 0,
-     "name": "AT3 Tactical",
-     "price": 118.7,
-     "retailer": "at3",
-     "since": "2026-12-12",
-     "url": "https://www.at3tactical.com/products/mag276-magpul-magpul-mbus-pro-rear-flip-sight"
-    },
-    {
-     "fails": 0,
      "name": "Sportsman's Warehouse",
      "price": 114.99,
      "retailer": "sportsmans",
      "since": "2026-12-12",
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/gun-sights-lasers/magpul-mbus-pro-rear-back-up-sight/p/1385294"
+    },
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 118.7,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/mag276-magpul-magpul-mbus-pro-rear-flip-sight"
     }
    ],
    "discoveredAt": "2026-12-12",
@@ -1488,20 +1592,59 @@
    "mpn": "MAG276"
   },
   "magpul-mlok-cover-t1": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 16.1,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/magpul-m-lok-rail-cover-type-1-mag602"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "MAG602"
   },
   "magpul-mlok-cover-t2": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 15.15,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/magpul-type-2-m-lok-rail-covers-6-panels-mag603"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "MAG603"
   },
   "magpul-mlok-qd": {
-   "cands": [],
-   "discoveredAt": null,
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 19.9,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/magpul-m-lok-quick-detach-sling-attachment-mag606"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 19.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-13",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/slings-swivels/magpul-m-lok-qd-sling-mount/p/1403218"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
    "misses": {},
    "mpn": "MAG606"
   },
@@ -1574,33 +1717,88 @@
    "mpn": "MAG653"
   },
   "magpul-ms1": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 40.8,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/magpul-ms1-sling-1-or-2-point-fits-ar-rifles-mag513"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "MAG513"
   },
   "magpul-ms1-qdm": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 85.45,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/magpul-ms1-qdm-2-point-sling"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "MAG939"
   },
   "magpul-ms3-gen2": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 56.95,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/magpul-ms3-multi-mission-sling-gen-2-mag514"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "MAG514"
   },
   "magpul-ms4-qd": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 75.95,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/magpul-ms4-dual-multi-mission-quick-detach-sling-mag518"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "MAG518"
   },
   "magpul-mvg-mlok": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 21.8,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/magpul-mvg-moe-vertical-grip-fits-m-lok-handguards-mag597"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "MAG597"
   },
   "magpul-prs-g3": {
@@ -1681,19 +1879,19 @@
    "cands": [
     {
      "fails": 0,
-     "name": "AT3 Tactical",
-     "price": 15.15,
-     "retailer": "at3",
-     "since": "2026-12-12",
-     "url": "https://www.at3tactical.com/products/magpul-pmag-10-round-magazine-223-5-56-nato-black-mag559-blk"
-    },
-    {
-     "fails": 0,
      "name": "Sportsman's Warehouse",
      "price": 14.99,
      "retailer": "sportsmans",
      "since": "2026-12-12",
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/magazines-clips/rifle-magazines/magpul-pmag-gen-m3-arm4-223556-rifle-magazine-10-rounds/p/1385291"
+    },
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 15.15,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/magpul-pmag-10-round-magazine-223-5-56-nato-black-mag559-blk"
     }
    ],
    "discoveredAt": "2026-12-12",
@@ -1868,15 +2066,37 @@
    "mpn": null
   },
   "sa-agb-625": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 99.0,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/superlative-arms-clamp-on-adjustable-ar-gas-block"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "SABO-DI-625CM"
   },
   "sa-agb-750": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 99.0,
+     "retailer": "at3",
+     "since": "2026-12-13",
+     "url": "https://www.at3tactical.com/products/superlative-arms-clamp-on-adjustable-ar-gas-block"
+    }
+   ],
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "SABO-DI-750CM"
   },
   "scalarworks-peak01": {
@@ -2037,14 +2257,20 @@
   },
   "slr-jet-750": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "at3": "2026-12-13",
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "JT7-S-GASBLOCK"
   },
   "slr-sentry7-750": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-13",
+   "misses": {
+    "at3": "2026-12-13",
+    "sportsmans": "2026-12-13"
+   },
    "mpn": "SA7-CM"
   },
   "steiner-dbal-i2": {
@@ -2230,11 +2456,11 @@
  },
  "retailers": {
   "at3": {
-   "checkedAt": "2026-12-12T13:03:35Z",
+   "checkedAt": "2026-12-13T13:06:35Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-12T13:03:35Z",
+   "checkedAt": "2026-12-13T13:06:35Z",
    "note": "ok"
   }
  }
