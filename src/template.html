@@ -20,6 +20,15 @@
 <meta name="twitter:image" content="https://bmgbuilds.com/og-image.png">
 <link rel="icon" href="data:,">
 <script>
+// One-time reset for visitors from before the empty start: their current build (and its step/tip/prompt state) is cleared once, so they see the new empty canvas.
+// Saved builds (ar15.builds) and watch tags are never touched. A shared #b= link still loads; the flag is set either way. Bump the value to reset everyone again.
+(function(){ try { var ls = window.localStorage;
+  if (ls.getItem('bmg.reset') !== 'empty-start-1') {
+    ['ar15.selection', 'ar15.included', 'ar15.spare', 'bmg.step', 'bmg.tip', 'bmg.core', 'bmg.nudge'].forEach(function(k){ ls.removeItem(k); });
+    ls.setItem('bmg.reset', 'empty-start-1');
+  } } catch (e) {} })();
+</script>
+<script>
 // First screen: decided before first paint. Shared links, #builder/#guide/#saved links, saved sessions and automated browsers (tests) go straight to the builder.
 // ?home=1 or #home forces it; ?home=auto runs the real rules even in an automated browser.
 (function(){

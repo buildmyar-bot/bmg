@@ -7,6 +7,7 @@ async function seedStarter(browser, target, url) {
   const seed = await p.evaluate(() => { applyPreset('Starter build'); migrateIncludes(sel, included); sanitizeBundles(); return {sel, included, spare}; });
   await c.close();
   await target.addInitScript(s => { try {
+    localStorage.setItem('bmg.reset', 'empty-start-1');   // already past the one-time reset
     if (localStorage.getItem('ar15.selection') === null) {
       localStorage.setItem('ar15.selection', JSON.stringify(s.sel)); localStorage.setItem('ar15.included', JSON.stringify(s.included)); localStorage.setItem('ar15.spare', JSON.stringify(s.spare)); }
   } catch (e) {} }, seed);

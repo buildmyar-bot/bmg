@@ -122,7 +122,7 @@ const assert = (c, m) => { if (!c) { failed++; console.error('FAIL:', m); } else
 
   // ---- 5. returning visitor keeps the saved build (existing keys) ----
   [ctx, p] = await newPage();
-  await p.addInitScript(() => { if (localStorage.getItem('ar15.selection') === null) localStorage.setItem('ar15.selection', JSON.stringify({lower: 'aero-m4e1-lower', trigger: 'alg-act'})); });
+  await p.addInitScript(() => { localStorage.setItem('bmg.reset', 'empty-start-1'); if (localStorage.getItem('ar15.selection') === null) localStorage.setItem('ar15.selection', JSON.stringify({lower: 'aero-m4e1-lower', trigger: 'alg-act'})); });
   await p.goto(base); await p.waitForTimeout(3000);
   s = await st(p);
   assert(s.n === 2 && !s.stage && /^\$/.test(s.total) && s.total !== '$0.00', 'returning visitor: saved selection loads as before');
@@ -157,6 +157,32 @@ const assert = (c, m) => { if (!c) { failed++; console.error('FAIL:', m); } else
   await p.click('[data-pick^="lower:"]:not(.on)'); await p.waitForTimeout(800);
   const nm = await p.evaluate(() => { const r = document.querySelector('#nudge .nd')?.getBoundingClientRect(); return r ? {w: Math.round(r.width), sw: document.documentElement.scrollWidth} : null; });
   assert(nm && nm.w <= 390 && nm.sw <= 390, 'phone: next-step prompt fits: ' + JSON.stringify(nm));
+  await ctx.close();
+
+
+  // ---- 9. one-time reset for people who visited before the empty start ----
+  const OLD = {sel: {lower: 'aero-m4e1-lower', trigger: 'alg-act', barrel: 'bcm-16-mid'}, builds: {mine: {sel: {lower: 'psa-lower'}, included: {}, spare: {}, at: 1}}, watch: {'bcm-pnt': '2026-12-01T00:00:00Z'}};
+  const seedOld = async c => c.addInitScript(old => { if (sessionStorage.getItem('seeded')) return; sessionStorage.setItem('seeded', '1');   // seed once per tab, not on every load
+    localStorage.setItem('ar15.selection', JSON.stringify(old.sel)); localStorage.setItem('ar15.included', '{}'); localStorage.setItem('ar15.spare', '{}');
+    localStorage.setItem('ar15.builds', JSON.stringify(old.builds)); localStorage.setItem('ar15.watch', JSON.stringify(old.watch));
+    for (const k of ['bmg.step', 'bmg.tip', 'bmg.core', 'bmg.nudge']) localStorage.setItem(k, k === 'bmg.step' ? 'upper' : '1'); localStorage.setItem('bmg.entered', '1'); }, OLD);
+  [ctx, p] = await newPage(); await seedOld(ctx);
+  await p.goto(base); await p.waitForTimeout(3000);
+  let rs = await p.evaluate(() => ({n: Object.keys(sel).length, stage: !$('#emptyStage').hidden, flag: localStorage.getItem('bmg.reset'), core: localStorage.getItem('bmg.core'), nudge: localStorage.getItem('bmg.nudge'), tip: localStorage.getItem('bmg.tip'),
+    step: localStorage.getItem('bmg.step'), builds: Object.keys(JSON.parse(localStorage.getItem('ar15.builds') || '{}')), watch: Object.keys(JSON.parse(localStorage.getItem('ar15.watch') || '{}')), sel: localStorage.getItem('ar15.selection')}));
+  assert(rs.n === 0 && rs.stage && rs.flag === 'empty-start-1', 'one-time reset: an old saved selection becomes the empty start on the first load: ' + JSON.stringify([rs.n, rs.stage, rs.flag]));
+  assert(rs.core === null && rs.nudge === null && rs.tip === null && (rs.step === null || rs.step === 'lower'), 'one-time reset clears the step, tip and prompt state: ' + JSON.stringify([rs.step, rs.tip, rs.core, rs.nudge]));
+  assert(rs.builds.join() === 'mine' && rs.watch.join() === 'bcm-pnt', 'one-time reset keeps saved builds and watch tags');
+  await p.evaluate(() => { pickPart('lower', 'psa-lower'); }); await p.waitForTimeout(500);
+  await p.reload(); await p.waitForTimeout(2500);
+  rs = await p.evaluate(() => ({n: Object.keys(sel).length, lower: sel.lower, flag: localStorage.getItem('bmg.reset')}));
+  assert(rs.n === 1 && rs.lower === 'psa-lower' && rs.flag === 'empty-start-1', 'second load: the build stays put (the reset runs only once)');
+  await ctx.close();
+  // a shared link still loads its build, and the flag is set anyway
+  [ctx, p] = await newPage(); await seedOld(ctx);
+  await p.goto(base + '#b=v2;lower=aero-m4e1-lower;trigger=alg-act;lpk=at3-lpk-bare;grip=bcm-grip-mod3;barrel=bcm-16-mid'); await p.waitForTimeout(3000);
+  rs = await p.evaluate(() => ({shared: viewingShared, barrel: sel.barrel, flag: localStorage.getItem('bmg.reset'), saved: localStorage.getItem('ar15.selection'), builds: Object.keys(JSON.parse(localStorage.getItem('ar15.builds') || '{}')).join()}));
+  assert(rs.shared && rs.barrel === 'bcm-16-mid' && rs.flag === 'empty-start-1' && rs.saved === null && rs.builds === 'mine', 'shared link: loads its build, flag set, old selection cleared, saved builds kept: ' + JSON.stringify(rs));
   await ctx.close();
 
   assert(errs.length === 0, 'no page errors: ' + JSON.stringify(errs.slice(0, 3)));
