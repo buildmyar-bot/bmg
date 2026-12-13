@@ -2017,12 +2017,15 @@ const NEXT_PHRASE = {lower:'a lower receiver', trigger:'a trigger', lpk:'a lower
   castlenut:'a castle nut', endplate:'an end plate', stock:'a stock', mag:'a magazine', upper:'an upper receiver', barrel:'a barrel', gasblock:'a gas block', gastube:'a gas tube',
   handguard:'a handguard', barrelnut:'a barrel nut', bcg:'a bolt carrier group', charging:'a charging handle'};
 let nudgeOff = flag(NUDGE_KEY);
+// The prompts only cover the main parts that define the rifle. The small required parts (lower parts kit, buffer tube kit, castle nut, end plate,
+// gas block, gas tube, barrel nut, ...) get no prompt; they stay visible as "Choose…" rows and the fit checks still cover the full required set.
+const MAIN_PARTS = ['lower', 'trigger', 'stock', 'mag', 'upper', 'barrel', 'handguard', 'bcg', 'charging'];
 function renderNudge(){
   const el = $('#nudge'); if (!el) return;
-  const left = requiredLeft(), nxt = left[0];
+  const left = MAIN_PARTS.filter(id => !part(id)), nxt = left[0] && CAT.slots.find(s => s.id === left[0]);
   if (!nxt || !hasParts() || nudgeOff || viewingShared || activeSlot === nxt.id) { el.innerHTML = ''; return; }
-  const total = CAT.slots.filter(s => s.required).length;
-  el.innerHTML = `<div class="nd" role="status"><span class="t"><b>Next</b>pick ${NEXT_PHRASE[nxt.id] || nxt.label.toLowerCase()}<small>${total - left.length} of ${total} required parts</small></span><button type="button" class="btn pri" data-nudge-go="${nxt.id}">Choose →</button><button type="button" class="x" data-nudge-x aria-label="Hide these prompts" title="Hide these prompts">×</button></div>`;
+  const total = MAIN_PARTS.length;
+  el.innerHTML = `<div class="nd" role="status"><span class="t"><b>Next</b>pick ${NEXT_PHRASE[nxt.id] || nxt.label.toLowerCase()}<small>${total - left.length} of ${total} main parts</small></span><button type="button" class="btn pri" data-nudge-go="${nxt.id}">Choose →</button><button type="button" class="x" data-nudge-x aria-label="Hide these prompts" title="Hide these prompts">×</button></div>`;
 }
 function renderEmptyStage(){
   const es = $('#emptyStage'); if (!es) return;

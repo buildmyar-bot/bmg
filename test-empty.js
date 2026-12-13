@@ -39,13 +39,13 @@ const assert = (c, m) => { if (!c) { failed++; console.error('FAIL:', m); } else
   await p.click('[data-pick^="lower:"]:not(.on)'); await p.waitForTimeout(900);
   s = await st(p);
   assert(s.n === 1 && !s.stage && s.meshes > 0, 'first pick: empty state gone, lower drawn in 3D');
-  assert(/pick a trigger/i.test(s.nudge) && /Choose/i.test(s.nudge), 'prompt after the first pick points at the next part: ' + s.nudge);
+  assert(/pick a trigger/i.test(s.nudge) && /Choose/i.test(s.nudge) && /1 of 9 main parts/.test(s.nudge), 'prompt after the first pick points at the next main part: ' + s.nudge);
   assert(!s.banner && s.warns === 0, 'a partial build shows no "not picked yet" fit errors');
   assert(s.share === false && s.total !== '$0.00', 'share enabled and total updates');
   await p.click('[data-nudge-go]'); await p.waitForTimeout(400);
   assert(await p.evaluate(() => activeSlot === 'trigger'), 'the prompt button opens the next slot (trigger)');
   await p.click('[data-pick^="trigger:"]:not(.on)'); await p.waitForTimeout(700);
-  s = await st(p); assert(/pick a lower parts kit/i.test(s.nudge), 'prompt moves on after each pick: ' + s.nudge);
+  s = await st(p); assert(/pick a stock/i.test(s.nudge) && /2 of 9 main parts/.test(s.nudge), 'prompt moves on after each pick, skipping the small parts: ' + s.nudge);
   // 3D: parts that sit on a missing receiver get a faint outline instead of floating
   await p.evaluate(() => { sel = {}; included = {}; spare = {}; pickPart('stock', 'magpul-moe-sl'); pickPart('mag', 'pmag30'); }); await p.waitForTimeout(800);
   assert(await p.evaluate(() => __ar15dbg.gun.children.some(o => o.isLineSegments)), 'stock + mag without a lower: outline placeholder drawn for the lower');
@@ -74,6 +74,50 @@ const assert = (c, m) => { if (!c) { failed++; console.error('FAIL:', m); } else
   assert(await p.evaluate(() => localStorage.getItem('bmg.core') === null && localStorage.getItem('bmg.nudge') === null && !!JSON.parse(localStorage.getItem('ar15.builds')).keep), 'Start over resets the prompts but keeps saved builds');
   await p.click('#emptyExample'); await p.waitForTimeout(900);
   s = await st(p); assert(s.n > 10 && !s.stage && s.total !== '$0.00', 'the example link loads the full example build');
+  await ctx.close();
+
+
+  // ---- 4b. prompts cover the 9 main parts only; camera frames what is picked ----
+  [ctx, p] = await newPage();
+  await p.goto(base); await p.waitForTimeout(3000);
+  const fr = () => p.evaluate(() => __ar15.framing);
+  const settle = async () => { for (let i = 0; i < 40 && (await fr()).moving; i++) await p.waitForTimeout(150); await p.waitForTimeout(250); };
+  const full = (await fr()).dist;
+  const MAIN = {lower: 'psa-lower', trigger: 'alg-act', stock: 'magpul-moe-sl', mag: 'pmag30', upper: 'aero-m4e1-thr', barrel: 'bcm-16-mid', handguard: 'bcm-mcmr-13', bcg: 'aero-bcg', charging: 'bcm-ch-mod4'};
+  const dists = [], asked = [];
+  for (let i = 0; i < 12; i++) {
+    const nx = await p.evaluate(() => document.querySelector('[data-nudge-go]')?.dataset.nudgeGo || (hasParts() ? '' : 'lower'));
+    if (!nx) break;
+    asked.push(nx);
+    await p.evaluate(([slot, id]) => { pickPart(slot, id); activeSlot = ''; renderAll(); }, [nx, MAIN[nx]]);
+    await settle(); dists.push(Math.round((await fr()).dist));
+  }
+  assert(asked.join() === Object.keys(MAIN).join(), 'the prompt walks the 9 main parts in order: ' + asked.join());
+  assert(!asked.some(x => /castle|endplate|bufferspring|buffer$|bufftube|gas|barrelnut|lpk|washer/.test(x)), 'no prompts for the small parts');
+  s = await p.evaluate(() => ({nudge: $('#nudge').innerText, left: requiredLeft().map(x => x.id), banner: !!document.querySelector('.fitbanner'), warns: checkBuild().filter(w => w.level !== 'info').length}));
+  assert(s.nudge === '' && s.left.length > 0, 'prompt is gone once the main parts are picked while small required parts are still open: ' + JSON.stringify(s.left));
+  assert(!s.banner && s.warns === 0, 'still no "not picked yet" errors while the build is being put together');
+  assert(s.left.includes('lpk') && s.left.includes('castlenut'), 'the full required list is still tracked for the fit checks');
+  // camera: lone lower fills the view, bigger sets frame wider, a complete build keeps the full-rifle view
+  assert(dists[0] < full * 0.55, `a lone lower is framed close (${dists[0]} vs full ${Math.round(full)})`);
+  assert(dists.every((d, i) => i === 0 || d >= dists[i - 1] - 1) && dists[dists.length - 1] > dists[0] * 1.5, 'framing widens as parts are added: ' + dists.join(' '));
+  await p.evaluate(() => { applyPreset('Starter build'); activeSlot = ''; renderAll(); }); await settle();
+  assert(Math.abs((await fr()).dist - full) < full * 0.02, 'a complete build keeps the full-rifle view');
+  await p.evaluate(() => { sel = {}; included = {}; spare = {}; pickPart('lower', 'aero-m4e1-lower'); activeSlot = ''; renderAll(); }); await settle();
+  const fill = await p.evaluate(() => { const {THREE, camera, gun} = __ar15dbg, box = new THREE.Box3(); gun.traverse(o => { if (o.isMesh) box.expandByObject(o); });
+    const pts = []; for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) pts.push(new THREE.Vector3(x, y, z).project(camera));
+    const w = Math.max(...pts.map(q => q.x)) - Math.min(...pts.map(q => q.x)); return {w: w / 2, inside: pts.every(q => Math.abs(q.x) <= 1 && Math.abs(q.y) <= 1)}; });
+  assert(fill.w > 0.5 && fill.w < 0.95 && fill.inside, 'a lone lower fills a good part of the view and stays fully inside it: ' + JSON.stringify(fill));
+  // rotate controls still work and the camera is not yanked back
+  const box = await p.$eval('#view canvas', e => { const r = e.getBoundingClientRect(); return {x: r.x + r.width / 2, y: r.y + r.height / 2}; });
+  const az = () => p.evaluate(() => __ar15dbg.controls.getAzimuthalAngle());
+  const az0 = await az();
+  await p.mouse.move(box.x, box.y); await p.mouse.down(); await p.mouse.move(box.x + 120, box.y + 20, {steps: 6}); await p.mouse.up(); await p.waitForTimeout(1000);
+  const az1 = await az(); assert(Math.abs(az1 - az0) > 0.2, 'dragging still rotates the model: ' + az0.toFixed(2) + ' -> ' + az1.toFixed(2));
+  await p.evaluate(() => { pickPart('grip', 'bcm-grip-mod3'); activeSlot = ''; renderAll(); }); await settle();
+  assert(Math.abs((await az()) - az1) < 0.15, 'adding a part keeps the angle the visitor rotated to');
+  await p.evaluate(() => __ar15.reset()); await settle();
+  assert((await fr()).moving === false && (await fr()).dist < full * 0.55, 'Reset view returns to the framing of the picked parts');
   await ctx.close();
 
   // ---- 5. returning visitor keeps the saved build (existing keys) ----

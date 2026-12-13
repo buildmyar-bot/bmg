@@ -198,6 +198,7 @@ function init3D(){
     for (const [slot, id, m] of extras(F)) { tag(m, slot, id); gun.add(m); }
     ghosts(F);
     highlight();
+    const sig = buildSig(); if (sig !== lastSig) { frameBuild(lastSig === null); lastSig = sig; }
   }
 
   function label(text, sub){ const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d');
@@ -231,6 +232,40 @@ function init3D(){
   function fitRifle(){ const hFov = 2*Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect);
     const d = Math.max(30, 18/Math.tan(hFov/2)); controls.target.set(7,-0.5,0); camera.position.set(7 + d*0.25, d*0.28, d*0.93); controls.update(); }
 
+  // Camera framing: a complete build keeps the full-rifle view; a partial build is framed on the parts that are picked
+  // (same viewing direction the user has, so rotating is never undone). Moves ease in and stop the moment the user grabs the controls.
+  const DIR0 = new THREE.Vector3(0.25, 0.28, 0.93).normalize();
+  let tw = null, lastSig = null;
+  controls.addEventListener('start', () => { tw = null; });
+  function fullView(){ const hFov = 2*Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect);
+    return {target: new THREE.Vector3(7, -0.5, 0), dist: Math.max(30, 18/Math.tan(hFov/2))*1.0}; }
+  function pickedBox(){
+    const box = new THREE.Box3(); gun.updateMatrixWorld(true);
+    gun.traverse(o => { if (o.isLineSegments || (o.isMesh && !IDLE_HIDDEN[o.userData.slot])) box.expandByObject(o); });
+    return box;
+  }
+  function targetView(){
+    const full = fullView(), picked = CAT.slots.filter(sl => part(sl.id));
+    if (!picked.length || coreComplete()) return full;
+    const box = pickedBox(); if (box.isEmpty()) return full;
+    const sph = box.getBoundingSphere(new THREE.Sphere()), vF = THREE.MathUtils.degToRad(camera.fov/2), hF = Math.atan(Math.tan(vF)*camera.aspect);
+    const d = Math.max(sph.radius / Math.sin(vF), sph.radius / Math.sin(hF)) * 1.3;
+    return {target: sph.center, dist: Math.min(full.dist, Math.max(d, 9))};
+  }
+  function frameBuild(instant){
+    const v = targetView(), dir = instant ? DIR0.clone() : camera.position.clone().sub(controls.target).normalize();
+    const p1 = v.target.clone().addScaledVector(dir, v.dist);
+    if (instant) { tw = null; controls.target.copy(v.target); camera.position.copy(p1); controls.update(); redraw(); return; }
+    tw = {t0: performance.now(), dur: 520, p0: camera.position.clone(), p1, g0: controls.target.clone(), g1: v.target.clone()}; redraw();
+  }
+  function stepTween(now){
+    if (!tw) return;
+    const k = Math.min(1, (now - tw.t0) / tw.dur), e = k < 0.5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3)/2;
+    camera.position.lerpVectors(tw.p0, tw.p1, e); controls.target.lerpVectors(tw.g0, tw.g1, e); redraw();
+    if (k >= 1) tw = null;
+  }
+  const buildSig = () => CAT.slots.filter(sl => part(sl.id)).map(sl => sl.id).join(',') + '|' + (part('lower')?.spec.platform || '');
+
   function highlight(){
     redraw();
     const internal = CAT.slots.find(s => s.id === activeSlot)?.internal;
@@ -247,8 +282,8 @@ function init3D(){
 
   const vt = document.querySelector('.vtools');
   function compare(slot){ compareSlot = slot; $('#exitCompare').style.display = 'block'; if (vt) vt.style.display = 'none'; rebuild(); }
-  function exitCompare(){ compareSlot = null; $('#exitCompare').style.display = 'none'; if (vt) vt.style.display = ''; rebuild(); fitRifle(); }
-  function reset(){ if (compareSlot) return exitCompare(); fitRifle(); redraw(); }
+  function exitCompare(){ compareSlot = null; $('#exitCompare').style.display = 'none'; if (vt) vt.style.display = ''; lastSig = null; rebuild(); }
+  function reset(){ if (compareSlot) return exitCompare(); frameBuild(false); redraw(); }
 
   // click-to-select (ignore drags)
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
@@ -267,8 +302,9 @@ function init3D(){
   function resize(){ const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h); redraw(); camera.aspect = w / h; camera.updateProjectionMatrix(); if (!framed) { fitRifle(); framed = true; } }
   if (window.ResizeObserver) new ResizeObserver(resize).observe(host); else addEventListener('resize', resize); resize();
   // render on demand: only while the camera moves or the scene changed (keeps phones cool and fans quiet)
-  renderer.setAnimationLoop(() => { controls.update(); if (dirty > 0) { renderer.render(scene, camera); dirty--; } });
-  scene3d = {rebuild, highlight, compare, exitCompare, redraw, reset, get comparing(){ return compareSlot; }};
+  renderer.setAnimationLoop(now => { stepTween(now); controls.update(); if (dirty > 0) { renderer.render(scene, camera); dirty--; } });
+  scene3d = {rebuild, highlight, compare, exitCompare, redraw, reset, get comparing(){ return compareSlot; },
+    get framing(){ return {dist: camera.position.distanceTo(controls.target), moving: !!tw, goal: tw ? tw.p1.distanceTo(tw.g1) : null, target: controls.target.toArray()}; }};
   window.__ar15 = scene3d;   // test hook
   window.__ar15dbg = {THREE, camera, controls, show, gun, renderer, magX, magFoot};   // screenshot hook (headless renders)
   rebuild();
