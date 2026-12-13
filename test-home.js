@@ -30,7 +30,8 @@ const assert = (c, m) => { if (!c) { console.error('FAIL:', m); process.exitCode
   await p.click('#startBuilding'); await p.waitForTimeout(800);
   s = await state(p);
   assert(!(await homeShown(p)) && s.inert === false && s.canvas, 'CTA opens the builder');
-  assert(s.entered === '1' && s.sel && s.sel.length > 10 && s.hash === '#builder', 'session saved after entering: ' + s.hash);
+  assert(s.entered === '1' && s.sel === '{}' && s.hash === '#builder', 'session saved after entering (a first-time visitor starts with an empty build): ' + JSON.stringify([s.sel, s.hash]));
+  assert(await p.evaluate(() => Object.keys(sel).length === 0 && !document.querySelector('#emptyStage').hidden && $('#total').textContent === '$0.00'), 'CTA lands on the empty builder: no parts, $0 total, empty-state prompt shown');
   assert(await p.evaluate(() => document.querySelector('#total').textContent.startsWith('$') && document.querySelector('#slots .slot')), 'builder rendered after CTA');
   const shareUrl = await p.evaluate(() => __share.shareUrl());
   // 3. logo goes back to the first screen

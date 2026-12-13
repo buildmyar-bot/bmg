@@ -1,11 +1,13 @@
 // v5: section tabs, accessory slots, suppressor/mount/rail rules, v1 + v2 share links, every new 3D model
 const { chromium } = require('playwright-core');
+const { seedStarter } = require('./test-seed');
 const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
 (async () => {
   const url = process.argv[2] || 'http://localhost:8123/index.html';
   const b = await chromium.launch({executablePath:'/usr/bin/google-chrome', args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const p = await b.newPage({viewport:{width:1400,height:850}}); const errs = [];
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|prices\.json|history\.json/.test(m.text())) errs.push(m.text()); });
+  await seedStarter(b, p, url);
   await p.goto(url); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(3000);
   const vis = () => p.$$eval('#slots .slot', els => els.filter(e => e.offsetParent).map(e => e.dataset.slot));
   const warns = () => p.evaluate(() => checkBuild().map(w => w.level + ':' + w.title));
