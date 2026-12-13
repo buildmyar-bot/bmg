@@ -1,5 +1,6 @@
 // Sort-by menu on every slot: modes, default price-asc, None pinned, persistence, badges
 const { chromium } = require('playwright-core');
+const { seedStarter } = require('./test-seed');
 const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
 (async () => {
   const url = process.argv[2] || 'http://localhost:8123/index.html';
@@ -10,6 +11,7 @@ const assert = (c, m) => { if (!c) throw new Error('FAIL: ' + m); };
   p.on('console', m => { if (m.type() === 'error' && !/favicon|prices\.json|history\.json/.test(m.text())) errs.push(m.text()); });
   // options of a slot in list order, without the "Your pick" row (a real part shown on top); a None pick stays in place
   await p.addInitScript(() => { window.optEls = slot => { const r = [...document.querySelectorAll(`[data-slot="${slot}"] .opt`)]; const i = r.findIndex(e => e.classList.contains('on') && e.dataset.pick.split(':')[1]); if (i >= 0) r.splice(i, 1); return r; }; });
+  await seedStarter(b, p, url);
   await p.goto(url, {timeout:90000});
   await p.evaluate(() => { localStorage.clear(); });
   await p.reload(); await p.waitForTimeout(2000);

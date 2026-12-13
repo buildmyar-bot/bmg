@@ -1,4 +1,5 @@
 const { chromium } = require('playwright-core');
+const { seedStarter } = require('./test-seed');
 (async () => {
   const b = await chromium.launch({executablePath:'/usr/bin/google-chrome', args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const errs = [];
@@ -6,6 +7,7 @@ const { chromium } = require('playwright-core');
     const p = await b.newPage({viewport: vp});
     p.on('console', m => { if (m.type()==='error' || m.type()==='warning') errs.push(name+': '+m.text()); });
     p.on('pageerror', e => errs.push(name+' PAGEERROR: '+e.message));
+    await seedStarter(b, p, 'file:///workspace/ar15-builder/index.html');
     await p.goto('file:///workspace/ar15-builder/index.html');
     await p.waitForTimeout(3500);
     if (name === 'screenshot') {

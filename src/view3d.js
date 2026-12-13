@@ -79,7 +79,7 @@ function init3D(){
       if (fc != null && RECOLOR[o.material.name]) o.material.color.setHex(fc);
       if (!o.material.transparent) { o.castShadow = true; o.receiveShadow = true; }
       o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; meshes.push(o); } }); }
-  function dispose(group){ group.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); group.clear(); }
+  function dispose(group){ group.traverse(o => { if (o.isLineSegments) { o.geometry.dispose(); o.material.dispose(); } if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); group.clear(); }
   const lowerFrame = () => MODELS.frames?.[part('lower')?.id] || {};   // a receiver can move the magwell / selector to where they really are
   const magX = () => lowerFrame().mag?.[0] ?? 5.62;
   const magFoot = () => lowerFrame().magFoot || [1.90, 1.90];   // magwell outer extent behind / ahead of the magazine centre
@@ -170,16 +170,33 @@ function init3D(){
       for (const [pt, x] of [[front, 0], [rearPt, 1]]) { const m = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.07, 8, 20), new THREE.MeshStandardMaterial({color:0x151618, metalness:0.6, roughness:0.4})); m.position.set(pt.x, pt.y, zc - 0.4); out.push(['sling', sl.id, m]); } }
     return out; }
 
+  // Placeholder outline for a missing core part (lower or upper) when parts that sit on it are already picked, so nothing looks like it is floating.
+  // Drawn as faint edges only (not clickable, not highlighted); the outline is a typical stripped receiver.
+  function ghostOf(slot, F){
+    const rep = CAT.parts[slot].find(x => x.spec && !x.spec.complete && x.spec.platform !== 'ar10'); if (!rep) return;
+    const m = place(slot, rep, F); if (!m) return;
+    m.updateMatrixWorld(true);
+    const mat = new THREE.LineBasicMaterial({color:0x8da0b4, transparent:true, opacity:0.32, depthWrite:false});
+    m.traverse(o => { if (!o.isMesh || !o.geometry || o.material?.transparent) return;
+      const ln = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), mat); ln.matrixAutoUpdate = false; ln.matrix.copy(o.matrixWorld); ln.raycast = () => {}; gun.add(ln); });
+    m.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose?.(); } });
+  }
+  function ghosts(F){
+    const picked = CAT.slots.filter(s => part(s.id));
+    if (!part('lower') && picked.some(s => s.section === 'lower' && s.id !== 'lower')) ghostOf('lower', F);
+    if (!part('upper') && picked.some(s => (s.section === 'upper' || s.section === 'rail') && s.id !== 'upper')) ghostOf('upper', F);
+  }
   function rebuild(){
     meshes = []; dispose(gun); dispose(show);
     if (compareSlot) return buildCompare();
-    gun.visible = true; grid.visible = true; floor.visible = true; redraw();
+    gun.visible = true; grid.visible = true; floor.visible = true; grid.material.opacity = hasParts() ? 0.35 : 0.6; redraw();
     const F = frame(part('lower')?.spec.platform === 'ar10' ? 1.12 : 1);
     HG = null;
     for (const s of CAT.slots) { const p = part(s.id); if (!p || s.id === 'sling') continue; const m = place(s.id, p, F); if (!m) continue;
       tag(m, s.id, p.id); gun.add(m);
       if (s.id === 'handguard') { m.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(m); HG = {end:b.max.x, z:b.max.z, bot:b.min.y, top:b.max.y}; } }
     for (const [slot, id, m] of extras(F)) { tag(m, slot, id); gun.add(m); }
+    ghosts(F);
     highlight();
   }
 

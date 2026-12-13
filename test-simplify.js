@@ -1,6 +1,7 @@
 // Simplified builder UI: More menu, fit warnings only when there is a problem, steps, focus mode, details panel, SBR icon.
 // Usage: node test-simplify.js [baseUrl]   (default http://localhost:8123/index.html)
 const { chromium } = require('playwright-core');
+const { seedStarter } = require('./test-seed');
 const base = process.argv[2] || 'http://localhost:8123/index.html';
 let failed = 0;
 const assert = (c, m) => { if (!c) { failed++; console.error('FAIL:', m); } else console.log('ok  ', m); };
@@ -10,6 +11,7 @@ const assert = (c, m) => { if (!c) { failed++; console.error('FAIL:', m); } else
   const ctx = await b.newContext({viewport:{width:1440,height:900}});
   const p = await ctx.newPage();
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|prices\.json|history\.json/.test(m.text())) errs.push(m.text()); });
+  await seedStarter(b, ctx, base);
   await p.goto(base); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(3000);
   await p.waitForFunction(() => typeof liveState !== 'undefined' && liveState !== 'loading', {timeout: 15000});
   const vis = sel => p.evaluate(sel => { const e = document.querySelector(sel); return !!e && !e.hidden && e.checkVisibility() && e.getClientRects().length > 0; }, sel);   // checkVisibility(): false inside a closed <details>
@@ -189,6 +191,8 @@ const assert = (c, m) => { if (!c) { failed++; console.error('FAIL:', m); } else
   const ctx2 = await b.newContext({viewport:{width:1440,height:900}}); const t = await ctx2.newPage(); t.on('pageerror', e => errs.push(e.message));
   const tipVis = () => t.evaluate(() => { const e = document.querySelector('#rotateTip'); return !!e && !e.hidden && e.getClientRects().length > 0; });
   await t.goto(base + '?tip=1'); await t.waitForTimeout(2500);
+  assert(!(await tipVis()), 'the tip waits while the canvas is empty');
+  await t.evaluate(() => pickPart('lower', 'psa-lower')); await t.waitForTimeout(800);   // an empty first-visit builder holds the tip back until the first pick
   assert(await tipVis() && /Drag to rotate/.test(await t.innerText('#rotateTip')), 'first visit (?tip=1): "Drag to rotate" tip shows');
   const box = await t.$eval('#view canvas', e => { const r = e.getBoundingClientRect(); return {x: r.x + r.width / 2, y: r.y + r.height / 2}; });
   await t.mouse.move(box.x, box.y); await t.mouse.down(); await t.mouse.move(box.x + 60, box.y + 10); await t.mouse.up(); await t.waitForTimeout(800);
@@ -207,6 +211,7 @@ const assert = (c, m) => { if (!c) { failed++; console.error('FAIL:', m); } else
   const rvis = () => r.evaluate(() => { const e = document.querySelector('#rotateTip'); return !!e && !e.hidden && e.getClientRects().length > 0; });
   await r.goto(base + '?home=auto'); await r.waitForTimeout(2000);
   assert(!(await rvis()), 'no tip over the first screen'); await r.click('[data-enter]'); await r.waitForTimeout(1500);
+  await r.evaluate(() => pickPart('lower', 'psa-lower')); await r.waitForTimeout(800);
   assert(await r.evaluate(() => navigator.webdriver) === false && await rvis(), 'real first-time visitor sees the tip without any flag');
   await r.mouse.wheel(0, 100); await r.mouse.move(700, 300); await r.mouse.down(); await r.mouse.up(); await r.waitForTimeout(900);
   assert(!(await rvis()), 'tip dismissed by interaction');

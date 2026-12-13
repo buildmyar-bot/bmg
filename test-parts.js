@@ -1,6 +1,7 @@
 // Headless checks for the fit-critical slots (gas system, lower parts kit, buffer system, barrel nut, washer).
 // Usage: node test-parts.js [baseUrl]
 const { chromium } = require('playwright-core');
+const { seedStarter } = require('./test-seed');
 const base = process.argv[2] || 'http://localhost:8123/index.html';
 const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
 (async () => {
@@ -9,6 +10,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); };
   const p = await b.newPage({viewport:{width:1400,height:900}});
   p.on('console', m => { if (m.type()==='error' || m.type()==='warning') errs.push('console '+m.type()+': '+m.text()); });
   p.on('pageerror', e => errs.push('PAGEERROR: '+e.message));
+  await seedStarter(b, p, base);
   await p.goto(base); await p.waitForTimeout(3000);
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(3000);
   const W = () => p.evaluate(() => checkBuild().map(w => w.level + ':' + w.title));

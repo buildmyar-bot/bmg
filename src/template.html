@@ -77,6 +77,7 @@
   .menu .mi.stack{flex-direction:column;align-items:flex-start;gap:2px}.menu .mi.stack .sub{text-align:left}
   .menu .mi.bad .sub{color:var(--warn)}.menu .mi.bad.err .sub{color:var(--err)}
   .menu .mi.off{opacity:.5}
+  .menu button.mi:disabled{opacity:.45;cursor:not-allowed}
   .menu .mg{padding:12px 16px 6px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
   .menu .mi:first-child{border-top:0}
   .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 4px;border-radius:0;font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer;border:1px solid transparent}
@@ -95,6 +96,28 @@
   #rotateTip::before{content:'';display:inline-block;width:7px;height:7px;background:var(--acc);margin-right:10px}
   #rotateTip[hidden]{display:none}#rotateTip.out{opacity:0}
   #rotateTip .tp-m{display:none}
+  /* empty canvas: shown in the 3D area until the first part is picked */
+  #emptyStage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;padding:20px;pointer-events:none}
+  #emptyStage[hidden]{display:none}
+  #emptyStage .es{pointer-events:auto;text-align:center;max-width:400px;padding:22px 28px 20px;background:rgba(12,13,11,.78);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  #emptyStage .eb{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--khaki);display:flex;align-items:center;justify-content:center;gap:10px}
+  #emptyStage .eb::before,#emptyStage .eb::after{content:"";width:22px;height:2px;background:var(--acc)}
+  #emptyStage h2{margin:10px 0 6px;font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:38px;line-height:1;color:var(--text)}
+  #emptyStage p{margin:0 0 16px;color:var(--mute);font-size:15px;line-height:1.4}
+  #emptyStage .alt{display:block;margin:12px auto 0;background:none;border:0;color:var(--mute);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  #emptyStage .alt:hover{color:var(--text)}
+  /* next-step nudge above the part list */
+  #nudge:empty{display:none}
+  #nudge .nd{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 8px 8px 12px;background:#d9743a14;border:1px solid #d9743a55}
+  #nudge .nd span.t{flex:1;min-width:0;font-size:15px}
+  #nudge .nd b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;color:var(--acc2);margin-right:6px}
+  #nudge .nd small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap}
+  #nudge .nd .btn{padding:6px 12px;min-height:0}
+  #nudge .nd .x{flex:none;width:30px;height:30px;background:none;border:0;color:var(--mute);font-size:18px;line-height:1;cursor:pointer}
+  #nudge .nd .x:hover{color:var(--text)}
+  .slot .cur .choose{color:var(--mute);font-style:normal}
+  .emptynote{margin:6px 0 12px;padding:12px 14px;border:1px dashed var(--line2);color:var(--mute);font-size:14.5px}
+  .emptynote .btn{margin-top:8px}
   #exitCompare{position:absolute;right:16px;top:16px;display:none;z-index:3}
   #glFail{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--mute);padding:20px;text-align:center}
   aside{display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--panel);min-height:0}
@@ -356,6 +379,7 @@
     .step .c{font-size:12.5px;color:var(--mute);margin-left:-2px}
     .pane{overflow:visible;padding:12px}
     #rotateTip .tp-d{display:none}#rotateTip .tp-m{display:inline}
+    #emptyStage{padding:12px}#emptyStage .es{padding:14px 18px 14px;max-width:320px}#emptyStage h2{font-size:28px;margin:8px 0 4px}#emptyStage p{display:none}#emptyStage .alt{margin-top:8px}
     #pane-build{scroll-margin-top:calc(var(--hh) + max(38vh,230px) + 4px)}
     #secbar{scroll-margin-top:calc(var(--hh) + max(38vh,230px) + 4px)}
     .ogrp .sort select{min-height:32px}
@@ -408,8 +432,9 @@
   <button class="btn more" type="button" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu" aria-label="More">⋯</button>
 </header>
 <div id="moreMenu" class="menu" role="menu" aria-label="More" hidden>
-  <button type="button" class="mi" role="menuitem" id="shareBtn"><span>Share this build</span><span class="sub">copy link</span></button>
+  <button type="button" class="mi" role="menuitem" id="shareBtn"><span>Share this build</span><span class="sub" id="shareSub">copy link</span></button>
   <button type="button" class="mi" role="menuitem" data-menu="saves"><span>Save / saved builds</span><span class="sub">Saved tab</span></button>
+  <button type="button" class="mi" role="menuitem" id="startOver"><span>Start over</span><span class="sub">clear this build</span></button>
   <button type="button" class="mi" role="menuitem" data-menu="fit"><span>Fit check</span><span class="sub" id="menuFit"></span></button>
   <div class="mg">Price details</div>
   <div class="mi static"><span>MSRP total</span><span class="sub num" id="menuMsrp"></span></div>
@@ -428,6 +453,13 @@
 <main>
   <section id="view">
     <div id="rotateTip" role="status" hidden><span class="tp-d">Drag to rotate · scroll to zoom · tap a part to select it</span><span class="tp-m">Drag to rotate · pinch to zoom</span></div>
+    <div id="emptyStage" hidden><div class="es" role="region" aria-label="Start your build">
+      <div class="eb">Empty build</div>
+      <h2>Start with a lower receiver</h2>
+      <p>Pick a part on the right and it shows up here in 3D.</p>
+      <button type="button" class="btn pri" id="emptyStart">Choose a lower →</button>
+      <button type="button" class="alt" id="emptyExample">or load an example build</button>
+    </div></div>
     <button class="btn pri" id="exitCompare">← Back to rifle</button>
     <div id="glFail">3D view could not start (WebGL unavailable). The builder still works.</div>
   </section>
@@ -438,7 +470,7 @@
       <button data-tab="guide">Guide</button>
       <button data-tab="saves">Saved</button>
     </nav>
-    <div class="pane on" id="pane-build"><div id="secbar"></div><div class="warns" id="warns"></div><div id="slots"></div></div>
+    <div class="pane on" id="pane-build"><div id="secbar"></div><div id="nudge"></div><div class="warns" id="warns"></div><div id="slots"></div></div>
     <div class="pane" id="pane-list"></div>
     <div class="pane" id="pane-guide"></div>
     <div class="pane" id="pane-saves"></div>
@@ -1253,9 +1285,11 @@ const FIT_REQ = new Set(['lpk','bufftube','buffer','bufferspring','castlenut','e
 })();
 const GAS_BLOCK_POS = {carbine:6.0, mid:8.0, rifle:12.0}; // approx inches from receiver face to gas block
 const GAS_OK = {carbine:[10.3,16.1], mid:[14.5,18.1], rifle:[18,24]}; // barrel lengths where each gas system is typical
+const CORE_KEY = 'bmg.core', NUDGE_KEY = 'bmg.nudge';   // new keys only: 'core parts were complete once' and 'next-step prompt dismissed'
 const LS = {sel:'ar15.selection', watch:'ar15.watch', builds:'ar15.builds', incl:'ar15.included', spare:'ar15.spare', sort:'ar15.sort'};
 
 /* ============================ STATE ============================ */
+var bootDone = false;
 const $ = s => document.querySelector(s);
 const fmt = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
 const byId = {}; for (const [slot, list] of Object.entries(CAT.parts)) for (const p of list) byId[p.id] = {...p, slot};
@@ -1395,7 +1429,6 @@ pickPart.quiet = function(slot, id){
   activeSlot = slot;
 };
 
-if (!Object.keys(sel).length) { applyPreset('Starter build'); activeSlot = ''; }
 migrateIncludes(sel, included);
 sanitizeBundles();
 
@@ -1494,7 +1527,7 @@ function renderShareBar(){
   const notes = $('#shareNotes');
   if (notes) notes.textContent = shareNotices.join(' ');
   const back = $('#backToMine');
-  if (back) back.style.display = viewingShared && load(LS.sel, null) ? '' : 'none';
+  if (back) back.style.display = viewingShared && Object.keys(load(LS.sel, null) || {}).length ? '' : 'none';
 }
 async function copyText(text){
   try { await navigator.clipboard.writeText(text); return true; }
@@ -1614,7 +1647,9 @@ function fitRules(P, add, platform){
 
 function checkBuild() {
   const out = [], P = Object.fromEntries(CAT.slots.map(s => [s.id, part(s.id)]));
-  const add = (level, title, msg, slots=[]) => out.push({level, title, msg, slots});
+  if (!CAT.slots.some(s => P[s.id])) return out;   // empty build: nothing to check
+  const TODO = /^(Missing |No buffer system|Buffer system incomplete|No gas block or gas tube)/;   // 'not picked yet', not 'does not fit'
+  const add = (level, title, msg, slots=[]) => out.push({level, title, msg, slots, todo: TODO.test(title)});
   for (const s of CAT.slots) if (s.required && !P[s.id] && !FIT_REQ.has(s.id)) add('error', `Missing ${s.label.toLowerCase()}`, `Pick a ${s.label.toLowerCase()} to finish the build.`, [s.id]);
 
   const platform = P.lower?.spec.platform || 'ar15';
@@ -1683,7 +1718,7 @@ function checkBuild() {
   } else if (om) add('warn', 'Mount without an optic', `${om.brand} ${om.name} needs an optic. Pick one under Optic or set the mount to None.`, ['mount','optic']);
   fitRules(P, add, platform);
   accessoryRules(P, add, platform);
-  return out;
+  return guided() ? out.filter(w => !w.todo) : out;
 }
 function accessoryRules(P, add, platform){
   const {barrel, handguard: hg, muzzle, lower, optic, suppressor: can, buis, buisf, light, lightmount: lm, switch: sw, laser, foregrip: fg, qd, railcover: rc, sling, selector} = P;
@@ -1969,6 +2004,37 @@ function stepStatus(step){
   return {done, missing};
 }
 
+/* ===== empty start: the builder opens with nothing picked; prompts walk a first-time visitor through the required parts ===== */
+const hasParts = () => CAT.slots.some(s => part(s.id));
+const requiredLeft = () => CAT.slots.filter(s => s.required && !part(s.id));
+const coreComplete = () => !requiredLeft().length;
+const flag = k => { try { return store.getItem(k) === '1'; } catch { return false; } };
+const setFlag = (k, on) => { try { if (on) store.setItem(k, '1'); else store.removeItem(k); } catch {} };
+// "guided" = the build has never had every required part. While guided, 'not picked yet' items are not shown as fit errors (the prompt covers them).
+let coreSeen = flag(CORE_KEY);
+const guided = () => !coreSeen && !coreComplete();
+const NEXT_PHRASE = {lower:'a lower receiver', trigger:'a trigger', lpk:'a lower parts kit', grip:'a grip', bufftube:'a buffer tube kit', buffer:'a buffer', bufferspring:'a buffer spring',
+  castlenut:'a castle nut', endplate:'an end plate', stock:'a stock', mag:'a magazine', upper:'an upper receiver', barrel:'a barrel', gasblock:'a gas block', gastube:'a gas tube',
+  handguard:'a handguard', barrelnut:'a barrel nut', bcg:'a bolt carrier group', charging:'a charging handle'};
+let nudgeOff = flag(NUDGE_KEY);
+function renderNudge(){
+  const el = $('#nudge'); if (!el) return;
+  const left = requiredLeft(), nxt = left[0];
+  if (!nxt || !hasParts() || nudgeOff || viewingShared || activeSlot === nxt.id) { el.innerHTML = ''; return; }
+  const total = CAT.slots.filter(s => s.required).length;
+  el.innerHTML = `<div class="nd" role="status"><span class="t"><b>Next</b>pick ${NEXT_PHRASE[nxt.id] || nxt.label.toLowerCase()}<small>${total - left.length} of ${total} required parts</small></span><button type="button" class="btn pri" data-nudge-go="${nxt.id}">Choose →</button><button type="button" class="x" data-nudge-x aria-label="Hide these prompts" title="Hide these prompts">×</button></div>`;
+}
+function renderEmptyStage(){
+  const es = $('#emptyStage'); if (!es) return;
+  es.hidden = hasParts() || HOME.on || !!scene3d?.comparing;
+}
+function startOver(){
+  sel = {}; included = {}; spare = {}; activeSlot = ''; infoOpen = ''; secTab = 'lower'; rememberStep();
+  coreSeen = false; setFlag(CORE_KEY, false); nudgeOff = false; setFlag(NUDGE_KEY, false);
+  viewingShared = false; shareNotices = [];
+  showTab('build'); renderAll(); scene3d?.reset?.();
+}
+
 function optHTML(s, o, on){
   const inc = bundled(s.id, o.id);
   return `<div class="optw"><div class="opt ${on?'on':''}" data-pick="${s.id}:${o.id}" role="radio" aria-checked="${on}">
@@ -1998,7 +2064,7 @@ function renderSlots(warns){
     const opts = `<div class="ogrp"><span>${p || !s.required ? 'Your pick' : 'Pick one'}</span></div>${pickRow}${p ? finBar + spareNote(s.id) : ''}
       <div class="ogrp"><span>Other options</span>${sortSel}</div>${p && !s.required ? noneHTML(s, false) : ''}${others.map(o => optHTML(s, o, false)).join('')}`;
     const priceCol = p ? (inc ? '<small>Included</small>' : fmt(nowPrice(p)) + (live(p.id) ? storesHint(p.id) : '') + (live(p.id)?.inStock === false ? '<small class="stk out">Out of stock</small>' : '')) : '';
-    const cur = p ? esc(p.brand + ' ' + p.name) + (finishOf(p.id) && finishOf(p.id) !== 'Black' ? ' · ' + esc(finishOf(p.id)) : '') : (s.required ? '<span style="color:var(--warn)">Not picked</span>' : 'None');
+    const cur = p ? esc(p.brand + ' ' + p.name) + (finishOf(p.id) && finishOf(p.id) !== 'Black' ? ' · ' + esc(finishOf(p.id)) : '') : (s.required ? '<span class="choose">Choose…</span>' : 'None');
     return `<div class="slot ${activeSlot===s.id?'sel':''} ${hid?'hid':''}" data-slot="${s.id}" data-section="${s.section}">
       <div class="slot-h" data-toggle="${s.id}">
         <span class="lab"><span class="back">‹ Back to list</span><span class="nm">${s.label}${fl ? ` <span class="fitflag ${fl.level === 'error' ? 'err' : 'warn'}" title="${esc(fl.title)}">${fl.level === 'error' ? '✖ Doesn\'t fit' : '⚠ Check fit'}</span>` : ''}${p ? nfaIcon(p, s.id) : ''}</span>
@@ -2077,7 +2143,8 @@ function renderList(){
     return `<tr><td>${s.label}</td><td>${esc(p.brand)}<br><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--info)">${esc(p.name)}</a>${s.id === 'gasblock' ? adjPill(p) : ''}${inc}${spareNote(s.id)}</td>${priceCell}${lv && sumMsrp ? msrpCell(p, s) : ''}</tr>`; }
   const approxN = CAT.slots.filter(s => part(s.id)?.approx).length;
   const nLive = CAT.slots.filter(s => part(s.id) && live(part(s.id).id)).length, nSel = CAT.slots.filter(s => part(s.id)).length;
-  $('#pane-list').innerHTML = `${lv ? `<div class="row" style="justify-content:flex-end;margin:0 0 4px"><button type="button" class="btn" data-sumtoggle aria-pressed="${sumMsrp}">${sumMsrp ? 'Hide MSRP' : 'Show MSRP'}</button></div>` : ''}
+  const emptyNote = hasParts() ? '' : `<div class="emptynote">Nothing picked yet. The total starts at $0 and grows as you add parts.<br><button type="button" class="btn pri" data-summary-go>Start with a lower →</button></div>`;
+  $('#pane-list').innerHTML = `${emptyNote}${lv && hasParts() ? `<div class="row" style="justify-content:flex-end;margin:0 0 4px"><button type="button" class="btn" data-sumtoggle aria-pressed="${sumMsrp}">${sumMsrp ? 'Hide MSRP' : 'Show MSRP'}</button></div>` : ''}
     <table><thead><tr><th>Slot</th><th>Part</th><th class="r">${lv ? 'Now' : 'MSRP'}</th>${lv && sumMsrp ? '<th class="r">MSRP</th>' : ''}</tr></thead><tbody>${rows}</tbody>
     <tfoot><tr><td colspan="2">Total</td><td class="r">${fmt(lv ? total() : totalMsrp())}</td>${lv && sumMsrp ? `<td class="r">${fmt(totalMsrp())}</td>` : ''}</tr></tfoot></table>
     <details class="notes"><summary>ℹ About these prices ›</summary>
@@ -2086,6 +2153,7 @@ function renderList(){
 }
 
 function renderGuide(){
+  if (!hasParts()) { $('#pane-guide').innerHTML = `<div class="emptynote">Your step-by-step build guide appears here once you pick parts. It follows the order for the parts you chose.<br><button type="button" class="btn pri" data-summary-go>Start with a lower →</button></div>`; return; }
   const n = s => { const p = part(s); return p ? `<b>${esc(p.brand)} ${esc(p.name)}</b>` : `<i>(no ${s} picked)</i>`; }, P0 = part;
   const b = part('barrel'), h = part('handguard'), st = part('stock'), o = part('optic'), m = part('muzzle'), t = part('trigger');
   const complete = !!part('lower')?.spec.complete, hasInc = slot => bundled(slot, sel[slot]);
@@ -2173,16 +2241,20 @@ function updateMenu(tn, tm, nSelLive){
   $('#menuCompare').classList.toggle('off', !sl);
 }
 function renderAll(){
+  if (!coreSeen && coreComplete() && !viewingShared && !HOME.on) { coreSeen = true; setFlag(CORE_KEY, true); }   // from here on 'not picked yet' items count as fit errors
   const warns = checkBuild();
   const tn = total(), tm = totalMsrp(), nSelLive = CAT.slots.filter(s => part(s.id) && live(part(s.id).id)).length;
   $('#total').textContent = fmt(tn);
   renderWarns(warns); renderSlots(warns); renderList(); renderGuide(); renderSaves(); updateMenu(tn, tm, nSelLive);
   if (!viewingShared && !HOME.on) { save(LS.sel, sel); save(LS.incl, included); save(LS.spare, spare); }
-  renderShareBar();
+  renderShareBar(); renderNudge(); renderEmptyStage();
+  const any = hasParts(), sb = $('#shareBtn'); if (sb) { sb.disabled = !any; $('#shareSub').textContent = any ? 'copy link' : 'pick a part first'; }
   scene3d?.rebuild();
+  if (bootDone && any) showTip();
 }
 
 function selectSlot(id, scroll){
+  if (id !== activeSlot) setTimeout(renderNudge, 0);
   const changed = id !== activeSlot;
   activeSlot = id;
   const row = id && document.querySelector(`.slot[data-slot="${id}"]`);
@@ -2217,10 +2289,15 @@ function goToFit(){
 }
 document.addEventListener('click', e => {
   if (!e.target.closest('#moreMenu,#moreBtn')) setMenu(false);
-  const el = e.target.closest('[data-finish],#warnBadge,#resetView,[data-sec],[data-compare],#exitCompare,[data-tab],[data-toggle],[data-pick],[data-watch],[data-preset],[data-loadb],[data-delb],[data-shareb],#saveBuild,#exportWatch,#copyWatch,#shareBtn,#saveShared,#backToMine,#moreBtn,[data-menu],#menuCompare,[data-optfold],[data-info],[data-nfa],[data-sumtoggle]');
+  const el = e.target.closest('[data-finish],#warnBadge,#resetView,[data-sec],[data-compare],#exitCompare,[data-tab],[data-toggle],[data-pick],[data-watch],[data-preset],[data-loadb],[data-delb],[data-shareb],#saveBuild,#exportWatch,#copyWatch,#shareBtn,#saveShared,#backToMine,#moreBtn,[data-menu],#menuCompare,[data-optfold],[data-info],[data-nfa],[data-sumtoggle],#startOver,#emptyStart,#emptyExample,[data-nudge-go],[data-nudge-x],[data-summary-go]');
   if (!el) return;
   if (el.closest('#moreMenu') && !el.classList.contains('static')) setMenu(false);
   if (el.id === 'moreBtn') { setMenu($('#moreMenu').hidden); return; }
+  if (el.id === 'startOver') { if (hasParts() && !confirm('Clear this build and start over? Saved builds and watch tags are kept.')) return; return startOver(); }
+  if (el.id === 'emptyStart' || el.dataset.nudgeGo) { const id = el.dataset.nudgeGo || 'lower'; showTab('build'); return selectSlot(id, true); }
+  if (el.id === 'emptyExample') { viewingShared = false; shareNotices = []; applyPreset('Starter build'); activeSlot = ''; toast('Loaded the example build. Use More → Start over to clear it.', 3200); return renderAll(); }
+  if (el.dataset.nudgeX !== undefined) { nudgeOff = true; setFlag(NUDGE_KEY, true); return renderNudge(); }
+  if (el.dataset.summaryGo !== undefined) { showTab('build'); return selectSlot('lower', true); }
   if (el.dataset.nfa !== undefined) { e.stopPropagation(); return toast(NFA_TIP, 5000); }
   if (el.dataset.menu === 'saves') return showTab('saves');
   if (el.dataset.menu === 'fit') return goToFit();
@@ -2252,7 +2329,7 @@ document.addEventListener('click', e => {
     if (location.hash.startsWith('#b=')) history.replaceState(null, '', location.pathname + location.search);
     toast('Restored your build'); return renderAll();
   }
-  if (el.id === 'saveBuild') { const name = $('#buildName').value.trim() || `Build ${new Date().toLocaleString()}`; const b = load(LS.builds, {}); b[name] = {sel: {...sel}, included: {...included}, spare: {...spare}, at: Date.now()}; save(LS.builds, b); toast('Saved'); return renderSaves(); }
+  if (el.id === 'saveBuild') { if (!hasParts()) return toast('Pick a part first, then save the build.', 2600); const name = $('#buildName').value.trim() || `Build ${new Date().toLocaleString()}`; const b = load(LS.builds, {}); b[name] = {sel: {...sel}, included: {...included}, spare: {...spare}, at: Date.now()}; save(LS.builds, b); toast('Saved'); return renderSaves(); }
   if (el.id === 'exportWatch') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([watchJSON()], {type:'application/json'})); a.download = 'bmg-watchlist.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return; }
   if (el.id === 'copyWatch') { (navigator.clipboard?.writeText(watchJSON()) || Promise.reject()).then(() => toast('Copied'), () => toast('Copy blocked; use Download')); }
 });
@@ -2281,7 +2358,7 @@ const TIP_KEY = 'bmg.tip';
 const tipWanted = () => { try { if (/[?&]tip=1\b/.test(location.search)) return true; return !HOME.returning && !navigator.webdriver && !localStorage.getItem(TIP_KEY); } catch { return false; } };
 function hideTip(){ const t = $('#rotateTip'); if (!t || t.hidden) return; clearTimeout(hideTip.h); try { localStorage.setItem(TIP_KEY, '1'); } catch {} t.classList.add('out'); setTimeout(() => { t.hidden = true; }, 500); }
 function showTip(){
-  const t = $('#rotateTip'); if (!t || !t.hidden || HOME.on || !tipWanted()) return;
+  const t = $('#rotateTip'); if (!t || !t.hidden || HOME.on || !hasParts() || !tipWanted()) return;
   t.classList.remove('out'); t.hidden = false; clearTimeout(hideTip.h); hideTip.h = setTimeout(hideTip, 8000);
 }
 for (const ev of ['pointerdown', 'wheel', 'touchstart', 'keydown']) $('#view').addEventListener(ev, hideTip, {passive: true});
@@ -2314,6 +2391,7 @@ addEventListener('hashchange', () => {
   if (h.startsWith('#b=') && HOME.on) setHome(false);
 });
 setHome(HOME.on);
+bootDone = true;
 showTip();
 if (!HOME.on && SECTION_TAB[location.hash]) showTab(SECTION_TAB[location.hash]);
 window.__share = {encodeBuild, decodeBuild, shareUrl, parseShareHash, currentBuild, get viewingShared(){ return viewingShared; }, get notices(){ return shareNotices; }};

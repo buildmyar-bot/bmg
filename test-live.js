@@ -1,5 +1,6 @@
 // Headless check of the live-price UI. Usage: node test-live.js [baseUrl]   (default http://localhost:8123/index.html)
 const { chromium } = require('playwright-core');
+const { seedStarter } = require('./test-seed');
 const base = process.argv[2] || 'http://localhost:8123/index.html';
 (async () => {
   const b = await chromium.launch({executablePath:'/usr/bin/google-chrome', args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -9,6 +10,7 @@ const base = process.argv[2] || 'http://localhost:8123/index.html';
   p.on('pageerror', e => errs.push('PAGEERROR: '+e.message));
   p.on('requestfailed', r => errs.push('REQFAILED: '+r.url()));
   p.on('response', r => { if (r.status() >= 400) errs.push('HTTP '+r.status()+' '+r.url()); });
+  await seedStarter(b, p, base);
   await p.goto(base); await p.waitForTimeout(4000);
   const out = {};
   out.total = await p.textContent('#total'); out.totalMsrp = await p.textContent('#menuMsrp');   // MSRP total + live-price line live in the More menu now

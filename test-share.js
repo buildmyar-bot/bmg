@@ -1,5 +1,6 @@
 // Headless share-link tests. Usage: node test-share.js [baseUrl]
 const { chromium } = require('playwright-core');
+const { seedStarter } = require('./test-seed');
 const fs = require('fs');
 const base = process.argv[2] || 'http://localhost:8123/index.html';
 const shotDir = 'shots-share';
@@ -17,6 +18,7 @@ const same = (a, b) => canon(a) === canon(b);
   const browser = await chromium.launch({executablePath:'/usr/bin/google-chrome', args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const ctx = await browser.newContext({viewport:{width:1400,height:900}, permissions:['clipboard-read','clipboard-write']});
   const errs = [];
+  await seedStarter(browser, ctx, base);
   const p = await ctx.newPage();
   p.on('console', m => { if (m.type()==='error' || m.type()==='warning') errs.push('console '+m.type()+': '+m.text()); });
   p.on('pageerror', e => errs.push('PAGEERROR: '+e.message));

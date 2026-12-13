@@ -1,6 +1,7 @@
 // Multi-retailer prices: best (lowest in-stock) price drives the row and the total, details list every store, single-store parts are unchanged.
 // Usage: node test-multi.js [baseUrl]   (default http://localhost:8123/index.html)
 const { chromium } = require('playwright-core');
+const { seedStarter } = require('./test-seed');
 const fs = require('fs');
 const base = process.argv[2] || 'http://localhost:8123/index.html';
 let failed = 0;
@@ -24,6 +25,7 @@ function fake() {
     const ctx = await b.newContext({viewport: vp}); const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|prices\.json|history\.json/.test(m.text())) errs.push(m.text()); });
     if (prices) await p.route('**/data/prices.json', r => r.fulfill({contentType: 'application/json', body: JSON.stringify(prices)}));
+    await seedStarter(b, p, base);
     await p.goto(base); await p.evaluate(() => localStorage.clear()); await p.reload();
     await p.waitForFunction(() => typeof liveState !== 'undefined' && liveState !== 'loading', {timeout: 15000}); await p.waitForTimeout(800);
     return p;
