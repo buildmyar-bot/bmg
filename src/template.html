@@ -375,19 +375,19 @@
 <body>
 <div id="home" role="region" aria-label="Welcome to BMG">
   <div class="h-nav">
-    <span class="logo">BMG</span><span class="nm">AR-15 Builder</span>
+    <span class="logo">BMG</span><span class="nm">Parts Builder</span>
     <nav aria-label="Sections"><a href="#builder" data-enter="build">Builder</a><a href="#guide" data-enter="guide">Guide</a><a href="#saved" data-enter="saves">Saved</a></nav>
     <a class="btn pri" href="#builder" data-enter="build">Start building →</a>
   </div>
   <div class="h-hero">
     <div class="h-copy">
-      <div class="h-eyebrow">3D AR-15 parts planner</div>
+      <div class="h-eyebrow">3D gear planner and parts tracker</div>
       <h2>Design it.<br><em>Before you buy it.</em></h2>
       <p class="h-lead">We provide part selection, pricing, and compatibility guidance for anyone building their own rifle.</p>
       <div class="h-cta"><a class="btn pri" href="#builder" data-enter="build" id="startBuilding">Start building →</a><a class="btn" href="#guide" data-enter="guide">Open build guide</a></div>
     </div>
     <div class="h-rifle">
-      <img src="/*__HOME_RIFLE__*/" alt="3D render of an AR-15 built in the BMG builder" width="1600" height="642">
+      <img src="/*__HOME_RIFLE__*/" alt="3D render of a rifle built in BMG" width="1600" height="642">
       <div class="h-tag t1"><i></i><b>Optic</b> Holosun HS510C</div>
       <div class="h-tag t2"><i></i><b>Handguard</b> BCM MCMR-13</div>
     </div>
@@ -400,7 +400,7 @@
   </div>
 </div>
 <header>
-  <div class="brand"><button type="button" class="logo" data-home title="Back to the first screen" aria-label="BMG home">BMG</button><h1>AR-15 Builder</h1></div>
+  <div class="brand"><button type="button" class="logo" data-home title="Back to the first screen" aria-label="BMG home">BMG</button><h1>Parts Builder</h1></div>
   <div class="hsum">
     <span id="warnBadge" class="badge b-ok" role="button" tabindex="0" title="Fit problems" hidden>Fits</span>
     <div class="tot"><div class="tlabel">Total</div><div class="total" id="total">$0</div></div>
@@ -1507,7 +1507,7 @@ async function copyText(text){
 }
 async function shareBuild(b, title){
   const url = shareUrl(b);
-  const data = {title: title || 'My AR-15 build', text: 'Check out this AR-15 build on BMG', url};
+  const data = {title: title || 'My BMG build', text: 'Check out this build on BMG', url};
   if (typeof navigator.share === 'function') {
     try { await navigator.share(data); return 'shared'; }
     catch (e) { if (e && e.name === 'AbortError') return 'aborted'; }
@@ -2242,7 +2242,7 @@ document.addEventListener('click', e => {
   if (el.dataset.loadb) { viewingShared = false; shareNotices = []; const b = load(LS.builds, {})[el.dataset.loadb]; sel = {...b.sel}; included = {...(b.included || {})}; spare = {...(b.spare || {})}; migrateIncludes(sel, included); sanitizeBundles(); toast('Loaded ' + el.dataset.loadb); return renderAll(); }
   if (el.dataset.delb) { const b = load(LS.builds, {}); delete b[el.dataset.delb]; save(LS.builds, b); return renderSaves(); }
   if (el.dataset.shareb) { const b = load(LS.builds, {})[el.dataset.shareb]; if (b) shareBuild({sel: b.sel, included: b.included || {}, spare: b.spare || {}}, el.dataset.shareb); return; }
-  if (el.id === 'shareBtn') { shareBuild(currentBuild(), 'My AR-15 build'); return; }
+  if (el.id === 'shareBtn') { shareBuild(currentBuild(), 'My BMG build'); return; }
   if (el.id === 'saveShared') { const n = saveBuildNamed($('#buildName')?.value.trim() || ('Shared build ' + new Date().toLocaleString())); toast('Saved as ' + n); showTab('saves'); return renderSaves(); }
   if (el.id === 'backToMine') {
     const mine = load(LS.sel, null);
@@ -2253,7 +2253,7 @@ document.addEventListener('click', e => {
     toast('Restored your build'); return renderAll();
   }
   if (el.id === 'saveBuild') { const name = $('#buildName').value.trim() || `Build ${new Date().toLocaleString()}`; const b = load(LS.builds, {}); b[name] = {sel: {...sel}, included: {...included}, spare: {...spare}, at: Date.now()}; save(LS.builds, b); toast('Saved'); return renderSaves(); }
-  if (el.id === 'exportWatch') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([watchJSON()], {type:'application/json'})); a.download = 'ar15-watchlist.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return; }
+  if (el.id === 'exportWatch') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([watchJSON()], {type:'application/json'})); a.download = 'bmg-watchlist.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return; }
   if (el.id === 'copyWatch') { (navigator.clipboard?.writeText(watchJSON()) || Promise.reject()).then(() => toast('Copied'), () => toast('Copy blocked; use Download')); }
 });
 

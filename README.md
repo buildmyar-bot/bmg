@@ -1,6 +1,6 @@
 # BMG
 
-BMG is an interactive 3D AR-15 parts builder. Pick real parts, see MSRP and a running total, get compatibility warnings, follow a build guide, and view a 3D model of the build.
+BMG is an interactive 3D parts builder. Pick real parts, see MSRP and a running total, get compatibility warnings, follow a build guide, and view a 3D model of the build.
 
 The live site is the self-contained `index.html`. It runs in the browser with no server and no network required.
 
