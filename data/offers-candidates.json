@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T13:06:35Z",
+ "generatedAt": "2026-12-14T13:46:24Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -101,8 +101,11 @@
   },
   "aero-bn-std": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "APRH100009C"
   },
   "aero-breach-ambi": {
@@ -124,26 +127,46 @@
   },
   "aero-bt-carbine": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "APPG102354C"
   },
   "aero-buf-carbine": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 13.99,
+     "retailer": "at3",
+     "since": "2026-12-14",
+     "url": "https://www.at3tactical.com/products/aero-precision-ar-15-carbine-buffer-3-oz-mil-spec"
+    }
+   ],
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "APRH100080C"
   },
   "aero-buf-rifle": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "APRH100285C"
   },
   "aero-castle": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "APRH100082C"
   },
   "aero-ch": {
@@ -172,8 +195,11 @@
   },
   "aero-endplate": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "APRH100081C"
   },
   "aero-enh-15": {
@@ -186,9 +212,20 @@
    "mpn": "APPG100002"
   },
   "aero-enh-kit": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 76.99,
+     "retailer": "at3",
+     "since": "2026-12-14",
+     "url": "https://www.at3tactical.com/products/aero-precision-enhanced-ar-15-carbine-buffer-kit"
+    }
+   ],
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "APRH101240"
   },
   "aero-gb-750": {
@@ -220,14 +257,20 @@
   },
   "aero-gt-rifle": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "APPG100027"
   },
   "aero-lpk-moe": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "APPG100980"
   },
   "aero-m4e1-enh": {
@@ -370,14 +413,20 @@
   },
   "aero-spring-carbine": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "APRH100504C"
   },
   "aero-spring-rifle": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "APRH100277C"
   },
   "aero-urg-m4e1-rone": {
@@ -632,8 +681,11 @@
   },
   "bcm-castle": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "CASTLE-NUT-AR15"
   },
   "bcm-ch-ambi-mk2": {
@@ -899,9 +951,20 @@
    "mpn": "BCM-PNT-TA1"
   },
   "bcm-qd-endplate": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 16.95,
+     "retailer": "at3",
+     "since": "2026-12-14",
+     "url": "https://www.at3tactical.com/products/bravo-company-qd-receiver-end-plate-for-ar-15"
+    }
+   ],
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "BCM-EPM4-QD"
   },
   "bcm-raider-m13": {
@@ -1322,26 +1385,38 @@
   },
   "kak-bt-carbine": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "AR-LP-150"
   },
   "kak-buf-h1": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "AR15-H1-CARBINE-BUFFER-GREY-TOP"
   },
   "kak-buf-h2": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "MO-521-0604-001"
   },
   "kak-buf-h3": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "MO-521-0604-002"
   },
   "kak-crush-half": {
@@ -1369,8 +1444,11 @@
   },
   "kak-h2-kit": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "MILSPEC-H2-BUFFER-TUBE-KIT"
   },
   "kak-shim-half": {
@@ -1381,8 +1459,11 @@
   },
   "kak-spring-carbine": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "AR15-KT-015"
   },
   "lancer-l5awm": {
@@ -1499,7 +1580,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 17.78,
+     "price": 23.7,
      "retailer": "at3",
      "since": "2026-12-11",
      "url": "https://www.at3tactical.com/products/magpul-moe-k2-pistol-grip-ar15-m4-mag532"
@@ -1653,7 +1734,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 20.85,
+     "price": 17.72,
      "retailer": "at3",
      "since": "2026-12-11",
      "url": "https://www.at3tactical.com/products/mag415-magpul-magpul-moe-ar-grip"
@@ -2323,32 +2404,47 @@
   },
   "vltor-a5-kit": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "RE-A5"
   },
   "vltor-a5h1": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "A5H1"
   },
   "vltor-a5h2": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "A5H2"
   },
   "vltor-castle": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "V2-1069-M3"
   },
   "vltor-lockplate": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-14",
+   "misses": {
+    "at3": "2026-12-14",
+    "sportsmans": "2026-12-14"
+   },
    "mpn": "V2-1069-M1"
   },
   "vortex-pec30": {
@@ -2456,11 +2552,11 @@
  },
  "retailers": {
   "at3": {
-   "checkedAt": "2026-12-13T13:06:35Z",
+   "checkedAt": "2026-12-14T13:46:24Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-13T13:06:35Z",
+   "checkedAt": "2026-12-14T13:46:24Z",
    "note": "ok"
   }
  }
