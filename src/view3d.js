@@ -125,7 +125,7 @@ function init3D(){
     if (pos) m.position.set(pos[0], pos[1], 0);
     if (slot === 'mag') m.rotation.z = -0.04;
     if (slot === 'optic') {
-      if (mount?.spec.kind === 'rings' && optic.spec.tube) { m.traverse(o => { if (o.name === 'ghost') o.visible = false; }); m.position.y += mount.spec.height - optic.spec.height; }
+      if (mount?.spec.kind === 'rings' && optic.spec.tube) { { const dead = []; m.traverse(o => { if (o.name === 'ghost') dead.push(o); }); dead.forEach(o => o.removeFromParent()); }   /* drop the stand-in mount: highlight() resets mesh visibility, so hiding it did not stick */ m.position.y += mount.spec.height - optic.spec.height; }
       if (mount?.spec.kind === 'riser' && mount.spec.fits.includes(optic.id)) m.position.y += mount.spec.adds;
     }
     if (slot === 'suppressor') { const dt = p.spec.mounts.includes('direct'), mz = part('muzzle'); m.position.set(muzzleX + (dt || !mz ? 0 : 0.3), 0, 0); }
