@@ -749,8 +749,7 @@ function buildModels(K){
             ...quad([-5.3,-3.2],[-3.6,-1.55],[-2.4,-1.2],6),[-0.5,-0.98],[0.05,-0.86]],
           holes:[[[-6.45,-2.75],[-6.0,-2.75],[-6.0,-3.4],[-6.45,-3.4]]],                                          // rear sling slot
           pad:[[-6.72,0.58],[-7.08,0.62],[-7.1,-3.75],[-6.98,-3.96],[-6.72,-3.9]], padW:1.6,
-          extra:(g,x0)=>{ qd(g,x0-0.95,-0.5,0.79); rbox(g,'polymer',1.6,0.2,0.54,0.06,x0-0.55,-1.02,0);
-            decal(g,1.3,0.32,darkMark([['BCM',0,0.16,0.22,900],['GUNFIGHTER',0.5,0.16,0.1,700]]),x0-3.6,0.25,0.8,0,0,0); }}); return g; },
+          extra:(g,x0)=>{ qd(g,x0-0.95,-0.5,0.79); rbox(g,'polymer',1.6,0.2,0.54,0.06,x0-0.55,-1.02,0); }}); return g; },
     'magpul-prs-g3': () => { const g = G(); bufferTube(g,true); const x0 = -0.4, X = p => p.map(([x,y]) => [x+x0,y]);
         extZ(g,'polymer',X([[0.05,0.6],[0,0.78],[-8.7,0.85],[-9.0,0.6],[-9.0,-1.5],[-4.2,-1.55],...quad([-3.2,-1.5],[-1.8,-1.1],[-0.6,-0.95],4),[0.05,-0.9]]),1.62,0,[],0.12);
         extZ(g,'polymer',X([[-1.6,1.05],[-8.55,1.05],[-8.7,1.2],[-8.55,1.62],[-2.2,1.56],[-1.6,1.3]]),1.5,0,[],0.12);                    // cheek riser
@@ -899,7 +898,7 @@ function buildModels(K){
   X['bcm-comp-mod4'] = () => { const g = G(); lathe(g,'nitride',[[0,0],[0,0.4],[0.3,0.44],[1.2,0.44],[2.2,0.44],[2.2,0.2],[2.2,0]]);
       slotsAround(g,1.65,1.1,0.44,[PI*2/3,PI,PI*4/3],0.12); for (const x of [0.8,1.1]) box(g,'hole',0.16,0.04,0.36,x,0.44,0); return g; };
   // Stocks
-  X['bcm-stock-mod3'] = () => { const g = OBJ['bcm-stock-mod0'](); decal(g,1.0,0.25,darkMark([['MOD 3',0,0.12,0.14,800]]),-5.2,0.62,0.8,0,0,0); rbox(g,'polyMatte',0.9,0.14,1.0,0.04,-6.4,0.5,0); return g; };
+  X['bcm-stock-mod3'] = () => { const g = OBJ['bcm-stock-mod0'](); rbox(g,'polyMatte',0.9,0.14,1.0,0.04,-6.4,0.5,0); return g; };
   X['magpul-str'] = () => { const g = OBJ['magpul-ctr'](); decal(g,1.0,0.25,darkMark([['MAGPUL STR',0,0.12,0.12,800]]),-4.4,0.35,0.78,0,0,0); rbox(g,'polyMatte',1.0,0.1,1.2,0.04,-6.6,0.78,0); return g; };
   X['magpul-moe-sl-s'] = () => { const g = OBJ['magpul-sl-k'](); decal(g,1.0,0.25,darkMark([['MOE SL-S',0,0.12,0.12,800]]),-3.2,0.3,0.76,0,0,0); return g; };
   X['aero-a2-stock'] = () => { const g = G(); bufferTube(g,true);
@@ -1011,7 +1010,7 @@ function buildModels(K){
   Object.assign(OBJ, X);
   // v32 stock GLBs (Blender, silhouette traced from maker photos; blender/stocks.py), baked at the app's single stock position. The procedural models above stay as the fallback until a GLB has loaded.
   const stockGlb = (key, rifle) => { const sx = glbPart(key, 'polymer', {rubber:'rubber', steel:'nitride', knob:'knurlBlack'}); if (!sx) return null; const g = G(); bufferTube(g, rifle); g.add(sx); return g; };
-  for (const [id, key, rifle] of [['magpul-ctr','stocks_ctr',0],['magpul-str','stocks_str',0],['magpul-sl-k','stocks_slk',0],['bcm-stock-mod0','stocks_mod0',0],['bcm-stock-mod3','stocks_mod3',0],
+  for (const [id, key, rifle] of [['magpul-ctr','stocks_ctr',0],['magpul-str','stocks_str',0],['magpul-sl-k','stocks_slk',0],['bcm-stock-mod3','stocks_mod3',0],
       ['magpul-moe-sl-s','stocks_sls',0],['magpul-prs-g3','stocks_prs',1],['aero-a2-stock','stocks_a2',1]]) { const old = OBJ[id]; OBJ[id] = () => stockGlb(key, rifle) || old(); }
   // per-lower frame overrides (view3d frame()): where this receiver's magwell and selector really are
   OBJ.frames = {'aero-m4e1-lower': {mag:[5.19,-0.62], magFoot:[1.30, 1.90], sel:[1.35,-1.18]}};
