@@ -85,22 +85,31 @@ necks.append(turret('wd', (0, 0, 1), (xc, 0, 0), w['r'], w['z'], w['band'], w['n
 necks.append(turret('il', (0, 0, -1), (xc, 0, 0), i['r'], i['z'], i['band'], i['neck'], 40, slot=i.get('slot', False)))
 tube_in = cyl('tin', (xc, 0, 0), 'x', rT, 2.2 * h['hx'] + 0.2, 40)
 cast = join([necks[0]] + necks[1:] + [tube_in]); organic(cast, 0.022, 9, 0.9, 0.5); M(cast, 'body')
+# ---------------- magnification ring: raised smooth grip ridges at both ends of the knurled band (seen on the maker photos), knurl recessed between them
+m0, m1 = s['mag']; depth = 0.06
+for xa in (m0, m1 - 0.09):
+    lip = lathe_x('lip', [(xa - XO, rE - 0.06), (xa - XO, rE + 0.015), (xa + 0.09 - XO, rE + 0.015), (xa + 0.09 - XO, rE - 0.06)], 64); M(lip, 'body')
 # ---------------- throw lever ----------------
-if s['lever'] == 'post':
-    lx = s['lever_x'] - XO; ang = math.radians(24)         # post leans toward the objective (+x); Blender Y axis = model -z
-    stem = cyl('stem', (0, 0, 0), 'y', 0.055, 0.62, 16)
-    ball = cyl('ball', (0, 0.36, 0), 'y', 0.115, 0.14, 20); bevel(ball, 0.05, 2, 30)
-    foot = cyl('foot', (0, -0.02, 0), 'y', 0.15, 0.14, 24)
-    lv = join([stem, ball, foot]); mat = Matrix.Rotation(ang, 4, 'Y')
-    for v in lv.data.vertices: v.co = mat @ v.co + V(lx, rE + 0.12, 0)
-    M(lv, 'cap')
-elif s['lever'] == 'tab':
-    lx = s['lever_x'] - XO
-    clip = toothring('clip', rE + 0.0, 0.04, 8, 0, 0.14, 0.9); orient(clip, (1, 0, 0), (lx - 0.07, 0, 0)); M(clip, 'knurl')
-    tab = prism('tab', [(0.0, 0.0), (0.18, 0.0), (0.66, 0.78), (0.44, 0.92), (0.20, 0.72), (0.0, 0.34)], -0.07, 0.07)
-    bevel(tab, 0.03, 2, 30)
-    for v in tab.data.vertices: v.co += V(lx - 0.1, rE - 0.02, 0)
-    M(tab, 'cap')
+if s['lever'] == 'pin':
+    # v29b: Strike Eagle only (photos show the screw-in lever installed). One revolved pin: flared foot seated on the mag ring, waisted stem,
+    # rounded cap; profile traced from the manual drawing (x 3.15-3.41 from the eyepiece, top 1.48 in above the axis, width ~0.22-0.27).
+    lx = s['lever_x'] - XO; y0 = rE - 0.10
+    prof = [(0.0, y0), (0.185, y0), (0.175, rE + 0.02), (0.125, rE + 0.06), (0.105, rE + 0.13), (0.105, rE + 0.28), (0.128, rE + 0.36),
+            (0.135, rE + 0.44), (0.122, rE + 0.50), (0.08, rE + 0.535), (0.0, rE + 0.545)]
+    lv = box('lever', 0, 0.01, 0, 0.01, 0, 0.01)
+    bm = bmesh.new(); segs = 36; rings = []
+    for i in range(segs):
+        a = 2 * math.pi * i / segs; rings.append([bm.verts.new(V(r * math.cos(a), y, r * math.sin(a))) for r, y in prof])
+    for i in range(segs):
+        A, B = rings[i], rings[(i + 1) % segs]
+        for j in range(len(prof)):
+            k = (j + 1) % len(prof); bm.faces.new([A[j], A[k], B[k], B[j]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(lv.data); bm.free(); clean(lv)
+    lean = math.radians(s.get('lever_lean', 6))                              # slight lean toward the objective (+x)
+    for v in lv.data.vertices: v.co = Matrix.Rotation(lean, 4, 'Y') @ v.co + V(lx, 0, 0)   # Blender Y rotation about model -z
+    # low mounting boss that hugs the magnification ring: smooth rounded pad, flush with the ring, blended into the pin foot
+    boss = cyl('boss', (lx, rE - 0.13, 0), 'y', 0.27, 0.26, 40); bevel(boss, 0.07, 3, 30)
+    lv = join([lv, boss]); organic(lv, 0.014, 6, 0.9, 0.6); M(lv, 'body')
 print('BMG', VAR, 'xc', round(xc, 3), 'tris', sum(tris(o) for o in parts))
 # ---------------- render ----------------
 sc = bpy.context.scene; sc.render.engine = 'BLENDER_WORKBENCH'; sh = sc.display.shading
@@ -125,6 +134,8 @@ shot('q', 52, 22, 1000, 640, 90, -0.3, 0.1)
 shot('ql', 128, 22, 1000, 640, 90, -0.3, 0.1)
 shot('zside', 90, 0, 560, 760, 280, xc, 0.1)
 shot('ztop', 90, 89.9, 560, 760, 200, xc, 0)
+shot('mag', 60, 18, 700, 560, 210, (m0 + m1) / 2 - XO, 0.1)
+shot('magl', 120, 18, 700, 560, 210, (m0 + m1) / 2 - XO, 0.1)
 ff = '%s/fit_%s.json' % (OUT, VAR)
 if os.path.exists(ff):
     f = json.load(open(ff)); el = f['el']
