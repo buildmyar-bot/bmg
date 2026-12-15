@@ -54,16 +54,42 @@ body_pts = [(-0.01, 0.30, 0.20), (-0.02, 0.76, 0.20)] + [(x, y, 0) for x, y in T
 body_pts += [(Fx(y) - 0.15, y, 0.0) for y in BRY[1:-1]] + [(Fx(-3.84) - 0.15, -3.84, 0.04), (-5.75, -3.84, 0.10), (-4.55, -2.05, 0.0), (-4.28, -1.92, 0.08),
              (-3.9, -1.80, 0.0), (-2.1, -1.625, 0.0), (-1.1, -1.535, 0.0), (-0.40, -1.22, 0.14), (-0.17, -0.85, 0.12)]
 outline = rounded_poly([(p[0], p[1]) for p in body_pts], [p[2] for p in body_pts], 4)
-# ---------------- convex upper side (hw(y)): hb at the ledge, widest hs at ya, easing back above (to ~hb at the top) ----------------
-LEDGE, YA, HS, HB = -0.98, -0.2, 0.835, 0.69
-def hw(y):
-    if y <= LEDGE: return HB
-    if y <= YA: return HB + (HS - HB) * math.sin(math.pi / 2 * (y - LEDGE) / (YA - LEDGE))
-    return HB + (HS - HB) * math.cos(math.pi / 2 * min(1.0, (y - YA) / 1.3))
-ys = [-4.2 + i * 0.11 for i in range(int((1.4 + 4.2) / 0.11) + 1)]
-sec = [(hw(y), y) for y in ys] + [(-hw(y), y) for y in reversed(ys)]
-body = prism('body', outline, -1.0, 1.0); boolean(body, xprism('sec', sec, -9, 1), 'INTERSECT')
-bevel(body, 0.14, 3, 35)                                                                                     # molded outer edge round
+# ---------------- v36 upper side: roof section (two angled faces meeting at a soft ridge at y = YA, the green line), approx amount ----------------
+LEDGE, YA, HS, HB, HTOP, RR = -0.98, 0.02, 0.87, 0.60, 0.62, 0.05
+YTOP = 1.25
+def roof(y):
+    """half-width of the roof side (straight faces, ridge rounded by RR)"""
+    if y <= YA: return HB + (HS - HB) * (y - LEDGE) / (YA - LEDGE)
+    return HS - (HS - HTOP) * (y - YA) / (YTOP - YA)
+def prof_round():
+    pts = []
+    n = 14
+    for i in range(n + 1): pts.append((roof(LEDGE), LEDGE)) if i == 0 else None
+    ys_ = []
+    # lower face up to the ridge, then the arc, then the upper face
+    for i in range(0, 9): ys_.append(LEDGE + (YA - RR - LEDGE) * i / 8)
+    P = [(roof(y), y) for y in ys_[:-1]]
+    # rounded ridge: arc tangent to both faces through the corner
+    p_lo = (roof(YA - RR), YA - RR); p_hi = (roof(YA + RR), YA + RR)
+    for i in range(0, 9):
+        t = i / 8.0
+        P.append(((1 - t) ** 2 * p_lo[0] + 2 * (1 - t) * t * HS + t * t * p_hi[0], (1 - t) ** 2 * p_lo[1] + 2 * (1 - t) * t * YA + t * t * p_hi[1]))
+    for i in range(1, 6):
+        y = YA + RR + (YTOP - YA - RR) * i / 5; P.append((roof(y), y))
+    return P
+RP = prof_round()
+RP = [(0.66, -4.2)] + RP
+sec_roof = RP + [(-z, y) for z, y in reversed(RP)]
+body = prism('body', outline, -1.0, 1.0); boolean(body, xprism('sec', sec_roof, -9, 1), 'INTERSECT')
+bevel(body, 0.10, 3, 35)                                                                                     # molded outer edge round
+# rear shoulder: the roof panel ends abruptly, a short distance in front of the butt pad, with a step
+step_x = Fx(0.0) + 0.47
+# rear shoulder section: smooth rounded side, no ridge, slightly narrower than the roof -> the roof ends on a step face
+RSEC_R = [(0.0, 1.6), (0.645, 1.6), (0.645, 0.90), (0.71, 0.50), (0.775, 0.22), (0.795, 0.0), (0.76, -0.22), (0.665, -0.50), (0.60, -0.80), (0.545, -1.02), (0.545, -1.30), (0.0, -1.30)]
+RSEC = RSEC_R + [(-z, y) for z, y in reversed(RSEC_R)]
+OUTR = [(3.0, 1.7), (-3.0, 1.7), (-3.0, -1.4), (3.0, -1.4)]
+outside = xprism('rout', OUTR, -9, step_x); boolean(outside, xprism('rin', RSEC, -9.1, step_x + 0.0001), 'DIFFERENCE')
+boolean(body, outside, 'DIFFERENCE')
 # ---------------- pockets (deep, sharp walls) ----------------
 FL = 0.28                                                                                                    # pocket floor half-width (about 0.42 in below the surface, approx)
 def pocket(poly): return [prism('pk1', poly, FL, 3), prism('pk2', poly, -3, -FL)]
