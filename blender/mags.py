@@ -125,23 +125,42 @@ for k, pp in enumerate(panels):
     for s in (1, -1):
         cutters.append(prism('pn%d%d' % (k, s), pp, W / 2 - 0.05, W / 2 + 0.2) if s > 0 else prism("pn%d%d" % (k, s), pp, -W / 2 - 0.2, -W / 2 + 0.05))
 if VAR == 'p30w':   # window slot between the centre and rear columns, through rows 1-3 (Magpul window photo)
-    wq = quad(YCUT - 0.13, YCUT - 0.11 - 3 * 1.01 + 0.06, 0.62, 0.73, 0.05)
+    wq = quad(YCUT - 0.13, YCUT - 0.11 - 3 * 1.01 + 0.06, 0.62, 0.73, 0.068)
+if VAR == 'p30w':   # v28: round count holes beside the window (one every 5 rounds), recessed 0.05 on both sides
+    for k in range(6):
+        yy = YCUT - 0.35 - k * 0.5; xx = Ff(yy) - 0.52 * (Ff(yy) - Rf(yy))
+        cutters.append(cyl('ch%d' % k, (xx, yy, W / 2 + 0.05), 'z', 0.03, 0.2, 12)); cutters.append(cyl('cj%d' % k, (xx, yy, -W / 2 - 0.05), 'z', 0.03, 0.2, 12))
 if cutters: boolean(ob, join(cutters))
 if VAR == 'p30w':
     boolean(ob, prism('wn', wq, W / 2 - 0.1, W / 2 + 0.2)); boolean(ob, prism('wn2', wq, -W / 2 - 0.2, -W / 2 + 0.1))
 P(ob, 'smoke' if LANCER else 'polymer', 0.035, 2, 35)
-# dots: raised squares in the dot panel
+# v28 dots: dense grid of small round raised dots (0.07 in pitch, r 0.022) on the recessed dot panel, both sides
 if panels and not LANCER and yd0 - yd1 > 0.35:
     bxs = []
-    for i in range(16):
-        u = 0.16 + 0.68 * i / 15
-        for j in range(4):
-            y = yd0 - 0.12 - j * (yd0 - yd1 - 0.24) / 3
+    ny = max(2, int((yd0 - yd1 - 0.2) / 0.07)); nu = 17
+    for i in range(nu):
+        u = 0.14 + 0.72 * i / (nu - 1)
+        for j in range(ny):
+            y = yd0 - 0.1 - j * 0.07 - (0.035 if i % 2 else 0.0)
+            if y < yd1 + 0.06: continue
             x = Ff(y) - u * (Ff(y) - Rf(y))
-            for s in (1, -1):
-                z0, z1 = (W / 2 - 0.04, W / 2 - 0.005) if s > 0 else (-W / 2 + 0.005, -W / 2 + 0.04)
-                bxs.append(box('d', x - 0.03, x + 0.03, y - 0.03, y + 0.03, z0, z1))
+            for s_ in (1, -1):
+                z0, z1 = (W / 2 - 0.06, W / 2 - 0.02) if s_ > 0 else (-W / 2 + 0.02, -W / 2 + 0.06)
+                bxs.append(cyl('d', (x, y, (z0 + z1) / 2), 'z', 0.022, z1 - z0, 8))
     P(join(bxs), 'polymer')
+# v28 edge grip ribs: small raised bars across the front and rear edges of the lower body
+if not SHORT and not LANCER:
+    rb = []
+    y = YCUT - 0.35
+    while y > (yd0 if panels else yc) - 0.05:
+        rb.append(cyl('rf', (Ff(y) - 0.004, y, 0), 'z', 0.034, W - 0.22, 8)); rb.append(cyl('rr', (Rf(y) + 0.004, y, 0), 'z', 0.034, W - 0.22, 8)); y -= 0.15
+    if rb: P(join(rb), 'polymer')
+    # stronger ridge band where the magwell section meets the lower body, with a small tab each end
+    band = clip(clip(lower, 0, 1, -(YCUT - 0.13)), 0, -1, YCUT + 0.02); bcx = sum(p[0] for p in band) / len(band)
+    band = [(bcx + (x - bcx) * 1.03 + (0.025 if x > bcx else -0.025), y) for x, y in band]
+    P(prism('ridge', band, -W / 2 - 0.035, W / 2 + 0.035), 'polymer', 0.025, 2, 35)
+    P(box('lugF', Ff(YCUT - 0.03) - 0.02, Ff(YCUT - 0.03) + 0.07, YCUT - 0.2, YCUT + 0.02, -W / 2 + 0.2, W / 2 - 0.2), 'polymer', 0.02)
+    P(box('lugR', Rf(YCUT - 0.03) - 0.07, Rf(YCUT - 0.03) + 0.02, YCUT - 0.2, YCUT + 0.02, -W / 2 + 0.2, W / 2 - 0.2), 'polymer', 0.02)
 if VAR == 'p30w':
     P(prism('wbrass', wq, -W / 2 + 0.09, W / 2 - 0.09), 'brass')   # clear window: the cartridges show through
     ticks = []

@@ -20,7 +20,20 @@ GR = {
  'kag': dict(photo='/workspace/bmg-scratch/v27/ref/BCM-KAG-MCMR-BLK-2__96038.1571675237.jpg', front='right', L=2.3, H=1.69, W=0.95, taper=-0.05, bev=0.06, note=' (all approx)',
    pts=[(258,192),(253,206),(257,227),(273,245),(286,248),(288,269),(297,284),(307,292),(343,309),(469,340),(556,373),(636,409),(660,425),(702,462),(707,473),(707,487),(698,507),(698,519),(693,524),(688,550),(682,556),(682,566),(664,587),(657,612),(659,631),(666,646),(665,663),(670,672),(699,697),(738,712),(776,711),(820,700),(863,681),(885,664),(908,631),(937,601),(950,568),(954,535),(950,490),(953,488),(955,305),(966,285),(987,263),(995,242),(1017,229),(1020,200),(1015,193),(868,190),(863,181),(862,155),(795,148),(748,154),(745,157),(745,179),(739,183),(738,189),(649,189),(643,153),(551,151),(527,155),(527,180),(520,184),(519,190)], views={'q1': (40, 35), 'q2': (40, -35)}, refs=[]),
  # Magpul M-LOK hand stop: no true side view found; outline hand-drawn in inches (muzzle right) from the kit photos, 1.45 L x 1.27 H approx (v22b), W 0.9 approx. Base ~1.45 long, forward hook curling rearward.
- 'hs': dict(photo=D + 's_hs_mag608-blk_magpul_m-lok_hand_stop_kit_02.jpg', inches=True, front='right', L=1.45, H=1.27, W=0.9, taper=-0.05, bev=0.05, note=' (hand-drawn, approx)',
+ 'hs': dict(photo=D + 's_hs_mag608-blk_magpul_m-lok_hand_stop_kit_02.jpg', inches=True, front='right', L=1.65, H=1.27, W=0.9, taper=-0.05, bev=0.05, note=' (hand-drawn, approx)',
    pts=[(-0.2,0),(1.45,0),(1.45,-0.9),(1.38,-1.15),(1.2,-1.27),(1.0,-1.25),(0.95,-1.1),(1.05,-0.9),(1.0,-0.6),(0.85,-0.35),(0.6,-0.12),(-0.2,-0.12)],
    views={'q1': (40, 35), 'q2': (40, -35)}, refs=[D + 's_hs_mag608-blk_magpul_m-lok_hand_stop_kit_02.jpg', D + 's_hs_mag608-blk_magpul_m-lok_hand_stop_kit_03.jpg']),
 }
+
+def outline(g):
+    """Approved v27 side outline of a grip spec -> polygon in inches (x +muzzle, centred; y 0 = top/rail contact, grip hangs to -y)."""
+    pts = g['pts']
+    if g.get('inches'):
+        cx = (min(p[0] for p in pts) + max(p[0] for p in pts)) / 2; return [(x - cx, y) for x, y in pts]
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]; x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    sx = g['L'] / (x1 - x0); sy = g['H'] / (y1 - y0)
+    out = []
+    for p in pts:
+        x = (p[0] - x0) * sx - g['L'] / 2
+        out.append((-x if g['front'] == 'left' else x, -(p[1] - y0) * sy))
+    return out[::-1] if g['front'] == 'left' else out
