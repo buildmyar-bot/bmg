@@ -37,12 +37,14 @@ R = 0.477                       # carrier radius (rear full-diameter section)
 # carrier: round bar intersected with the side outline (gives the slimmer mid section and the front nose)
 car = cyl('car', ((XC0 + XC1) / 2, 0, 0), 'x', R, XC1 - XC0, 48)
 boolean(car, prism('so', clipx(T, XC0 - 0.01, XC1), -0.6, 0.6), 'INTERSECT')
-# forward-assist serrations: a row of notches on the right side of the slim section
-cuts = [box('n%d' % i, -6.75 + i * 0.118, -6.75 + i * 0.118 + 0.05, -0.2, -0.08, 0.3, 0.7) for i in range(22)]
-# right-side vent flat ahead of the serrations, with the two gas vent holes (photo)
-cuts.append(prism('flat', rrect(-2.66, -1.5, 0.02, 0.62, 0.12, 4), 0.36, 0.8))
-cuts += [cyl('v1', (-2.17, 0.31, 0.5), 'z', 0.05, 0.6, 12), cyl('v2', (-1.95, 0.08, 0.5), 'z', 0.05, 0.6, 12)]
-boolean(car, join(cuts[:-3])); boolean(car, cuts[-3:])
+# v28: forward-assist ratchet teeth (vertical wall on the muzzle side, ramp rising toward it; Aero photo), 30 at 0.107 in from the shoulder to the vent pad
+cuts = [prism('t%d' % i, [(x, -0.15), (x + 0.1, -0.15), (x + 0.1, 0.07), (x + 0.085, 0.07)], 0.38, 0.8) for i, x in enumerate(-5.9 + 0.107 * k for k in range(30))]
+# right-side vent pad (oval) with the two gas vent holes stacked vertically, plus the small pin hole and the larger hole in the tooth row (photo)
+cuts.append(prism('flat', rrect(-2.66, -1.5, 0.02, 0.62, 0.29, 8), 0.36, 0.8))
+cuts += [cyl('v1', (-2.15, 0.31, 0.5), 'z', 0.05, 0.6, 16), cyl('v2', (-2.15, 0.07, 0.5), 'z', 0.05, 0.6, 16),
+         cyl('v3', (-4.14, 0.12, 0.5), 'z', 0.03, 0.6, 12), cyl('v4', (-3.83, -0.04, 0.5), 'z', 0.045, 0.6, 12)]
+n_pad = len(cuts) - 5
+boolean(car, join(cuts[:n_pad + 1])); boolean(car, cuts[n_pad + 1:])
 P(car, 'carrier', 0.02, 2, 35)
 # gas key: traced top hump, 0.32 in wide (approx), with two screw heads
 key = prism('key', clipx(T, XK0, XK1), -0.16, 0.16)

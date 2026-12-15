@@ -40,7 +40,7 @@ function fake() {
   assert(/^\$14\.20/.test(row.pick) && /4 stores|3 stores/.test(row.pick), 'option row shows the lowest in-stock price with a store count: ' + row.pick);
   assert(/3 stores/.test(row.pick), 'store count counts only readable prices (3 of 4): ' + row.pick);
   assert(row.live === 14.20, 'live() = the best offer ($14.20), not the cheaper out-of-stock $12.00');
-  const expected = await p.evaluate(() => totalOf(sel, included, false) - byId['pmag30'].price + 14.20 - CAT.slots.reduce((t, s) => { const id = sel[s.id], q = id && byId[id]; if (!q || id === 'pmag30') return t; const e = live(id); return t + (e ? q.price - e.price : 0); }, 0));
+  const expected = await p.evaluate(() => totalOf(sel, included, false) - byId['pmag30'].price + 14.20 - CAT.slots.reduce((t, s) => { const id = sel[s.id], q = id && byId[id]; if (!q || id === 'pmag30') return t; if (included?.[s.id] && byId[included[s.id]]?.includes?.some(i => i.slot === s.id && i.part === id)) return t; const e = live(id); return t + (e ? q.price - e.price : 0); }, 0));
   assert(Math.abs(row.total - expected) < 0.005, 'the total uses the lowest price: ' + row.total.toFixed(2) + ' vs ' + expected.toFixed(2));
   await p.click('.slot[data-slot="mag"] .opt.on .info'); await p.waitForTimeout(200);
   const d = await p.evaluate(() => { const rows = [...document.querySelectorAll('.det .offer')]; return {n: rows.length, best: rows.filter(r => r.classList.contains('best')).map(r => r.innerText.replace(/\s+/g, ' ')), first: rows[0]?.innerText.replace(/\s+/g, ' '),

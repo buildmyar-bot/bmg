@@ -920,3 +920,29 @@ Detail pass on the layouts Chad approved ("close enough") in v24b/v25. Main prim
 - Not modelled: logos, text, engraved markings, small screws, battery-door seams, exact hole patterns on the top plate. Turret and port positions are only about 0.1 in accurate (fit by silhouette, not measured).
 - Seating (app frame): y = 0 is the rail top; the clamp jaws sit 0.14 in below it and the slot is cut 0.14 in deep, so the unit sits on the rail (checked in the app at 4.5 in zoom: no gap on the LE321; the fit's mount bottom, -0.39 in the fit frame, is shifted to -0.14). Model is centred on x, and view3d.js places it by its real length (3.70 / 3.41 / 3.64 / 3.50 in for LE321 / LE221 / LE420 / DBAL).
 - Finishes: Holosuns all anoBlack (LE221 was titanium in v22), DBAL ddc (FDE), brass coins, knurlBlack grooved parts.
+
+## v27 foregrip mockups (rough; silhouette + proportions only; blender/grips_def.py + blender/grips_mock.py; not wired into the app)
+Side/face outline traced from a maker photo, extruded across the depth with a taper and soft bevels. No details, no logos. Sheets: previews/v27/v27-mockup-afg.png, -vertical-grips.png, -kag-handstop.png (traced photo with red outline | mock side | two mock 3/4 views | other real photos).
+| grip | L x H x W (in) | source of outline | what is approx |
+|---|---|---|---|
+| Magpul M-LOK AFG | 3.93 x 1.72 x 1.04 | Magpul on-hand photo 05 (near true side view, 1:1 traced; photo ratio 2.30 vs published 2.28) | bottom width taper (0.8 in at the bottom is a guess); sizes per Black Rifle Depot listing |
+| Magpul M-LOK MVG | 1.55 x 3.0 x 1.1 | auto-traced product photo 02; height 3.0 in published (magpul.com) | face width 1.55 from photo ratio 0.517; depth 1.1 guessed |
+| BCM VG Mod 3 | 1.45 x 2.2 x 0.95 | auto-traced BCM photo -2 | all approx (no published size; 2.2 H is the app's current value) |
+| BCM KAG | 2.3 x 1.69 x 0.95 | auto-traced BCM photo -2 (slightly elevated; contour includes a little floor shadow) | all approx |
+| Magpul M-LOK hand stop | 1.45 x 1.27 x 0.9 | hand-drawn in inches (no true side photo found) | all approx |
+Findings: the AFG's published L/H ratio matches the photo, so the right grip is about 3.9 long and 1.7 tall with an arched underside, a tall slanted front leg with a toe and a short rear leg; it is not a long flat wedge.
+
+## v27 mockups: PMAG 30 Gen M3 panel detail and BCG vents (rough; not wired into the app)
+- PMAG 30 Gen M3 (and Window): sheet previews/v27/v27-mockup-pmag.png compares Magpul photos (p30_02 left side, p30_01 3/4, window_2 left side; saved from magpul.com in v19) with the current blender/mags.py model rendered in grey. No new geometry: the sheet is a review of the existing panel layout.
+  - Layout matches: ridge band, 3 rows x 3 columns of recessed panels (narrow front column, wide middle, narrow rear), dot-matrix panel above the floorplate.
+  - Off: the dot panel has 4 rows of large square dots where the real one is a dense grid of small round dots; the front/rear grip ribs on the real body edges are missing; the raised ridge band and side lugs are weak; the top section lacks the small moulded details around the catch (logos omitted on purpose); the window slot on the Window variant is straight-sided, the real one has rounded ends and shows round count holes.
+- BCG (M16 profile): sheet previews/v27/v27-mockup-bcg.png compares Aero's right-side photo with the current blender/bcg.py and a mockup blender/bcg_mock.py (copy of bcg.py, app asset unchanged).
+  - Current model: the two gas vent holes on the right-side flat are diagonal (one upper-rear, one lower-front); on the photo they are stacked vertically near the front end of the flat. Serrations are straight slots; the real ones are angled teeth.
+  - Mockup: holes stacked vertically near the front of the flat (positions from the photo, approx), serrations angled. Still off: the flat is a rounded rectangle where the real pad is oval; serrations are shallow and slant the opposite way to the photo; small pin/hole on the serration row is missing.
+
+## v28 detail pass on the approved v27 mockups (grips, PMAG, BCG)
+Assets rebuilt: assets/fgrips_{afg,mvg,vg3,kag,hs}.glb, mags_{p30,p30w,p20,p40,p10}.glb, bcg_m16.glb. Sheets: previews/v28/v28-compare-detail.png (reference | before | after, side and 3/4, in the app's look), v28-compare-closeups.png (PMAG and BCG vs photos).
+- Foregrips (blender/fgrips.py, outlines from blender/grips_def.py, unchanged from v27): moulded body (bevel + voxel smooth, bottom taper), black M-LOK plate with oblong T-nut slots at 1 in pitch and a screw head per slot on each side, shallow transverse grip grooves where the hand rests (AFG/KAG underside, hand-stop rear face, MVG/VG3 lower front and back). The v22 through-holes, lattice slots and KAG window were dropped (they belonged to the old outlines). Hand stop hook width unchanged (no better reference found); it is hand-drawn, 1.65 in long including the rear tail. Sizes and widths as in the v27 section (mostly approx).
+- PMAG M3 (blender/mags.py, all variants): dot panel is now a dense grid of round dots (0.07 in pitch, 0.022 in radius, offset rows); small raised ribs along the front and rear edges of the lower body; stronger ridge band at the magwell/body step with a tab at each end; Window variant has a slot with rounded ends and 6 round count holes on each side. No logos or text.
+- BCG (blender/bcg.py): oval vent pad; 30 ratchet teeth (vertical wall on the muzzle side) from the shoulder to the pad; the two vent holes stacked vertically at x -2.15 (v27 mockup had them too far forward); small pin hole above and larger hole in the tooth row (positions read from the Aero photo, approx). Mockup copy kept as blender/bcg_mock.py.
+- Note: gltfpack was missing on the box; installed with `npm i gltfpack` in /workspace/bmg-scratch/gp and used via GLTFPACK=<path>/node_modules/.bin/gltfpack.

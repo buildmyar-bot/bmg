@@ -40,6 +40,48 @@ def notch(x, y, tx, ty, d, w, z0, z1):                          # rectangular gr
            (x + tx * w / 2 + nx * d, y + ty * w / 2 + ny * d), (x - tx * w / 2 + nx * d, y - ty * w / 2 + ny * d)]
     return prism('n', pts, z0, z1)
 
+import grips_def as GD
+if VAR in GD.GR:   # v28: approved v27 outlines + moulded rounding + M-LOK mounting plate with T-nut slots and screws
+    g = GD.GR[VAR]; poly = GD.outline(g); L, W = g['L'], g['W']
+    b = prism('fg', poly, -W / 2, W / 2, draft=g['taper'], yref=0.0)
+    bevel(b, g.get('bev', 0.06), 3, 30); organic(b, 0.022, 8, 0.9, 0.5); flatten_top(b)
+    # grip ribs: shallow transverse grooves cut along the outline where the hand rests (selected by outward normal), as on the real parts
+    area = sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1] for i in range(len(poly))) / 2
+    sel = {'afg': lambda x, y, nx, ny: ny < -0.5 and y < -0.55 and abs(x) < 1.5, 'kag': lambda x, y, nx, ny: ny < -0.5 and y < -0.35,
+           'hs': lambda x, y, nx, ny: nx < -0.4 and y < -0.3, 'mvg': lambda x, y, nx, ny: abs(nx) > 0.75 and y < -1.7, 'vg3': lambda x, y, nx, ny: abs(nx) > 0.75 and y < -1.25}[VAR]
+    zs_ = {'afg': [(0.12, 0.6), (-0.6, -0.12)], 'kag': [(0.12, 0.6), (-0.6, -0.12)], 'hs': [(-0.6, 0.6)], 'mvg': [(-0.8, 0.8)], 'vg3': [(-0.8, 0.8)]}[VAR]
+    pitch = 0.2 if VAR in ('mvg', 'vg3') else 0.12; cs = []; acc = 0.0
+    for i in range(len(poly)):
+        p0, p1 = poly[i], poly[(i + 1) % len(poly)]; ex, ey = p1[0] - p0[0], p1[1] - p0[1]; ln = math.hypot(ex, ey)
+        if ln < 1e-6: continue
+        ox, oy = (ey / ln, -ex / ln) if area > 0 else (-ey / ln, ex / ln)    # outward normal
+        tx, ty = -oy, ox                                                      # travel direction whose left normal points inward
+        nx_out, ny_out = ox, oy
+        d_ = 0.0
+        while d_ < ln:
+            x, y = p0[0] + ex / ln * d_, p0[1] + ey / ln * d_
+            if sel(x, y, nx_out, ny_out):
+                for z0, z1 in zs_: cs.append(notch(x, y, tx, ty, 0.04, 0.04, z0, z1))
+            d_ += pitch
+    print('RIBS', len(cs), 'area', round(area, 2))
+    if cs:
+        try: boolean(b, cs)
+        except Exception as e: print('RIBS FAILED', e)
+    P(b, 'body')
+    # M-LOK plate: black, slightly proud of the body, rounded, with 1 in pitch oblong T-nut slots on its face and a screw head per slot on each side
+    pl = L - 0.18 if L > 2 else L - 0.1; pw = W - 0.03
+    plate = box('plate', -pl / 2, pl / 2, -0.15, 0.0, -pw / 2, pw / 2)
+    n = max(1, min(3, int((L - 0.4) / 1.0)))
+    xs_ = [(k - (n - 1) / 2) * 1.0 for k in range(n)]
+    cs = [prism('sl', rounded_poly([(x - 0.24, -0.04), (x + 0.24, -0.04), (x + 0.24, 0.3), (x - 0.24, 0.3)], 0.05, 3), -0.1, 0.1) for x in xs_]
+    boolean(plate, join(cs)) if len(cs) > 1 else boolean(plate, cs[0])
+    P(plate, 'base', 0.025, 2)
+    for x in xs_:
+        for s_ in (1, -1):
+            P(cyl('scr', (x, -0.075, s_ * (pw / 2 + 0.005)), 'z', 0.045, 0.04, 16), 'base', 0.008)
+    xs = [v.co.x for o in parts for v in o.data.vertices]; ys = [v.co.z for o in parts for v in o.data.vertices]; zs = [v.co.y for o in parts for v in o.data.vertices]
+    print('BMG', VAR, 'L %.2f H %.2f W %.2f' % (max(xs) - min(xs), -min(ys), max(zs) - min(zs)), 'tris', sum(tris(o) for o in parts))
+    export_glb(out, parts); print('WROTE', out); raise SystemExit
 if VAR == 'afg':      # steep angled wedge, 3.9 L x 1.75 H (dealer listings of MAG598: 3.93 x 1.72 x 1.04; ISS ~3.9 x ~1.8)
     # rear lip (-x, raised), sloped gripping face with two large through-holes, deep hooked front end (+x) with lattice slots
     prof = [(-1.95, T), (1.95, T), (1.95, -1.3), (1.75, -1.72), (1.3, -1.75), (0.95, -1.35), (0.45, -0.82), (-0.4, -0.52),
