@@ -93,9 +93,10 @@ for xa in (m0, m1 - 0.09):
 if s['lever'] == 'pin':
     # v29b: Strike Eagle only (photos show the screw-in lever installed). One revolved pin: flared foot seated on the mag ring, waisted stem,
     # rounded cap; profile traced from the manual drawing (x 3.15-3.41 from the eyepiece, top 1.48 in above the axis, width ~0.22-0.27).
-    lx = s['lever_x'] - XO; y0 = rE - 0.10
-    prof = [(0.0, y0), (0.185, y0), (0.175, rE + 0.02), (0.125, rE + 0.06), (0.105, rE + 0.13), (0.105, rE + 0.28), (0.128, rE + 0.36),
-            (0.135, rE + 0.44), (0.122, rE + 0.50), (0.08, rE + 0.535), (0.0, rE + 0.545)]
+    lx = s['lever_x'] - XO; y0 = rE - 0.12
+    # slim turned pin: narrow waisted stem, gently flared foot, rounded cap (radii ~25% slimmer than v29b)
+    prof = [(0.0, y0), (0.125, y0), (0.118, rE + 0.03), (0.092, rE + 0.07), (0.078, rE + 0.14), (0.076, rE + 0.26), (0.092, rE + 0.36),
+            (0.100, rE + 0.44), (0.092, rE + 0.50), (0.06, rE + 0.535), (0.0, rE + 0.545)]
     lv = box('lever', 0, 0.01, 0, 0.01, 0, 0.01)
     bm = bmesh.new(); segs = 36; rings = []
     for i in range(segs):
@@ -105,11 +106,11 @@ if s['lever'] == 'pin':
         for j in range(len(prof)):
             k = (j + 1) % len(prof); bm.faces.new([A[j], A[k], B[k], B[j]])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(lv.data); bm.free(); clean(lv)
-    lean = math.radians(s.get('lever_lean', 6))                              # slight lean toward the objective (+x)
-    for v in lv.data.vertices: v.co = Matrix.Rotation(lean, 4, 'Y') @ v.co + V(lx, 0, 0)   # Blender Y rotation about model -z
-    # low mounting boss that hugs the magnification ring: smooth rounded pad, flush with the ring, blended into the pin foot
-    boss = cyl('boss', (lx, rE - 0.13, 0), 'y', 0.27, 0.26, 40); bevel(boss, 0.07, 3, 30)
-    lv = join([lv, boss]); organic(lv, 0.014, 6, 0.9, 0.6); M(lv, 'body')
+    lean = math.radians(s.get('lever_lean', 4))
+    for v in lv.data.vertices: v.co = Matrix.Rotation(lean, 4, 'Y') @ v.co + V(lx, 0, 0)
+    # shallow rounded saddle base: low pad, longer along the ring (x) than across it, sitting on the smooth objective-side lip, blending into the pin foot
+    sad = box('saddle', lx - 0.22, lx + 0.22, rE - 0.16, rE + 0.045, -0.16, 0.16); bevel(sad, 0.045, 4, 30)
+    lv = join([lv, sad]); organic(lv, 0.012, 3, 0.9, 0.6); M(lv, 'body')
 print('BMG', VAR, 'xc', round(xc, 3), 'tris', sum(tris(o) for o in parts))
 # ---------------- render ----------------
 sc = bpy.context.scene; sc.render.engine = 'BLENDER_WORKBENCH'; sh = sc.display.shading

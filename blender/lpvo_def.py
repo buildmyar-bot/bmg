@@ -23,7 +23,7 @@ SH = {
  'se16':  dict(xc_img=6.7, eye_r=0.85, mag=(2.65, 3.5), endring=0.36, tube_r=0.59,
                hub=dict(hx=0.58, y0=-0.74, y1=0.76, hz=0.82, bev=0.28),
                el=dict(r=0.56, top=1.17, band=0.30, neck=0.48), wd=dict(r=0.64, z=1.08, band=0.30, neck=0.54), il=dict(r=0.62, z=1.02, band=0.30, neck=0.52, slot=True),
-               lever='pin', lever_x=3.28),
+               lever='pin', lever_x=3.455),
  'pst':   dict(xc_img=6.4, eye_r=0.905, mag=(2.3, 3.44), endring=0.42, tube_r=0.59, bell=(0.5, 0.645),
                hub=dict(hx=0.66, y0=-0.78, y1=0.82, hz=0.86, bev=0.30),
                el=dict(r=0.70, top=1.30, band=0.38, neck=0.58), wd=dict(r=0.77, z=1.25, band=0.34, neck=0.62), il=dict(r=0.72, z=1.18, band=0.32, neck=0.60, slot=True),
