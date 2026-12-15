@@ -10,7 +10,7 @@ CFG = {
  'ctr':  dict(f='ctr/8.jpg',  flip=False, roll=0,  cut=0.772, thr=175, L=7.0,  H=5.2, top=TOP, note='Magpul CTR, maker side photo (tube shown at right)'),
  'str':  dict(f='str/10.jpg', flip=True,  roll=0,  cut=None,  thr=185, L=7.3,  H=5.2, top=TOP, note='Magpul STR, maker side photo (butt at right, flipped)'),
  'slk':  dict(f='slk/11.jpg', flip=True,  roll=0,  cut=None,  thr=185, L=6.6,  H=4.3, top=TOP, note='Magpul MOE SL-K, maker side photo (butt at right, flipped)'),
- 'mod0': dict(f='wing/3.jpg', flip=False, roll=-18.5, cut=None, cutline=((562,610),(616,760)), thr=170, L=6.75, H=4.9, top=TOP, tf=True, note='BCM Mod 0, retailer photo on a rifle (near-side, ~12 deg roll, mild perspective); L/H from retailer copy'),
+ 'mod0': dict(f='mod0b/side.jpg', up=4, flip=False, roll=0, cut=None, thr=200, L=6.75, H=4.9, top=TOP, tf=True, note='BCM Mod 0, retailer (Gun Place) clean studio side photo, 400 px, butt at left; L 6.75 / H 4.9 retailer-copy estimate (approx), photo L/H ratio agrees'),
  'prs':  dict(f='prs/10.jpg', flip=False, roll=0,  cut=None,  thr=185, L=12.5, H=5.6, top=0.78, byH=True, tf=True, note='Magpul PRS Gen3, maker left-side photo (pad shown extended)'),
  'mod3': dict(f='mod3/_TCK5222-1__69104.1740670957__22900.1743683853.jpg', flip=False, roll=0, cut=None, thr=175, L=7.05, H=5.3, top=TOP, note='BCM Mod 3, retailer true side photo; L 7.05 from a retailer listing (approx), H measured'),
  'sls':  dict(f='sls/12.jpg', crop=(860,500,1200,740), flip=True, roll=0, cut=0.815, thr=170, L=7.4,  H=5.3, top=TOP, note='Magpul MOE SL-S, maker photo of the stock on a rifle (true side, ~56 ppi, butt at right, flipped)'),
@@ -18,6 +18,7 @@ CFG = {
 }
 def load(c):
     im = cv2.imread(R + c['f'])
+    if c.get('up'): im = cv2.resize(im, None, fx=c['up'], fy=c['up'], interpolation=cv2.INTER_CUBIC)
     if c.get('crop'): x1, y1, x2, y2 = c['crop']; im = im[y1:y2, x1:x2].copy()
     g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
     keep = np.full(g.shape, 255, np.uint8)
