@@ -4,6 +4,7 @@ Everything marked approx was read off the maker's small side drawings (manual p.
 rendered silhouette to them (previews/v29). Turret depths and cap standoffs are NOT published."""
 LP = {  # same table as optics.py
   'se16':  dict(L1=10.5, L2=2.9, L3=2.1, L4=6.6, L6=3.9, H1=1.2, H2=1.7, tube=30),
+  'se18':  dict(L1=10.0, L2=2.9, L3=1.9, L4=6.4, L6=3.5, H1=1.2, H2=1.7, tube=30),
   'venom': dict(L1=10.3, L2=2.8, L3=2.3, L4=6.7, L6=3.5, H1=1.2, H2=1.8, tube=30),
   'pst':   dict(L1=10.83, L2=3.0, L3=2.19, L4=6.85, L6=3.44, H1=1.29, H2=1.81, tube=30),
   'razor': dict(L1=10.1, L2=2.0, L3=2.5, L4=6.3, L6=3.4, H1=1.3, H2=1.8, tube=34),
@@ -29,3 +30,9 @@ SH = {
                el=dict(r=0.70, top=1.30, band=0.38, neck=0.58), wd=dict(r=0.77, z=1.25, band=0.34, neck=0.62), il=dict(r=0.72, z=1.18, band=0.32, neck=0.60, slot=True),
                lever=None, lever_x=None),
 }
+# v30 detail pass: knurl tooth counts per turret (el, wd, il), plain round recess on the cap faces that show one in the maker photos, ring tooth counts.
+# SE 1-8 (se18) = SE 1-6 casting with its own published lengths; xc_img (saddle centre) and the ring position are approx (read off the 1-8 manual drawing).
+SH['se18'] = dict(SH['se16'], xc_img=6.15, mag=(2.45, 3.33), lever_x=3.29)
+for _k, _v in dict(razor=dict(kn=(40, 38, 36), mag_n=44, end_n=60, inset=()), venom=dict(kn=(56, 52, 48), inset=('el', 'wd')),
+                   pst=dict(kn=(50, 44, 40), inset=('el', 'wd')), se16=dict(kn=(30, 28, 28), inset=('wd',)), se18=dict(kn=(30, 28, 28), inset=('wd',))).items():
+    SH[_k].update(_v)

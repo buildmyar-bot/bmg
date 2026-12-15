@@ -43,6 +43,8 @@ function buildModelKit(THREE, mergeGeometries){
     hole:[0x040404,0,1], white:[0xdddddd,0,0.6], lensCoat:[0x1a2238,0.3,0.05],
     glass:[0x9fc8ee,0.2,0.05,0.28], amberLens:[0xd9a441,0.1,0.1,0.45], ember:[0xc4531c,0.25,0.08,0.9], smoke:[0x2b2c30,0.0,0.35,0.58],
     window:[0x3c3d42,0.0,0.3,0.42], ghost:[0x59a8ff,0,0.5,0.18],
+    // v30 Vortex Razor HD Gen III burnt bronze (tuned against the maker's product photos) + white dial/scale marks (no digits)
+    burntBronze:[0x5c4a45,0.3,0.5,null,'grain'], bronzeKnurl:[0x483a36,0.3,0.55,null,'grain'], dialMark:[0xd6d6d0,0,0.7],
   };
   const cache = {};
   const M = f => { if (cache[f]) return cache[f]; const d = FIN[f];
@@ -538,7 +540,8 @@ function buildModels(K){
       cyl(c,f,0.9,0.1,Math.sign(x)*0.08,0.9,0,'x',32); rbox(c,'rubber',0.12,0.25,0.4,0.03,Math.sign(x)*0.1,1.85,0); } }
   // v14 Blender optics (assets/optics_<v>.glb): materials are named after finishes; body at axis height y (0 for parts built in place)
   const OPT_FIN = {anoBlack:'anoBlack', anoBlack2:'anoBlack2', knurlBlack:'knurlBlack', serrBlack:'serrBlack', rubber:'rubber', glass:'glass',
-    lensCoat:'lensCoat', amberLens:'amberLens', ember:'ember', solar:'solar', steel:'steel', hole:'hole', fde:'ddc', smoke:'smoke'};
+    lensCoat:'lensCoat', amberLens:'amberLens', ember:'ember', solar:'solar', steel:'steel', hole:'hole', fde:'ddc', smoke:'smoke',
+    burntBronze:'burntBronze', bronzeKnurl:'bronzeKnurl', dialMark:'dialMark'};
   function glbOptic(v, y = 0, g = G(), x = 0){ const s = glbPart('optics_' + v, 'anoBlack', OPT_FIN); if (!s) return null; s.position.y = y; s.position.x = x; g.add(s); return g; }
   function ghostMount(g,h,len){ box(g,'ghost',len,h-0.55,1.2,0,(h-0.55)/2,0).name = 'ghost'; }   // stand-in mount; removed when a real mount is picked
   // Picatinny clamp base (spans slots), with recoil lug

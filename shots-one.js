@@ -5,8 +5,8 @@ const { chromium } = require('playwright-core');
 (async () => {
   const [slot, id, out, only] = process.argv.slice(2);
   const b = await chromium.launch({executablePath:'/usr/bin/google-chrome', args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-  const p = await b.newPage({viewport:{width:1400,height:900}}); const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto('http://127.0.0.1:8123/index.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(2500);
+  const p = await b.newPage({viewport:{width:1400,height:900}, deviceScaleFactor: +process.env.DSF || 1}); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('http://127.0.0.1:' + (process.env.PORT || 8123) + '/index.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(2500);
   await p.evaluate(([slot,id]) => { pickPart(slot, id); window.__ar15.compare(slot); }, [slot,id]); await p.waitForTimeout(800);
   // keep only the chosen part, drop labels, center it
   await p.evaluate(([id, STRIP]) => { const {show, camera, controls, THREE} = window.__ar15dbg;

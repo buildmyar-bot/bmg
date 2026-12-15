@@ -1,6 +1,6 @@
 """v14 optics in Blender, real inch frame. Origin = rail top under the optic/mount centre, +x muzzle, +y up, +z right.
 Variants (blender -b --python blender/optics.py -- out.glb <variant>):
-  se16 se18 venom pst razor  LPVO bodies from Vortex's published L1-L6 / H1-H2 dimension tables (axis at y=0; the app lifts
+  se16 se18 venom pst razor  (v30: built by blender/lpvo_mock.py + lpvo_def.py; the lpvo() below is the old v14 builder, kept for reference.) LPVO bodies from Vortex's published L1-L6 / H1-H2 dimension tables (axis at y=0; the app lifts
                               them to spec.height). One shared lpvo() builder: Strike Eagle 1-6 / 1-8 share every part, only lengths differ.
   spitfire                    Spitfire HD Gen II 3x prism (3.0" long) with its riser, axis at y=1.6.
   hs510c                      Holosun HS510C (3.3 x 1.68 body, 1.41" dot height) side outline from the maker's side photo; HE510C-GR reuses it.
@@ -11,6 +11,9 @@ import sys, math
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from bmg import *
 argv = sys.argv[sys.argv.index('--') + 1:]; out = argv[0]; VAR = argv[1]
+if VAR in ('se16', 'se18', 'venom', 'pst', 'razor'):      # v30: LPVOs are built by lpvo_mock.py (detailed castings, knurls, dial marks); same frame and variants
+    sys.argv = sys.argv[:sys.argv.index('--') + 1] + [VAR, out, 'export']
+    exec(compile(open(__file__.rsplit('/', 1)[0] + '/lpvo_mock.py').read(), 'lpvo_mock.py', 'exec'))
 reset()
 MATS = {}
 def M(ob, name):
