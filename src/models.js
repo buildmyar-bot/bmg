@@ -1009,6 +1009,10 @@ function buildModels(K){
     return null; };
   accessoryModels(X);
   Object.assign(OBJ, X);
+  // v32 stock GLBs (Blender, silhouette traced from maker photos; blender/stocks.py), baked at the app's single stock position. The procedural models above stay as the fallback until a GLB has loaded.
+  const stockGlb = (key, rifle) => { const sx = glbPart(key, 'polymer', {rubber:'rubber', steel:'nitride', knob:'knurlBlack'}); if (!sx) return null; const g = G(); bufferTube(g, rifle); g.add(sx); return g; };
+  for (const [id, key, rifle] of [['magpul-ctr','stocks_ctr',0],['magpul-str','stocks_str',0],['magpul-sl-k','stocks_slk',0],['bcm-stock-mod0','stocks_mod0',0],['bcm-stock-mod3','stocks_mod3',0],
+      ['magpul-moe-sl-s','stocks_sls',0],['magpul-prs-g3','stocks_prs',1],['aero-a2-stock','stocks_a2',1]]) { const old = OBJ[id]; OBJ[id] = () => stockGlb(key, rifle) || old(); }
   // per-lower frame overrides (view3d frame()): where this receiver's magwell and selector really are
   OBJ.frames = {'aero-m4e1-lower': {mag:[5.19,-0.62], magFoot:[1.30, 1.90], sel:[1.35,-1.18]}};
   return OBJ;
