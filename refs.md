@@ -920,3 +920,14 @@ Detail pass on the layouts Chad approved ("close enough") in v24b/v25. Main prim
 - Not modelled: logos, text, engraved markings, small screws, battery-door seams, exact hole patterns on the top plate. Turret and port positions are only about 0.1 in accurate (fit by silhouette, not measured).
 - Seating (app frame): y = 0 is the rail top; the clamp jaws sit 0.14 in below it and the slot is cut 0.14 in deep, so the unit sits on the rail (checked in the app at 4.5 in zoom: no gap on the LE321; the fit's mount bottom, -0.39 in the fit frame, is shifted to -0.14). Model is centred on x, and view3d.js places it by its real length (3.70 / 3.41 / 3.64 / 3.50 in for LE321 / LE221 / LE420 / DBAL).
 - Finishes: Holosuns all anoBlack (LE221 was titanium in v22), DBAL ddc (FDE), brass coins, knurlBlack grooved parts.
+
+## v27 foregrip mockups (rough; silhouette + proportions only; blender/grips_def.py + blender/grips_mock.py; not wired into the app)
+Side/face outline traced from a maker photo, extruded across the depth with a taper and soft bevels. No details, no logos. Sheets: previews/v27/v27-mockup-afg.png, -vertical-grips.png, -kag-handstop.png (traced photo with red outline | mock side | two mock 3/4 views | other real photos).
+| grip | L x H x W (in) | source of outline | what is approx |
+|---|---|---|---|
+| Magpul M-LOK AFG | 3.93 x 1.72 x 1.04 | Magpul on-hand photo 05 (near true side view, 1:1 traced; photo ratio 2.30 vs published 2.28) | bottom width taper (0.8 in at the bottom is a guess); sizes per Black Rifle Depot listing |
+| Magpul M-LOK MVG | 1.55 x 3.0 x 1.1 | auto-traced product photo 02; height 3.0 in published (magpul.com) | face width 1.55 from photo ratio 0.517; depth 1.1 guessed |
+| BCM VG Mod 3 | 1.45 x 2.2 x 0.95 | auto-traced BCM photo -2 | all approx (no published size; 2.2 H is the app's current value) |
+| BCM KAG | 2.3 x 1.69 x 0.95 | auto-traced BCM photo -2 (slightly elevated; contour includes a little floor shadow) | all approx |
+| Magpul M-LOK hand stop | 1.45 x 1.27 x 0.9 | hand-drawn in inches (no true side photo found) | all approx |
+Findings: the AFG's published L/H ratio matches the photo, so the right grip is about 3.9 long and 1.7 tall with an arched underside, a tall slanted front leg with a toe and a short rear leg; it is not a long flat wedge.
