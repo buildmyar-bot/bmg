@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T13:46:24Z",
+ "generatedAt": "2026-12-15T13:27:25Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -39,8 +39,11 @@
   },
   "aero-accu-kit": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-15",
+   "misses": {
+    "at3": "2026-12-15",
+    "sportsmans": "2026-12-15"
+   },
    "mpn": "APRH100050"
   },
   "aero-agb-625": {
@@ -62,7 +65,7 @@
   },
   "aero-ar15-upper": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -71,7 +74,7 @@
   },
   "aero-atlas-s1-15": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -89,14 +92,28 @@
   },
   "aero-bn-atlas": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-15",
+   "misses": {
+    "at3": "2026-12-15",
+    "sportsmans": "2026-12-15"
+   },
    "mpn": "APRH101629C"
   },
   "aero-bn-bar": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 35.99,
+     "retailer": "at3",
+     "since": "2026-12-15",
+     "url": "https://www.at3tactical.com/products/aero-precision-bar-barrel-nut-for-enhanced-and-quantum-ar-15-handguards"
+    }
+   ],
+   "discoveredAt": "2026-12-15",
+   "misses": {
+    "sportsmans": "2026-12-15"
+   },
    "mpn": "APRH100268"
   },
   "aero-bn-std": {
@@ -189,8 +206,11 @@
   },
   "aero-crush": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-15",
+   "misses": {
+    "at3": "2026-12-15",
+    "sportsmans": "2026-12-15"
+   },
    "mpn": "APRH100010C"
   },
   "aero-endplate": {
@@ -275,7 +295,7 @@
   },
   "aero-m4e1-enh": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -293,7 +313,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-m4e1-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -310,7 +330,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-stripped-m4e1-threaded-upper-for-ar-15"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -318,7 +338,7 @@
   },
   "aero-m5-16": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -353,7 +373,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-m5-308-stripped-ar-10-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -370,7 +390,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-m5-308-stripped-upper-receiver-for-ar-10"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -529,7 +549,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-premium-series-ar-15-barrel-18-223-wylde-spr-ops-12-profile-rifle-length-18-twist"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -594,7 +614,7 @@
   },
   "bcm-11-5": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -612,7 +632,7 @@
   },
   "bcm-16-m4": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -621,7 +641,7 @@
   },
   "bcm-16-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -630,7 +650,7 @@
   },
   "bcm-16-mid-elw-bfh": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -743,8 +763,11 @@
   },
   "bcm-crush-556": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-15",
+   "misses": {
+    "at3": "2026-12-15",
+    "sportsmans": "2026-12-15"
+   },
    "mpn": "Crush-Washer-556"
   },
   "bcm-endplate": {
@@ -863,7 +886,7 @@
   },
   "bcm-lower": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -904,7 +927,7 @@
      "url": "https://www.at3tactical.com/products/bcm-gunfighter-mcmr-556-rail-mlok"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -978,7 +1001,7 @@
      "url": "https://www.at3tactical.com/products/bcm-raider-m-free-float-m-lok-handguard"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1035,7 +1058,7 @@
      "url": "https://www.at3tactical.com/products/bravo-company-mil-spec-ar-15-upper-receiver"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-15",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1421,8 +1444,11 @@
   },
   "kak-crush-half": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-15",
+   "misses": {
+    "at3": "2026-12-15",
+    "sportsmans": "2026-12-15"
+   },
    "mpn": "1-2-CRUSH-WASHER-STAINLESS"
   },
   "kak-gb-750": {
@@ -1453,8 +1479,11 @@
   },
   "kak-shim-half": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-15",
+   "misses": {
+    "at3": "2026-12-15",
+    "sportsmans": "2026-12-15"
+   },
    "mpn": "MO-419-2601-001"
   },
   "kak-spring-carbine": {
@@ -1870,7 +1899,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 21.8,
+     "price": 18.53,
      "retailer": "at3",
      "since": "2026-12-13",
      "url": "https://www.at3tactical.com/products/magpul-mvg-moe-vertical-grip-fits-m-lok-handguards-mag597"
@@ -2552,11 +2581,11 @@
  },
  "retailers": {
   "at3": {
-   "checkedAt": "2026-12-14T13:46:24Z",
+   "checkedAt": "2026-12-15T13:27:25Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-14T13:46:24Z",
+   "checkedAt": "2026-12-15T13:27:25Z",
    "note": "ok"
   }
  }
