@@ -931,3 +931,11 @@ Side/face outline traced from a maker photo, extruded across the depth with a ta
 | BCM KAG | 2.3 x 1.69 x 0.95 | auto-traced BCM photo -2 (slightly elevated; contour includes a little floor shadow) | all approx |
 | Magpul M-LOK hand stop | 1.45 x 1.27 x 0.9 | hand-drawn in inches (no true side photo found) | all approx |
 Findings: the AFG's published L/H ratio matches the photo, so the right grip is about 3.9 long and 1.7 tall with an arched underside, a tall slanted front leg with a toe and a short rear leg; it is not a long flat wedge.
+
+## v27 mockups: PMAG 30 Gen M3 panel detail and BCG vents (rough; not wired into the app)
+- PMAG 30 Gen M3 (and Window): sheet previews/v27/v27-mockup-pmag.png compares Magpul photos (p30_02 left side, p30_01 3/4, window_2 left side; saved from magpul.com in v19) with the current blender/mags.py model rendered in grey. No new geometry: the sheet is a review of the existing panel layout.
+  - Layout matches: ridge band, 3 rows x 3 columns of recessed panels (narrow front column, wide middle, narrow rear), dot-matrix panel above the floorplate.
+  - Off: the dot panel has 4 rows of large square dots where the real one is a dense grid of small round dots; the front/rear grip ribs on the real body edges are missing; the raised ridge band and side lugs are weak; the top section lacks the small moulded details around the catch (logos omitted on purpose); the window slot on the Window variant is straight-sided, the real one has rounded ends and shows round count holes.
+- BCG (M16 profile): sheet previews/v27/v27-mockup-bcg.png compares Aero's right-side photo with the current blender/bcg.py and a mockup blender/bcg_mock.py (copy of bcg.py, app asset unchanged).
+  - Current model: the two gas vent holes on the right-side flat are diagonal (one upper-rear, one lower-front); on the photo they are stacked vertically near the front end of the flat. Serrations are straight slots; the real ones are angled teeth.
+  - Mockup: holes stacked vertically near the front of the flat (positions from the photo, approx), serrations angled. Still off: the flat is a rounded rectangle where the real pad is oval; serrations are shallow and slant the opposite way to the photo; small pin/hole on the serration row is missing.

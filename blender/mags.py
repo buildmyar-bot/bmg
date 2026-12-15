@@ -171,3 +171,20 @@ print('BMG', VAR, 'ye', round(ye, 3), 'len', round(TOP - min(p[1] for p in FP), 
       'xmin', round(min(min(p[0] for p in FP), min(p[0] for p in (lower or body))), 3), 'xmax', round(max(max(p[0] for p in FP), max(p[0] for p in (lower or body))), 3))
 print('TRIS', sum(tris(o) for o in parts))
 export_glb(out, parts); print('WROTE', out)
+if len(argv) > 2:   # v27 mockup sheet: orthographic renders, light grey so the panel recesses read
+    REN = argv[2]
+    for o in parts:
+        m = o.data.materials[0]; m.diffuse_color = (0.55, 0.55, 0.57, 1) if m.name != 'smoke' else (0.55, 0.55, 0.57, 1)
+    sc = bpy.context.scene; sc.render.engine = 'BLENDER_WORKBENCH'; sh = sc.display.shading
+    sh.light = 'STUDIO'; sh.color_type = 'SINGLE'; sc.display.shading.object_outline_color = (0.2, 0.2, 0.2); sh.show_cavity = True; sh.cavity_type = 'BOTH'; sh.cavity_ridge_factor = 1.5; sh.cavity_valley_factor = 1.5
+    sh.background_type = 'VIEWPORT'; sh.background_color = (1, 1, 1)
+    for o in parts: o.color = (0.6, 0.6, 0.62, 1)
+    cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.type = 'ORTHO'
+    from mathutils import Vector
+    ys = [v.co.z for o in parts for v in o.data.vertices]; yc = (min(ys) + max(ys)) / 2
+    def shot(n, az, el):
+        a, e = math.radians(az), math.radians(el); d = Vector((math.cos(e) * math.cos(a), math.sin(e), math.cos(e) * math.sin(a)))
+        cam.location = V(0, yc, 0) + V(*d) * 30; cam.rotation_euler = (V(0, yc, 0) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+        cam.data.ortho_scale = 8.6; cam.data.clip_end = 100; sc.render.resolution_x = 620; sc.render.resolution_y = 900
+        sc.render.filepath = REN + '/' + VAR + '_' + n + '.png'; bpy.ops.render.render(write_still=True)
+    shot('left', -90, 0); print('CAM', tuple(round(c,2) for c in cam.location), tuple(round(math.degrees(c),1) for c in cam.rotation_euler)); shot('right', 90, 0); shot('q', -50, 18)

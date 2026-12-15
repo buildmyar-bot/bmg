@@ -62,3 +62,19 @@ P(join(lugs), 'bolt', 0.01)
 P(box('ext', -0.62, -0.02, 0.2, 0.33, -0.07, 0.07), 'bolt', 0.01)   # extractor on top
 print('TRIS', sum(tris(o) for o in parts))
 export_glb(out, parts); print('WROTE', out)
+
+if len(argv) > 2:   # v27 mockup sheet: orthographic right side + 3/4, light grey
+    REN = argv[2]
+    parts = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+    for o in parts: o.color = (0.6, 0.6, 0.62, 1)
+    sc = bpy.context.scene; sc.render.engine = 'BLENDER_WORKBENCH'; sh = sc.display.shading
+    sh.light = 'STUDIO'; sh.color_type = 'SINGLE'; sh.show_cavity = True; sh.cavity_type = 'BOTH'; sh.background_type = 'VIEWPORT'; sh.background_color = (1, 1, 1)
+    cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.type = 'ORTHO'
+    from mathutils import Vector
+    xs = [v.co.x for o in parts for v in o.data.vertices]; xc = (min(xs) + max(xs)) / 2
+    def shot(n, az, el, W, H, osc):
+        a, e = math.radians(az), math.radians(el); d = Vector((math.cos(e) * math.cos(a), math.sin(e), math.cos(e) * math.sin(a)))
+        cam.location = V(xc, 0.2, 0) + V(*d) * 30; cam.rotation_euler = (V(xc, 0.2, 0) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+        cam.data.ortho_scale = osc; cam.data.clip_end = 100; sc.render.resolution_x = W; sc.render.resolution_y = H
+        sc.render.filepath = REN + '/bcg_' + n + '.png'; bpy.ops.render.render(write_still=True)
+    shot('right', 90, 0, 1100, 420, 8.2); shot('q', 55, 22, 1100, 520, 8.2)
