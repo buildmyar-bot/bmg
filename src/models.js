@@ -171,7 +171,18 @@ function buildModels(K){
      in until it is ready, then the scene rebuilds. Geometry is baked to float, the material is swapped for the app's finish. */
   const GLB = {};
   const RAIL_Y = 0.803;   // v10 real frame: Picatinny rail base above the bore (rail top 1.17)
-  (function loadGLB(){ const src = window.BMG_GLB, GL = window.GLTFLoader; if (!src || !GL) return;
+  // Lazy mode (index.html on the web): window.BMG_LAZY = {dir:'models/', files:{key: hashed file}}; a model is fetched the first time
+  // glbPart() asks for it (i.e. when its part is shown), then kept. Offline build (index-offline.html): window.BMG_GLB holds every model as base64.
+  const LAZY = window.BMG_LAZY || null, WANT = new Set(), BUSY = new Set(); let rebuildQ = 0;
+  const lazyLater = () => { if (rebuildQ) return; rebuildQ = 1; setTimeout(() => { rebuildQ = 0; try { if (typeof scene3d !== 'undefined' && scene3d) scene3d.rebuild(); } catch (e) { console.warn(e); } }, 30); };
+  const TRIED = new Map(), FAILED = new Set();   // failed fetch/parse: keep the procedural stand-in, retry once after 1.5 s, then give up for this page
+  function lazyFail(k, e){ BUSY.delete(k); const n = (TRIED.get(k) || 0) + 1; TRIED.set(k, n);
+    if (n < 2) setTimeout(() => lazyGet(k), 1500); else { FAILED.add(k); console.warn('GLB ' + k + ' failed twice, keeping the stand-in model', e && (e.message || e)); } }
+  function lazyGet(k){ if (!LAZY || GLB[k] || BUSY.has(k) || FAILED.has(k) || !LAZY.files[k]) return; BUSY.add(k);
+    fetch(LAZY.dir + LAZY.files[k]).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error('HTTP ' + r.status))).then(buf => { const ld = new window.GLTFLoader(); if (window.MeshoptDecoder) ld.setMeshoptDecoder(window.MeshoptDecoder);
+      ld.parse(buf, '', gl => { GLB[k] = gl.scene; BUSY.delete(k); lazyLater(); }, e => lazyFail(k, e)); },
+      e => lazyFail(k, e)); }
+  (function loadGLB(){ const src = window.BMG_GLB, GL = window.GLTFLoader; if (LAZY || !src || !GL) return;
     const ld = new GL(); if (window.MeshoptDecoder) ld.setMeshoptDecoder(window.MeshoptDecoder);
     for (const [k, b64] of Object.entries(src)) { const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
       ld.parse(bin.buffer, '', gl => { GLB[k] = gl.scene; try { if (typeof scene3d !== 'undefined' && scene3d) scene3d.rebuild(); } catch (e) { console.warn(e); } },
@@ -179,7 +190,7 @@ function buildModels(K){
   const toFloat = a => { const out = new Float32Array(a.count * a.itemSize);
     for (let i = 0; i < a.count; i++) { const v = [a.getX(i), a.getY(i), a.getZ(i), a.getW(i)]; for (let j = 0; j < a.itemSize; j++) out[i*a.itemSize + j] = v[j]; }
     return new THREE.BufferAttribute(out, a.itemSize); };
-  function glbPart(key, fin, finOf = {}){ const sc = GLB[key]; if (!sc) return null; const g = G(); sc.updateMatrixWorld(true);
+  function glbPart(key, fin, finOf = {}){ const sc = GLB[key]; if (!sc) { if (LAZY) { WANT.add(key); lazyGet(key); } return null; } const g = G(); sc.updateMatrixWorld(true);
     sc.traverse(o => { if (!o.isMesh) return; let geo = new THREE.BufferGeometry();
       for (const n of ['position', 'normal']) if (o.geometry.attributes[n]) geo.setAttribute(n, toFloat(o.geometry.attributes[n]));
       if (o.geometry.index) geo.setIndex(o.geometry.index.clone()); geo.applyMatrix4(o.matrixWorld);
