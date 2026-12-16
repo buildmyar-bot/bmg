@@ -111,18 +111,51 @@ def chevrons(poly, y0, y1, pitch, depth, hw, h=0.07, lean=0.4):
     return join(objs) if objs else None
 def sec_round(hs, ledge, topy=TOP, cr=0.28):
     return [(-hs + cr, topy + 0.1), (hs - cr, topy + 0.1), (hs, topy - 0.2), (hs, ledge + 0.28), (hs - 0.26, ledge - 0.02), (-hs + 0.26, ledge - 0.02), (-hs, ledge + 0.28), (-hs, topy - 0.2)]
+def sec_arc(hs, ledge, topy, cr, n=5):
+    """shroud section (z, y) with true round top corners (v33 Mod 0)"""
+    P = []
+    for sgn in (-1, 1):
+        for i in range(n + 1):
+            t = (math.pi / 2) * (i / n) if sgn == -1 else (math.pi / 2) * (1 - i / n)
+            P.append((sgn * (hs - cr + cr * math.cos(t)) if sgn == 1 else -(hs - cr + cr * math.cos(t)), topy - cr + cr * math.sin(t)))
+    # left arc runs from the left side up to the top, right arc from the top down the right side; then the chamfered bottom
+    L = [(-(hs - cr + cr * math.cos(math.pi / 2 * (1 - i / n))), topy - cr + cr * math.sin(math.pi / 2 * (1 - i / n))) for i in range(n + 1)][::-1]
+    R = [((hs - cr + cr * math.cos(math.pi / 2 * (1 - i / n))), topy - cr + cr * math.sin(math.pi / 2 * (1 - i / n))) for i in range(n + 1)]
+    return L[::-1][::-1] + R + [(hs, ledge + 0.28), (hs - 0.26, ledge - 0.02), (-hs + 0.26, ledge - 0.02), (-hs, ledge + 0.28)]
+def sec_bulge(hs, hb, ya, ledge, topy, cr, n=5, m=6):
+    """v34 Mod 0 shroud section (z, y): convex side, widest (hs) at y=ya, easing back to hb above and below, round top corners"""
+    ylo, yhi = ledge + 0.28, topy - cr
+    def hw(y):
+        u = (y - ya) / (yhi - ya) if y >= ya else (ya - y) / (ya - ylo)
+        return hb + (hs - hb) * math.cos(math.pi / 2 * min(1.0, abs(u)))
+    ys = [yhi - (yhi - ylo) * i / m for i in range(m + 1)]            # top -> bottom
+    ys = sorted(set(ys + [ya]), reverse=True)
+    left = [(-hb + cr * (1 - math.cos(math.pi / 2 * i / n)) * 0 - cr * (math.cos(math.pi / 2 * i / n) - 1) * 0, 0) for i in range(0)]
+    arcL = [(-(hb - cr + cr * math.cos(math.pi / 2 * (1 - i / n))), topy - cr + cr * math.sin(math.pi / 2 * (1 - i / n))) for i in range(n + 1)]   # side -> top
+    arcL = [(-(hb - cr + cr * math.cos(t)), topy - cr + cr * math.sin(t)) for t in [math.pi / 2 * i / n for i in range(n + 1)]]
+    arcR = [((hb - cr + cr * math.cos(t)), topy - cr + cr * math.sin(t)) for t in [math.pi / 2 * (1 - i / n) for i in range(n + 1)]]            # top -> side
+    right = [(hw(y), y) for y in ys[1:]]                              # down the right side (first point is the arc end)
+    bot = [(hb, ylo), (hb - 0.26, ledge - 0.02), (-(hb - 0.26), ledge - 0.02), (-hb, ylo)]
+    leftup = [(-hw(y), y) for y in reversed(ys[1:-1])]
+    return arcL + arcR + right[:-1] + bot + leftup
 parts = []   # (obj) with material appended by finish()
 def add(o): parts.append(o); return o
 
-outer = simp(D['outer']); holes = [simp(h, 0.012) for h in D['holes']]
+outer = simp(D['outer'], 0.05 if VAR == 'mod0' else 0.025); holes = [simp(h, 0.012) for h in D['holes']]
 xmin = min(p[0] for p in outer)
 bore = lambda x_rear: cyl('bore', ((0.3 + x_rear) / 2, 0, 0), 'x', 0.60, 0.3 - x_rear, 40)
 
-def carbine_body(HS, HF, HW, ledge, padlen, extra_cuts=(), frame_poly=None, shroud_poly=None, round_cr=0.28, pocket=None):
+def carbine_body(HS, HF, HW, ledge, padlen, extra_cuts=(), frame_poly=None, shroud_poly=None, round_cr=0.28, pocket=None, arc=None):
     """shroud (wide, rounded, over the tube) + frame (narrow, full outline) + butt pad slice returned separately"""
     sh = tp('shroud', shroud_poly or outer, -HS, HS)
     boolean(sh, box('lo', -14, 2, -9, ledge, -3, 3), 'DIFFERENCE')
-    boolean(sh, xprism('sec', sec_round(HS, ledge, cr=round_cr), -14, 2), 'INTERSECT')
+    if arc:   # (top y at x=0, shear per inch toward the rear): rounded top corners on a slightly rising top line
+        sx = xprism('sec', sec_bulge(HS, arc[2][1], arc[2][0], ledge, arc[0], round_cr) if len(arc) > 2 else sec_arc(HS, ledge, arc[0], round_cr), -14, 2)
+        for v in sx.data.vertices:
+            w = min(1.0, max(0.0, (v.co.z - (ledge + 0.28)) / (arc[0] - (ledge + 0.28))))
+            v.co.z += arc[1] * (-v.co.x) * w
+        boolean(sh, sx, 'INTERSECT')
+    else: boolean(sh, xprism('sec', sec_round(HS, ledge, cr=round_cr), -14, 2), 'INTERSECT')
     fr = tp('frame', frame_poly or outer, -HF, HF)
     boolean(fr, box('fh', -14, 2, ledge + 0.08, 4, -3, 3), 'DIFFERENCE')
     boolean(sh, fr, 'UNION'); body = sh
@@ -190,14 +223,15 @@ elif VAR == 'slk':
     t = teeth(outer, -3.4, 0.55, 0.17, 0.05, HW - 0.06)
     if t: padobjs.append(t)
 elif VAR == 'mod0':
-    HS, HF, HW = 0.80, 0.52, 0.835; ledge = -2.0
-    body, pad = carbine_body(HS, HF, HW, ledge, 0.38, [cyl('sc', (-3.1, -1.35, 0), 'z', 0.07, 3, 12)])
-    qdcup(body, -5.75, -1.35, 0.36, 0.2, HS, 0.2, 0.3)
-    for s_ in (1, -1):                                                                                           # raised lever-housing door
-        body_door = tp('door', [(-4.3, -1.05), (-0.5, -1.0), (-0.4, -1.7), (-4.0, -1.95), (-4.4, -1.8)], min(s_ * (HS - 0.02), s_ * (HS + 0.05)), max(s_ * (HS - 0.02), s_ * (HS + 0.05)))
-        bodyobjs.append(body_door)
-        bodyobjs.append(tp('tab', [(-4.75, -2.05), (-4.05, -2.05), (-4.0, -2.55), (-4.6, -2.6)], min(s_ * (HF - 0.02), s_ * (HF + 0.1)), max(s_ * (HF - 0.02), s_ * (HF + 0.1))))
-    bodyobjs += ribs_diag((-4.65, -2.62), (-5.6, -3.95), 14, 0.3, 0.035, HF - 0.01, HF + 0.035)
+    # v34: Chad's mark-up of the reference. RED = deep pockets with sharp walls (QD/sling pocket above the strut; the triangle between strut and pad), strut + frame stay at full surface.
+    # BLUE = convex side of the upper body, widest on a horizontal line about mid-height (green), easing back above and below. Depths/bulge are rough estimates (approx).
+    HS, HF, HW = 0.835, 0.68, 0.835; ledge = -0.98; FL = 0.28          # FL = pocket floor half-width (pocket depth HF - FL = 0.40)
+    POCK1 = [(-6.0, ledge + 0.02), (-4.2, ledge + 0.02), (-4.2, -1.55), (-6.0, -1.55)]
+    POCK2 = [(-5.98, -1.95), (-4.85, -1.97), (-5.98, -3.27)]
+    body, pad = carbine_body(HS, HF, HW, ledge, 0.38, [cyl('sc', (-2.82, -1.28, 0), 'z', 0.06, 3, 12)] + recess(POCK1, HF, HF - FL) + recess(POCK2, HF, HF - FL), round_cr=0.40, arc=(0.78, 0.042, (-0.2, 0.69)))
+    lo = tp('lower', outer, -0.74, 0.74); boolean(lo, box('lk', -4.15, 2, -9, ledge + 0.1, -3, 3), 'INTERSECT'); boolean(lo, bore(-4.2), 'DIFFERENCE'); boolean(body, lo, 'UNION')   # lower latch housing
+    qdcup(body, -5.15, -1.25, 0.30, 0.14, FL, 0.14, 0.22, h=0.30, bh=0.30)
+    for s_ in (1, -1): steel.append(tp('latch', [(-4.62, -1.86), (-4.3, -1.84), (-4.28, -2.1), (-4.5, -2.14)], min(s_ * 0.55, s_ * 0.66), max(s_ * 0.55, s_ * 0.66)))   # latch release tab
 elif VAR == 'mod3':
     HS, HF, HW = 0.82, 0.62, 0.85; ledge = -1.0
     CH = [(-6.4, -0.46), (-0.55, -0.46), (-0.55, -0.95), (-6.4, -0.95)]
@@ -255,7 +289,7 @@ if body is None: raise SystemExit('variant not built: ' + VAR)
 # =============================== finish + export + preview ===============================
 def build_all():
     out = []
-    body.name = 'stock_body'; finish(body, 'polymer'); out.append(body)
+    body.name = 'stock_body'; finish(body, 'polymer', 0.08 if VAR == 'mod0' else 0.03); out.append(body)
     if pad: finish(pad, 'rubber', 0.03); out.append(pad)
     if bodyobjs:
         b2 = join(bodyobjs); finish(b2, 'polymer', 0); out.append(b2)
