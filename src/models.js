@@ -175,10 +175,13 @@ function buildModels(K){
   // glbPart() asks for it (i.e. when its part is shown), then kept. Offline build (index-offline.html): window.BMG_GLB holds every model as base64.
   const LAZY = window.BMG_LAZY || null, WANT = new Set(), BUSY = new Set(); let rebuildQ = 0;
   const lazyLater = () => { if (rebuildQ) return; rebuildQ = 1; setTimeout(() => { rebuildQ = 0; try { if (typeof scene3d !== 'undefined' && scene3d) scene3d.rebuild(); } catch (e) { console.warn(e); } }, 30); };
-  function lazyGet(k){ if (!LAZY || GLB[k] || BUSY.has(k) || !LAZY.files[k]) return; BUSY.add(k);
-    fetch(LAZY.dir + LAZY.files[k]).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(buf => { const ld = new window.GLTFLoader(); if (window.MeshoptDecoder) ld.setMeshoptDecoder(window.MeshoptDecoder);
-      ld.parse(buf, '', gl => { try { GLB[k] = gl.scene; } catch (e) { console.warn('store', e); } BUSY.delete(k); lazyLater(); }, e => { BUSY.delete(k); console.warn('GLB ' + k, e && (e.message || e)); }); },
-      e => { BUSY.delete(k); console.warn('GLB ' + k, e); }); }
+  const TRIED = new Map(), FAILED = new Set();   // failed fetch/parse: keep the procedural stand-in, retry once after 1.5 s, then give up for this page
+  function lazyFail(k, e){ BUSY.delete(k); const n = (TRIED.get(k) || 0) + 1; TRIED.set(k, n);
+    if (n < 2) setTimeout(() => lazyGet(k), 1500); else { FAILED.add(k); console.warn('GLB ' + k + ' failed twice, keeping the stand-in model', e && (e.message || e)); } }
+  function lazyGet(k){ if (!LAZY || GLB[k] || BUSY.has(k) || FAILED.has(k) || !LAZY.files[k]) return; BUSY.add(k);
+    fetch(LAZY.dir + LAZY.files[k]).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error('HTTP ' + r.status))).then(buf => { const ld = new window.GLTFLoader(); if (window.MeshoptDecoder) ld.setMeshoptDecoder(window.MeshoptDecoder);
+      ld.parse(buf, '', gl => { GLB[k] = gl.scene; BUSY.delete(k); lazyLater(); }, e => lazyFail(k, e)); },
+      e => lazyFail(k, e)); }
   (function loadGLB(){ const src = window.BMG_GLB, GL = window.GLTFLoader; if (LAZY || !src || !GL) return;
     const ld = new GL(); if (window.MeshoptDecoder) ld.setMeshoptDecoder(window.MeshoptDecoder);
     for (const [k, b64] of Object.entries(src)) { const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));

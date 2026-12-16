@@ -1,6 +1,6 @@
 const { chromium } = require('playwright-core');
 const fs = require('fs');
-const HTML = fs.readFileSync('/workspace/ar15-builder/index.html');
+const HTML = fs.readFileSync(__dirname + '/index-offline.html');
 (async () => {
   const b = await chromium.launch({executablePath:'/usr/bin/google-chrome', args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   async function run(label, vp, url, setup) {
@@ -10,7 +10,7 @@ const HTML = fs.readFileSync('/workspace/ar15-builder/index.html');
       const u = r.request().url();
       if (u === 'http://local.test/index.html') return r.fulfill({body: HTML, contentType: 'text/html'});
       if (u === 'http://local.test/host.html') return r.fulfill({contentType:'text/html', body:'<body style="margin:0"><iframe sandbox="allow-scripts" src="http://local.test/index.html" style="border:0;width:100vw;height:100vh"></iframe></body>'});
-      if (u === 'file:///workspace/ar15-builder/index.html') return r.continue();
+      if (u === 'file://' + __dirname + '/index-offline.html') return r.continue();
       blocked.push(u); return r.abort();
     });
     const p = await ctx.newPage();
@@ -28,17 +28,17 @@ const HTML = fs.readFileSync('/workspace/ar15-builder/index.html');
     console.log(label, JSON.stringify({...st, savedBuilds: saved, requests: [...new Set(reqs)], blocked, errors: errs}));
     await ctx.close();
   }
-  if (process.argv[2]==='file') { await run('FILE:// (net blocked)', {width:1200,height:800}, 'file:///workspace/ar15-builder/index.html'); await b.close(); return; }
+  if (process.argv[2]==='file') { await run('FILE:// (net blocked)', {width:1200,height:800}, 'file://' + __dirname + '/index-offline.html'); await b.close(); return; }
   await run('NETWORK-BLOCKED desktop', {width:1400,height:850}, 'http://local.test/index.html', async (p, f) => {
     await f.click('[data-preset="Starter build"]'); await f.click('[data-tab="build"]');
     await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(3000);
     await p.mouse.click(420, 425); await p.waitForTimeout(500);
     console.log('raycast select ->', await p.evaluate(() => activeSlot));
     await p.reload(); await p.waitForTimeout(3000);
-    await p.screenshot({path:'/workspace/ar15-builder/screenshot.png'});
+    await p.screenshot({path:'/tmp/bmg-test-screenshot.png'});
   });
-  await run('NETWORK-BLOCKED mobile', {width:390,height:844}, 'http://local.test/index.html', async p => { await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(3000); await p.screenshot({path:'/workspace/ar15-builder/screenshot-mobile.png'}); });
+  await run('NETWORK-BLOCKED mobile', {width:390,height:844}, 'http://local.test/index.html', async p => { await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(3000); await p.screenshot({path:'/tmp/bmg-test-screenshot-mobile.png'}); });
   await run('SANDBOXED IFRAME', {width:1200,height:800}, 'http://local.test/host.html');
-  await run('FILE://', {width:1200,height:800}, 'file:///workspace/ar15-builder/index.html');
+  await run('FILE://', {width:1200,height:800}, 'file://' + __dirname + '/index-offline.html');
   await b.close();
 })();

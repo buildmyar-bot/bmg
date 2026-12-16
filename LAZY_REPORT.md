@@ -33,3 +33,22 @@ Branch lazy-models, worktree /workspace/bmg-scratch/wt_lazy, based on main 7bb66
 
 ## Test status (8:30 PM CT)
 - test.js exit 0, test2.js exit 0 (copies pointed at this worktree). test-v5.js running. Remaining suites + prices + test-clip pending.
+
+## Plan (draft)
+1. Finish prototype review: Chad opens the branch preview locally (or a branch preview if he wants one; nothing goes live without his OK).
+2. Before deploy: add a small loading hint only if the procedural stand-in is judged too visible; handle a failed model fetch (keep the stand-in, retry once).
+3. Update tests that open index.html via file:// (models can't be fetched from file://; they would show procedural stand-ins). Serve over http, or point those tests at index-offline.html.
+4. Deploy = merge lazy-models to main only after Chad OKs; verify live shell size and that models/ is published.
+5. Later: optional service worker / preload of the parts in the current build; keep hashed names.
+Risks: brief swap from stand-in to detailed model on slow connections; compare views fetch every option in that slot; file:// use needs index-offline.html; repo history grows with each model change (hashed files add blobs).
+What changes for Chad: website loads ~0.5 MB instead of ~4 MB gzipped at first view; Drive use switches to index-offline.html.
+
+## GitHub Pages limits (docs.github.com, checked via search)
+Published site max 1 GB; source repo recommended < 1 GB; soft bandwidth 100 GB/month; soft 10 builds/hour; 10 min deploy timeout.
+Site today ~17 MB published (index 8.5 MB + assets + previews). Models average ~62 KB raw (5.33 MB / 86); 1 GB allows roughly 15,000 models of that size, so size is not the constraint. Bandwidth: live first load ~4.0 MB, so 100 GB ~ 25,000 first loads/month; lazy empty first view ~0.5 MB -> ~190,000. Repo history: blobs ~148 MB on disk today.
+
+## 8:48 PM CT: deploy approved by Chad after checks
+- Step 1 done: failed fetch OR parse now keeps the procedural stand-in, retries once after 1.5 s, then gives up for that page (console warning). Rebuilt.
+- Earlier run on 297b9b6 (before retry change): all 13 suites exit 0, prices 24 OK; test-clip was running. test.js (file://) logged "GLB ... Failed to fetch" because index.html no longer embeds models; exit 0 but needs pointing at index-offline.html.
+- Retry tested in headless Chrome: model blocked once -> 2 requests, detailed Mod 0 appears; blocked always -> exactly 2 requests, stand-in stays, warning logged.
+- Step 2: test.js and test2.js now open index-offline.html via file:// (paths relative to the test's own folder, screenshots to /tmp). Quick run: both exit 0, no "Failed to fetch", no GLB errors. models/ is committed on the branch; check live after deploy.

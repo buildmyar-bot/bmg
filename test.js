@@ -7,8 +7,8 @@ const { seedStarter } = require('./test-seed');
     const p = await b.newPage({viewport: vp});
     p.on('console', m => { if (m.type()==='error' || m.type()==='warning') errs.push(name+': '+m.text()); });
     p.on('pageerror', e => errs.push(name+' PAGEERROR: '+e.message));
-    await seedStarter(b, p, 'file:///workspace/ar15-builder/index.html');
-    await p.goto('file:///workspace/ar15-builder/index.html');
+    await seedStarter(b, p, 'file://' + __dirname + '/index-offline.html');
+    await p.goto('file://' + __dirname + '/index-offline.html');
     await p.waitForTimeout(3500);
     if (name === 'screenshot') {
       // exercise: pick 11.5 barrel -> warnings, watch toggle, then back
@@ -27,7 +27,7 @@ const { seedStarter } = require('./test-seed');
       console.log('WATCH', await p.evaluate(() => localStorage.getItem('ar15.watch')));
     }
     if (name==='screenshot') { await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(3500); }
-    await p.screenshot({path:`/workspace/ar15-builder/${name}.png`});
+    await p.screenshot({path:`/tmp/bmg-test-${name}.png`});
   }
   console.log('ERRORS:', errs);
   await b.close();
