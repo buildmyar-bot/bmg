@@ -6,7 +6,12 @@
 // Usage: node test-clip.js [baseUrl] [--json out.json] [--only slot1,slot2] [--plat ar15|ar10]
 const { chromium } = require('playwright-core');
 const args = process.argv.slice(2);
-const base = args.find(a => /^https?:|^file:/.test(a)) || 'http://localhost:8123/index.html';
+// Lazy web build (index.html + models/): models load asynchronously, so this synchronous audit would measure the procedural
+// stand-ins for models not loaded yet (and file:// can't fetch them). When the self-contained build exists, audit that instead:
+// it embeds the same model bytes, so the real models are measured.
+const fs0 = require('fs'), path0 = require('path');
+const offline = path0.join(__dirname, 'index-offline.html');
+const base = args.find(a => /^https?:|^file:/.test(a)) || (fs0.existsSync(offline) ? 'file://' + offline : 'http://localhost:8123/index.html');
 const opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : null; };
 const TOL = 0.03;      // inches: penetration shallower than this is contact / z-fight, not clipping
 const MIN_PTS = 2;     // at least this many sampled points must be inside
