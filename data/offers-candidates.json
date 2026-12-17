@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-16T12:45:18Z",
+ "generatedAt": "2026-12-17T12:42:33Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -12,7 +12,7 @@
   },
   "aero-16-mid-556": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -407,7 +407,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-atlas-r-one-m-lok-handguard-for-ar-15-full-top-rail"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -415,7 +415,7 @@
   },
   "aero-r-one-12-7": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -424,7 +424,7 @@
   },
   "aero-r-one-15": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -451,7 +451,7 @@
   },
   "aero-urg-m4e1-rone": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -532,7 +532,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-5-56-10-5-ar-15-barrel-government-profile-carbine-length-modern-series"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -566,7 +566,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-enhanced-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -583,7 +583,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-enhanced-upper-receiver"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -600,7 +600,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -623,7 +623,7 @@
   },
   "bcm-14-5-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -659,7 +659,7 @@
   },
   "bcm-a2-fh": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -680,7 +680,7 @@
   },
   "bcm-bfh-16-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -745,7 +745,7 @@
   },
   "bcm-comp-mod2": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -754,7 +754,7 @@
   },
   "bcm-comp-mod4": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -839,7 +839,7 @@
      "url": "https://www.at3tactical.com/products/bcm-mod-4-ar-15-pistol-grip"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -910,7 +910,7 @@
      "url": "https://www.at3tactical.com/products/bcm-gunfighter-mcmr-556-rail-mlok"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -944,7 +944,7 @@
      "url": "https://www.at3tactical.com/products/bcm-gunfighter-mcmr-556-rail-mlok"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -967,7 +967,7 @@
      "url": "https://www.at3tactical.com/products/bcm-pnt-ar-15-trigger-assembly"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1041,7 +1041,7 @@
      "url": "https://www.at3tactical.com/products/bcm-mod-3-ar-15-stock"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1066,7 +1066,7 @@
   },
   "bcm-urg-11-5-mcmr10": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -1075,7 +1075,7 @@
   },
   "bcm-urg-14-5-mid-mcmr13": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -1084,7 +1084,7 @@
   },
   "bcm-urg-16-mid-mcmr15": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -1093,7 +1093,7 @@
   },
   "bcm-urg-bfh-16-mid-mcmr15": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-17",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -2581,11 +2581,11 @@
  },
  "retailers": {
   "at3": {
-   "checkedAt": "2026-12-16T12:45:18Z",
+   "checkedAt": "2026-12-17T12:42:33Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-16T12:45:18Z",
+   "checkedAt": "2026-12-17T12:42:33Z",
    "note": "ok"
   }
  }
