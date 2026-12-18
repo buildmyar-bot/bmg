@@ -50,7 +50,8 @@ if VAR in GD.GR:   # v28: approved v27 outlines + moulded rounding + M-LOK mount
     sel = {'afg': lambda x, y, nx, ny: ny < -0.5 and y < -0.55 and abs(x) < 1.5, 'kag': lambda x, y, nx, ny: ny < -0.5 and y < -0.35,
            'hs': lambda x, y, nx, ny: nx < -0.4 and y < -0.3, 'mvg': lambda x, y, nx, ny: abs(nx) > 0.75 and y < -1.7, 'vg3': lambda x, y, nx, ny: abs(nx) > 0.75 and y < -1.25}[VAR]
     zs_ = {'afg': [(0.12, 0.6), (-0.6, -0.12)], 'kag': [(0.12, 0.6), (-0.6, -0.12)], 'hs': [(-0.6, 0.6)], 'mvg': [(-0.8, 0.8)], 'vg3': [(-0.8, 0.8)]}[VAR]
-    pitch = 0.2 if VAR in ('mvg', 'vg3') else 0.12; cs = []; acc = 0.0
+    pitch = 0.2 if VAR in ('mvg', 'vg3') else (0.105 if VAR == 'hs' else 0.12); cs = []; acc = 0.0
+    RD = 0.025 if VAR == 'hs' else 0.04   # v38: hand-stop grooves shallower + rounded, so they no longer read as blocky teeth
     for i in range(len(poly)):
         p0, p1 = poly[i], poly[(i + 1) % len(poly)]; ex, ey = p1[0] - p0[0], p1[1] - p0[1]; ln = math.hypot(ex, ey)
         if ln < 1e-6: continue
@@ -61,12 +62,14 @@ if VAR in GD.GR:   # v28: approved v27 outlines + moulded rounding + M-LOK mount
         while d_ < ln:
             x, y = p0[0] + ex / ln * d_, p0[1] + ey / ln * d_
             if sel(x, y, nx_out, ny_out):
-                for z0, z1 in zs_: cs.append(notch(x, y, tx, ty, 0.04, 0.04, z0, z1))
+                for z0, z1 in zs_: cs.append(notch(x, y, tx, ty, RD, 0.04, z0, z1) if VAR != 'hs' else cyl('g', (x, y, 0), 'z', 0.03, z1 - z0, 14))
             d_ += pitch
     print('RIBS', len(cs), 'area', round(area, 2))
     if cs:
         try: boolean(b, cs)
         except Exception as e: print('RIBS FAILED', e)
+    if VAR == 'vg3':   # v38: the traced top dip showed through the plate slot; with the top now flat, cut a clean rectangular pocket under the slot so it still reads as a recess
+        boolean(b, box('sp', -0.24, 0.24, -0.085, 0.05, -0.1, 0.1))
     P(b, 'body')
     # M-LOK plate: black, slightly proud of the body, rounded, with 1 in pitch oblong T-nut slots on its face and a screw head per slot on each side
     pl = L - 0.18 if L > 2 else L - 0.1; pw = W - 0.03
