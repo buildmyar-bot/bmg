@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T12:42:33Z",
+ "generatedAt": "2026-12-18T12:56:28Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -30,7 +30,7 @@
   },
   "aero-a2-stock": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -136,7 +136,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-breach-charging-handle-for-ar-15"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -188,7 +188,7 @@
   },
   "aero-ch": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -197,7 +197,7 @@
   },
   "aero-ch-ambi": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -478,7 +478,7 @@
   },
   "alg-qms": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -710,7 +710,7 @@
   },
   "bcm-ch-ambi-mk2": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -812,7 +812,7 @@
   },
   "bcm-grip-mod2": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -871,7 +871,7 @@
   },
   "bcm-jc-mod4": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -1111,7 +1111,7 @@
      "url": "https://www.at3tactical.com/products/bcm-gunfighter-vertical-grip-mod-3-mlok"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1206,7 +1206,7 @@
   },
   "geissele-g2s": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -1227,7 +1227,7 @@
   },
   "geissele-s3g": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -1289,7 +1289,7 @@
      "url": "https://www.at3tactical.com/products/holosun-510c-open-reflex-sight-with-solar-backup-for-rifles"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1615,7 +1615,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-k2-pistol-grip-ar15-m4-mag532"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1803,7 +1803,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-slim-line-pistol-grip-ar-15-m4-mag539"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1820,7 +1820,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-sl-s-stock-mil-spec-ar15-m4-mag653"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1962,7 +1962,7 @@
      "url": "https://www.at3tactical.com/products/mag470-magpul-magpul-str-carb-stk-milspec"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1979,7 +1979,7 @@
      "url": "https://www.at3tactical.com/products/magpul-pmag-d-60-60-round-drum-magazine-223-5-56-nato"
     }
    ],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "sportsmans": "2026-12-12"
    },
@@ -2004,7 +2004,7 @@
      "url": "https://www.at3tactical.com/products/magpul-pmag-10-round-magazine-223-5-56-nato-black-mag559-blk"
     }
    ],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-18",
    "misses": {},
    "mpn": "MAG559"
   },
@@ -2019,7 +2019,7 @@
      "url": "https://www.at3tactical.com/products/magpul-pmag-20-round-magazine-223-5-56-nato-black-mag560-blk"
     }
    ],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "sportsmans": "2026-12-12"
    },
@@ -2099,7 +2099,7 @@
      "url": "https://www.at3tactical.com/products/mag233-magpul-magpul-pmag-m3-5-56-40rd"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -2504,7 +2504,7 @@
   },
   "vortex-pst16": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -2513,7 +2513,7 @@
   },
   "vortex-razor-g3": {
    "cands": [],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -2548,7 +2548,7 @@
      "url": "https://www.at3tactical.com/products/vortex-strike-eagle-1-8x24-sfp-rifle-scope"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {},
    "mpn": "SE-1824-2"
   },
@@ -2572,7 +2572,7 @@
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/vortex-venom-1-6x-24mm-rifle-scope-illuminated-ar-bdc3-moa/p/1863868"
     }
    ],
-   "discoveredAt": "2026-12-11",
+   "discoveredAt": "2026-12-18",
    "misses": {
     "at3": "2026-12-11"
    },
@@ -2581,11 +2581,11 @@
  },
  "retailers": {
   "at3": {
-   "checkedAt": "2026-12-17T12:42:33Z",
+   "checkedAt": "2026-12-18T12:56:28Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-17T12:42:33Z",
+   "checkedAt": "2026-12-18T12:56:28Z",
    "note": "ok"
   }
  }
