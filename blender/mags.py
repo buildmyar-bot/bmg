@@ -126,10 +126,7 @@ for k, pp in enumerate(panels):
         cutters.append(prism('pn%d%d' % (k, s), pp, W / 2 - 0.05, W / 2 + 0.2) if s > 0 else prism("pn%d%d" % (k, s), pp, -W / 2 - 0.2, -W / 2 + 0.05))
 if VAR == 'p30w':   # window slot between the centre and rear columns, through rows 1-3 (Magpul window photo)
     wq = quad(YCUT - 0.13, YCUT - 0.11 - 3 * 1.01 + 0.06, 0.62, 0.73, 0.068)
-if VAR == 'p30w':   # v28: round count holes beside the window (one every 5 rounds), recessed 0.05 on both sides
-    for k in range(6):
-        yy = YCUT - 0.35 - k * 0.5; xx = Ff(yy) - 0.52 * (Ff(yy) - Rf(yy))
-        cutters.append(cyl('ch%d' % k, (xx, yy, W / 2 + 0.05), 'z', 0.03, 0.2, 12)); cutters.append(cyl('cj%d' % k, (xx, yy, -W / 2 - 0.05), 'z', 0.03, 0.2, 12))
+# v38: the recessed count holes beside the window were black-on-black and did not read; replaced by dark round count holes on the window itself (below)
 if cutters: boolean(ob, join(cutters))
 if VAR == 'p30w':
     boolean(ob, prism('wn', wq, W / 2 - 0.1, W / 2 + 0.2)); boolean(ob, prism('wn2', wq, -W / 2 - 0.2, -W / 2 + 0.1))
@@ -163,12 +160,14 @@ if not SHORT and not LANCER:
     P(box('lugR', Rf(YCUT - 0.03) - 0.07, Rf(YCUT - 0.03) + 0.02, YCUT - 0.2, YCUT + 0.02, -W / 2 + 0.2, W / 2 - 0.2), 'polymer', 0.02)
 if VAR == 'p30w':
     P(prism('wbrass', wq, -W / 2 + 0.09, W / 2 - 0.09), 'brass')   # clear window: the cartridges show through
-    ticks = []
-    y0w, y1w = YCUT - 0.25, YCUT - 3.0
-    for i in range(10):
-        y = y0w + (y1w - y0w) * i / 9; xa = Ff(y) - 0.62 * (Ff(y) - Rf(y)); xb = Ff(y) - 0.73 * (Ff(y) - Rf(y))
-        ticks.append(box('t', xb, xa, y - 0.015, y + 0.015, -W / 2 + 0.075, W / 2 - 0.075))
-    P(join(ticks), 'polymer')
+    # v38: the 10 bars across the brass window are gone (they cut it into a ladder). 6 clean round count holes (one every 5 rounds, approx spacing)
+    # sit centred in the window on both sides, dark against the brass, as on Magpul's window photos.
+    holes = []
+    for k in range(6):
+        yy = YCUT - 0.35 - k * 0.5; xx = Ff(yy) - 0.675 * (Ff(yy) - Rf(yy))
+        for s_ in (1, -1):
+            holes.append(cyl('wh%d%d' % (k, s_), (xx, yy, s_ * (W / 2 - 0.088)), 'z', 0.04, 0.012, 20))
+    P(join(holes), 'polyMatte')
 # follower between the lips (grey) and the lips themselves
 fol = box('fol', -0.95 + DX, 0.75 + DX, TOP - 0.3, TOP - 0.12, -0.3, 0.3)
 P(fol, 'polyMatte', 0.02)
