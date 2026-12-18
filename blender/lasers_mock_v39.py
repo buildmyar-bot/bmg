@@ -19,6 +19,11 @@ def M(n):
     if n not in MATS: MATS[n] = material(n, COL[n], 0.3, 0.45)
     return MATS[n]
 parts = []
+def tube_groove(cy, cz, r, xf):
+    import bmesh
+    g = cyl('grv', (xf - 0.012, cy, cz), 'x', r - 0.05, 0.05, 64)
+    boolean(g, cyl('grv_in', (xf - 0.012, cy, cz), 'x', r - 0.10, 0.08, 64))
+    return g
 def P_(ob, m):
     clean(ob)
     for f in ob.data.polygons: f.use_smooth = True
@@ -82,10 +87,15 @@ if LASER != 'dbal':
         P_(cyl('lens', (xf - 0.065, cy, cz), 'x', r - 0.07, 0.015, 64), 'lens')
         P_(cyl('glass', (xf - 0.035, cy, cz), 'x', r - 0.07, 0.01, 64), 'glass')
 else:
-    for nm in 'LCR':
+    # DBAL-I2 front (manual Fig 2-1): IR POINT exit port (portL), CR123A battery cap (portC, solid, not a lens), IR ILLUM exit port (portR)
+    for nm in 'LR':
         cy, cz, r = P['p%sy' % nm], P['p%sz' % nm], P['p%sr' % nm]; xf = P['hx1'] + P['p%sp' % nm]
         boolean(body, cyl('rec', (xf - 0.02, cy, cz), 'x', r - 0.07, 0.1, 64))
         P_(cyl('lens', (xf - 0.055, cy, cz), 'x', r - 0.08, 0.015, 64), 'lens')
+    cy, cz, r = P['pCy'], P['pCz'], P['pCr']; xf = P['hx1'] + P['pCp']
+    # solid battery cap: shallow ring groove near the rim + coin slot across the face (major shapes only, no knurl)
+    boolean(body, tube_groove(cy, cz, r, xf))
+    boolean(body, box('slot', xf - 0.035, xf + 0.05, cy - 0.035, cy + 0.035, cz - r * 0.62, cz + r * 0.62))
 
 # shift so y = 0 is the rail top: mount bottom -> -0.14
 ymin = min(v.co.z for o in parts for v in o.data.vertices)
