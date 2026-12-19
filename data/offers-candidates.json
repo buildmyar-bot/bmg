@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T12:56:28Z",
+ "generatedAt": "2026-12-19T12:36:46Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -1155,7 +1155,7 @@
   },
   "deadair-keymo-gov": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -1164,7 +1164,7 @@
   },
   "deadair-sandman-l": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -1173,7 +1173,7 @@
   },
   "deadair-sandman-s": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -1182,7 +1182,7 @@
   },
   "fcd-sf50q": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -1191,7 +1191,7 @@
   },
   "fcd-sf90": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -1271,7 +1271,7 @@
   },
   "holosun-510c-spacer": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -1297,7 +1297,7 @@
   },
   "holosun-le221-gr": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -1306,7 +1306,7 @@
   },
   "holosun-le321-gr": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -1315,7 +1315,7 @@
   },
   "holosun-le420-gr": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -1512,7 +1512,7 @@
      "url": "https://www.at3tactical.com/products/magpul-angled-foregrip-fits-m-lok-hand-guard-mag598"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -1577,7 +1577,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/rifle-grips/magpul-m-lok-hand-stop-kit/p/1440137"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-19",
    "misses": {},
    "mpn": "MAG608"
   },
@@ -1632,7 +1632,7 @@
      "url": "https://www.at3tactical.com/products/magpul-mbus-gen-3-front-back-up-sight-mag1166"
     }
    ],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "sportsmans": "2026-12-12"
    },
@@ -1649,7 +1649,7 @@
      "url": "https://www.at3tactical.com/products/magpul-mbus-gen-3-rear-back-up-sight-mag1167"
     }
    ],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "sportsmans": "2026-12-12"
    },
@@ -1674,7 +1674,7 @@
      "url": "https://www.at3tactical.com/products/mag275-magpul-magpul-mbus-pro-frnt-flip-sight"
     }
    ],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {},
    "mpn": "MAG275"
   },
@@ -1697,7 +1697,7 @@
      "url": "https://www.at3tactical.com/products/mag276-magpul-magpul-mbus-pro-rear-flip-sight"
     }
    ],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {},
    "mpn": "MAG276"
   },
@@ -1905,7 +1905,7 @@
      "url": "https://www.at3tactical.com/products/magpul-mvg-moe-vertical-grip-fits-m-lok-handguards-mag597"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -2147,7 +2147,7 @@
   },
   "radian-talon": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -2162,7 +2162,7 @@
   },
   "rugged-r3": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -2211,7 +2211,7 @@
   },
   "scalarworks-peak01": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -2220,7 +2220,7 @@
   },
   "scalarworks-peak02": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -2318,7 +2318,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/weapon-lights/surefire-st07-weaponlight-tape-switch/p/1764649"
     }
    ],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {},
    "mpn": "ST07"
   },
@@ -2358,7 +2358,7 @@
   },
   "sf-xm07": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -2478,7 +2478,7 @@
   },
   "vortex-pec30": {
    "cands": [],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12",
     "sportsmans": "2026-12-12"
@@ -2496,7 +2496,7 @@
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/scope-rings-bases/vortex-optics-34mm-precision-extended-cantilever-mount/p/1623821"
     }
    ],
-   "discoveredAt": "2026-12-12",
+   "discoveredAt": "2026-12-19",
    "misses": {
     "at3": "2026-12-12"
    },
@@ -2581,11 +2581,11 @@
  },
  "retailers": {
   "at3": {
-   "checkedAt": "2026-12-18T12:56:28Z",
+   "checkedAt": "2026-12-19T12:36:46Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-18T12:56:28Z",
+   "checkedAt": "2026-12-19T12:36:46Z",
    "note": "ok"
   }
  }
