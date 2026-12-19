@@ -10,6 +10,17 @@ from bmg import *
 import lasers_def as D
 argv = sys.argv[sys.argv.index('--') + 1:]; out, LASER = argv[0], argv[1]
 P = D.params(LASER)
+if LASER == 'dbal':
+    # v3 (Chad): battery cap sits back behind both emitter tubes and clear of them.
+    # front ends (past housing front hx1): left laser tube 0.278, battery cap 0.606 -> 0.13, illuminator 0.722
+    P['pCp'] = 0.13
+    # lateral: fitted cap overlapped the illuminator (centre dist 0.682 < radii 0.396 + 0.464). Shrink cap radius
+    # 0.396 -> 0.33, move cap 0.05 toward the left laser tube, move illuminator 0.10 outward (-z).
+    import math as _m
+    _dy, _dz = P['pLy'] - P['pCy'], P['pLz'] - P['pCz']; _n = _m.hypot(_dy, _dz)
+    P['pCy'] += 0.05 * _dy / _n; P['pCz'] += 0.05 * _dz / _n
+    P['pCr'] = 0.33
+    P['pRz'] -= 0.10
 reset()
 tan = LASER == 'dbal'
 COL = {'body': (0.50, 0.40, 0.27) if tan else (0.06, 0.06, 0.065), 'dark': (0.03, 0.03, 0.035), 'lens': (0.05, 0.07, 0.12),
