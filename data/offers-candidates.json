@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T12:36:46Z",
+ "generatedAt": "2026-12-20T12:38:15Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -57,7 +57,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-click-adjustable-ar-15-gas-block"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -144,7 +144,7 @@
   },
   "aero-bt-carbine": {
    "cands": [],
-   "discoveredAt": "2026-12-14",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "at3": "2026-12-14",
     "sportsmans": "2026-12-14"
@@ -250,7 +250,7 @@
   },
   "aero-gb-750": {
    "cands": [],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "at3": "2026-12-13",
     "sportsmans": "2026-12-13"
@@ -259,7 +259,7 @@
   },
   "aero-gt-carbine": {
    "cands": [],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "at3": "2026-12-13",
     "sportsmans": "2026-12-13"
@@ -268,7 +268,7 @@
   },
   "aero-gt-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "at3": "2026-12-13",
     "sportsmans": "2026-12-13"
@@ -277,7 +277,7 @@
   },
   "aero-gt-rifle": {
    "cands": [],
-   "discoveredAt": "2026-12-14",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "at3": "2026-12-14",
     "sportsmans": "2026-12-14"
@@ -286,7 +286,7 @@
   },
   "aero-lpk-moe": {
    "cands": [],
-   "discoveredAt": "2026-12-14",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "at3": "2026-12-14",
     "sportsmans": "2026-12-14"
@@ -787,7 +787,7 @@
      "url": "https://www.at3tactical.com/products/bcm-low-profile-gas-block-625-bbl-bcm-lgb-625"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -804,7 +804,7 @@
      "url": "https://www.at3tactical.com/products/bcm-low-profile-gas-block-750-bbl-bcm-lgb-750"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -1119,7 +1119,7 @@
   },
   "bfg-vickers": {
    "cands": [],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "at3": "2026-12-13",
     "sportsmans": "2026-12-13"
@@ -1128,7 +1128,7 @@
   },
   "bfg-vickers-padded": {
    "cands": [],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "at3": "2026-12-13",
     "sportsmans": "2026-12-13"
@@ -1462,7 +1462,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/gas-blocks/kak-industry-low-profile-gas-black-750in-gas-block/p/1955220"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "at3": "2026-12-13"
    },
@@ -1537,7 +1537,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/slings-swivels/magpul-asap-qd-ambidextrous-sling-attachment-point-qd/p/1441905"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {},
    "mpn": "MAG529"
   },
@@ -1712,7 +1712,7 @@
      "url": "https://www.at3tactical.com/products/magpul-m-lok-rail-cover-type-1-mag602"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -1729,7 +1729,7 @@
      "url": "https://www.at3tactical.com/products/magpul-type-2-m-lok-rail-covers-6-panels-mag603"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -1754,7 +1754,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/slings-swivels/magpul-m-lok-qd-sling-mount/p/1403218"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {},
    "mpn": "MAG606"
   },
@@ -1837,7 +1837,7 @@
      "url": "https://www.at3tactical.com/products/magpul-ms1-sling-1-or-2-point-fits-ar-rifles-mag513"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -1854,7 +1854,7 @@
      "url": "https://www.at3tactical.com/products/magpul-ms1-qdm-2-point-sling"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -1871,7 +1871,7 @@
      "url": "https://www.at3tactical.com/products/magpul-ms3-multi-mission-sling-gen-2-mag514"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -1888,7 +1888,7 @@
      "url": "https://www.at3tactical.com/products/magpul-ms4-dual-multi-mission-quick-detach-sling-mag518"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -2186,7 +2186,7 @@
      "url": "https://www.at3tactical.com/products/superlative-arms-clamp-on-adjustable-ar-gas-block"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -2203,7 +2203,7 @@
      "url": "https://www.at3tactical.com/products/superlative-arms-clamp-on-adjustable-ar-gas-block"
     }
    ],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "sportsmans": "2026-12-13"
    },
@@ -2367,7 +2367,7 @@
   },
   "slr-jet-750": {
    "cands": [],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "at3": "2026-12-13",
     "sportsmans": "2026-12-13"
@@ -2376,7 +2376,7 @@
   },
   "slr-sentry7-750": {
    "cands": [],
-   "discoveredAt": "2026-12-13",
+   "discoveredAt": "2026-12-20",
    "misses": {
     "at3": "2026-12-13",
     "sportsmans": "2026-12-13"
@@ -2581,11 +2581,11 @@
  },
  "retailers": {
   "at3": {
-   "checkedAt": "2026-12-19T12:36:46Z",
+   "checkedAt": "2026-12-20T12:38:15Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-19T12:36:46Z",
+   "checkedAt": "2026-12-20T12:38:15Z",
    "note": "ok"
   }
  }
