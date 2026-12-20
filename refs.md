@@ -1075,3 +1075,23 @@ Compare sheets: previews/v40/suppressors_4fix_1.png (HUXWRX + Omega) and suppres
 | SilencerCo Omega 300 | 6.98 x 1.57 in (catalog; SilencerShop 7.08 in) | rear direct-thread/Bravo base ring with spanner notches (~0.2 in); smooth tube; Anchor Brake at the front ~1.0 in long: three separate discs (dia ~1.49 in) on a central core (dia ~1.0 in) with deep open gaps between discs and 4 posts per gap; front disc face with radial brake slots and holes. Old version had three shallow grooves on a solid tube. | disc thickness/gaps, core dia, post count |
 | CGS Hyperion | 9.5 x 1.75 in (CGS), 5/8x24 direct thread; full size, not Hyperion K (6.4 in) | x = 0 at the rear of the threaded boss (~0.5 in, dia ~0.62 in), stepped rear base; rear section ~0.7-3.7 in with 8 longitudinal angular flutes; smooth middle; raised stepped block band ~5.9-6.5 in; smooth front section; front end cap with notched rim. Note: the studio photos show the fluted section on the rear half, beside the threaded mount, not at the front. Old version had a flat rear and a castellated crown only. | boss length/dia, flute count/depth, band position |
 | KAC 5.56 MCQ-1 | 4.43 in OAL (KAC) | rear QDC collar dia ~1.50-1.61 in to ~1.42 in, crenellated rear rim and recessed windows on the flats; thin ring; narrower neck dia ~1.24 in ~1.50-1.88 in; shoulder to body dia ~1.52 in; straight body to ~4.08 in; short blunt chamfered PRT nose over the last ~0.35 in to a small slotted front. Old version had a longer conical nose. Dimple texture left for detail pass. | collar flat count, window size, nose slot pattern |
+
+## v40 detail pass: all 12 suppressors (branch suppressors-v40, blender/cans_detail_v40.py; GLBs in blender/detail_v40/; wired into assets/, not merged, not deployed)
+Chad approved all 12 rough shapes ("Shapes look good, add details to all 12"). The detail script starts from the approved rough profiles in cans_mock_v40.py, so every approved silhouette is kept, including the rebuilt FLOW 556 Ti, Omega 300, Hyperion and MCQ-1. Details are shallow cuts or small additions (0.01-0.06 in). No logos or text; photos were tracing reference only.
+SB2 stays shared with the RC2 model (cans_rc2), as on main; SB2 and RC2 have the same outer shape.
+
+| Part | Details added |
+|---|---|
+| SureFire SOCOM556-RC2 / SB2 | Fast-Attach latch housing gets a release button and hinge pin; index-ring groove on the collar; front weld band and seam line; 6 notches in the recessed front end cap |
+| SureFire SOCOM556-MINI2 | same collar/latch details; faceted front rim kept, with 6 end-cap notches; front weld band and seam |
+| SureFire SOCOM556-RC4 | same collar/latch details; 3 stepped rings on the tapered nose; 4 notches at the nose tip; weld band before the nose |
+| Dead Air Sandman-S / -L | 10 round-ended longitudinal body flutes (S ends ~4.8 in, L ~4.75 in, from the v20 traces); KeyMo nut castellations kept plus 12 grip flats on the front half of the nut; spring rings kept; front seam |
+| Rugged Razor556 | 10 rounded-oblong grip recesses on the Dual Taper collar; 10 scallops on the grip band behind the collar; 3 body weld-seam grooves; front-cap teeth extended back to 0.30 in |
+| HUXWRX FLOW 556 Ti | rebuilt silhouette kept (faceted rear QD base, chamfered nose, 16 teardrop vents, tri-lobe cap); 4 subtle printed contour bands on the body |
+| SilencerCo Omega 300 | rebuilt open 3-disc Anchor Brake kept; rear wrench notches slightly deeper; rear weld seam and seam where the brake joins the tube |
+| SilencerCo Saker 556 ASR | ASR ratchet ring kept; 2 ASR collar grooves; ASR latch on top of the collar; waffle texture as 14 staggered rows of 16 shallow square pockets; front seam |
+| CGS Hyperion | rebuilt full-size shape kept (rear flutes, mid block band, notched front cap); 3 thread lines on the rear boss; seam groove behind the block band |
+| KAC 5.56 MCQ-1 | rebuilt stubby shape kept (QDC collar, neck, short blunt 3-slot nose); dimpled body: 6 staggered rows of 14 shallow dimples, low-poly spheres |
+
+Triangle counts (raw): RC2/SB2 5,044; MINI2 6,217; RC4 8,218; Sandman S/L 7,084; Razor 9,217; HUX 9,552; Omega 8,484; Saker 12,966; Hyperion 6,592; MCQ-1 10,194.
+Compare sheets: previews/v40_final/suppressors_final_1..4.png and suppressors_mounted_final.png (not in git).
