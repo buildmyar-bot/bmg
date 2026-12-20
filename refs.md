@@ -1042,3 +1042,24 @@ Built on the approved v39c geometry (DBAL-I2 recessed solid battery cap, clean g
 - Holosun LE321-GR / LE221-GR / LE420-GR: top windage/elevation turrets (slotted coin screw, dimpled button), side battery cap with slotted coin, open flip-up lens cover with hinge pin, rear grooved mode knob, selector dial with pointer, indicator window, ring groove on each emitter bezel. Sizes approx (fitted from photos).
 - Holosun LE221-GR right tube: now a knurled end cap (24 grooves, chamfered rim, dark recessed centre face), not an emitter lens, matching the reference photo.
 - Steiner DBAL-I2: 45 deg chamfers on the two top front corners (size approx), black bezel rings with recessed lenses on IR POINT and IR ILLUM, knurled battery-cap rim (straight grooves), side windage/elevation adjusters, top knurled mode selector, tan turret pad with knurled coin, slotted adjuster, rubber lens-cap tether loop on the illuminator. Laser rail mounts: rail slot under the base, pivot pins.
+
+## v40 rough mockups: suppressors (branch suppressors-v40, blender/cans_mock_v40.py; GLBs in blender/mockups_v40/; NOT wired into the app)
+Rough silhouette pass only, for Chad's shape review. Same frame as the v20 cans (blender/cans.py): x = 0 at the rear (mount) face, x = L at the front cap, y = 0 on the bore axis. Each mockup keeps the rear mount socket (0.55 in deep) and a front bore. Maker/dealer photos are tracing references only, never textures. No logos or text. Fine knurl, flutes, dimples, waffle texture, small ports and star slots are left for the detail pass; coarse stand-ins are used only where a feature defines the silhouette (KeyMo nut castellations, Razor front-cap teeth, Hyperion crown, Saker ASR ratchet ring).
+Catalog: 12 suppressors (src/template.html `suppressor` slot). The live SB2 uses the RC2 GLB (`cans_rc2`); v40 gives SB2 its own mockup GLB (same outer shape as RC2). Muzzle devices (flash hiders/brakes incl. "Flash Suppressor Assembly") are a separate slot and are not part of this pass.
+
+| Part | Published L x dia | Mockup silhouette | Finish in mockup |
+|---|---|---|---|
+| SureFire SOCOM556-RC2 | 6.4 x 1.5 in (SureFire) | SB2 side trace: Fast-Attach collar (rounded octagon, approx) with latch lever on top, groove, straight tube, slightly domed front rim with recessed face | black |
+| SureFire SOCOM556-SB2 | 6.4 x 1.5 in (SureFire) | same outer shape as RC2 (SB2 differs internally: larger bore) | black |
+| SureFire SOCOM556-MINI2 | 5.0 x 1.5 in (SureFire) | RC2 rear/collar, shorter tube, faceted front rim | black |
+| SureFire SOCOM556-RC4 | 6.3 x 1.5 in (SureFire) | RC2 rear/collar, tube tapering over the last ~0.8 in to a smaller front face (nose length/front dia approx from SureFire 3/4 photo) | dark grey (app cerakoteGrey) |
+| Dead Air Sandman-S | 6.8 x 1.5 in (Dead Air) | side-render trace: rounded castellated KeyMo nut, two thin spring rings, straight body, flat front with small chamfer | black |
+| Dead Air Sandman-L | 8.9 x 1.5 in (Dead Air) | as Sandman-S at 8.9 in | black |
+| Rugged Razor556 | 6.4 x 1.5 in (Rugged) | render trace: rear locking collar with grip flats, groove, scalloped grip band (plain in rough), straight tube, front cap with toothed rim | black |
+| HUXWRX FLOW 556 Ti | 6.8 x 1.8 in (HUXWRX) | HUXWRX 3/4 photo: stepped, faceted rear QD base (approx), straight tube, rounded front rim, ring of 16 front ports (approx count/size) | titanium grey (sold FDE or black Cerakote) |
+| SilencerCo Omega 300 | 6.98 x 1.57 in (catalog; SilencerShop lists 7.08 in) | SilencerShop photos: flat rear with direct-thread mount, straight tube, three ring grooves near the front, flat front cap (star slots later) | black |
+| SilencerCo Saker 556 ASR | 6.8 x 1.5 in (catalog; SilencerShop lists 6.4-7.3 in by front cap) | SilencerShop photos: rear ASR ratchet collar, straight tube, gently rounded/tapered front | black |
+| CGS Hyperion | 9.5 x 1.75 in (CGS) | CGS photos: flat rear with threaded insert, straight tube, castellated front crown | titanium grey |
+| KAC 5.56 MCQ-1 | 4.43 in overall (KAC); collar 1.5 in | side-photo trace: rear QDC collar with flats, narrower neck, straight body, conical nose to small toothed front | black (KAC photo is FDE) |
+
+Approx sub-dimensions: SureFire collar length ~0.87 in and latch lever size; Sandman nut length ~0.88 in; Razor collar ~0.66 in; HUX rear base step ~0.6 in long, r ~0.70; Omega groove positions; Saker collar ~0.65 in and nose taper; Hyperion crown depth; MCQ neck length. All fitted from photos, about +-0.1 in.
