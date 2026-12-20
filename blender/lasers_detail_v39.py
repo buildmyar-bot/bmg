@@ -22,6 +22,11 @@ if LASER == 'dbal':
     P['pCy'] += 0.05 * _dy / _n; P['pCz'] += 0.05 * _dz / _n
     P['pCr'] = 0.33
     P['pRz'] -= 0.10
+if LASER == 'le221':
+    # Chad (Dec 20): the two top knobs are too tall and skinny. Reference photos show low, wide, flat-topped turrets.
+    # radius 0.176 -> 0.29 (diameter 0.352 -> 0.58); tops: coin ctop 1.34 -> hy1 + 0.17, button ctop - 0.04 -> hy1 + 0.14.
+    P['tr'] = 0.29
+    P['ctop'] = P['hy1'] + 0.17
 reset()
 tan = LASER == 'dbal'
 COL = {'body': (0.50, 0.40, 0.27) if tan else (0.06, 0.06, 0.065), 'dark': (0.03, 0.03, 0.035), 'lens': (0.05, 0.07, 0.12),
@@ -44,6 +49,9 @@ def P_(ob, m):
     ob.data.materials.clear(); ob.data.materials.append(M(m)); parts.append(ob); return ob
 
 specs = D.FAM[LASER](P)
+if LASER == 'le221':   # dimpled button top: was ctop - 0.04, now 0.03 below the coin top
+    for s_ in specs:
+        if s_['name'] == 'btn': s_['t'] = (s_['t'][0], P['ctop'] - 0.03)
 fuse, keep = [], []
 for s in specs:
     n = s['name']
