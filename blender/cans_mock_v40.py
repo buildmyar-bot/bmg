@@ -7,6 +7,7 @@ Silhouettes follow the v20 side traces (blender/cans/*.json: SureFire SB2, Dead 
 maker/dealer photos (HUXWRX, SilencerShop for SilencerCo Omega 300 / Saker 556 ASR, CGS Hyperion). Sources in refs.md (v40).
 Usage: blender -b --python blender/cans_mock_v40.py -- <out.glb> <rc2|sb2|mini2|rc4|sands|sandl|razor|hux|omega|saker|hyp|mcq>"""
 import sys, math
+from mathutils import Vector
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from bmg import *
 argv = sys.argv[sys.argv.index('--') + 1:]; out = argv[0]; VAR = argv[1] if len(argv) > 1 else 'rc2'
@@ -85,28 +86,69 @@ def razor():
     slots(t, L - 0.10, L + 0.01, 0.74, 8, 0.12, 0.08)    # front-cap teeth (coarse stand-in)
     return t
 
-# ---------------- HUXWRX Flow 556 Ti ----------------
+# ---------------- HUXWRX Flow 556 Ti (rebuilt after Chad's review, multi-angle SilencerShop studio photos) ----------------
 def hux():
-    """Published 6.8 in x 1.8 in. From HUXWRX's FDE 3/4 photo: stepped rear QD base (smaller, faceted), straight tube with
-    shallow longitudinal panels, rounded front rim, front face with a ring of ports round the bore."""
+    """Published 6.8 in x 1.8 in. Side-profile trace (SilencerShop vertical studio shot, scaled to 6.8 in):
+    rear QD base r ~0.685 from x 0 to ~0.45 with wrench flats, faceted shoulder tapering out to the body by x ~0.80,
+    straight body r 0.90 (subtle printed panel texture = detail pass), front ogive from x ~6.0 rounding down to the
+    chamfered front, tri-lobe flash-hider cap protruding to x 6.8. Front: ring of ~16 shaped teardrop vents cut into the
+    ogive around the recessed tri-lobe centre."""
     L, R = 6.8, 0.90
-    outer = [(0.0, 0.50), (0.05, 0.66), (0.10, 0.70), (0.55, 0.70), (0.60, 0.80), (0.70, R), (L - 0.22, R),
-             (L - 0.08, 0.86), (L, 0.78), (L, 0.30), (L - 0.10, 0.28)]
-    t = body(outer, L, 0.45, 0.22, mat='titan')
-    flats(t, 0.0, 0.56, 0.67, 8, math.pi / 8)            # rear QD base flats (approx)
-    ring_ports(t, L, 0.58, 0.085, 16, 0.35)
+    outer = [(0.0, 0.50), (0.02, 0.66), (0.06, 0.685), (0.42, 0.685), (0.50, 0.72), (0.62, 0.80), (0.74, 0.865),
+             (0.84, R), (L - 0.82, R), (L - 0.62, 0.885), (L - 0.45, 0.845), (L - 0.30, 0.775), (L - 0.18, 0.67),
+             (L - 0.10, 0.55), (L - 0.06, 0.47), (L - 0.06, 0.30), (L - 0.12, 0.28)]
+    t = body(outer, L - 0.06, 0.45, 0.22, front_bore=0.40, mat='titan')
+    flats(t, 0.0, 0.44, 0.655, 8, math.pi / 8)            # rear QD base wrench flats (approx count)
+    lobe = []
+    for i in range(3):
+        a0 = math.pi / 2 + 2 * math.pi * i / 3
+        for k in range(9):
+            a = a0 + 2 * math.pi * k / 27
+            rr = 0.42 + 0.10 * math.cos(3 * (a - math.pi / 2))
+            lobe.append((rr * math.cos(a), rr * math.sin(a)))
+    cap = xprism('trilobe', lobe, L - 0.30, L); bevel(cap, 0.02, 2, 30)
+    boolean(cap, cyl('bore', (L - 0.15, 0, 0), 'x', 0.155, 0.6, 32))
+    P(cap, 'titan')
+    cs = []
+    n = 16
+    for i in range(n):
+        c = cyl('v', (0, 0, 0.92), 'z', 0.075, 0.50, 20)
+        c.scale = (4.2, 1.0, 1.0)
+        apply_all(c)
+        c.rotation_euler = (0, math.radians(-32), 0); apply_all(c)
+        c.location = Vector((L - 0.40, 0, 0)); apply_all(c)
+        rot_x(c, 2 * math.pi * i / n + math.pi / n)
+        cs.append(c)
+    boolean(t, cs)
     return t
 
-# ---------------- SilencerCo Omega 300 (direct thread) ----------------
+# ---------------- SilencerCo Omega 300 with Anchor Brake (rebuilt) ----------------
 def omega():
-    """Catalog 6.98 in x 1.57 in. SilencerShop photos: plain straight tube, flat rear with the direct-thread mount,
-    front section with three ring grooves and a flat front cap with radial star slots."""
+    """Catalog 6.98 in x 1.57 in (SilencerShop lists 7.08 in). Side-profile trace: rear direct-thread / Bravo base ring
+    (stepped, spanner notches) x 0-0.22, smooth tube, Anchor Brake at the front ~1.02 in long: three separate discs
+    (r ~0.745) stacked on a central core (r ~0.50) with deep open gaps between them, joined by posts; front disc face
+    with radial brake slots and holes."""
     L, R = 6.98, 0.785
-    g = []
-    for x in (L - 0.95, L - 0.75, L - 0.55):
-        g += [(x, R), (x + 0.02, R - 0.045), (x + 0.08, R - 0.045), (x + 0.10, R)]
-    outer = [(0.0, 0.50), (0.03, 0.74), (0.08, R), (L - 1.05, R)] + g + [(L - 0.04, R), (L, R - 0.04), (L, 0.30), (L - 0.06, 0.28)]
-    t = body(outer, L, 0.42, 0.17)
+    B0 = L - 1.02
+    outer = [(0.0, 0.50), (0.02, 0.76), (0.05, 0.78), (0.20, 0.78), (0.22, R), (B0, R), (B0, 0.50)]
+    prof = [(0.0, 0.42)] + outer + [(B0 + 0.02, 0.50), (B0 + 0.02, 0.0), (0.55, 0.0), (0.55, 0.42)]
+    t = P(lathe_x('tube', prof, 96), 'black')
+    slots(t, -0.01, 0.20, 0.78, 8, 0.10, 0.035)
+    core = lathe_x('core', [(B0 - 0.01, 0.0), (L, 0.0), (L, 0.50), (B0 - 0.01, 0.50)], 64)
+    boolean(core, cyl('bore', (L - 0.25, 0, 0), 'x', 0.17, 0.55, 32))
+    P(core, 'black')
+    Rd = 0.745
+    discs = [(L - 0.17, L), (L - 0.52, L - 0.35), (L - 0.87, L - 0.70)]
+    dl = []
+    for a, b in discs:
+        dl.append(lathe_x('disc', [(a, 0.45), (a, Rd - 0.015), (a + 0.015, Rd), (b - 0.015, Rd), (b, Rd - 0.015), (b, 0.45)], 96))
+    cs = [rot_x(box('rs', L - 0.05, L + 0.01, -0.035, 0.035, 0.20, Rd - 0.06), 2 * math.pi * i / 6) for i in range(6)]
+    cs += [cyl('h', (L - 0.02, 0.60 * math.cos(2 * math.pi * (i + 0.5) / 6), 0.60 * math.sin(2 * math.pi * (i + 0.5) / 6)), 'x', 0.045, 0.12, 16) for i in range(6)]
+    boolean(dl[0], cs)
+    for d in dl: P(d, 'black')
+    for (a, b) in ((L - 0.70, L - 0.52), (L - 0.35, L - 0.17)):
+        for i in range(4):
+            P(rot_x(box('post', a - 0.01, b + 0.01, 0.42, 0.60, -0.05, 0.05), 2 * math.pi * i / 4 + math.pi / 4), 'black')
     return t
 
 # ---------------- SilencerCo Saker 556 ASR ----------------
@@ -120,26 +162,44 @@ def saker():
     slots(t, 0.0, 0.30, 0.75, 24, 0.06, 0.035)           # ASR ratchet ring (coarse stand-in)
     return t
 
-# ---------------- CGS Hyperion (titanium, direct thread) ----------------
+# ---------------- CGS Hyperion (titanium, direct thread) (rebuilt) ----------------
 def hyperion():
-    """Published 9.5 in x 1.75 in. CGS photos: flat rear face with the threaded insert and a ring of holes, straight tube
-    (milled flutes = detail pass), front end with a castellated crown."""
+    """Published 9.5 in x 1.75 in (CGS; full-size, not Hyperion K). Side trace of the SilencerShop vertical studio shot
+    (x = 0 at the rear end of the 5/8x24 threaded boss): threaded boss x 0-0.5 r ~0.33, stepped rear base to the body,
+    rear section x ~0.7-3.7 with longitudinal angular flutes/scallops (chevron ends), smooth middle, raised stepped
+    block band x ~5.9-6.5, smooth front section, front end cap with a notched rim. The studio photos show the fluted
+    section on the rear half, next to the threaded mount."""
     L, R = 9.5, 0.875
-    outer = [(0.0, 0.55), (0.03, 0.84), (0.08, R), (L - 0.12, R), (L - 0.03, 0.84), (L, 0.80), (L, 0.36), (L - 0.10, 0.32)]
-    t = body(outer, L, 0.50, 0.20, mat='titan')
-    slots(t, L - 0.22, L + 0.01, 0.875, 12, 0.14, 0.09)  # front crown castellations (coarse stand-in)
+    prof = [(0.0, 0.20), (0.0, 0.31), (0.47, 0.31), (0.50, 0.40), (0.53, 0.80), (0.58, R), (L - 0.10, R),
+            (L - 0.02, 0.84), (L, 0.80), (L, 0.20), (L - 0.45, 0.18), (L - 0.45, 0.0), (0.55, 0.0), (0.55, 0.20)]
+    t = P(lathe_x('tube', prof, 96), 'titan')
+    cs = []
+    for i in range(8):
+        c = box('fl', 0.95, 3.62, -0.20, 0.20, R - 0.055, R + 0.3)
+        rot_x(c, 2 * math.pi * i / 8); cs.append(c)
+    boolean(t, cs)
+    band = lathe_x('band', [(5.88, R - 0.02), (5.90, R + 0.025), (6.45, R + 0.025), (6.47, R - 0.02)], 96)
+    cs = [rot_x(box('bg', 5.80, 6.55, -0.045, 0.045, R - 0.005, R + 0.3), 2 * math.pi * (i + 0.5) / 12) for i in range(12)]
+    boolean(band, cs); P(band, 'titan')
+    slots(t, L - 0.16, L + 0.01, 0.875, 12, 0.12, 0.07)
     return t
 
-# ---------------- KAC 5.56 MCQ-1 (QDC) ----------------
+# ---------------- KAC 5.56 MCQ-1 (QDC) (rebuilt) ----------------
 def mcq():
-    """Traced from KAC's side photo (4.43 in; collar reads 1.5 in): rear QDC collar to x ~1.47, narrower neck 1.5-1.9,
-    body r ~0.71 (dimples = detail pass), conical nose to a small toothed front."""
+    """Traced from KAC's side photo scaled to 4.43 in OAL: rear QDC collar (crenellated rear rim, sculpted recessed
+    flats/windows) dia ~1.50-1.61 to x ~1.42, thin ring, narrower neck dia ~1.24 from ~1.50 to ~1.88, tapered shoulder
+    to the body dia ~1.52 at ~2.0, straight dimpled body (dimples = detail pass) to ~4.08, short blunt chamfered PRT
+    nose over the last ~0.35 in down to a small slotted front ~0.45 dia."""
     L = 4.43
-    outer = [(0.0, 0.36), (0.04, 0.72), (0.07, 0.75), (0.24, 0.75), (0.30, 0.70), (1.46, 0.70), (1.51, 0.58), (1.86, 0.58),
-             (1.99, 0.71), (4.10, 0.71), (4.20, 0.56), (4.32, 0.37), (L, 0.24), (L, 0.16), (L - 0.25, 0.15)]
-    t = body(outer, L, 0.34, 0.15)
-    flats(t, 0.30, 1.44, 0.67, 6)                        # QDC collar flats
-    slots(t, 0.0, 0.22, 0.75, 6, 0.12, 0.05)
+    outer = [(0.0, 0.40), (0.03, 0.78), (0.06, 0.805), (0.20, 0.80), (0.24, 0.75), (1.36, 0.75), (1.40, 0.72), (1.45, 0.745),
+             (1.48, 0.745), (1.50, 0.62), (1.86, 0.62), (2.00, 0.76), (4.08, 0.76),
+             (4.16, 0.70), (4.24, 0.59), (4.31, 0.47), (4.38, 0.33), (L, 0.24), (L, 0.16), (L - 0.25, 0.15)]
+    t = body(outer, L, 0.36, 0.15)
+    slots(t, -0.01, 0.14, 0.805, 6, 0.16, 0.05)
+    cs = [rot_x(box('win', 0.40, 1.22, -0.20, 0.20, 0.725, 1.0), 2 * math.pi * i / 6) for i in range(6)]
+    boolean(t, cs)
+    cs = [rot_x(box('ps', L - 0.30, L + 0.01, -0.035, 0.035, 0.17, 0.9), 2 * math.pi * i / 3 + math.pi / 2) for i in range(3)]
+    boolean(t, cs)
     return t
 
 V = {'rc2': lambda: socom(6.4, 'flat'), 'sb2': lambda: socom(6.4, 'flat'), 'mini2': lambda: socom(5.0, 'mini'),
