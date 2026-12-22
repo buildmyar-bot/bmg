@@ -72,6 +72,18 @@
     {
      "retailer": "Right To Bear",
      "url": "https://www.righttobear.com/aero-precision-m5-308-stripped-lower-receiver-apar308003c/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/receivers-lowers/aero-precision-m5-308-anodized-black-stripped-lower-receiver/p/1628379"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/aero-precision-m5-.308-standard-lower-parts-kit-with-a2-grip/fc-815421020847.html"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/aero-precision-m5-308-upper-receiver/"
     }
    ]
   },
@@ -294,6 +306,10 @@
     {
      "retailer": "Right To Bear",
      "url": "https://www.righttobear.com/ballistic-advantage-18-223-wylde-spr-stainless-r-babl223021p/"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/ballistic-advantage-ops-12-ar-15-18-barrel-.223-wylde/fc-819747021496.html"
     }
    ]
   },
@@ -320,6 +336,10 @@
     {
      "retailer": "Rooftop Defense",
      "url": "https://www.rooftopdefense.com/product/geissele-mk16-smr-super-modular-rail-13-5-mlok-black/"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/geissele-automatics-13.5-super-modular-rail-mk16-m-lok-black--05-650b/FC-817953027134.html"
     }
    ]
   },
@@ -1180,6 +1200,18 @@
     {
      "retailer": "Freedom Trading",
      "url": "https://freedomtrading.com/noveske-super-badass-ambi-charging-handle-by-geissele-5-56-black/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/upper-receiver-parts/geissele-airborne-556mm-nato-charging-handle-black/p/1628430"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/geissele-ar-15-ach-airborne-charging-handle-5.56-nato-ambidextrous-7075-t6-aluminum-matte-black-finish/fc-817953022221.html"
+    },
+    {
+     "retailer": "Charlie's Custom Clones",
+     "url": "https://charliescustomclones.com/geissele-airborne-charging-handle/"
     }
    ]
   },
@@ -1213,7 +1245,17 @@
    ]
   },
   "aimpoint-pro-fast": {
-   "url": "https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/"
+   "url": "https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/",
+   "links": [
+    {
+     "retailer": "Aimpoint",
+     "url": "https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/"
+    },
+    {
+     "retailer": "Charlie's Custom Clones",
+     "url": "https://charliescustomclones.com/aimpoint-patrol-rifle-optic-pro-red-dot-optic-2moa-dot-with-lrp-mount/"
+    }
+   ]
   },
   "holosun-510c": {
    "url": "https://www.holosun.com/products/hs510c",
@@ -1229,6 +1271,14 @@
     {
      "retailer": "Sportsman's Outdoor Superstore",
      "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/217226/hs510c/holosun-open-reflex-circle-dot-sight-with-solar-cell-and-back-up-battery"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/holosun-open-reflex-sight/p/p59194"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/holosun-hs510c-hud-solar-powered-red-dot-sight-with-circle-dot-reticle"
     }
    ]
   },
@@ -1250,6 +1300,10 @@
     {
      "retailer": "Right To Bear",
      "url": "https://www.righttobear.com/vortex-strike-eagle-1-6x24-ar-bdc3-moa/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/vortex-strike-eagle-1-8x24-30mm-tube-se-1824-2/"
     }
    ]
   },
@@ -1271,6 +1325,10 @@
     {
      "retailer": "Sportsman's Outdoor Superstore",
      "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/261783/spr300/vortex-optics-spitfire-hd-gen-ii-3x-prism-scope"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/vortex-spitfire-hd-gen-ii-3x-prism-scope-red-dot-ar-bdc4/p/1686786"
     }
    ]
   },
@@ -1284,6 +1342,14 @@
     {
      "retailer": "Mile High Shooting",
      "url": "https://www.milehighshooting.com/magpul-mag556-pmag-30-ar-m4-gen-m3-window/"
+    },
+    {
+     "retailer": "Target Sports USA",
+     "url": "https://www.targetsportsusa.com/magpul-pmag-gen-m3-with-window-ar-m4-556x45-nato-223-remington-magazine-30-rounds-tan-mag556-m3-mct-p-110343.aspx"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/magpul-pmag-30-arm4-gen-m3-window-magazine/FC-873750007625.html"
     }
    ]
   },
@@ -1347,6 +1413,10 @@
     {
      "retailer": "Sportsman's Outdoor Superstore",
      "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/134612/mag291blk/magpul-pmag-gen-m3-7.62-nato-20-round-black-magazine"
+    },
+    {
+     "retailer": "Target Sports USA",
+     "url": "https://www.targetsportsusa.com/magpul-pmag-gen-m3-308-winchester-20-round-polymer-black-p-4332.aspx"
     }
    ]
   },
@@ -1397,6 +1467,14 @@
     {
      "retailer": "Rooftop Defense",
      "url": "https://www.rooftopdefense.com/product/bcm-gunfighter-mod-4-pistol-grip/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-grip-mod-4-black"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/384115/bcmgfgmod4jcblk/bravo-company-jack-carr-mod-4-ar-15-pistol-grip---black"
     }
    ]
   },
@@ -1414,6 +1492,10 @@
     {
      "retailer": "AR15Discounts",
      "url": "https://ar15discounts.com/products/ballistic-advantage-ar-15-stripped-enhanced-lower-receiver/"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/ballistic-advantage-modern-series-ar-15-16-barrel-5.56-nato-mid-length-hbar-chrome-lined-qpq-black/fc-819747020291.html"
     }
    ]
   },
@@ -1962,6 +2044,14 @@
     {
      "retailer": "AT3 Tactical",
      "url": "https://www.at3tactical.com/products/bcm-mod-4-ar-15-pistol-grip"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-jack-carr-grip-mod-4-black"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/384115/bcmgfgmod4jcblk/bravo-company-jack-carr-mod-4-ar-15-pistol-grip---black"
     }
    ]
   },
@@ -2453,6 +2543,18 @@
     {
      "retailer": "Bauer Precision",
      "url": "https://www.bauer-precision.com/magpul-industries-pmag-m3-5-56-20-rounds-black/"
+    },
+    {
+     "retailer": "Target Sports USA",
+     "url": "https://www.targetsportsusa.com/products/magpul-pmag-gen-m3-ar-m4-556x45-nato-223-remington-magazine-20-rounds-black-p-109561"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/magpul-gen-m3-pmag-ar-15-magazine-.2235.56-nato-20-rounds-polymer-black-mag560-blk/fc-873750007915.html"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/magazines-clips/rifle-magazines/magpul-pmag-gen-m3-arm4-223556-rifle-magazine-20-rounds/p/1376789"
     }
    ]
   },
@@ -2528,6 +2630,10 @@
     {
      "retailer": "Mile High Shooting",
      "url": "https://www.milehighshooting.com/surefire-socom-3-prong-flash-hider-5-56-1-2x28/"
+    },
+    {
+     "retailer": "Charlie's Custom Clones",
+     "url": "https://charliescustomclones.com/surefire-3-prong-7-62mm-flash-hider-socom-fits-rc2-suppressors/"
     }
    ]
   },
@@ -2570,6 +2676,10 @@
     {
      "retailer": "AT3 Tactical",
      "url": "https://www.at3tactical.com/products/rugged-suppressors-m2-muzzle-brake"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/rugged-suppressors-7.62-nato-m2-muzzle-brake-system-58x24-thread-pitch-black/fc-859383006662.html"
     }
    ]
   },
@@ -2587,6 +2697,14 @@
     {
      "retailer": "AT3 Tactical",
      "url": "https://www.at3tactical.com/products/rugged-suppressors-r3-flash-hider"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/rugged-suppressors-r3-flash-mitigation-system-7.62-threaded-58x24-dual-taper-lock-compatible-steel-matte-black/fc-859383006044.html"
+    },
+    {
+     "retailer": "Charlie's Custom Clones",
+     "url": "https://charliescustomclones.com/rugged-r3-flash-mitigation-system-for-scar-17-5-8-24-fh004/"
     }
    ]
   },
@@ -2740,6 +2858,10 @@
     {
      "retailer": "Freedom Trading",
      "url": "https://freedomtrading.com/forward-controls-design-asf-50q/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/forward-controls-design-asf-50q-ambi-safety-50-degree-throw-offset-levers"
     }
    ]
   },
@@ -2807,6 +2929,10 @@
     {
      "retailer": "Big Tex Ordnance",
      "url": "https://www.bigtexordnance.com/product/surefire-socom556-mini2-socom-2-series-sound-suppressor-silencer/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/suppressor-accessories/surefire-socom556-rc4-556mm-nato-suppressor-with-socom-adapter-black-cerakote/p/1985934"
     }
    ]
   },
@@ -2895,6 +3021,10 @@
     {
      "retailer": "AR15Discounts",
      "url": "https://ar15discounts.com/products/dead-air-sandman-l-7-62mm-qd-suppressor-5-8x24/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/254189/sml762/dead-air-sandman-l-quick-detach-7.62mm-58-24-black-suppressor"
     }
    ]
   },
@@ -2933,6 +3063,10 @@
     {
      "retailer": "Sportsman's Outdoor Superstore",
      "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/358743/3292/huxwrx-flow-556-ti-suppressor-with-flow-through-technology"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/suppressor-accessories/huxwrx-safety-co-flow-556-ti-556mm-nato-suppressor-with-12-x-28-flash-hider-black-cerakote/p/1983611"
     }
    ]
   },
@@ -2958,6 +3092,10 @@
     {
      "retailer": "AR15Discounts",
      "url": "https://ar15discounts.com/products/cgs-hyperion-7-62mm-qd-suppressor-black/"
+    },
+    {
+     "retailer": "Charlie's Custom Clones",
+     "url": "https://charliescustomclones.com/cgs-hyperion-7-62-titanium-suppressor/"
     }
    ]
   },
@@ -3004,6 +3142,18 @@
     {
      "retailer": "Right To Bear",
      "url": "https://www.righttobear.com/vorte-pro-e-tended-30mm-cantilever-mount-1-44/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/scope-rings-bases/vortex-optics-30mm20-moa-precision-extended-cantilever-mount/p/1623824"
+    },
+    {
+     "retailer": "Charlie's Custom Clones",
+     "url": "https://charliescustomclones.com/vortex-precision-series-extended-cantilever-mount-30mm-black/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/vortex-precision-extended-cantilever-mount/"
     }
    ]
   },
@@ -3299,6 +3449,10 @@
     {
      "retailer": "Big Tex Ordnance",
      "url": "https://www.bigtexordnance.com/product/surefire-m300-ultra-scout-light-led-weaponlight-tailcap-switch-only-m600u-z68-500-lumens/"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/surefire-mini-scout-light-pro-weaponlight-white-led-500-lumens-123a-battery-m-lok-picatinny-mount-aluminum-black/fc-084871329224.html"
     }
    ]
   },
@@ -3458,6 +3612,10 @@
     {
      "retailer": "Weapon Outfitters",
      "url": "https://www.weaponoutfitters.com/unity-axon-sl-surefire.html"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/weapon-lights/unity-tactical-axon-weapon-light-switch-black/p/1858223"
     }
    ]
   },
@@ -3500,6 +3658,10 @@
     {
      "retailer": "Weapon Outfitters",
      "url": "https://www.weaponoutfitters.com/unity-axon-sync.html"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/weapon-lights/unity-tactical-axon-weapon-light-switch-black/p/1858223"
     }
    ]
   },
@@ -3513,6 +3675,10 @@
     {
      "retailer": "Bauer Precision",
      "url": "https://www.bauer-precision.com/unity-tactical-modbutton-lite-crane-4-5-black/"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/unity-tactical-modbutton-lite-switch-for-surefire-light-4.5-cable-black/fc-810007880525.html"
     }
    ]
   },
@@ -3717,6 +3883,10 @@
     {
      "retailer": "Big Tex Ordnance",
      "url": "https://www.bigtexordnance.com/product/steiner-dbal-i2-dual-beam-aiming-laser-intelligent-9007/"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/steiner-dbal-d2-civilian-dual-beam-aiming-laser--ir-laser-green-laser-and-ir-illuminator-black/fc-000381890016.html"
     }
    ]
   },
@@ -4471,6 +4641,10 @@
     {
      "retailer": "Right To Bear",
      "url": "https://www.righttobear.com/aero-precision-low-profile-gas-block-750-lw-aprh101614c/"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/aero-precision-ar-15-low-profile-gas-block-fits-.750-diameter-4140-steel-black/fc-815421028294.html"
     }
    ]
   },
@@ -4584,6 +4758,10 @@
     {
      "retailer": "Right To Bear",
      "url": "https://www.righttobear.com/seekins-precision-select-adjustable-gas-block-11510065/"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/seekins-precision-ar-15-select-adjustable-gas-block-.750-diameter-melonite-coated-matte-black-finish/fc-811452029651.html"
     }
    ]
   },
@@ -4597,6 +4775,10 @@
     {
      "retailer": "Primary Arms",
      "url": "https://www.primaryarms.com/slr-rifleworks-sentry-7-set-screw-adjustable-gas-block-.750"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/slr-rifleworks-sentry-7-clamp-premium-adjustable-g-sa7-cm/"
     }
    ]
   },
@@ -4664,7 +4846,20 @@
    "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
    "opts": {
     "gas_tube_length": "Carbine"
-   }
+   },
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
+     "opts": {
+      "gas_tube_length": "Carbine"
+     }
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/aero-precision-carbine-length-gas-tube-9.80-stainless-steel/fc-815421020601.html"
+    }
+   ]
   },
   "aero-gt-mid": {
    "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
@@ -4701,7 +4896,20 @@
    "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
    "opts": {
     "gas_tube_length": "Rifle"
-   }
+   },
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
+     "opts": {
+      "gas_tube_length": "Rifle"
+     }
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/aero-precision-rifle-length-gas-tube-15.125-stainless-steel/fc-815421021165.html"
+    }
+   ]
   },
   "at3-lpk-bare": {
    "url": "https://www.stngrusa.com/at3-pro-builder-ar-15-lower-parts-kit-no-grip-or-trigger-assembly/",
@@ -4940,6 +5148,10 @@
     {
      "retailer": "AR15Discounts",
      "url": "https://ar15discounts.com/products/aero-precision-ar-15-mil-spec-carbine-buffer-3oz/"
+    },
+    {
+     "retailer": "Cheaper Than Dirt",
+     "url": "https://www.cheaperthandirt.com/aero-precision-ar-15-carbine-buffer-3oz/fc-840014606542.html"
     }
    ]
   },
@@ -5080,6 +5292,10 @@
     {
      "retailer": "Sportsman's Outdoor Superstore",
      "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345423/aprh100277c/aero-precision-inc-ar-15-rifle-buffer-spring"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-ar15-rifle-buffer-spring/"
     }
    ]
   },
