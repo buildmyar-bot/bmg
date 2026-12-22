@@ -76,14 +76,6 @@
     {
      "retailer": "Sportsman's Warehouse",
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/receivers-lowers/aero-precision-m5-308-anodized-black-stripped-lower-receiver/p/1628379"
-    },
-    {
-     "retailer": "Cheaper Than Dirt",
-     "url": "https://www.cheaperthandirt.com/aero-precision-m5-.308-standard-lower-parts-kit-with-a2-grip/fc-815421020847.html"
-    },
-    {
-     "retailer": "Wing Tactical",
-     "url": "https://www.wingtactical.com/firearm-parts-accessories/aero-precision-m5-308-upper-receiver/"
     }
    ]
   },
@@ -586,10 +578,6 @@
      "url": "https://www.primaryarms.com/magpul-moe-slim-line-carbine-stock-mil-spec-black-mag347-blk"
     },
     {
-     "retailer": "Wing Tactical",
-     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/stocks-accessories/collapsible-stocks/magpul-moe-sl-s-carbine-stock-mil-spec/"
-    },
-    {
      "retailer": "Big Tex Ordnance",
      "url": "https://www.bigtexordnance.com/product/magpul-industries-moe-slim-line-carbine-stock-mil-spec/comment-page-1/"
     },
@@ -650,10 +638,6 @@
     {
      "retailer": "Wing Tactical",
      "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/stocks-accessories/collapsible-stocks/magpul-moe-sl-k-carbine-stock-mil-spec/"
-    },
-    {
-     "retailer": "Mile High Shooting",
-     "url": "https://www.milehighshooting.com/magpul-moe-sl-carbine-stock-mil-spec/"
     }
    ]
   },
@@ -671,10 +655,6 @@
     {
      "retailer": "Wing Tactical",
      "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/stocks-accessories/bravo-company-bcmgunfighter-mod-0-stock/"
-    },
-    {
-     "retailer": "Sportsman's Outdoor Superstore",
-     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346599/bcmgfskmod0fde/bravo-company-ar-mod-0-stock-tube-kit-"
     },
     {
      "retailer": "Freedom Trading",
@@ -1300,10 +1280,6 @@
     {
      "retailer": "Right To Bear",
      "url": "https://www.righttobear.com/vortex-strike-eagle-1-6x24-ar-bdc3-moa/"
-    },
-    {
-     "retailer": "Big Tex Ordnance",
-     "url": "https://www.bigtexordnance.com/product/vortex-strike-eagle-1-8x24-30mm-tube-se-1824-2/"
     }
    ]
   },
@@ -1471,10 +1447,6 @@
     {
      "retailer": "Primary Arms",
      "url": "https://www.primaryarms.com/bravo-company-manufacturing-grip-mod-4-black"
-    },
-    {
-     "retailer": "Sportsman's Outdoor Superstore",
-     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/384115/bcmgfgmod4jcblk/bravo-company-jack-carr-mod-4-ar-15-pistol-grip---black"
     }
    ]
   },
@@ -1492,10 +1464,6 @@
     {
      "retailer": "AR15Discounts",
      "url": "https://ar15discounts.com/products/ballistic-advantage-ar-15-stripped-enhanced-lower-receiver/"
-    },
-    {
-     "retailer": "Cheaper Than Dirt",
-     "url": "https://www.cheaperthandirt.com/ballistic-advantage-modern-series-ar-15-16-barrel-5.56-nato-mid-length-hbar-chrome-lined-qpq-black/fc-819747020291.html"
     }
    ]
   },
@@ -1961,14 +1929,6 @@
     {
      "retailer": "Primary Arms",
      "url": "https://www.primaryarms.com/MAG653-BLK"
-    },
-    {
-     "retailer": "Big Tex Ordnance",
-     "url": "https://www.bigtexordnance.com/product/magpul-industries-moe-slim-line-carbine-stock-mil-spec/comment-page-1/"
-    },
-    {
-     "retailer": "Mile High Shooting",
-     "url": "https://www.milehighshooting.com/magpul-moe-sl-carbine-stock-mil-spec/"
     },
     {
      "retailer": "Right To Bear",
@@ -2630,10 +2590,6 @@
     {
      "retailer": "Mile High Shooting",
      "url": "https://www.milehighshooting.com/surefire-socom-3-prong-flash-hider-5-56-1-2x28/"
-    },
-    {
-     "retailer": "Charlie's Custom Clones",
-     "url": "https://charliescustomclones.com/surefire-3-prong-7-62mm-flash-hider-socom-fits-rc2-suppressors/"
     }
    ]
   },
@@ -3470,10 +3426,6 @@
     {
      "retailer": "Big Tex Ordnance",
      "url": "https://www.bigtexordnance.com/product/cloud-defensive-rein-2-0/"
-    },
-    {
-     "retailer": "AT3 Tactical",
-     "url": "https://www.at3tactical.com/products/cloud-defensive-rein-micro-3-0-weapon-light-1000-lumens-multiple-color-options"
     }
    ]
   },
@@ -4606,10 +4558,6 @@
      "url": "https://www.primaryarms.com/bravo-company-mfg-low-profile-gas-block-625-set-screw-style-bcm-lgb-625"
     },
     {
-     "retailer": "Wing Tactical",
-     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/gas-systems/gas-blocks/bravo-company-625-low-profile-gas-block/"
-    },
-    {
      "retailer": "Big Tex Ordnance",
      "url": "https://www.bigtexordnance.com/product/bcm-low-profile-gas-block-6-25-black/"
     },
@@ -4633,14 +4581,6 @@
     {
      "retailer": "Aero Precision",
      "url": "https://www.aeroprecisionusa.com/750-low-profile-gas-block"
-    },
-    {
-     "retailer": "AR15Discounts",
-     "url": "https://ar15discounts.com/products/aero-precision-low-profile-750-adjustable-gas-block-nitride/"
-    },
-    {
-     "retailer": "Right To Bear",
-     "url": "https://www.righttobear.com/aero-precision-low-profile-gas-block-750-lw-aprh101614c/"
     },
     {
      "retailer": "Cheaper Than Dirt",
@@ -4771,14 +4711,6 @@
     {
      "retailer": "SLR Rifleworks",
      "url": "https://slrrifleworks.com/slr-jet-adjustable-gas-block/"
-    },
-    {
-     "retailer": "Primary Arms",
-     "url": "https://www.primaryarms.com/slr-rifleworks-sentry-7-set-screw-adjustable-gas-block-.750"
-    },
-    {
-     "retailer": "Right To Bear",
-     "url": "https://www.righttobear.com/slr-rifleworks-sentry-7-clamp-premium-adjustable-g-sa7-cm/"
     }
    ]
   },
@@ -5069,14 +5001,6 @@
     {
      "retailer": "AR15Discounts",
      "url": "https://ar15discounts.com/products/kak-ar-15-mil-spec-carbine-buffer-tube-receiver-extension-kit/"
-    },
-    {
-     "retailer": "Sportsman's Outdoor Superstore",
-     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/369519/5150604001/kak-industry-a5-style-ar15-buffer-tube-9-position-black"
-    },
-    {
-     "retailer": "AT3 Tactical",
-     "url": "https://www.at3tactical.com/products/kak-industry-k-spec-enhanced-ar-15-buffer-with-flatwire-spring"
     }
    ]
   },
@@ -5120,14 +5044,6 @@
     {
      "retailer": "KAK Industry",
      "url": "https://kakindustry.com/a2-standard-rifle-buffer-tube"
-    },
-    {
-     "retailer": "Wing Tactical",
-     "url": "https://www.wingtactical.com/firearm-parts-accessories/kak-industry-ar-15-retro-rifle-length-a2-buffer/"
-    },
-    {
-     "retailer": "Sportsman's Outdoor Superstore",
-     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/369519/5150604001/kak-industry-a5-style-ar15-buffer-tube-9-position-black"
     }
    ]
   },
