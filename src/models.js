@@ -1018,6 +1018,16 @@ function buildModels(K){
   const stockGlb = (key, rifle) => { const sx = glbPart(key, 'polymer', {rubber:'rubber', steel:'nitride', knob:'knurlBlack'}); if (!sx) return null; const g = G(); bufferTube(g, rifle); g.add(sx); return g; };
   for (const [id, key, rifle] of [['magpul-ctr','stocks_ctr',0],['magpul-str','stocks_str',0],['magpul-sl-k','stocks_slk',0],['bcm-stock-mod0','stocks_mod0',0],['bcm-stock-mod3','stocks_mod3',0],
       ['magpul-moe-sl-s','stocks_sls',0],['magpul-prs-g3','stocks_prs',1],['aero-a2-stock','stocks_a2',1]]) { const old = OBJ[id]; OBJ[id] = () => stockGlb(key, rifle) || old(); }
+  // v41 muzzle device GLBs (Blender, blender/muzzles_detail_v41.py; Aero A2 + BCM A2 share muzzles_a2). The procedural models above stay as the fallback until a GLB has loaded.
+  const muzzleGlb = (key, fin) => glbPart('muzzles_' + key, fin, {body: fin, pin: 'phosphate'});
+  for (const [id, key, fin] of [
+    ['sf-warcomp-556','warcomp556','dlc'], ['sf-warcomp-762','warcomp762','dlc'], ['sf-socom-3prong','sf3p','dlc'],
+    ['bcm-comp-mod0','bcm0','nitride'], ['bcm-comp-mod2','bcm2','nitride'], ['bcm-comp-mod4','bcm4','nitride'],
+    ['aero-a2','a2','phosphate'], ['bcm-a2-fh','a2','phosphate'], ['dd-fs','ddfs','nitride'],
+    ['deadair-keymo-gov','keymo','nitride'], ['rugged-m2','m2','nitride'], ['rugged-r3','r3','nitride'],
+    ['hux-fhqd-556','huxfh','nitride'], ['hux-mbqd-556','huxmb','nitride'],
+    ['sico-asr-fh-556','asr','nitride'], ['kac-qdc-fe','kac','phosphate'],
+  ]) { const old = OBJ[id]; OBJ[id] = () => muzzleGlb(key, fin) || old(); }
   // per-lower frame overrides (view3d frame()): where this receiver's magwell and selector really are
   OBJ.frames = {'aero-m4e1-lower': {mag:[5.19,-0.62], magFoot:[1.30, 1.90], sel:[1.35,-1.18]}};
   return OBJ;

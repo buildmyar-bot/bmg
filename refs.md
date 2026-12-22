@@ -1122,3 +1122,21 @@ Catalog: 16 muzzle devices (src/template.html `muzzle` slot). Diameters are not 
 Findings: catalog `spec.length` differs from the published length for SF3P (2.3 vs 2.6), KeyMo GOV (2.2 vs 2.70), R3 (2.0 vs 1.9), HUX MB-QD (2.2 vs 2.3), ASR FH (2.1 vs 2.46) and KAC QDC (2.4 vs 2.15). The mockups use the published lengths. Catalog lengths not changed in this pass.
 Approx sub-dimensions (photo-fitted): SOCOM flange OD/length, wrench-flat depth, port sizes, tine gap widths, QD thread ridge pitch, HUX collar steps, ASR ratchet teeth, KAC collar holes.
 Compare sheets: previews/v41_rough/muzzles_compare_1..4.png and muzzles_mounted_1..2.png.
+
+## v41 detail pass: muzzle devices (branch muzzles-v41, blender/muzzles_detail_v41.py; wired into assets/muzzles_*.glb & models/muzzles_*.glb)
+Built on the approved v41 rough shapes with Chad's Rugged M2 tweak (shortened from 1.9 in to 1.30 in overall length; catalog `spec.length` in `src/template.html` updated to `1.3` to match Silencer Shop's 1.3 in spec). Aero Precision A2 and BCM A2 share `assets/muzzles_a2.glb` (15 meshopt-compressed GLBs covering all 16 catalog muzzle devices). Procedural models remain in `src/models.js` as lazy-load fallbacks. No brand logos or trademark text.
+
+Detail pass additions:
+- **All 16 devices:** chamfered rear/front faces and major steps, rear thread socket (0.55 in deep; 0.52 in on compact M2), realistic bore/wall thickness, smooth normals with crisp creases, and app PBR finishes (`dlc`, `nitride`, `phosphate`). Verified zero clipping or peeking under all 9 compatible v40 QD suppressors.
+- **SureFire WARCOMP 5.56 / 7.62 & SOCOM 3-Prong:** 6 o'clock SOCOM flange alignment notch, chamfered wrench flats, neutral-timed staggered upper/side comp ports on WARCOMP (no ground blast), dual labyrinth seal grooves on SF3P, bevelled tine tips.
+- **BCM Mod 0 / Mod 2 / Mod 4:** rear wrench flats on Mod 0 & Mod 2, circumferential relief grooves on Mod 0 & Mod 2, bevelled side/top windows on Mod 2, forward side scoops + dual top comp ports on Mod 4.
+- **Aero A2 & BCM A2 (shared `muzzles_a2`):** 3/4" rear wrench flats, grenade-ring grooves, 5 slots with closed 6 o'clock bottom, front retention ring.
+- **Daniel Defense Flash Suppressor:** chamfered rear hex, 5 longitudinal flats between 5 slots (closed bottom), scalloped front rim.
+- **Dead Air KeyMo GOV:** chamfered rear hex, 5 ACME QD thread ridges, 3 flat-faced open prongs with longitudinal outer flutes.
+- **Rugged M2 Brake (1.30 in) & R3:** chamfered rear hex, Dual-Taper rear/front lock tapers + 4 thread ridges; M2 shortened to 1.30 in with compact ported/scalloped nose (6 round ports alternating with 6 oval scallops); R3 keeps 1.90 in with 3 flat-faced prongs.
+- **HUXWRX FH-QD & MB-QD 556:** rear hex, threaded HUX QD collar, 3 helical slots + front groove on FH-QD; 4 side ports per side + 3 top comp ports on MB-QD.
+- **SilencerCo ASR FH 556:** 36-tooth rear ratchet ring, 4 ACME external thread ridges, 3 flat-faced open prongs.
+- **KAC 5.56 QDC 3-Prong:** QDC collar with 8 locking dimples/holes + bottom index pin, wrench flats behind 3 open prongs.
+
+Triangle counts (raw) & meshopt GLB sizes: warcomp556 3,894 (26.9 KB); warcomp762 3,824 (26.8 KB); sf3p 3,849 (28.6 KB); bcm0 4,753 (35.1 KB); bcm2 3,584 (23.6 KB); bcm4 2,703 (17.9 KB); a2 3,470 (22.9 KB); ddfs 2,748 (20.0 KB); keymo 6,523 (40.5 KB); m2 6,454 (44.8 KB); r3 5,141 (32.5 KB); huxfh 6,466 (42.5 KB); huxmb 6,072 (37.0 KB); asr 5,688 (36.7 KB); kac 2,734 (20.2 KB). Total: 15 GLBs, 456.1 KB.
+Final compare sheets: previews/v41_final/muzzles_final_1..4.png, muzzles_mounted_final_1..2.png, and muzzles_suppressor_check.png (not in git).
