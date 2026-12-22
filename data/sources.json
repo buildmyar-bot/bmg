@@ -1,842 +1,1670 @@
 {
-  "_note": "One entry per part id. url = exact product page. track:false = shown with a link but never price-checked. opts picks a variant on configurable Aero pages. links = optional extra retailer pages for a part: [{retailer, url, opts?}]; the first entry must equal url (the baseline, always checked). Extra stores are also found automatically (see tools/discover.py, data/retailers.json).",
-  "parts": {
-    "aero-m4e1-lower": {
-      "url": "https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black"
-    },
-    "bcm-lower": {
-      "url": "https://www.bauer-precision.com/bcm-complete-lower-receiver-group-gunfighter-stock-mod-0/"
-    },
-    "psa-lower": {
-      "url": "https://palmettostatearmory.com/psa-stealth-lower.html"
-    },
-    "aero-m5-lower": {
-      "url": "https://www.aeroprecisionusa.com/m5-308-stripped-lower-receiver-anodized-black"
-    },
-    "aero-m4e1-thr": {
-      "url": "https://www.aeroprecisionusa.com/m4e1-threaded-stripped-upper-receiver-anodized-black"
-    },
-    "aero-m4e1-enh": {
-      "url": "https://www.aeroprecisionusa.com/ar15-m4e1-enhanced-upper-receiver-stripped"
-    },
-    "aero-ar15-upper": {
-      "url": "https://www.aeroprecisionusa.com/ar15-stripped-upper-receiver-anodized-black"
-    },
-    "bcm-upper": {
-      "url": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/"
-    },
-    "aero-m5-upper": {
-      "url": "https://www.aeroprecisionusa.com/m5-stripped-upper-receiver-anodized"
-    },
-    "bcm-16-mid": {
-      "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-barrel-stripped/"
-    },
-    "bcm-16-mid-elw-bfh": {
-      "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-enhanced-light-weight-barrel-stripped-625/"
-    },
-    "bcm-16-m4": {
-      "url": "https://bravocompanyusa.com/bcm-standard-16-m4-barrel-stripped/"
-    },
-    "bcm-11-5": {
-      "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-barrel-stripped-nfa/"
-    },
-    "ba-18-rifle": {
-      "url": "https://www.ballisticadvantage.com/18-223-wylde-spr-stainless-steel-rifle-length-ar-15-barrel-w-ops-12-premium-series.html"
-    },
-    "aero-m5-16": {
-      "url": "https://www.aeroprecisionusa.com/308-16-cmv-mid-barrel"
-    },
-    "geissele-mk16-13": {
-      "url": "https://geissele.com/13-5-super-modular-rail-mk16-m-lokr.html"
-    },
-    "geissele-mk16-9": {
-      "url": "https://geissele.com/9-3-super-modular-rail-mk16-m-lokr.html"
-    },
-    "bcm-raider-m13": {
-      "url": "https://bravocompanyusa.com/bcm-raider-m13-rail-m-lok-compatible-mounting-slots/"
-    },
-    "bcm-mcmr-13": {
-      "url": "https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/",
-      "links": [
-        {
-          "retailer": "Bravo Company USA",
-          "url": "https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/"
-        },
-        {
-          "retailer": "Bauer Precision",
-          "url": "https://www.bauer-precision.com/bcm-mcmr-13-m-lok-compatible-modular-rail/"
-        }
-      ]
-    },
-    "aero-atlas-s1-15": {
-      "url": "https://www.aeroprecisionusa.com/ar15-s-one-mlok-handguard",
-      "opts": {
-        "finish": "Anodized Black",
-        "handguard_length": "15\""
-      }
-    },
-    "aero-enh-15": {
-      "url": "https://www.aeroprecisionusa.com/ar15-enhanced-mlok-handguards",
-      "opts": {
-        "finish": "Anodized Black",
-        "handguard_length": "15\"",
-        "bar_barrel_nut": "No, I am attaching this to an enhanced upper"
-      }
-    },
-    "sf-warcomp-556": {
-      "url": "https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-556-1%2F2-28"
-    },
-    "bcm-comp-mod0": {
-      "url": "https://bravocompanyusa.com/bcm-compensator-mod-0-5-56/"
-    },
-    "aero-a2": {
-      "url": "https://www.aeroprecisionusa.com/ar15-a2-flash-hider"
-    },
-    "sf-warcomp-762": {
-      "url": "https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-762-5%2F8-24"
-    },
-    "magpul-moe-sl": {
-      "url": "https://magpul.com/moe-sl-carbine-stock-mil-spec.html",
-      "links": [
-        {
-          "retailer": "Magpul",
-          "url": "https://magpul.com/moe-sl-carbine-stock-mil-spec.html"
-        },
-        {
-          "retailer": "Bauer Precision",
-          "url": "https://www.bauer-precision.com/magpul-moe-sl-carbine-stock-mil-spec/"
-        }
-      ]
-    },
-    "magpul-ctr": {
-      "url": "https://magpul.com/ctr-carbine-stock-mil-spec.html"
-    },
-    "magpul-sl-k": {
-      "url": "https://magpul.com/moe-sl-k-stock-mil-spec.html"
-    },
-    "bcm-stock-mod0": {
-      "url": "https://bravocompanyusa.com/bcm-stock-mod-0-black/"
-    },
-    "magpul-prs-g3": {
-      "url": "https://magpul.com/prs-gen3-precision-adjustable-stock.html"
-    },
-    "bcm-grip-mod3": {
-      "url": "https://bravocompanyusa.com/bcm-grip-mod-3-black/"
-    },
-    "magpul-moe-grip": {
-      "url": "https://magpul.com/moe-grip-ar15-m4.html"
-    },
-    "magpul-k2": {
-      "url": "https://magpul.com/moe-k2-grip-ar15-m4.html"
-    },
-    "dd-grip": {
-      "url": "https://danieldefense.com/daniel-defense-pistol-grip-black.html"
-    },
-    "geissele-ssae": {
-      "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger.html"
-    },
-    "geissele-ssa": {
-      "url": "https://geissele.com/super-semi-automatic-ssar-trigger.html"
-    },
-    "geissele-ssae-lp": {
-      "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger-large-pin.html"
-    },
-    "alg-act": {
-      "url": "https://geissele.com/alg-combat-trigger-act.html"
-    },
-    "bcm-bcg": {
-      "url": "https://bravocompanyusa.com/bcm-bolt-carrier-group-mpi-auto/"
-    },
-    "aero-bcg": {
-      "url": "https://www.aeroprecisionusa.com/ar15-556-bolt-carrier-group"
-    },
-    "toolcraft-bcg": {
-      "url": "https://dirtybirdusa.com/products/toolcraft-223-5-56-300-blk-m16-profile-bolt-carrier-group-black-nitride/"
-    },
-    "aero-m5-bcg": {
-      "url": "https://www.aeroprecisionusa.com/308-bcg-black-nitride"
-    },
-    "radian-raptor": {
-      "url": "https://radianweapons.com/product/raptor"
-    },
-    "radian-raptor-lt": {
-      "url": "https://radianweapons.com/product/raptor-lt"
-    },
-    "bcm-ch-mod4": {
-      "url": "https://bravocompanyusa.com/bcm-asymmetric-mk2-charging-handle-medium-latch-5-56mm-223/"
-    },
-    "geissele-ach": {
-      "url": "https://geissele.com/airborne-charging-handle-ach.html"
-    },
-    "aimpoint-pro-lrp": {
-      "url": "https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-lrp-mount/"
-    },
-    "aimpoint-pro-fast": {
-      "url": "https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/"
-    },
-    "holosun-510c": {
-      "url": "https://www.holosun.com/products/hs510c"
-    },
-    "vortex-se16": {
-      "url": "https://vortexoptics.com/vortex-strike-eagle-1-6x24-ar-bdc3.html"
-    },
-    "vortex-spitfire3": {
-      "url": "https://vortexoptics.com/spitfire-hd-gen-ii-3x-prism-scope.html"
-    },
-    "pmag30-window": {
-      "url": "https://magpul.com/pmag-30-ar-m4-gen-m3-window.html"
-    },
-    "pmag30": {
-      "url": "https://magpul.com/pmag-30-ar-m4-gen-m3.html",
-      "links": [
-        {
-          "retailer": "Magpul",
-          "url": "https://magpul.com/pmag-30-ar-m4-gen-m3.html"
-        },
-        {
-          "retailer": "Primary Arms",
-          "url": "https://www.primaryarms.com/magpul-pmag-30-ar15-m4-gen-m3-5.56-nato-magazine-black-polymer"
-        }
-      ]
-    },
-    "lancer-l5awm": {
-      "url": "https://lancer-systems.com/product/l5awm-30-magazine/"
-    },
-    "pmag20-lr": {
-      "url": "https://magpul.com/pmag-20-lr-sr-gen-m3.html"
-    },
-    "bcm-pnt": {
-      "url": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/"
-    },
-    "bcm-grip-mod4": {
-      "url": "https://bravocompanyusa.com/bcm-grip-mod-4-black/"
-    },
-    "ba-lower": {
-      "url": "https://www.ballisticadvantage.com/ar15-lower-receiver.html"
-    },
-    "ba-enh-lower": {
-      "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-lower-receiver.html"
-    },
-    "ba-enh-upper": {
-      "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-upper-receiver.html"
-    },
-    "bcm-urg-16-mid-mcmr15": {
-      "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-upper-receiver-group-w-bcm-mcmr-15-handguard/"
-    },
-    "bcm-urg-bfh-16-mid-mcmr15": {
-      "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-upper-receiver-group-w-mcmr-15-handguard/"
-    },
-    "bcm-urg-14-5-mid-mcmr13": {
-      "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-upper-receiver-group-w-mcmr-13-handguard/"
-    },
-    "bcm-urg-11-5-mcmr10": {
-      "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-upper-receiver-group-w-bcm-mcmr-10-handguard/"
-    },
-    "aero-urg-m4e1-rone": {
-      "url": "https://www.aeroprecisionusa.com/m4e1-threaded-16in-556-mid-length-complete-upper-atlas-rone",
-      "opts": {
-        "finish": "Anodized Black",
-        "rifle_handguard": "15\" M-LOK"
-      }
-    },
-    "dd-urg-ddm4v7": {
-      "url": "https://danieldefense.com/ddm4-v7-upper-receiver-group.html",
-      "track": false
-    },
-    "bcm-14-5-mid": {
-      "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-barrel-stripped/"
-    },
-    "bcm-bfh-16-mid": {
-      "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-barrel-stripped/"
-    },
-    "aero-16-mid-556": {
-      "url": "https://www.aeroprecisionusa.com/556-16-mid-cmv-barrel"
-    },
-    "aero-11-5-gov": {
-      "url": "https://www.aeroprecisionusa.com/11-5-5-56-government-profile-cmv-barrel-carbine-length"
-    },
-    "ba-10-5-gov": {
-      "url": "https://www.ballisticadvantage.com/10-5-5-56-government-profile-carbine-length-ar-15-barrel-modern-series.html"
-    },
-    "dd-16-gov": {
-      "url": "https://danieldefense.com/16-5-56mm-1-7-gov-profile.html",
-      "track": false
-    },
-    "bcm-mcmr-15": {
-      "url": "https://bravocompanyusa.com/bcm-mcmr-15-m-lok-compatible-modular-rail/"
-    },
-    "bcm-mcmr-10": {
-      "url": "https://bravocompanyusa.com/bcm-mcmr-10-m-lok-compatible-modular-rail/"
-    },
-    "aero-r-one-15": {
-      "url": "https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard",
-      "opts": {
-        "finish": "Anodized Black",
-        "handguard_length": "15\""
-      }
-    },
-    "aero-r-one-12-7": {
-      "url": "https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard",
-      "opts": {
-        "finish": "Anodized Black",
-        "handguard_length": "12.7\""
-      }
-    },
-    "aero-r-one-10-3": {
-      "url": "https://www.aeroprecisionusa.com/ar15-10-3-atlas-r-one-m-lok-handguard-anodized-black"
-    },
-    "dd-mfr-15": {
-      "url": "https://danieldefense.com/mfrtm-15-0-m-lokr-rail.html",
-      "track": false
-    },
-    "bcm-a2-fh": {
-      "url": "https://bravocompanyusa.com/flash-hider-a2/"
-    },
-    "bcm-comp-mod2": {
-      "url": "https://bravocompanyusa.com/bcm-compensator-mod-2-5-56/"
-    },
-    "bcm-comp-mod4": {
-      "url": "https://bravocompanyusa.com/bcm-compensator-mod-4-5-56/"
-    },
-    "dd-fs": {
-      "url": "https://danieldefense.com/daniel-defense-flash-suppressor-assembly.html",
-      "track": false
-    },
-    "bcm-stock-mod3": {
-      "url": "https://bravocompanyusa.com/bcm-stock-mod-3-black/"
-    },
-    "magpul-str": {
-      "url": "https://magpul.com/str-carbine-stock-mil-spec.html"
-    },
-    "magpul-moe-sl-s": {
-      "url": "https://magpul.com/moe-sl-s-carbine-stock-mil-spec.html"
-    },
-    "aero-a2-stock": {
-      "url": "https://www.aeroprecisionusa.com/a2-fixed-buttstock-black"
-    },
-    "bcm-grip-mod2": {
-      "url": "https://bravocompanyusa.com/bcm-grip-mod-2-modular-black/"
-    },
-    "bcm-jc-mod4": {
-      "url": "https://bravocompanyusa.com/bcm-jack-carr-mod-4-pistol-grip-black/"
-    },
-    "magpul-moe-sl-grip": {
-      "url": "https://magpul.com/moeslgrip-ar15-m4.html"
-    },
-    "magpul-k2-plus": {
-      "url": "https://magpul.com/moe-k2-plus-grip-ar15-m4.html"
-    },
-    "geissele-g2s": {
-      "url": "https://www.aeroprecisionusa.com/geissele-2-stage-trigger"
-    },
-    "geissele-s3g": {
-      "url": "https://www.aeroprecisionusa.com/geissele-super-3-gun-s3g-trigger"
-    },
-    "alg-qms": {
-      "url": "https://www.aeroprecisionusa.com/alg-defense-quality-mil-spec-trigger-qms"
-    },
-    "bcm-ast-bcg": {
-      "url": "https://bravocompanyusa.com/bcm-ast-bolt-carrier-group-mpi-auto/"
-    },
-    "dd-bcg": {
-      "url": "https://danieldefense.com/complete-bolt-carrier-group.html",
-      "track": false
-    },
-    "aero-ch": {
-      "url": "https://www.aeroprecisionusa.com/ar15-charging-handle"
-    },
-    "aero-ch-ambi": {
-      "url": "https://www.aeroprecisionusa.com/ar15-ambi-charging-handle"
-    },
-    "aero-breach-ambi": {
-      "url": "https://www.aeroprecisionusa.com/ar15-breach-ambi-charging-handle-w-small-lever-black"
-    },
-    "bcm-ch-ambi-mk2": {
-      "url": "https://bravocompanyusa.com/bcm-ambidextrous-mk2-charging-handle-medium-latch-5-56mm-223/",
-      "links": [
-        {
-          "retailer": "Bravo Company USA",
-          "url": "https://bravocompanyusa.com/bcm-ambidextrous-mk2-charging-handle-medium-latch-5-56mm-223/"
-        },
-        {
-          "retailer": "Primary Arms",
-          "url": "https://www.primaryarms.com/bravo-company-manufacturing-gunfighter-mk2-ambidextrous-charging-handle-medium-latch"
-        }
-      ]
-    },
-    "dd-grip-n-rip": {
-      "url": "https://danieldefense.com/grip-n-rip-ar15-charging-handle.html",
-      "track": false
-    },
-    "holosun-he510c-gr": {
-      "url": "https://www.holosun.com/products/he510c-gr"
-    },
-    "vortex-se18": {
-      "url": "https://vortexoptics.com/vortex-strike-eagle-1-8x24-ar-bdc3.html"
-    },
-    "vortex-pst16": {
-      "url": "https://vortexoptics.com/vortex-viper-pst-gen-2-1-6x24-riflescope.html"
-    },
-    "vortex-venom16": {
-      "url": "https://vortexoptics.com/riflescopes-venom-1-6x24.html"
-    },
-    "vortex-razor-g3": {
-      "url": "https://vortexoptics.com/vortex-razor-hd-gen-iii-1-10x24-riflescope.html"
-    },
-    "pmag40": {
-      "url": "https://magpul.com/pmag-40-ar-m4-gen-m3.html"
-    },
-    "pmag20": {
-      "url": "https://magpul.com/pmag-20-ar-m4-gen-m3.html"
-    },
-    "pmag10": {
-      "url": "https://magpul.com/pmag-10-ar-m4-gen-m3.html"
-    },
-    "pmag-d60": {
-      "url": "https://magpul.com/pmag-d-60-ar-m4-gen-m3.html"
-    },
-    "sf-socom-3prong": {
-      "url": "https://www.surefire.com/socom-3-prong-flash-hider/"
-    },
-    "deadair-keymo-gov": {
-      "url": "https://deadairsilencers.com/keymo-gov-flash-hider/"
-    },
-    "rugged-m2": {
-      "url": "https://www.ruggedsuppressors.com/m2-brake"
-    },
-    "rugged-r3": {
-      "url": "https://www.ruggedsuppressors.com/5-56-r3-flash-mitigation-system"
-    },
-    "hux-fhqd-556": {
-      "url": "https://huxwrx.com/flash-hider-qd-556-1-2x28/"
-    },
-    "hux-mbqd-556": {
-      "url": "https://huxwrx.com/muzzle-brake-qd-556-1-2x28/"
-    },
-    "sico-asr-fh-556": {
-      "url": "https://www.silencershop.com/silencerco-asr-flash-hider.html",
-      "track": false
-    },
-    "radian-talon": {
-      "url": "https://radianweapons.com/product/talon-4590-2-lever-kit"
-    },
-    "bad-elite-ambi": {
-      "url": "https://battlearmsdevelopment.com/shop/bad-ass-elite-bad-ass-elite-ambidextrous-safety-selector-kit-lightweight-billet-aluminum-standard-and-short-levers-reversible-9060-degrees-with-fiber-optic-channel-299"
-    },
-    "fcd-sf50q": {
-      "url": "https://www.forwardcontrolsdesign.com/SF-50Q-50-degree-single-sided-semi-auto-safety-Q-offset-lever_p_659.html"
-    },
-    "fcd-sf90": {
-      "url": "https://www.forwardcontrolsdesign.com/SF-90-single-sided-semi-auto-safety-non-offset-lever_p_660.html"
-    },
-    "sf-socom556-rc2": {
-      "url": "https://www.surefire.com/socom556-rc2/"
-    },
-    "sf-socom556-mini2": {
-      "url": "https://www.surefire.com/socom556-mini2/"
-    },
-    "sf-socom556-sb2": {
-      "url": "https://www.surefire.com/socom556-sb2/"
-    },
-    "sf-socom556-rc4": {
-      "url": "https://www.surefire.com/socom556-rc4/"
-    },
-    "deadair-sandman-s": {
-      "url": "https://deadairsilencers.com/silencers/sandman-s/"
-    },
-    "deadair-sandman-l": {
-      "url": "https://deadairsilencers.com/silencers/sandman-l/"
-    },
-    "rugged-razor556": {
-      "url": "https://www.ruggedsuppressors.com/razor556tm"
-    },
-    "hux-flow556ti": {
-      "url": "https://huxwrx.com/flow-556-ti"
-    },
-    "sico-omega300": {
-      "url": "https://silencerco.com/silencers/omega-300/",
-      "track": false
-    },
-    "sico-saker556-asr": {
-      "url": "https://www.silencershop.com/silencerco-saker-556-asr.html",
-      "track": false
-    },
-    "cgs-hyperion": {
-      "url": "https://cgsgroup.com/product/hyperion/"
-    },
-    "unity-fast-lpvo": {
-      "url": "https://unitytactical.com/product/fast-lpvo/"
-    },
-    "vortex-pec30": {
-      "url": "https://vortexoptics.com/precision-extended-cantilever-mount-30-mm-2022.html"
-    },
-    "vortex-pec34": {
-      "url": "https://vortexoptics.com/precision-extended-cantilever-mount-34-mm-2022.html"
-    },
-    "holosun-510c-spacer": {
-      "url": "https://www.holosun.com/products/510c-spacer"
-    },
-    "magpul-mbus3-rear": {
-      "url": "https://magpul.com/mbus-3-sight-rear.html"
-    },
-    "magpul-mbuspro-rear": {
-      "url": "https://magpul.com/mbus-pro-sight-rear.html"
-    },
-    "scalarworks-peak01": {
-      "url": "https://scalarworks.com/shop/iron-sights/peak-01/"
-    },
-    "scalarworks-peak02": {
-      "url": "https://scalarworks.com/shop/iron-sights/peak-02/"
-    },
-    "magpul-mbus3-front": {
-      "url": "https://magpul.com/mbus-3-sight-front.html"
-    },
-    "magpul-mbuspro-front": {
-      "url": "https://magpul.com/mbus-pro-sight-front.html"
-    },
-    "sf-m600df": {
-      "url": "https://www.surefire.com/m600df-scout-light-weaponlight/"
-    },
-    "sf-m640dft-pro": {
-      "url": "https://www.surefire.com/m640dft-pro-turbo-scout-light-pro/"
-    },
-    "sf-m300c": {
-      "url": "https://www.surefire.com/m300c/"
-    },
-    "streamlight-hlx": {
-      "url": "https://www.streamlight.com/products/detail/protac-rail-mount-hl-x",
-      "track": false
-    },
-    "cloud-rein2": {
-      "url": "https://www.bauer-precision.com/cloud-defensive-rein-gen-2-complete-kit-od-green/"
-    },
-    "modlite-okw": {
-      "url": "https://modlite.com/products/modlite-okw-18650-rifle-light-packages",
-      "track": false
-    },
-    "arisaka-inline-mlok": {
-      "url": "https://arisakadefense.com/inline-scout-mount-m-lok/"
-    },
-    "arisaka-offset-mlok": {
-      "url": "https://arisakadefense.com/offset-scout-mount-m-lok/"
-    },
-    "arisaka-inline-pic": {
-      "url": "https://arisakadefense.com/inline-scout-mount-picatinny/"
-    },
-    "sf-m-mlok-s": {
-      "url": "https://www.surefire.com/m-mlok-s-scout-light-pro-m-lok-mount/"
-    },
-    "sf-m-1913-s": {
-      "url": "https://www.surefire.com/m-1913-s-bk-scout-light-pro-picatinny-mount/"
-    },
-    "unity-axon": {
-      "url": "https://unitytactical.com/product/axon/"
-    },
-    "unity-axon-sl": {
-      "url": "https://unitytactical.com/product/axon-sl/"
-    },
-    "unity-axon-xl": {
-      "url": "https://unitytactical.com/product/axon-xl/"
-    },
-    "unity-modbutton-lite": {
-      "url": "https://unitytactical.com/product/modbutton-lite/"
-    },
-    "unity-hot-button": {
-      "url": "https://arisakadefense.com/products/unity-hot-button-rail-mount.html"
-    },
-    "sf-st07": {
-      "url": "https://www.surefire.com/st07/"
-    },
-    "sf-xm07": {
-      "url": "https://www.surefire.com/xm07/"
-    },
-    "sf-ds-sr07": {
-      "url": "https://www.surefire.com/ds-sr07/"
-    },
-    "holosun-le321-gr": {
-      "url": "https://www.holosun.com/products/le321-gr"
-    },
-    "holosun-le221-gr": {
-      "url": "https://www.holosun.com/products/le221-gr"
-    },
-    "holosun-le420-gr": {
-      "url": "https://www.holosun.com/products/le420-gr"
-    },
-    "steiner-dbal-i2": {
-      "url": "https://www.steiner-optics.com/products/dbal-i2"
-    },
-    "magpul-afg-mlok": {
-      "url": "https://magpul.com/m-lok-afg-angled-fore-grip.html"
-    },
-    "magpul-mvg-mlok": {
-      "url": "https://magpul.com/m-lok-mvg-vertical-grip.html"
-    },
-    "magpul-handstop-mlok": {
-      "url": "https://magpul.com/m-lok-handstop-kit.html"
-    },
-    "bcm-vg-mod3-mlok": {
-      "url": "https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/",
-      "links": [
-        {
-          "retailer": "Bravo Company USA",
-          "url": "https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/"
-        },
-        {
-          "retailer": "Primary Arms",
-          "url": "https://www.primaryarms.com/bcm-gunfighter-mod-3-vertical-grip-m-lok-black"
-        }
-      ]
-    },
-    "bcm-kag-mlok": {
-      "url": "https://bravocompanyusa.com/bcm-kag-black-m-lok-compatible/"
-    },
-    "arisaka-handstop-mlok": {
-      "url": "https://arisakadefense.com/hand-stop-m-lok/"
-    },
-    "arisaka-vg-mlok": {
-      "url": "https://arisakadefense.com/vertical-grip-m-lok/"
-    },
-    "magpul-mlok-qd": {
-      "url": "https://magpul.com/m-lok-qd-sling-mount.html"
-    },
-    "bcm-mcmr-sm": {
-      "url": "https://bravocompanyusa.com/bcm-mcmr-sm-quick-detachable-sling-mount-m-lok-compatible/"
-    },
-    "magpul-asap-qd": {
-      "url": "https://magpul.com/asap-qd-ambidextrous-sling-attachment-point.html"
-    },
-    "magpul-mlok-cover-t1": {
-      "url": "https://magpul.com/m-lok-rail-covers-type1.html"
-    },
-    "magpul-mlok-cover-t2": {
-      "url": "https://magpul.com/m-lok-rail-covers-type2.html"
-    },
-    "magpul-ms1": {
-      "url": "https://magpul.com/ms1-sling.html"
-    },
-    "magpul-ms1-qdm": {
-      "url": "https://magpul.com/ms1-qdm-sling.html"
-    },
-    "magpul-ms3-gen2": {
-      "url": "https://magpul.com/ms3-sling-gen-2.html"
-    },
-    "magpul-ms4-qd": {
-      "url": "https://magpul.com/ms4-dual-qd-sling-gen-2.html"
-    },
-    "bfg-vickers": {
-      "url": "https://blueforcegear.com/vickers-sling"
-    },
-    "bfg-vickers-padded": {
-      "url": "https://blueforcegear.com/padded-vickers-sling"
-    },
-    "kac-qdc-fe": {
-      "url": "https://www.knightarmco.com/12813/shop/signature-reduction/muzzle-devices/12-28/556mm-qdc-flash-eliminator-kit"
-    },
-    "kac-mcq1": {
-      "url": "https://www.knightarmco.com/36001/shop/signature-reduction/rifle-suppressors/5-56mm/5-56mm-mcq1"
-    },
-    "kac-30mm-mount": {
-      "url": "https://www.knightarmco.com/1949/shop/sighting/optic-mounts/30mm/30-mm-mount-2"
-    },
-    "kac-34mm-mount": {
-      "url": "https://www.knightarmco.com/1947/shop/sighting/optic-mounts/34mm/34mm-mount-k"
-    },
-    "kac-45-offset": {
-      "url": "https://www.knightarmco.com/12642/shop/sighting/buis/offset/45-offset-folding-micro-sights"
-    },
-    "kac-mlok-scout": {
-      "url": "https://www.knightarmco.com/12402/shop/accessories/control-accessories-m-lok/m-lok-scout-light-mount"
-    },
-    "kac-fwd-grip": {
-      "url": "https://www.knightarmco.com/2009/shop/accessories/mil-std-1913/forward-pistol-grip-k"
-    },
-    "kac-mlok-qd": {
-      "url": "https://www.knightarmco.com/12411/shop/accessories/control-accessories-m-lok/m-lok-sling-mount"
-    },
-    "kac-rail-panel-11": {
-      "url": "https://www.knightarmco.com/2114/shop/accessories/mil-std-1913/11-ribbed-rail-cover-panel"
-    },
-    "bcm-gb-750": {
-      "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-750/"
-    },
-    "bcm-gb-625": {
-      "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-625/"
-    },
-    "aero-gb-750": {
-      "url": "https://www.aeroprecisionusa.com/750-low-profile-gas-block"
-    },
-    "kak-gb-750": {
-      "url": "https://kakindustry.com/steel-750-low-profile-gas-block"
-    },
-    "aero-agb-625": {
-      "url": "https://www.aeroprecisionusa.com/adjustable-gas-block-625-low-profile"
-    },
-    "sa-agb-750": {
-      "url": "https://suparms.com/750-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
-    },
-    "sa-agb-625": {
-      "url": "https://suparms.com/625-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
-    },
-    "seekins-select-750": {
-      "url": "https://seekinsprecision.com/parts/select-gas-block"
-    },
-    "slr-jet-750": {
-      "url": "https://slrrifleworks.com/slr-jet-adjustable-gas-block/"
-    },
-    "slr-sentry7-750": {
-      "url": "https://slrrifleworks.com/sentry-7-clamp-on-adjustable-gas-block/"
-    },
-    "bcm-gt-carbine": {
-      "url": "https://bravocompanyusa.com/gas-tube-carbine-length/"
-    },
-    "bcm-gt-mid": {
-      "url": "https://bravocompanyusa.com/gas-tube-mid-length/"
-    },
-    "bcm-gt-rifle": {
-      "url": "https://bravocompanyusa.com/gas-tube-rifle-length/"
-    },
-    "aero-gt-carbine": {
-      "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
-      "opts": {
-        "gas_tube_length": "Carbine"
-      }
-    },
-    "aero-gt-mid": {
-      "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
-      "opts": {
-        "gas_tube_length": "Mid"
-      }
-    },
-    "aero-gt-rifle": {
-      "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
-      "opts": {
-        "gas_tube_length": "Rifle"
-      }
-    },
-    "at3-lpk-bare": {
-      "url": "https://www.stngrusa.com/at3-pro-builder-ar-15-lower-parts-kit-no-grip-or-trigger-assembly/"
-    },
-    "aero-lpk-moe": {
-      "url": "https://www.aeroprecisionusa.com/ar15-moe-lower-parts-kit-minus-fcg"
-    },
-    "bcm-lpk-enh": {
-      "url": "https://bravocompanyusa.com/bcm-ar-15-enhanced-lower-parts-kit-black/"
-    },
-    "psa-lpk-classic": {
-      "url": "https://palmettostatearmory.com/palmetto-state-armory-classic-lpk-black-6983.html",
-      "track": false
-    },
-    "aero-bt-carbine": {
-      "url": "https://www.aeroprecisionusa.com/carbine-buffer-tube-aero"
-    },
-    "aero-enh-kit": {
-      "url": "https://www.aeroprecisionusa.com/ar15-enhanced-carbine-buffer-kit"
-    },
-    "bcm-hw-kit": {
-      "url": "https://bravocompanyusa.com/bcm-milspec-carbine-stock-hardware-mounting-kit-mil-spec/"
-    },
-    "kak-bt-carbine": {
-      "url": "https://kakindustry.com/mil-spec-carbine-buffer-tube"
-    },
-    "kak-h2-kit": {
-      "url": "https://kakindustry.com/milspec-h2-buffer-tube-kit/"
-    },
-    "kak-bt-a5": {
-      "url": "https://kakindustry.com/a5-style-buffer-tube-9-position/"
-    },
-    "kak-bt-a2": {
-      "url": "https://kakindustry.com/a2-standard-rifle-buffer-tube"
-    },
-    "vltor-a5-kit": {
-      "url": "https://vltor.com/products/re-a5-and-sp-a5"
-    },
-    "luth-commercial": {
-      "url": "https://palmettostatearmory.com/luth-ar-commercial-carbine-buffer-tube-assembly.html",
-      "track": false
-    },
-    "aero-buf-carbine": {
-      "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer"
-    },
-    "bcm-buf-std": {
-      "url": "https://bravocompanyusa.com/carbine-buffer/"
-    },
-    "bcm-buf-h": {
-      "url": "https://bravocompanyusa.com/h-carbine-buffer/"
-    },
-    "kak-buf-h1": {
-      "url": "https://kakindustry.com/h1-carbine-buffer"
-    },
-    "kak-buf-h2": {
-      "url": "https://kakindustry.com/buffer-h2-4-7-oz-carbine-satin-gold-anodize/"
-    },
-    "kak-buf-h3": {
-      "url": "https://kakindustry.com/buffer-h3-5-6-oz-carbine-satin-gold-anodize/"
-    },
-    "aero-buf-rifle": {
-      "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer"
-    },
-    "vltor-a5h1": {
-      "url": "https://vltor.com/products/a5h1"
-    },
-    "vltor-a5h2": {
-      "url": "https://vltor.com/products/a5h2"
-    },
-    "aero-spring-carbine": {
-      "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer-spring"
-    },
-    "bcm-spring-carbine": {
-      "url": "https://bravocompanyusa.com/carbine-action-spring/"
-    },
-    "kak-spring-carbine": {
-      "url": "https://kakindustry.com/ar-15-carbine-buffer-spring"
-    },
-    "aero-spring-rifle": {
-      "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer-spring"
-    },
-    "aero-castle": {
-      "url": "https://www.aeroprecisionusa.com/receiver-extension-lock-nut"
-    },
-    "bcm-castle": {
-      "url": "https://bravocompanyusa.com/receiver-extension-nut-castle-nut/"
-    },
-    "vltor-castle": {
-      "url": "https://vltor.com/products/v2-1069-m3"
-    },
-    "aero-endplate": {
-      "url": "https://www.aeroprecisionusa.com/receiver-extension-end-plate"
-    },
-    "bcm-endplate": {
-      "url": "https://bravocompanyusa.com/receiver-end-plate/"
-    },
-    "bcm-qd-endplate": {
-      "url": "https://bravocompanyusa.com/bcm-qd-end-plate/"
-    },
-    "vltor-lockplate": {
-      "url": "https://vltor.com/products/v2-1069-m1"
-    },
-    "aero-bn-std": {
-      "url": "https://www.aeroprecisionusa.com/ar15-barrel-nut"
-    },
-    "aero-bn-atlas": {
-      "url": "https://www.aeroprecisionusa.com/ar15-atlas-barrel-nut-aluminum"
-    },
-    "aero-bn-bar": {
-      "url": "https://www.aeroprecisionusa.com/ar15-bar-barrel-nut"
-    },
-    "bcm-crush-556": {
-      "url": "https://bravocompanyusa.com/crush-washer-5-56/"
-    },
-    "aero-crush": {
-      "url": "https://www.aeroprecisionusa.com/ar15-crush-washer"
-    },
-    "kak-crush-half": {
-      "url": "https://kakindustry.com/1-2-crush-washer-stainless"
-    },
-    "kak-shim-half": {
-      "url": "https://kakindustry.com/1-2-shim-kit/"
-    },
-    "aero-accu-kit": {
-      "url": "https://www.aeroprecisionusa.com/12-28-accu-washer-kit"
+ "_note": "One entry per part id. url = exact product page. track:false = shown with a link but never price-checked. opts picks a variant on configurable Aero pages. links = optional extra retailer pages for a part: [{retailer, url, opts?}]; the first entry must equal url (the baseline, always checked). Extra stores are also found automatically (see tools/discover.py, data/retailers.json).",
+ "parts": {
+  "aero-m4e1-lower": {
+   "url": "https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black"
+  },
+  "bcm-lower": {
+   "url": "https://www.bauer-precision.com/bcm-complete-lower-receiver-group-gunfighter-stock-mod-0/"
+  },
+  "psa-lower": {
+   "url": "https://palmettostatearmory.com/psa-stealth-lower.html"
+  },
+  "aero-m5-lower": {
+   "url": "https://www.aeroprecisionusa.com/m5-308-stripped-lower-receiver-anodized-black"
+  },
+  "aero-m4e1-thr": {
+   "url": "https://www.aeroprecisionusa.com/m4e1-threaded-stripped-upper-receiver-anodized-black"
+  },
+  "aero-m4e1-enh": {
+   "url": "https://www.aeroprecisionusa.com/ar15-m4e1-enhanced-upper-receiver-stripped"
+  },
+  "aero-ar15-upper": {
+   "url": "https://www.aeroprecisionusa.com/ar15-stripped-upper-receiver-anodized-black"
+  },
+  "bcm-upper": {
+   "url": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/"
+  },
+  "aero-m5-upper": {
+   "url": "https://www.aeroprecisionusa.com/m5-stripped-upper-receiver-anodized"
+  },
+  "bcm-16-mid": {
+   "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-barrel-stripped/"
+  },
+  "bcm-16-mid-elw-bfh": {
+   "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-enhanced-light-weight-barrel-stripped-625/"
+  },
+  "bcm-16-m4": {
+   "url": "https://bravocompanyusa.com/bcm-standard-16-m4-barrel-stripped/"
+  },
+  "bcm-11-5": {
+   "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-barrel-stripped-nfa/"
+  },
+  "ba-18-rifle": {
+   "url": "https://www.ballisticadvantage.com/18-223-wylde-spr-stainless-steel-rifle-length-ar-15-barrel-w-ops-12-premium-series.html"
+  },
+  "aero-m5-16": {
+   "url": "https://www.aeroprecisionusa.com/308-16-cmv-mid-barrel"
+  },
+  "geissele-mk16-13": {
+   "url": "https://geissele.com/13-5-super-modular-rail-mk16-m-lokr.html"
+  },
+  "geissele-mk16-9": {
+   "url": "https://geissele.com/9-3-super-modular-rail-mk16-m-lokr.html"
+  },
+  "bcm-raider-m13": {
+   "url": "https://bravocompanyusa.com/bcm-raider-m13-rail-m-lok-compatible-mounting-slots/"
+  },
+  "bcm-mcmr-13": {
+   "url": "https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-mcmr-13-m-lok-compatible-modular-rail/"
     }
+   ]
+  },
+  "aero-atlas-s1-15": {
+   "url": "https://www.aeroprecisionusa.com/ar15-s-one-mlok-handguard",
+   "opts": {
+    "finish": "Anodized Black",
+    "handguard_length": "15\""
+   }
+  },
+  "aero-enh-15": {
+   "url": "https://www.aeroprecisionusa.com/ar15-enhanced-mlok-handguards",
+   "opts": {
+    "finish": "Anodized Black",
+    "handguard_length": "15\"",
+    "bar_barrel_nut": "No, I am attaching this to an enhanced upper"
+   }
+  },
+  "sf-warcomp-556": {
+   "url": "https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-556-1%2F2-28",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-556-1%2F2-28"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/surefire-warcomp-5-56-warcomp-flash-hider-1-2x28/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/surefire-warcomp-flash-hider-1-2-28/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/surefire-warcomp-flash-hider-5-56-1-2x28/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/surefire-warcomp-556-1-2x28-adapter-for-556-socom-suppressors/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/surefire-warcomp-flash-hider-1-2-28/"
+    }
+   ]
+  },
+  "bcm-comp-mod0": {
+   "url": "https://bravocompanyusa.com/bcm-compensator-mod-0-5-56/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-compensator-mod-0-5-56/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcmgunfighter-5-56-compensator-mod-0/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-compensator-mod0-5-56mm-muzzle-brake-1-2x28/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346579/bcmgfcmod0556/bravo-company-bcmgunfighter-mod-0-compensator"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/bcm-gunfighter-compensator-mod-0-5-56/"
+    }
+   ]
+  },
+  "aero-a2": {
+   "url": "https://www.aeroprecisionusa.com/ar15-a2-flash-hider",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-a2-flash-hider"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/muzzle-devices/aero-precision-a2-birdcage-flash-hider-5-56-223/"
+    }
+   ]
+  },
+  "sf-warcomp-762": {
+   "url": "https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-762-5%2F8-24",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-762-5%2F8-24"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/surefire-warcomp-flash-hider-5-8-24/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/surefire-warcomp-flash-hider-5-8-24/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/surefire-warcomp-flash-hider-762-5-8x24-adapter-for-7-62-socom-suppressors/"
+    }
+   ]
+  },
+  "magpul-moe-sl": {
+   "url": "https://magpul.com/moe-sl-carbine-stock-mil-spec.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/moe-sl-carbine-stock-mil-spec.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-moe-sl-carbine-stock-mil-spec/"
+    }
+   ]
+  },
+  "magpul-ctr": {
+   "url": "https://magpul.com/ctr-carbine-stock-mil-spec.html"
+  },
+  "magpul-sl-k": {
+   "url": "https://magpul.com/moe-sl-k-stock-mil-spec.html"
+  },
+  "bcm-stock-mod0": {
+   "url": "https://bravocompanyusa.com/bcm-stock-mod-0-black/"
+  },
+  "magpul-prs-g3": {
+   "url": "https://magpul.com/prs-gen3-precision-adjustable-stock.html"
+  },
+  "bcm-grip-mod3": {
+   "url": "https://bravocompanyusa.com/bcm-grip-mod-3-black/"
+  },
+  "magpul-moe-grip": {
+   "url": "https://magpul.com/moe-grip-ar15-m4.html"
+  },
+  "magpul-k2": {
+   "url": "https://magpul.com/moe-k2-grip-ar15-m4.html"
+  },
+  "dd-grip": {
+   "url": "https://danieldefense.com/daniel-defense-pistol-grip-black.html"
+  },
+  "geissele-ssae": {
+   "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger.html"
+  },
+  "geissele-ssa": {
+   "url": "https://geissele.com/super-semi-automatic-ssar-trigger.html"
+  },
+  "geissele-ssae-lp": {
+   "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger-large-pin.html"
+  },
+  "alg-act": {
+   "url": "https://geissele.com/alg-combat-trigger-act.html"
+  },
+  "bcm-bcg": {
+   "url": "https://bravocompanyusa.com/bcm-bolt-carrier-group-mpi-auto/"
+  },
+  "aero-bcg": {
+   "url": "https://www.aeroprecisionusa.com/ar15-556-bolt-carrier-group"
+  },
+  "toolcraft-bcg": {
+   "url": "https://dirtybirdusa.com/products/toolcraft-223-5-56-300-blk-m16-profile-bolt-carrier-group-black-nitride/"
+  },
+  "aero-m5-bcg": {
+   "url": "https://www.aeroprecisionusa.com/308-bcg-black-nitride"
+  },
+  "radian-raptor": {
+   "url": "https://radianweapons.com/product/raptor"
+  },
+  "radian-raptor-lt": {
+   "url": "https://radianweapons.com/product/raptor-lt"
+  },
+  "bcm-ch-mod4": {
+   "url": "https://bravocompanyusa.com/bcm-asymmetric-mk2-charging-handle-medium-latch-5-56mm-223/"
+  },
+  "geissele-ach": {
+   "url": "https://geissele.com/airborne-charging-handle-ach.html"
+  },
+  "aimpoint-pro-lrp": {
+   "url": "https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-lrp-mount/",
+   "links": [
+    {
+     "retailer": "Aimpoint",
+     "url": "https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-lrp-mount/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aimpoint-patrol-rifle-optic-pro-w-lrp-39mm-spacer/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aimpoint-pro-patrol-rifle-optic-2moa-red-dot-sight/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/aimpoint-12841-patrol-rifle-optic/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/100210/12841/aimpoint-pro-patrol-rifle-optic"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/Aimpoint-Pro-No-Mount.html"
+    }
+   ]
+  },
+  "aimpoint-pro-fast": {
+   "url": "https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/"
+  },
+  "holosun-510c": {
+   "url": "https://www.holosun.com/products/hs510c",
+   "links": [
+    {
+     "retailer": "Holosun",
+     "url": "https://www.holosun.com/products/hs510c"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/holosun-holographic-circle-dot-open-reflex-sight-hs510c/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/217226/hs510c/holosun-open-reflex-circle-dot-sight-with-solar-cell-and-back-up-battery"
+    }
+   ]
+  },
+  "vortex-se16": {
+   "url": "https://vortexoptics.com/vortex-strike-eagle-1-6x24-ar-bdc3.html",
+   "links": [
+    {
+     "retailer": "Vortex Optics",
+     "url": "https://vortexoptics.com/vortex-strike-eagle-1-6x24-ar-bdc3.html"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/vortex-se-1624-2-strike-eagle-1-6x24-ar-bdc3/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/225891/se1624148375/vortex-optics-strike-eagle-1-6x24mm-riflescope-with-weaver-spr-cantilever-mount"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/vortex-strike-eagle-1-6x24-ar-bdc3-moa/"
+    }
+   ]
+  },
+  "vortex-spitfire3": {
+   "url": "https://vortexoptics.com/spitfire-hd-gen-ii-3x-prism-scope.html",
+   "links": [
+    {
+     "retailer": "Vortex Optics",
+     "url": "https://vortexoptics.com/spitfire-hd-gen-ii-3x-prism-scope.html"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/vortex-spitfire-hd-gen-ii-3x-prism-scope-ar-bdc4-reticle/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/vortex-spitfire-hd-gen2-5x-prism-scope-ar-bdc4-reticle"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/261783/spr300/vortex-optics-spitfire-hd-gen-ii-3x-prism-scope"
+    }
+   ]
+  },
+  "pmag30-window": {
+   "url": "https://magpul.com/pmag-30-ar-m4-gen-m3-window.html"
+  },
+  "pmag30": {
+   "url": "https://magpul.com/pmag-30-ar-m4-gen-m3.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/pmag-30-ar-m4-gen-m3.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-pmag-30-ar15-m4-gen-m3-5.56-nato-magazine-black-polymer"
+    }
+   ]
+  },
+  "lancer-l5awm": {
+   "url": "https://lancer-systems.com/product/l5awm-30-magazine/"
+  },
+  "pmag20-lr": {
+   "url": "https://magpul.com/pmag-20-lr-sr-gen-m3.html"
+  },
+  "bcm-pnt": {
+   "url": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/"
+  },
+  "bcm-grip-mod4": {
+   "url": "https://bravocompanyusa.com/bcm-grip-mod-4-black/"
+  },
+  "ba-lower": {
+   "url": "https://www.ballisticadvantage.com/ar15-lower-receiver.html"
+  },
+  "ba-enh-lower": {
+   "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-lower-receiver.html"
+  },
+  "ba-enh-upper": {
+   "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-upper-receiver.html"
+  },
+  "bcm-urg-16-mid-mcmr15": {
+   "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-upper-receiver-group-w-bcm-mcmr-15-handguard/"
+  },
+  "bcm-urg-bfh-16-mid-mcmr15": {
+   "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-upper-receiver-group-w-mcmr-15-handguard/"
+  },
+  "bcm-urg-14-5-mid-mcmr13": {
+   "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-upper-receiver-group-w-mcmr-13-handguard/"
+  },
+  "bcm-urg-11-5-mcmr10": {
+   "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-upper-receiver-group-w-bcm-mcmr-10-handguard/"
+  },
+  "aero-urg-m4e1-rone": {
+   "url": "https://www.aeroprecisionusa.com/m4e1-threaded-16in-556-mid-length-complete-upper-atlas-rone",
+   "opts": {
+    "finish": "Anodized Black",
+    "rifle_handguard": "15\" M-LOK"
+   }
+  },
+  "dd-urg-ddm4v7": {
+   "url": "https://danieldefense.com/ddm4-v7-upper-receiver-group.html",
+   "track": false
+  },
+  "bcm-14-5-mid": {
+   "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-barrel-stripped/"
+  },
+  "bcm-bfh-16-mid": {
+   "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-barrel-stripped/"
+  },
+  "aero-16-mid-556": {
+   "url": "https://www.aeroprecisionusa.com/556-16-mid-cmv-barrel"
+  },
+  "aero-11-5-gov": {
+   "url": "https://www.aeroprecisionusa.com/11-5-5-56-government-profile-cmv-barrel-carbine-length"
+  },
+  "ba-10-5-gov": {
+   "url": "https://www.ballisticadvantage.com/10-5-5-56-government-profile-carbine-length-ar-15-barrel-modern-series.html"
+  },
+  "dd-16-gov": {
+   "url": "https://danieldefense.com/16-5-56mm-1-7-gov-profile.html",
+   "track": false
+  },
+  "bcm-mcmr-15": {
+   "url": "https://bravocompanyusa.com/bcm-mcmr-15-m-lok-compatible-modular-rail/"
+  },
+  "bcm-mcmr-10": {
+   "url": "https://bravocompanyusa.com/bcm-mcmr-10-m-lok-compatible-modular-rail/"
+  },
+  "aero-r-one-15": {
+   "url": "https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard",
+   "opts": {
+    "finish": "Anodized Black",
+    "handguard_length": "15\""
+   }
+  },
+  "aero-r-one-12-7": {
+   "url": "https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard",
+   "opts": {
+    "finish": "Anodized Black",
+    "handguard_length": "12.7\""
+   }
+  },
+  "aero-r-one-10-3": {
+   "url": "https://www.aeroprecisionusa.com/ar15-10-3-atlas-r-one-m-lok-handguard-anodized-black"
+  },
+  "dd-mfr-15": {
+   "url": "https://danieldefense.com/mfrtm-15-0-m-lokr-rail.html",
+   "track": false
+  },
+  "bcm-a2-fh": {
+   "url": "https://bravocompanyusa.com/flash-hider-a2/"
+  },
+  "bcm-comp-mod2": {
+   "url": "https://bravocompanyusa.com/bcm-compensator-mod-2-5-56/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-compensator-mod-2-5-56/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-bcmgunfighter-compensator-mod-2-1-2x28"
+    }
+   ]
+  },
+  "bcm-comp-mod4": {
+   "url": "https://bravocompanyusa.com/bcm-compensator-mod-4-5-56/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-compensator-mod-4-5-56/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-bcmgunfighter-compensator-mod-4-5-56-1-2x28"
+    }
+   ]
+  },
+  "dd-fs": {
+   "url": "https://danieldefense.com/daniel-defense-flash-suppressor-assembly.html",
+   "track": false
+  },
+  "bcm-stock-mod3": {
+   "url": "https://bravocompanyusa.com/bcm-stock-mod-3-black/"
+  },
+  "magpul-str": {
+   "url": "https://magpul.com/str-carbine-stock-mil-spec.html"
+  },
+  "magpul-moe-sl-s": {
+   "url": "https://magpul.com/moe-sl-s-carbine-stock-mil-spec.html"
+  },
+  "aero-a2-stock": {
+   "url": "https://www.aeroprecisionusa.com/a2-fixed-buttstock-black"
+  },
+  "bcm-grip-mod2": {
+   "url": "https://bravocompanyusa.com/bcm-grip-mod-2-modular-black/"
+  },
+  "bcm-jc-mod4": {
+   "url": "https://bravocompanyusa.com/bcm-jack-carr-mod-4-pistol-grip-black/"
+  },
+  "magpul-moe-sl-grip": {
+   "url": "https://magpul.com/moeslgrip-ar15-m4.html"
+  },
+  "magpul-k2-plus": {
+   "url": "https://magpul.com/moe-k2-plus-grip-ar15-m4.html"
+  },
+  "geissele-g2s": {
+   "url": "https://www.aeroprecisionusa.com/geissele-2-stage-trigger"
+  },
+  "geissele-s3g": {
+   "url": "https://www.aeroprecisionusa.com/geissele-super-3-gun-s3g-trigger"
+  },
+  "alg-qms": {
+   "url": "https://www.aeroprecisionusa.com/alg-defense-quality-mil-spec-trigger-qms"
+  },
+  "bcm-ast-bcg": {
+   "url": "https://bravocompanyusa.com/bcm-ast-bolt-carrier-group-mpi-auto/"
+  },
+  "dd-bcg": {
+   "url": "https://danieldefense.com/complete-bolt-carrier-group.html",
+   "track": false
+  },
+  "aero-ch": {
+   "url": "https://www.aeroprecisionusa.com/ar15-charging-handle"
+  },
+  "aero-ch-ambi": {
+   "url": "https://www.aeroprecisionusa.com/ar15-ambi-charging-handle"
+  },
+  "aero-breach-ambi": {
+   "url": "https://www.aeroprecisionusa.com/ar15-breach-ambi-charging-handle-w-small-lever-black"
+  },
+  "bcm-ch-ambi-mk2": {
+   "url": "https://bravocompanyusa.com/bcm-ambidextrous-mk2-charging-handle-medium-latch-5-56mm-223/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-ambidextrous-mk2-charging-handle-medium-latch-5-56mm-223/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-gunfighter-mk2-ambidextrous-charging-handle-medium-latch"
+    }
+   ]
+  },
+  "dd-grip-n-rip": {
+   "url": "https://danieldefense.com/grip-n-rip-ar15-charging-handle.html",
+   "track": false
+  },
+  "holosun-he510c-gr": {
+   "url": "https://www.holosun.com/products/he510c-gr",
+   "links": [
+    {
+     "retailer": "Holosun",
+     "url": "https://www.holosun.com/products/he510c-gr"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/holosun-hs510c-hs510c-2-moa-dot-or-65-moa-circle-miniature-red-or-green-dot-sight/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/holosun-holographic-circle-dot-open-reflex-green-he510c-gr/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/251841/he510cgr/holosun-open-reflex-green-dot-sight"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/holosun-open-reflex-sight-he510c-green/"
+    }
+   ]
+  },
+  "vortex-se18": {
+   "url": "https://vortexoptics.com/vortex-strike-eagle-1-8x24-ar-bdc3.html",
+   "links": [
+    {
+     "retailer": "Vortex Optics",
+     "url": "https://vortexoptics.com/vortex-strike-eagle-1-8x24-ar-bdc3.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/vortex-optics-strike-eagle-1-8x24-rifle-scope-ar-bdc3-illuminated-reticle"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/vortex-strike-eagle-1-8x24-ar-bdc3/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/vortex-strike-eagle-1-8x24-ffp-ebr-8-moa-reticle-30mm-tube/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/vortex-strike-eagle-1-8x24-ar-bdc3-moa/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/vortex-strikeeagle-1-8x24-sfp-ar-bdc3-moa/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/250137/se18242/vortex-optics-strike-eagle-1-8x24mm-riflescope-with-ar-bdc3-(moa"
+    }
+   ]
+  },
+  "vortex-pst16": {
+   "url": "https://vortexoptics.com/vortex-viper-pst-gen-2-1-6x24-riflescope.html",
+   "links": [
+    {
+     "retailer": "Vortex Optics",
+     "url": "https://vortexoptics.com/vortex-viper-pst-gen-2-1-6x24-riflescope.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/vortex-viper-pst-gen-ii-1-6x24-sfp-vmr-2/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/vortex-viper-pst-gen-ii-1-6x24-sfp/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/190045/pst1607/vortex-optics-viper-pst-gen-ii-1-6x24-riflescope-with-vmr-2-mrad-reticle"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/vorte-viper-pst-gen-ii-1-6-24-sfp-vmr-2-mrad/"
+    }
+   ]
+  },
+  "vortex-venom16": {
+   "url": "https://vortexoptics.com/riflescopes-venom-1-6x24.html",
+   "links": [
+    {
+     "retailer": "Vortex Optics",
+     "url": "https://vortexoptics.com/riflescopes-venom-1-6x24.html"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/vortex-venom-1-6x24-sfp-30mm-ar-bdc3-lpvo-w-cantilever-2-offset-30mm-mount/?avad=263793_f45f521b5"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/vortex-venom-1-6x24-sfp-rifle-scope-ar-bdc3-moa-reticle"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/300467/ven1601/vortex-optics-venom-1-6x24-sfp-riflescope-with-ar-bdc3-reticle"
+    }
+   ]
+  },
+  "vortex-razor-g3": {
+   "url": "https://vortexoptics.com/vortex-razor-hd-gen-iii-1-10x24-riflescope.html",
+   "links": [
+    {
+     "retailer": "Vortex Optics",
+     "url": "https://vortexoptics.com/vortex-razor-hd-gen-iii-1-10x24-riflescope.html"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/vortex-razor-hd-gen-iii-1-10x24-ffp-34mm-tube/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/vortex-optics-razor-gen-3-1-10x24-riflescope-ebr-9-mrad-reticle"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/vortex-razor-hd-gen-iii-1-10x24-ffp-rifle-scope"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/vortex-razor-hd-gen-iii-1-10x24-ffp-ebr-9-mrad/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/vortex-razor-hd-gen-iii-1-10x24-moa-riflescope-p/rzr-11001.htm"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/246554/rzr11002/vortex-optics-razor-hd-gen-iii-1-10x24mm-riflescope-with-ebr-9-(mrad"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/vortex-razor-hd-gen-iii-1-10x24-ffp-ebr-9-mrad/"
+    }
+   ]
+  },
+  "pmag40": {
+   "url": "https://magpul.com/pmag-40-ar-m4-gen-m3.html"
+  },
+  "pmag20": {
+   "url": "https://magpul.com/pmag-20-ar-m4-gen-m3.html"
+  },
+  "pmag10": {
+   "url": "https://magpul.com/pmag-10-ar-m4-gen-m3.html"
+  },
+  "pmag-d60": {
+   "url": "https://magpul.com/pmag-d-60-ar-m4-gen-m3.html"
+  },
+  "sf-socom-3prong": {
+   "url": "https://www.surefire.com/socom-3-prong-flash-hider/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/socom-3-prong-flash-hider/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/surefire-socom-3-prong-flash-hider-5-56-1-2x28/"
+    }
+   ]
+  },
+  "deadair-keymo-gov": {
+   "url": "https://deadairsilencers.com/keymo-gov-flash-hider/",
+   "links": [
+    {
+     "retailer": "Dead Air",
+     "url": "https://deadairsilencers.com/keymo-gov-flash-hider/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/dead-air-keymo-flash-hider-m15-1/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/dead-air-keymo-flash-hider-5-8-24-30-cal/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/dead-air-armament-keymo-gov-flash-hider-5-8x24-30-cal"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/311260/da302/dead-air-keymo-flash-hider-58-24"
+    }
+   ]
+  },
+  "rugged-m2": {
+   "url": "https://www.ruggedsuppressors.com/m2-brake",
+   "links": [
+    {
+     "retailer": "Rugged",
+     "url": "https://www.ruggedsuppressors.com/m2-brake"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/rugged-m2-muzzle-brake-5-8x24/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/rugged-suppressors-m2-muzzle-brake"
+    }
+   ]
+  },
+  "rugged-r3": {
+   "url": "https://www.ruggedsuppressors.com/5-56-r3-flash-mitigation-system",
+   "links": [
+    {
+     "retailer": "Rugged",
+     "url": "https://www.ruggedsuppressors.com/5-56-r3-flash-mitigation-system"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/rugged-r3-flash-hider-mount/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/rugged-suppressors-r3-flash-hider"
+    }
+   ]
+  },
+  "hux-fhqd-556": {
+   "url": "https://huxwrx.com/flash-hider-qd-556-1-2x28/",
+   "links": [
+    {
+     "retailer": "HUXWRX",
+     "url": "https://huxwrx.com/flash-hider-qd-556-1-2x28/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/huxwrx-556-qd-flash-hider-1-2x28"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/huxwrx-flash-hider-qd-5-56-xl-1-2x28"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/huxwrx-flash-hider-qd-556-1-2-28-xl/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/huxwrx-556-qd-flash-hider-1-2x28/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/huxwrx-5-56-1-2x28-flash-hider/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/377092/2851/huxwrx-flash-hider-qd-556-12x28"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/huxwrx-flash-hider-qd-556.html"
+    }
+   ]
+  },
+  "hux-mbqd-556": {
+   "url": "https://huxwrx.com/muzzle-brake-qd-556-1-2x28/",
+   "links": [
+    {
+     "retailer": "HUXWRX",
+     "url": "https://huxwrx.com/muzzle-brake-qd-556-1-2x28/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/huxwrx-muzzle-brake-qd-5-56-1-2x28/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/oss-suppressors-556-qd-muzzle-brake-1-2x28"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/huxwrx-muzzle-brake-qd-556-1-2-28-5-56mm-223/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/huxwrx-556-qd-muzzle-brake-1-2x28/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/huxwrx-muzzle-brake-qd-556-1-2x28/"
+    }
+   ]
+  },
+  "sico-asr-fh-556": {
+   "url": "https://www.silencershop.com/silencerco-asr-flash-hider.html",
+   "track": false
+  },
+  "radian-talon": {
+   "url": "https://radianweapons.com/product/talon-4590-2-lever-kit"
+  },
+  "bad-elite-ambi": {
+   "url": "https://battlearmsdevelopment.com/shop/bad-ass-elite-bad-ass-elite-ambidextrous-safety-selector-kit-lightweight-billet-aluminum-standard-and-short-levers-reversible-9060-degrees-with-fiber-optic-channel-299"
+  },
+  "fcd-sf50q": {
+   "url": "https://www.forwardcontrolsdesign.com/SF-50Q-50-degree-single-sided-semi-auto-safety-Q-offset-lever_p_659.html"
+  },
+  "fcd-sf90": {
+   "url": "https://www.forwardcontrolsdesign.com/SF-90-single-sided-semi-auto-safety-non-offset-lever_p_660.html"
+  },
+  "sf-socom556-rc2": {
+   "url": "https://www.surefire.com/socom556-rc2/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/socom556-rc2/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/surefire-socom-556-rc2-fast-attach-sound-suppressor-black/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/Surefire-SOCOM556-RC2-Black-p/socom556-rc2-bk.htm"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/surefire-socom-556-rc2/comment-page-2/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/suppressor-accessories/surefire-socom556-rc2-556mm-nato-suppressor-with-surefire-fast-attach-black-cerakote/p/1632687"
+    }
+   ]
+  },
+  "sf-socom556-mini2": {
+   "url": "https://www.surefire.com/socom556-mini2/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/socom556-mini2/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/surefire-socom-556-mini2-fast-attach-suppressor/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/surefire-socom-mini-2-5-56-nato-sound-suppressor-black"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/surefire-socom556-mini2-socom-2-series-sound-suppressor-silencer/"
+    }
+   ]
+  },
+  "sf-socom556-sb2": {
+   "url": "https://www.surefire.com/socom556-sb2/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/socom556-sb2/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/surefire-socom-556-sb2-blk/"
+    },
+    {
+     "retailer": "Silencer Shop",
+     "url": "https://www.silencershop.com/surefire-socom556-sb2.html"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/suppressor-accessories/surefire-socom556-rc2-556mm-nato-suppressor-with-surefire-fast-attach-black-cerakote/p/1632687"
+    }
+   ]
+  },
+  "sf-socom556-rc4": {
+   "url": "https://www.surefire.com/socom556-rc4/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/socom556-rc4/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/surefire-socom-556-rc4-fast-attach-5-56-rifle-suppressor/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/surefire-socom556-rc4-black/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/suppressor-accessories/surefire-socom556-rc4-556mm-nato-suppressor-with-socom-adapter-black-cerakote/p/1985934"
+    }
+   ]
+  },
+  "deadair-sandman-s": {
+   "url": "https://deadairsilencers.com/silencers/sandman-s/",
+   "links": [
+    {
+     "retailer": "Dead Air",
+     "url": "https://deadairsilencers.com/silencers/sandman-s/"
+    },
+    {
+     "retailer": "Silencer Shop",
+     "url": "https://www.silencershop.com/dead-air-sandman-s.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/dead-air-sandman-s-7-62mm-qd-mount/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/dead-air-sandman-s/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/dead-air-sandman-s-7-62mm-qd-suppressor-5-8x24/"
+    }
+   ]
+  },
+  "deadair-sandman-l": {
+   "url": "https://deadairsilencers.com/silencers/sandman-l/",
+   "links": [
+    {
+     "retailer": "Dead Air",
+     "url": "https://deadairsilencers.com/silencers/sandman-l/"
+    },
+    {
+     "retailer": "Silencer Shop",
+     "url": "https://www.silencershop.com/dead-air-sandman-l.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/dead-air-sandman-l-7-62mm-steel-suppressor-keymo-qd-mount/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/dead-air-sandman-l-7-62mm-qd-suppressor-5-8x24/"
+    }
+   ]
+  },
+  "rugged-razor556": {
+   "url": "https://www.ruggedsuppressors.com/razor556tm",
+   "links": [
+    {
+     "retailer": "Rugged",
+     "url": "https://www.ruggedsuppressors.com/razor556tm"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/rugged-razor-556-suppressor/"
+    },
+    {
+     "retailer": "Capitol Armory",
+     "url": "https://www.capitolarmory.com/rugged-razor-556-suppressor.html"
+    }
+   ]
+  },
+  "hux-flow556ti": {
+   "url": "https://huxwrx.com/flow-556-ti"
+  },
+  "sico-omega300": {
+   "url": "https://silencerco.com/silencers/omega-300/",
+   "track": false
+  },
+  "sico-saker556-asr": {
+   "url": "https://www.silencershop.com/silencerco-saker-556-asr.html",
+   "track": false
+  },
+  "cgs-hyperion": {
+   "url": "https://cgsgroup.com/product/hyperion/"
+  },
+  "unity-fast-lpvo": {
+   "url": "https://unitytactical.com/product/fast-lpvo/",
+   "links": [
+    {
+     "retailer": "Unity Tactical",
+     "url": "https://unitytactical.com/product/fast-lpvo/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/fast-lpvo-scope-mount-unity-tactical-30mm-34mm/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/unity-tactical-fast-lpvo-mount-34mm-2.05-centerline-black"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/unity-tactical-fast-lpvo-30mm-mount-p/fst-s30205b.htm"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/unity-tactical-fast-2-05-height-30mm-lpvo-scope-mount"
+    }
+   ]
+  },
+  "vortex-pec30": {
+   "url": "https://vortexoptics.com/precision-extended-cantilever-mount-30-mm-2022.html",
+   "links": [
+    {
+     "retailer": "Vortex Optics",
+     "url": "https://vortexoptics.com/precision-extended-cantilever-mount-30-mm-2022.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/vortex-optics-pro-cantilever-mount-30mm-1-54-height"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/190058/cm404/vortex-optics-precision-qr-extended-canteliver-mount-30mm"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/vorte-pro-e-tended-30mm-cantilever-mount-1-44/"
+    }
+   ]
+  },
+  "vortex-pec34": {
+   "url": "https://vortexoptics.com/precision-extended-cantilever-mount-34-mm-2022.html",
+   "links": [
+    {
+     "retailer": "Vortex Optics",
+     "url": "https://vortexoptics.com/precision-extended-cantilever-mount-34-mm-2022.html"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/vortex-precision-extended-34mm-cantilever-mount-1-57/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/vortex-optics-pro-cantilever-mount-34mm-1-93-height"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/338100/cm534/vortex-optics-precision-extended-cantilever-mount-34mm"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/vorte-pro-e-tended-34mm-cantilever-mount-1-44/"
+    }
+   ]
+  },
+  "holosun-510c-spacer": {
+   "url": "https://www.holosun.com/products/510c-spacer",
+   "links": [
+    {
+     "retailer": "Holosun",
+     "url": "https://www.holosun.com/products/510c-spacer"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/holosun-riser-for-hs510c-red-dot-hs510c-riser"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/holosun-510c-spacer-riser-lower-1-3-co-witness/"
+    }
+   ]
+  },
+  "magpul-mbus3-rear": {
+   "url": "https://magpul.com/mbus-3-sight-rear.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/mbus-3-sight-rear.html"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-mbus-3-sight-rear/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-mbus-3-rear-sight-black"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/accessories/optics-sights/sights/magpul-back-up-sight-mbus-3-rear/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/magpul-mbus-3-folding-rear-sight-black/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/6421158/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-mbus-3-sight-rear/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/283671/mag1167blk/magpul-mbus-3-rear-flip-up-sight"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/magpul-mbus-3-rear-black.html"
+    }
+   ]
+  },
+  "magpul-mbuspro-rear": {
+   "url": "https://magpul.com/mbus-pro-sight-rear.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/mbus-pro-sight-rear.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-mbus-pro-sight-rear/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-mbus-pro-offset-rear-sight"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/accessories/ar-15-sights-and-optics/ar-15-sights/magpul-back-up-rear-sight-mbus-pro/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-mbus-pro-sight-rear/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-mbus-pro-offset-sight-rear/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-mbus-pro-flip-up-rear-sight-black-mag276/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/184360/mag276blk/magpul-mbus-pro-sight-rear-black"
+    }
+   ]
+  },
+  "scalarworks-peak01": {
+   "url": "https://scalarworks.com/shop/iron-sights/peak-01/",
+   "links": [
+    {
+     "retailer": "Scalarworks",
+     "url": "https://scalarworks.com/shop/iron-sights/peak-01/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/accessories/optics-sights/sights/scalarworks-peak-fixed-iron-sights/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/scalarworks-peak-01-fixed-front-iron-sight"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/scalarworks-peak-fixed-iron-sights/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/339649/sw1010/scalarworks-ar-15-peak01-fixed-iron-front-sights---black"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/scalarworks-peak-01-fixed-rear-iron-sight-a2-height.html"
+    }
+   ]
+  },
+  "scalarworks-peak02": {
+   "url": "https://scalarworks.com/shop/iron-sights/peak-02/",
+   "links": [
+    {
+     "retailer": "Scalarworks",
+     "url": "https://scalarworks.com/shop/iron-sights/peak-02/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/scalarworks-peak-02-folding-front-iron-sight-1-57in-height"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/scalarworks-peak-fixed-iron-sights-front-and-rear/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/scalarworks-peak-fixed-iron-sights/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/accessories/optics-sights/sights/scalarworks-peak-fixed-iron-sights/"
+    }
+   ]
+  },
+  "magpul-mbus3-front": {
+   "url": "https://magpul.com/mbus-3-sight-front.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/mbus-3-sight-front.html"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-mbus-3-sight-front/comment-page-1/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-mbus-3-front-sight-black"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/magpul-mbus-3-folding-front-sight-black/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/accessories/optics-sights/sights/magpul-back-up-sight-mbus-3-front/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-mbus-front-sight-gen-3-black/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-mbus-3-sight-front/"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/magpul-mbus-3-front-black.html"
+    }
+   ]
+  },
+  "magpul-mbuspro-front": {
+   "url": "https://magpul.com/mbus-pro-sight-front.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/mbus-pro-sight-front.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-mbus-pro-sight-front/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/accessories/magpul-mbus-pro-front-sight/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/magpul-mbus-pro-folding-front-sight-45-degree-offset/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-mbus-pro-sight-front/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/253267/mag275/magpul-mbus-pro-sight-front-qpq-melonited-steel-construction"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/magpul-industries-mbus-pro-sight-front.html"
+    }
+   ]
+  },
+  "sf-m600df": {
+   "url": "https://www.surefire.com/m600df-scout-light-weaponlight/"
+  },
+  "sf-m640dft-pro": {
+   "url": "https://www.surefire.com/m640dft-pro-turbo-scout-light-pro/"
+  },
+  "sf-m300c": {
+   "url": "https://www.surefire.com/m300c/"
+  },
+  "streamlight-hlx": {
+   "url": "https://www.streamlight.com/products/detail/protac-rail-mount-hl-x",
+   "track": false
+  },
+  "cloud-rein2": {
+   "url": "https://www.bauer-precision.com/cloud-defensive-rein-gen-2-complete-kit-od-green/"
+  },
+  "modlite-okw": {
+   "url": "https://modlite.com/products/modlite-okw-18650-rifle-light-packages",
+   "track": false
+  },
+  "arisaka-inline-mlok": {
+   "url": "https://arisakadefense.com/inline-scout-mount-m-lok/"
+  },
+  "arisaka-offset-mlok": {
+   "url": "https://arisakadefense.com/offset-scout-mount-m-lok/"
+  },
+  "arisaka-inline-pic": {
+   "url": "https://arisakadefense.com/inline-scout-mount-picatinny/"
+  },
+  "sf-m-mlok-s": {
+   "url": "https://www.surefire.com/m-mlok-s-scout-light-pro-m-lok-mount/"
+  },
+  "sf-m-1913-s": {
+   "url": "https://www.surefire.com/m-1913-s-bk-scout-light-pro-picatinny-mount/"
+  },
+  "unity-axon": {
+   "url": "https://unitytactical.com/product/axon/"
+  },
+  "unity-axon-sl": {
+   "url": "https://unitytactical.com/product/axon-sl/"
+  },
+  "unity-axon-xl": {
+   "url": "https://unitytactical.com/product/axon-xl/"
+  },
+  "unity-modbutton-lite": {
+   "url": "https://unitytactical.com/product/modbutton-lite/"
+  },
+  "unity-hot-button": {
+   "url": "https://arisakadefense.com/products/unity-hot-button-rail-mount.html"
+  },
+  "sf-st07": {
+   "url": "https://www.surefire.com/st07/"
+  },
+  "sf-xm07": {
+   "url": "https://www.surefire.com/xm07/"
+  },
+  "sf-ds-sr07": {
+   "url": "https://www.surefire.com/ds-sr07/"
+  },
+  "holosun-le321-gr": {
+   "url": "https://www.holosun.com/products/le321-gr"
+  },
+  "holosun-le221-gr": {
+   "url": "https://www.holosun.com/products/le221-gr"
+  },
+  "holosun-le420-gr": {
+   "url": "https://www.holosun.com/products/le420-gr"
+  },
+  "steiner-dbal-i2": {
+   "url": "https://www.steiner-optics.com/products/dbal-i2"
+  },
+  "magpul-afg-mlok": {
+   "url": "https://magpul.com/m-lok-afg-angled-fore-grip.html"
+  },
+  "magpul-mvg-mlok": {
+   "url": "https://magpul.com/m-lok-mvg-vertical-grip.html"
+  },
+  "magpul-handstop-mlok": {
+   "url": "https://magpul.com/m-lok-handstop-kit.html"
+  },
+  "bcm-vg-mod3-mlok": {
+   "url": "https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bcm-gunfighter-mod-3-vertical-grip-m-lok-black"
+    }
+   ]
+  },
+  "bcm-kag-mlok": {
+   "url": "https://bravocompanyusa.com/bcm-kag-black-m-lok-compatible/"
+  },
+  "arisaka-handstop-mlok": {
+   "url": "https://arisakadefense.com/hand-stop-m-lok/"
+  },
+  "arisaka-vg-mlok": {
+   "url": "https://arisakadefense.com/vertical-grip-m-lok/"
+  },
+  "magpul-mlok-qd": {
+   "url": "https://magpul.com/m-lok-qd-sling-mount.html"
+  },
+  "bcm-mcmr-sm": {
+   "url": "https://bravocompanyusa.com/bcm-mcmr-sm-quick-detachable-sling-mount-m-lok-compatible/"
+  },
+  "magpul-asap-qd": {
+   "url": "https://magpul.com/asap-qd-ambidextrous-sling-attachment-point.html"
+  },
+  "magpul-mlok-cover-t1": {
+   "url": "https://magpul.com/m-lok-rail-covers-type1.html"
+  },
+  "magpul-mlok-cover-t2": {
+   "url": "https://magpul.com/m-lok-rail-covers-type2.html"
+  },
+  "magpul-ms1": {
+   "url": "https://magpul.com/ms1-sling.html"
+  },
+  "magpul-ms1-qdm": {
+   "url": "https://magpul.com/ms1-qdm-sling.html"
+  },
+  "magpul-ms3-gen2": {
+   "url": "https://magpul.com/ms3-sling-gen-2.html"
+  },
+  "magpul-ms4-qd": {
+   "url": "https://magpul.com/ms4-dual-qd-sling-gen-2.html"
+  },
+  "bfg-vickers": {
+   "url": "https://blueforcegear.com/vickers-sling"
+  },
+  "bfg-vickers-padded": {
+   "url": "https://blueforcegear.com/padded-vickers-sling"
+  },
+  "kac-qdc-fe": {
+   "url": "https://www.knightarmco.com/12813/shop/signature-reduction/muzzle-devices/12-28/556mm-qdc-flash-eliminator-kit"
+  },
+  "kac-mcq1": {
+   "url": "https://www.knightarmco.com/36001/shop/signature-reduction/rifle-suppressors/5-56mm/5-56mm-mcq1"
+  },
+  "kac-30mm-mount": {
+   "url": "https://www.knightarmco.com/1949/shop/sighting/optic-mounts/30mm/30-mm-mount-2",
+   "links": [
+    {
+     "retailer": "Knight's Armament",
+     "url": "https://www.knightarmco.com/1949/shop/sighting/optic-mounts/30mm/30-mm-mount-2"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/knights-armament-30mm-scope-mount-assembly-black/"
+    }
+   ]
+  },
+  "kac-34mm-mount": {
+   "url": "https://www.knightarmco.com/1947/shop/sighting/optic-mounts/34mm/34mm-mount-k"
+  },
+  "kac-45-offset": {
+   "url": "https://www.knightarmco.com/12642/shop/sighting/buis/offset/45-offset-folding-micro-sights",
+   "links": [
+    {
+     "retailer": "Knight's Armament",
+     "url": "https://www.knightarmco.com/12642/shop/sighting/buis/offset/45-offset-folding-micro-sights"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/knights-armament-45-degree-offset-200-600m-micro-sight-set/"
+    }
+   ]
+  },
+  "kac-mlok-scout": {
+   "url": "https://www.knightarmco.com/12402/shop/accessories/control-accessories-m-lok/m-lok-scout-light-mount"
+  },
+  "kac-fwd-grip": {
+   "url": "https://www.knightarmco.com/2009/shop/accessories/mil-std-1913/forward-pistol-grip-k"
+  },
+  "kac-mlok-qd": {
+   "url": "https://www.knightarmco.com/12411/shop/accessories/control-accessories-m-lok/m-lok-sling-mount"
+  },
+  "kac-rail-panel-11": {
+   "url": "https://www.knightarmco.com/2114/shop/accessories/mil-std-1913/11-ribbed-rail-cover-panel"
+  },
+  "bcm-gb-750": {
+   "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-750/"
+  },
+  "bcm-gb-625": {
+   "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-625/"
+  },
+  "aero-gb-750": {
+   "url": "https://www.aeroprecisionusa.com/750-low-profile-gas-block"
+  },
+  "kak-gb-750": {
+   "url": "https://kakindustry.com/steel-750-low-profile-gas-block"
+  },
+  "aero-agb-625": {
+   "url": "https://www.aeroprecisionusa.com/adjustable-gas-block-625-low-profile"
+  },
+  "sa-agb-750": {
+   "url": "https://suparms.com/750-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
+  },
+  "sa-agb-625": {
+   "url": "https://suparms.com/625-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
+  },
+  "seekins-select-750": {
+   "url": "https://seekinsprecision.com/parts/select-gas-block"
+  },
+  "slr-jet-750": {
+   "url": "https://slrrifleworks.com/slr-jet-adjustable-gas-block/"
+  },
+  "slr-sentry7-750": {
+   "url": "https://slrrifleworks.com/sentry-7-clamp-on-adjustable-gas-block/"
+  },
+  "bcm-gt-carbine": {
+   "url": "https://bravocompanyusa.com/gas-tube-carbine-length/"
+  },
+  "bcm-gt-mid": {
+   "url": "https://bravocompanyusa.com/gas-tube-mid-length/"
+  },
+  "bcm-gt-rifle": {
+   "url": "https://bravocompanyusa.com/gas-tube-rifle-length/"
+  },
+  "aero-gt-carbine": {
+   "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
+   "opts": {
+    "gas_tube_length": "Carbine"
+   }
+  },
+  "aero-gt-mid": {
+   "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
+   "opts": {
+    "gas_tube_length": "Mid"
+   }
+  },
+  "aero-gt-rifle": {
+   "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
+   "opts": {
+    "gas_tube_length": "Rifle"
+   }
+  },
+  "at3-lpk-bare": {
+   "url": "https://www.stngrusa.com/at3-pro-builder-ar-15-lower-parts-kit-no-grip-or-trigger-assembly/"
+  },
+  "aero-lpk-moe": {
+   "url": "https://www.aeroprecisionusa.com/ar15-moe-lower-parts-kit-minus-fcg"
+  },
+  "bcm-lpk-enh": {
+   "url": "https://bravocompanyusa.com/bcm-ar-15-enhanced-lower-parts-kit-black/"
+  },
+  "psa-lpk-classic": {
+   "url": "https://palmettostatearmory.com/palmetto-state-armory-classic-lpk-black-6983.html",
+   "track": false
+  },
+  "aero-bt-carbine": {
+   "url": "https://www.aeroprecisionusa.com/carbine-buffer-tube-aero"
+  },
+  "aero-enh-kit": {
+   "url": "https://www.aeroprecisionusa.com/ar15-enhanced-carbine-buffer-kit"
+  },
+  "bcm-hw-kit": {
+   "url": "https://bravocompanyusa.com/bcm-milspec-carbine-stock-hardware-mounting-kit-mil-spec/"
+  },
+  "kak-bt-carbine": {
+   "url": "https://kakindustry.com/mil-spec-carbine-buffer-tube"
+  },
+  "kak-h2-kit": {
+   "url": "https://kakindustry.com/milspec-h2-buffer-tube-kit/"
+  },
+  "kak-bt-a5": {
+   "url": "https://kakindustry.com/a5-style-buffer-tube-9-position/"
+  },
+  "kak-bt-a2": {
+   "url": "https://kakindustry.com/a2-standard-rifle-buffer-tube"
+  },
+  "vltor-a5-kit": {
+   "url": "https://vltor.com/products/re-a5-and-sp-a5"
+  },
+  "luth-commercial": {
+   "url": "https://palmettostatearmory.com/luth-ar-commercial-carbine-buffer-tube-assembly.html",
+   "track": false
+  },
+  "aero-buf-carbine": {
+   "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer"
+  },
+  "bcm-buf-std": {
+   "url": "https://bravocompanyusa.com/carbine-buffer/"
+  },
+  "bcm-buf-h": {
+   "url": "https://bravocompanyusa.com/h-carbine-buffer/"
+  },
+  "kak-buf-h1": {
+   "url": "https://kakindustry.com/h1-carbine-buffer"
+  },
+  "kak-buf-h2": {
+   "url": "https://kakindustry.com/buffer-h2-4-7-oz-carbine-satin-gold-anodize/"
+  },
+  "kak-buf-h3": {
+   "url": "https://kakindustry.com/buffer-h3-5-6-oz-carbine-satin-gold-anodize/"
+  },
+  "aero-buf-rifle": {
+   "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer"
+  },
+  "vltor-a5h1": {
+   "url": "https://vltor.com/products/a5h1"
+  },
+  "vltor-a5h2": {
+   "url": "https://vltor.com/products/a5h2"
+  },
+  "aero-spring-carbine": {
+   "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer-spring"
+  },
+  "bcm-spring-carbine": {
+   "url": "https://bravocompanyusa.com/carbine-action-spring/"
+  },
+  "kak-spring-carbine": {
+   "url": "https://kakindustry.com/ar-15-carbine-buffer-spring"
+  },
+  "aero-spring-rifle": {
+   "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer-spring"
+  },
+  "aero-castle": {
+   "url": "https://www.aeroprecisionusa.com/receiver-extension-lock-nut"
+  },
+  "bcm-castle": {
+   "url": "https://bravocompanyusa.com/receiver-extension-nut-castle-nut/"
+  },
+  "vltor-castle": {
+   "url": "https://vltor.com/products/v2-1069-m3"
+  },
+  "aero-endplate": {
+   "url": "https://www.aeroprecisionusa.com/receiver-extension-end-plate"
+  },
+  "bcm-endplate": {
+   "url": "https://bravocompanyusa.com/receiver-end-plate/"
+  },
+  "bcm-qd-endplate": {
+   "url": "https://bravocompanyusa.com/bcm-qd-end-plate/"
+  },
+  "vltor-lockplate": {
+   "url": "https://vltor.com/products/v2-1069-m1"
+  },
+  "aero-bn-std": {
+   "url": "https://www.aeroprecisionusa.com/ar15-barrel-nut"
+  },
+  "aero-bn-atlas": {
+   "url": "https://www.aeroprecisionusa.com/ar15-atlas-barrel-nut-aluminum"
+  },
+  "aero-bn-bar": {
+   "url": "https://www.aeroprecisionusa.com/ar15-bar-barrel-nut"
+  },
+  "bcm-crush-556": {
+   "url": "https://bravocompanyusa.com/crush-washer-5-56/"
+  },
+  "aero-crush": {
+   "url": "https://www.aeroprecisionusa.com/ar15-crush-washer"
+  },
+  "kak-crush-half": {
+   "url": "https://kakindustry.com/1-2-crush-washer-stainless"
+  },
+  "kak-shim-half": {
+   "url": "https://kakindustry.com/1-2-shim-kit/"
+  },
+  "aero-accu-kit": {
+   "url": "https://www.aeroprecisionusa.com/12-28-accu-washer-kit"
   }
+ }
 }
