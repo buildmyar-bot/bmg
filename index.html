@@ -4520,6 +4520,9 @@ const PARTS = {
         {id:'dd-16-gov', brand:'Daniel Defense', name:'16" 5.56 Cold-Hammer-Forged Government Profile Barrel, Mid-Length, 1:7', price:394.00,
          url:'https://danieldefense.com/16-5-56mm-1-7-gov-profile.html', note:'DD lists it \'starting at\' $394. Daniel Defense\'s site blocks automated price checks, so the price here is the page\'s listed price (not tracked live).',
          spec:{platform:'ar15', caliber:'5.56', length:16, gas:'mid', thread:'1/2x28', journal:0.750}},
+        {id:'criterion-core-16', brand:'Criterion Barrels', name:'CORE Series 16" .223 Wylde Mid-Length Barrel (Chrome-Lined, .625" journal)', price:329.99,
+         url:'https://criterionbarrels.com/products/ar-platform/ar-15/ar-15-core-series-mid-length-gas/', note:'Continuous tapered CORE contour (.625" gas block journal — pair with a .625" gas block). 1:8 twist, 4150 CMV chrome-lined, 1.70 lb.',
+         spec:{platform:'ar15', caliber:'5.56', length:16, gas:'mid', thread:'1/2x28', journal:0.625, profile:'core'}},
       ],
       handguard: [
         {id:'geissele-mk16-13', brand:'Geissele', name:'13.5" Super Modular Rail MK16 M-LOK', price:350.00,
@@ -4614,6 +4617,15 @@ const PARTS = {
         {id:'aero-a2-stock', brand:'Aero Precision', name:'A2 Fixed Buttstock – Black', price:65.00,
          url:'https://www.aeroprecisionusa.com/a2-fixed-buttstock-black', note:'Fixed A2 stock: needs a rifle-length receiver extension and rifle buffer (not the carbine tube in the BCM complete lower).',
          spec:{type:'fixed', buffer:'rifle', tubeKinds:['rifle'], len:10}},
+        {id:'b5-sopmod', brand:'B5 Systems', name:'Enhanced SOPMOD Stock – Mil-Spec', price:95.99,
+         url:'https://www.primaryarms.com/b5-systems-sopmod-ar-15-mil-spec-polymer-stock-with-quick-detach-mount-black-sop-201-01-blk', note:'Wide cheek weld with twin waterproof battery tubes, anti-rotation QD socket, 11.8 oz. B5 direct blocks automated price checks; tracked via retailers.',
+         spec:{type:'collapsible', buffer:'carbine', tubeKinds:['carbine','a5'], tubeStd:'milspec', len:7.43}},
+        {id:'b5-bravo', brand:'B5 Systems', name:'Bravo Stock – Mil-Spec', price:58.00,
+         url:'https://www.primaryarms.com/b5-systems-bravo-stock-mil-spec-black', note:'Slimmer SOPMOD-slope cheek weld without storage tubes, anti-rotation QD socket, 9.3 oz. B5 direct blocks automated price checks; tracked via retailers.',
+         spec:{type:'collapsible', buffer:'carbine', tubeKinds:['carbine','a5'], tubeStd:'milspec', len:7.20}},
+        {id:'sb-sba3', brand:'SB Tactical', name:'SBA3 Pistol Stabilizing Brace (5-Position)', price:124.99,
+         url:'https://www.sb-tactical.com/product/sba3/', note:'5-position pistol stabilizing brace for mil-spec carbine receiver extensions (~6.75 oz). Ships with a mil-spec carbine tube at most dealers (brace-only SBA3X also sold). Keeps a sub-16" build configured as an AR pistol rather than an SBR when built on a stripped/pistol lower.',
+         spec:{type:'collapsible', brace:true, buffer:'carbine', tubeKinds:['carbine','a5'], tubeStd:'milspec', len:6.75}},
       ],
       grip: [
         {id:'bcm-grip-mod3', brand:'BCM', name:'BCMGUNFIGHTER Grip Mod 3', price:22.00,
@@ -4638,6 +4650,9 @@ const PARTS = {
         {id:'magpul-k2-plus', brand:'Magpul', name:'MOE-K2+ Grip – AR15/M4', price:24.95,
          url:'https://magpul.com/moe-k2-plus-grip-ar15-m4.html',
          spec:{}},
+        {id:'b5-p-grip-23', brand:'B5 Systems', name:'Type 23 P-Grip', price:20.00,
+         url:'https://www.primaryarms.com/b5-systems-p-grip-23-black', note:'Steep 13° vertical grip angle with extended beavertail tang. B5 direct blocks automated price checks; tracked via retailers.',
+         spec:{}},
       ],
       trigger: [
         {id:'bcm-pnt', brand:'BCM', name:'PNT Trigger Assembly', price:70.00,
@@ -4659,6 +4674,9 @@ const PARTS = {
         {id:'alg-qms', brand:'ALG Defense', name:'Quality Mil-Spec Trigger (QMS) (Aero listing)', price:68.25,
          url:'https://www.aeroprecisionusa.com/alg-defense-quality-mil-spec-trigger-qms', note:'Aero Precision\'s listing price; ALG\'s own site now redirects to Geissele. Pin size and stages are the maker\'s published specs.',
          spec:{pin:0.154, stages:1}},
+        {id:'larue-mbt2s', brand:'LaRue Tactical', name:'MBT-2S Two-Stage Trigger (Curved Bow)', price:139.99,
+         url:'https://larue.com/mbt-2-stage-ar-triggers-mc7h/', note:'CNC-machined solid S7 tool steel, 4.5 lb two-stage pull (2.5 lb + 2.0 lb), mil-spec .154" pins.',
+         spec:{pin:0.154, stages:2}},
       ],
       bcg: [
         {id:'bcm-bcg', brand:'BCM', name:'BCM Bolt Carrier Group (MPI) – Auto', price:214.00,
@@ -4737,6 +4755,21 @@ const PARTS = {
          url:'https://www.forwardcontrolsdesign.com/SF-50Q-50-degree-single-sided-semi-auto-safety-Q-offset-lever_p_659.html', spec:{ambi:false, throw:'50'}},
         {id:'fcd-sf90', brand:'Forward Controls Design', name:'SF-90 Single-Sided Semi-Auto Safety (non-offset lever)', price:67.50,
          url:'https://www.forwardcontrolsdesign.com/SF-90-single-sided-semi-auto-safety-non-offset-lever_p_660.html', spec:{ambi:false, throw:'90'}},
+        {id:'eotech-exps3-0', brand:'EOTech', name:'EXPS3-0 Holographic Weapon Sight (NV, QD)', price:859.00,
+         url:'https://www.eotechinc.com/products/eotech-hws-exps3', note:'68 MOA ring / 1 MOA dot holographic reticle, night-vision compatible, side buttons, integrated 7mm raised QD base (lower-1/3 cowitness), 11.2 oz.',
+         spec:{type:'reflex', height:1.69, mountIncluded:true}},
+        {id:'eotech-exps2-0', brand:'EOTech', name:'EXPS2-0 Holographic Weapon Sight (QD)', price:739.00,
+         url:'https://www.eotechinc.com/products/eotech-hws-exps2', note:'68 MOA ring / 1 MOA dot holographic reticle, side buttons, integrated 7mm raised QD base (lower-1/3 cowitness), non-NV, 11.2 oz.',
+         spec:{type:'reflex', height:1.69, mountIncluded:true}},
+        {id:'aimpoint-t2', brand:'Aimpoint', name:'Micro T-2 2 MOA Red Dot (39mm LRP QD Mount)', price:1108.00,
+         url:'https://www.primaryarms.com/aimpoint-micro-t-2-2-moa-red-dot-sight-with-39mm-lrp-mount', note:'AR-15 Ready kit (SKU 200198) with 39mm spacer and LRP QD mount (lower-1/3 cowitness). Aimpoint.us blocks automated price checks; tracked via retailers.',
+         spec:{type:'reddot', height:1.535, mountIncluded:true}},
+        {id:'trijicon-acog-ta31', brand:'Trijicon', name:'ACOG 4x32 TA31F (Red Chevron .223 BDC, TA51 Mount)', price:1637.00,
+         url:'https://www.primaryarms.com/trijicon-ta31f-acog-4x32-dual-illuminated-red-chevron-reticle-rifle-scope-w-ta51-mount', note:'Dual-illuminated fiber optic + tritium 4x32 prism scope with TA51 flattop Picatinny mount, 15.1 oz w/ mount. Trijicon.com MSRP $1,637; tracked via retailers.',
+         spec:{type:'prism', height:1.535, mountIncluded:true}},
+        {id:'sig-romeo5', brand:'Sig Sauer', name:'ROMEO5 1x20mm 2 MOA Red Dot (M1913 Riser)', price:139.99,
+         url:'https://www.bauer-precision.com/sig-sauer-romeo-5-red-dot-2-moa/', note:'MOTAC motion-activated 2 MOA red dot with 1.41" absolute-cowitness M1913 riser (SKU SOR52001), 5.1 oz. SigSauer.com blocks automated checks; tracked via retailers.',
+         spec:{type:'reddot', height:1.41, mountIncluded:true}},
       ],
       suppressor: [
         {id:'sf-socom556-rc2', brand:'SureFire', name:'SOCOM556-RC2 Suppressor', price:1329.00,
@@ -4769,6 +4802,9 @@ const PARTS = {
         {id:'kac-mcq1', brand:'Knight\'s Armament', name:'5.56mm MCQ-1 Suppressor', price:1275.00,
          url:'https://www.knightarmco.com/36001/shop/signature-reduction/rifle-suppressors/5-56mm/5-56mm-mcq1', note:'KAC lists 4.43" overall, adds 3.85", 13.9 oz. Fits KAC 5.56 QDC muzzle devices.',
          spec:{cal:'5.56', mounts:['kac'], m:{len:4.43, dia:1.5}}},
+        {id:'ocl-polonium-k', brand:'Otter Creek Labs', name:'Polonium K 5.56 Suppressor (1.375x24 HUB, 1/2x28 Direct Thread)', price:540.00,
+         url:'https://www.capitolarmory.com/otter-creek-labs-polonium-k-556-suppressor.html', note:'4.8" body (1.625" OD, 11.5 oz w/o mount), CNC-welded 17-4 stainless, 5.56 / 6mm bore. Industry-standard 1.375x24 HUB rear mount ships with a 1/2x28 direct-thread adapter (or swap in any HUB QD adapter).',
+         spec:{cal:'5.56', mounts:['direct'], dt:'1/2x28', hub:true, len:4.8, m:{len:4.8, dia:1.625}}},
       ],
       mount: [
         {id:'unity-fast-lpvo', brand:'Unity Tactical', name:'FAST LPVO Scope Mount (30mm or 34mm rings)', price:369.00,
@@ -5367,8 +5403,14 @@ function checkBuild() {
       add('info', 'Check rail alignment', `Geissele says its rails are built for mil-spec M4 uppers and fit on billet-style receivers is unknown. The barrel nut threads on, but the top rail may not line up flush with the M4E1's angular profile.`, ['upper','handguard']);
   }
   if (barrel) {
-    if (barrel.spec.length < 16)
-      add('warn', 'Short-barreled rifle (NFA)', `${barrel.spec.length}" barrel on a rifle with a stock is a short-barreled rifle (SBR), an NFA item. ${NFA_NOW} Alternative: pin-and-weld a muzzle device to reach 16".`, ['barrel']);
+    if (barrel.spec.length < 16 && stock?.spec.brace) {
+      add('info', 'AR pistol build (pistol brace)', `${barrel.spec.length}" barrel paired with the ${stock.brand} ${stock.name} pistol brace: configured as an AR pistol rather than an SBR when built on a stripped or pistol lower (not a lower transferred or previously built as a rifle). Check current federal, state, and local rules.`, ['barrel','stock']);
+      if (P.foregrip && (P.foregrip.spec.kind === 'vertical' || P.foregrip.spec.kind === 'vertical-short'))
+        add('warn', 'Vertical foregrip on a pistol', `A vertical foregrip (${P.foregrip.brand} ${P.foregrip.name}) on an AR pistol with overall length under 26" can classify it as an AOW (NFA item). Use an angled grip or hand stop, or verify overall length and current NFA rules.`, ['foregrip','stock','barrel']);
+    } else if (barrel.spec.length < 16)
+      add('warn', 'Short-barreled rifle (NFA)', `${barrel.spec.length}" barrel on a rifle with a stock is a short-barreled rifle (SBR), an NFA item. ${NFA_NOW} Alternative: pin-and-weld a muzzle device to reach 16" or use a pistol stabilizing brace on a pistol lower.`, ['barrel']);
+    if (barrel.spec.length >= 16 && stock?.spec.brace)
+      add('info', 'Pistol brace on a 16"+ barrel', `With a ${barrel.spec.length}" barrel you can legally run a standard rifle stock; a pistol brace is optional.`, ['stock','barrel']);
     const [lo, hi] = GAS_OK[barrel.spec.gas];
     if (barrel.spec.length < lo || barrel.spec.length > hi)
       add('info', 'Unusual gas length', `${barrel.spec.gas} gas is normally used on ${lo}–${Math.floor(hi)}" barrels. Expect tuning (buffer/gas block).`, ['barrel']);
@@ -5435,7 +5477,9 @@ function accessoryRules(P, add, platform){
       if (barrel && barrel.spec.thread !== can.spec.dt)
         add('warn', 'Suppressor thread', `${can.name} ships set up for ${can.spec.dt} threads, but the barrel is ${barrel.spec.thread}. You need the maker's ${barrel.spec.thread} direct-thread mount (sold separately, not in the total).`, ['suppressor','barrel']);
       if (muzzle)
-        add('warn', 'Remove the muzzle device', `${can.name} is a direct-thread can: it screws onto the barrel threads, so the ${muzzle.brand} ${muzzle.name} has to come off. Set Muzzle device to None (or use the maker's matching muzzle-device mount).`, ['suppressor','muzzle']);
+        add('warn', can.spec.hub ? 'Remove the muzzle device (or add a HUB adapter)' : 'Remove the muzzle device', can.spec.hub
+          ? `${can.name} ships with a ${can.spec.dt} direct-thread adapter, so the ${muzzle.brand} ${muzzle.name} has to come off unless you swap the rear mount to a matching 1.375x24 HUB QD adapter (sold separately, not in the total).`
+          : `${can.name} is a direct-thread can: it screws onto the barrel threads, so the ${muzzle.brand} ${muzzle.name} has to come off. Set Muzzle device to None (or use the maker's matching muzzle-device mount).`, ['suppressor','muzzle']);
     } else {
       const need = can.spec.mounts.map(mname).join(' or ');
       const fits = CAT.parts.muzzle.filter(m => can.spec.mounts.includes(m.spec.mount)).map(m => m.brand + ' ' + m.name);
@@ -6037,7 +6081,7 @@ document.addEventListener('click', e => {
   if (el.id === 'copyWatch') { (navigator.clipboard?.writeText(watchJSON()) || Promise.reject()).then(() => toast('Copied'), () => toast('Copy blocked; use Download')); }
 });
 
-window.BMG_LAZY = {"dir": "models/", "files": {"bcg_m16": "bcg_m16.6692d582.glb", "bcm_mcmr": "bcm_mcmr.fae543ab.glb", "buis_mbus3": "buis_mbus3.84acacfd.glb", "buis_mbuspro": "buis_mbuspro.ab37b90f.glb", "buis_peak01": "buis_peak01.2d0c9b31.glb", "buis_peak01f": "buis_peak01f.077bb108.glb", "buis_peak02": "buis_peak02.dd94a076.glb", "buis_peak02f": "buis_peak02f.034a6407.glb", "cans_hux": "cans_hux.1fa95cd9.glb", "cans_hyp": "cans_hyp.2273c448.glb", "cans_mcq": "cans_mcq.685cd44f.glb", "cans_mini2": "cans_mini2.d910c611.glb", "cans_omega": "cans_omega.1af2a571.glb", "cans_razor": "cans_razor.57389691.glb", "cans_rc2": "cans_rc2.10b1e958.glb", "cans_rc4": "cans_rc4.ec1e6e52.glb", "cans_saker": "cans_saker.30b9d9b4.glb", "cans_sandl": "cans_sandl.0d00d73e.glb", "cans_sands": "cans_sands.3e6837ab.glb", "chandles_ach": "chandles_ach.1ec726e0.glb", "chandles_aero": "chandles_aero.a1269f4d.glb", "chandles_aeroambi": "chandles_aeroambi.1f7014dd.glb", "chandles_aerosmall": "chandles_aerosmall.75623a0b.glb", "chandles_bcm": "chandles_bcm.9e44b548.glb", "chandles_bcmambi": "chandles_bcmambi.12bc4126.glb", "chandles_gnr": "chandles_gnr.292c1d78.glb", "chandles_raptor": "chandles_raptor.7aa5e0ce.glb", "chandles_raptorlt": "chandles_raptorlt.6f2e6dda.glb", "fcg_g2s": "fcg_g2s.a0337ba6.glb", "fcg_qms": "fcg_qms.ade90804.glb", "fgrips_afg": "fgrips_afg.ea89d8b2.glb", "fgrips_ahs": "fgrips_ahs.c28022f9.glb", "fgrips_avg": "fgrips_avg.7e19f199.glb", "fgrips_hs": "fgrips_hs.b7599c56.glb", "fgrips_kag": "fgrips_kag.f662695a.glb", "fgrips_mvg": "fgrips_mvg.468172a5.glb", "fgrips_vg3": "fgrips_vg3.b88efa82.glb", "lasers_dbal": "lasers_dbal.cb15e5aa.glb", "lasers_le221": "lasers_le221.1a27ead1.glb", "lasers_le321": "lasers_le321.b3941023.glb", "lasers_le420": "lasers_le420.36c8b9ed.glb", "lights_hlx": "lights_hlx.1bc6a799.glb", "lights_m300c": "lights_m300c.ce869963.glb", "lights_m600df": "lights_m600df.7f1d0e1c.glb", "lights_m640": "lights_m640.747540d5.glb", "lights_okw": "lights_okw.7c4bba71.glb", "lights_rein2": "lights_rein2.39241ad8.glb", "m4e1_lower": "m4e1_lower.015ccf28.glb", "m4e1_upper_enh": "m4e1_upper_enh.9022611f.glb", "m4e1_upper_thr": "m4e1_upper_thr.3ad43d3c.glb", "magpul_grip_moe": "magpul_grip_moe.49e51629.glb", "magpul_grip_sl": "magpul_grip_sl.35002061.glb", "magpul_sl_stock": "magpul_sl_stock.59e2f93c.glb", "mags_lancer": "mags_lancer.d11cc7d3.glb", "mags_p10": "mags_p10.e1c41c06.glb", "mags_p20": "mags_p20.dc58afeb.glb", "mags_p30": "mags_p30.ccd4e644.glb", "mags_p30w": "mags_p30w.e7f84821.glb", "mags_p40": "mags_p40.4e9bc1d4.glb", "mounts_kac30": "mounts_kac30.32a3ca0b.glb", "mounts_kac34": "mounts_kac34.2c2e7d4b.glb", "mounts_pec30": "mounts_pec30.8f4e236c.glb", "mounts_pec34": "mounts_pec34.6d2e2629.glb", "mounts_unity30": "mounts_unity30.2ef56fa4.glb", "muzzles_a2": "muzzles_a2.eaf842f9.glb", "muzzles_asr": "muzzles_asr.e7ee21f2.glb", "muzzles_bcm0": "muzzles_bcm0.a7368dee.glb", "muzzles_bcm2": "muzzles_bcm2.c8761d3a.glb", "muzzles_bcm4": "muzzles_bcm4.4880262d.glb", "muzzles_ddfs": "muzzles_ddfs.6c625114.glb", "muzzles_huxfh": "muzzles_huxfh.2e860614.glb", "muzzles_huxmb": "muzzles_huxmb.cfeaf8b7.glb", "muzzles_kac": "muzzles_kac.b4f161e1.glb", "muzzles_keymo": "muzzles_keymo.7c540452.glb", "muzzles_m2": "muzzles_m2.afb4080f.glb", "muzzles_r3": "muzzles_r3.e2c78135.glb", "muzzles_sf3p": "muzzles_sf3p.6049ac8e.glb", "muzzles_warcomp556": "muzzles_warcomp556.0471086d.glb", "muzzles_warcomp762": "muzzles_warcomp762.35765093.glb", "optics_aimpro": "optics_aimpro.d337781e.glb", "optics_fast": "optics_fast.e015ed7a.glb", "optics_hs510c": "optics_hs510c.e7d8b36a.glb", "optics_lrp": "optics_lrp.2a657294.glb", "optics_pst": "optics_pst.bc829676.glb", "optics_razor": "optics_razor.961fd491.glb", "optics_se16": "optics_se16.1b32003f.glb", "optics_se18": "optics_se18.58705885.glb", "optics_spitfire": "optics_spitfire.94f72ef5.glb", "optics_venom": "optics_venom.e213b19b.glb", "safeties_bad": "safeties_bad.df819b78.glb", "safeties_sf50": "safeties_sf50.225f4866.glb", "safeties_sf90": "safeties_sf90.4034799d.glb", "safeties_talon": "safeties_talon.fa8219f6.glb", "stocks_a2": "stocks_a2.a21739d8.glb", "stocks_ctr": "stocks_ctr.a71c3084.glb", "stocks_mod0": "stocks_mod0.2ea75668.glb", "stocks_mod3": "stocks_mod3.76ee7bdc.glb", "stocks_prs": "stocks_prs.258f762e.glb", "stocks_slk": "stocks_slk.1f3843b6.glb", "stocks_sls": "stocks_sls.39a7aeb3.glb", "stocks_str": "stocks_str.fbc6e5b3.glb"}};
+window.BMG_LAZY = {"dir": "models/", "files": {"bcg_m16": "bcg_m16.6692d582.glb", "bcm_mcmr": "bcm_mcmr.fae543ab.glb", "buis_mbus3": "buis_mbus3.84acacfd.glb", "buis_mbuspro": "buis_mbuspro.ab37b90f.glb", "buis_peak01": "buis_peak01.2d0c9b31.glb", "buis_peak01f": "buis_peak01f.077bb108.glb", "buis_peak02": "buis_peak02.dd94a076.glb", "buis_peak02f": "buis_peak02f.034a6407.glb", "cans_hux": "cans_hux.1fa95cd9.glb", "cans_hyp": "cans_hyp.2273c448.glb", "cans_mcq": "cans_mcq.685cd44f.glb", "cans_mini2": "cans_mini2.d910c611.glb", "cans_omega": "cans_omega.1af2a571.glb", "cans_polonium_k": "cans_polonium_k.13ea8da6.glb", "cans_razor": "cans_razor.57389691.glb", "cans_rc2": "cans_rc2.10b1e958.glb", "cans_rc4": "cans_rc4.ec1e6e52.glb", "cans_saker": "cans_saker.30b9d9b4.glb", "cans_sandl": "cans_sandl.0d00d73e.glb", "cans_sands": "cans_sands.3e6837ab.glb", "chandles_ach": "chandles_ach.1ec726e0.glb", "chandles_aero": "chandles_aero.a1269f4d.glb", "chandles_aeroambi": "chandles_aeroambi.1f7014dd.glb", "chandles_aerosmall": "chandles_aerosmall.75623a0b.glb", "chandles_bcm": "chandles_bcm.9e44b548.glb", "chandles_bcmambi": "chandles_bcmambi.12bc4126.glb", "chandles_gnr": "chandles_gnr.292c1d78.glb", "chandles_raptor": "chandles_raptor.7aa5e0ce.glb", "chandles_raptorlt": "chandles_raptorlt.6f2e6dda.glb", "fcg_g2s": "fcg_g2s.a0337ba6.glb", "fcg_mbt2s": "fcg_mbt2s.4ea8c987.glb", "fcg_qms": "fcg_qms.ade90804.glb", "fgrips_afg": "fgrips_afg.ea89d8b2.glb", "fgrips_ahs": "fgrips_ahs.c28022f9.glb", "fgrips_avg": "fgrips_avg.7e19f199.glb", "fgrips_hs": "fgrips_hs.b7599c56.glb", "fgrips_kag": "fgrips_kag.f662695a.glb", "fgrips_mvg": "fgrips_mvg.468172a5.glb", "fgrips_vg3": "fgrips_vg3.b88efa82.glb", "grips_b5_p23": "grips_b5_p23.8fecb690.glb", "lasers_dbal": "lasers_dbal.cb15e5aa.glb", "lasers_le221": "lasers_le221.1a27ead1.glb", "lasers_le321": "lasers_le321.b3941023.glb", "lasers_le420": "lasers_le420.36c8b9ed.glb", "lights_hlx": "lights_hlx.1bc6a799.glb", "lights_m300c": "lights_m300c.ce869963.glb", "lights_m600df": "lights_m600df.7f1d0e1c.glb", "lights_m640": "lights_m640.747540d5.glb", "lights_okw": "lights_okw.7c4bba71.glb", "lights_rein2": "lights_rein2.39241ad8.glb", "m4e1_lower": "m4e1_lower.015ccf28.glb", "m4e1_upper_enh": "m4e1_upper_enh.9022611f.glb", "m4e1_upper_thr": "m4e1_upper_thr.3ad43d3c.glb", "magpul_grip_moe": "magpul_grip_moe.49e51629.glb", "magpul_grip_sl": "magpul_grip_sl.35002061.glb", "magpul_sl_stock": "magpul_sl_stock.59e2f93c.glb", "mags_lancer": "mags_lancer.d11cc7d3.glb", "mags_p10": "mags_p10.e1c41c06.glb", "mags_p20": "mags_p20.dc58afeb.glb", "mags_p30": "mags_p30.ccd4e644.glb", "mags_p30w": "mags_p30w.e7f84821.glb", "mags_p40": "mags_p40.4e9bc1d4.glb", "mounts_kac30": "mounts_kac30.32a3ca0b.glb", "mounts_kac34": "mounts_kac34.2c2e7d4b.glb", "mounts_pec30": "mounts_pec30.8f4e236c.glb", "mounts_pec34": "mounts_pec34.6d2e2629.glb", "mounts_unity30": "mounts_unity30.2ef56fa4.glb", "muzzles_a2": "muzzles_a2.eaf842f9.glb", "muzzles_asr": "muzzles_asr.e7ee21f2.glb", "muzzles_bcm0": "muzzles_bcm0.a7368dee.glb", "muzzles_bcm2": "muzzles_bcm2.c8761d3a.glb", "muzzles_bcm4": "muzzles_bcm4.4880262d.glb", "muzzles_ddfs": "muzzles_ddfs.6c625114.glb", "muzzles_huxfh": "muzzles_huxfh.2e860614.glb", "muzzles_huxmb": "muzzles_huxmb.cfeaf8b7.glb", "muzzles_kac": "muzzles_kac.b4f161e1.glb", "muzzles_keymo": "muzzles_keymo.7c540452.glb", "muzzles_m2": "muzzles_m2.afb4080f.glb", "muzzles_r3": "muzzles_r3.e2c78135.glb", "muzzles_sf3p": "muzzles_sf3p.6049ac8e.glb", "muzzles_warcomp556": "muzzles_warcomp556.0471086d.glb", "muzzles_warcomp762": "muzzles_warcomp762.35765093.glb", "optics_acog_ta31": "optics_acog_ta31.8e169587.glb", "optics_aimpro": "optics_aimpro.d337781e.glb", "optics_exps": "optics_exps.df76d757.glb", "optics_fast": "optics_fast.e015ed7a.glb", "optics_hs510c": "optics_hs510c.e7d8b36a.glb", "optics_lrp": "optics_lrp.2a657294.glb", "optics_pst": "optics_pst.bc829676.glb", "optics_razor": "optics_razor.961fd491.glb", "optics_romeo5": "optics_romeo5.cf5bb8a8.glb", "optics_se16": "optics_se16.1b32003f.glb", "optics_se18": "optics_se18.58705885.glb", "optics_spitfire": "optics_spitfire.94f72ef5.glb", "optics_t2": "optics_t2.1515cc99.glb", "optics_venom": "optics_venom.e213b19b.glb", "safeties_bad": "safeties_bad.df819b78.glb", "safeties_sf50": "safeties_sf50.225f4866.glb", "safeties_sf90": "safeties_sf90.4034799d.glb", "safeties_talon": "safeties_talon.fa8219f6.glb", "stocks_a2": "stocks_a2.a21739d8.glb", "stocks_b5_bravo": "stocks_b5_bravo.d0d65bfa.glb", "stocks_b5_sopmod": "stocks_b5_sopmod.5164ad64.glb", "stocks_ctr": "stocks_ctr.a71c3084.glb", "stocks_mod0": "stocks_mod0.2ea75668.glb", "stocks_mod3": "stocks_mod3.76ee7bdc.glb", "stocks_prs": "stocks_prs.258f762e.glb", "stocks_sba3": "stocks_sba3.1832c4eb.glb", "stocks_slk": "stocks_slk.1f3843b6.glb", "stocks_sls": "stocks_sls.39a7aeb3.glb", "stocks_str": "stocks_str.fbc6e5b3.glb"}};
 /* =====================================================================
    3D MODELS — one function per product id (MODELS[id]).
    Units: inches. Frame: bore axis = +x (muzzle forward), +y up, +z = right side.
@@ -7141,6 +7185,21 @@ function buildModels(K){
     X['sico-saker556-asr'] = () => glbCan('saker', 'anoBlack', () => can({len:6.8, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.1,0.95], collarFin:'knurlBlack', logo:[['SILENCERCO',0.06,0.15,0.15,900],['SAKER 556',0.06,0.33,0.12,800]]}));
     X['cgs-hyperion'] = () => glbCan('hyp', 'titanium', () => can({len:9.5, dia:1.75, fin:'titanium', rear:0.66, rings:[1.2,1.8,2.4,3.0,3.6,4.2,4.8,5.4,6.0,6.6,7.2,7.8,8.4], ringFin:'titanium', logo:[['CGS',0.06,0.15,0.17,900],['HYPERION',0.06,0.33,0.12,800]], logoX:4.6, logoCol:'rgba(30,30,32,.9)'}));
     X['kac-mcq1'] = () => glbCan('mcq', 'anoBlack2', () => can({len:4.43, dia:1.5, fin:'anoBlack2', rear:0.66, collar:[0.1,0.55], logo:[['KAC',0.06,0.15,0.17,900],['MCQ-1',0.06,0.33,0.12,800]]}));
+    // ---------- Wave 1 (v42) Stage 1 rough 3D mockups ----------
+    const coreBody = (L,gb,j) => [[3.5,0.46],[5.5,0.41],[7.5,0.36],[gb-0.50,0.325],[gb-0.45,j],[gb+0.45,j],[gb+0.50,0.3125],[L-0.75,0.3125]];
+    X['criterion-core-16'] = () => barrel({len:16, gas:'mid', journal:0.625, thread:'1/2x28', fin:'phosphate', body:coreBody});
+    X['eotech-exps3-0'] = () => glbOptic('exps') || OBJ['holosun-510c']();
+    X['eotech-exps2-0'] = () => glbOptic('exps') || OBJ['holosun-510c']();
+    X['aimpoint-t2'] = () => glbOptic('t2') || OBJ['aimpoint-pro-lrp']();
+    X['trijicon-acog-ta31'] = () => glbOptic('acog_ta31') || OBJ['vortex-spitfire3']();
+    X['sig-romeo5'] = () => glbOptic('romeo5') || OBJ['aimpoint-pro-lrp']();
+    const glbStock = v => { const g = G(); bufferTube(g,false); const sx = glbPart('stocks_' + v, 'polymer', {polymer:'polymer', rubber:'rubber', polyMatte:'polyMatte', steel:'nitride'}); if (sx) { g.add(sx); return g; } return OBJ['magpul-moe-sl'](); };
+    X['b5-sopmod'] = () => glbStock('b5_sopmod');
+    X['b5-bravo']  = () => glbStock('b5_bravo');
+    X['sb-sba3']   = () => glbStock('sba3');
+    X['b5-p-grip-23'] = () => glbPart('grips_b5_p23', 'polymer', {polymer:'polymer', gripTex:'gripTex', polyMatte:'polyMatte'}) || OBJ['magpul-k2']();
+    X['larue-mbt2s']  = () => trigger({base:'mbt2s', curved:true, shoe:'steel', body:'nitride', hammer:'nitride', pin:0.154, springs:true});
+    X['ocl-polonium-k'] = () => glbCan('polonium_k', 'anoBlack', () => can({len:4.8, dia:1.625, fin:'anoBlack', rear:0.42}));
     // ---------- muzzle devices (suppressor mounts) ----------
     function fh(o){ const g = G(), L = o.len, R = o.r, f = o.fin || 'nitride', c = o.collar;
       lathe(g,f,[[0,0],[0,R*0.82],[0.12,R*0.82],[0.16,R],[c,R],[c+0.06,R*0.86],[L,R*0.86],[L,0.24]]);

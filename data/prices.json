@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T20:36:33Z",
+ "generatedAt": "2026-12-22T20:51:50Z",
  "parts": {
   "aero-11-5-gov": {
    "bestRetailer": "Bauer Precision",
@@ -2318,6 +2318,69 @@
    "status": "ok",
    "url": "https://www.bauer-precision.com/aimpoint-pro-patrol-rifle-optic-2moa-red-dot-sight/"
   },
+  "aimpoint-t2": {
+   "bestRetailer": "Sportsman's Outdoor Superstore",
+   "checkedAt": "2026-12-22T20:51:35Z",
+   "inStock": false,
+   "note": null,
+   "offers": [
+    {
+     "checkedAt": "2026-12-22T20:51:35Z",
+     "inStock": false,
+     "note": null,
+     "price": 1044.0,
+     "regular": null,
+     "retailer": "Sportsman's Outdoor Superstore",
+     "status": "ok",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/172716/200198/aimpoint-micro-t-2-2-moa-red-dot-reflex-sight-(ar15-ready"
+    },
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:31Z",
+     "inStock": false,
+     "note": null,
+     "price": 1108.0,
+     "regular": null,
+     "retailer": "Primary Arms",
+     "status": "ok",
+     "url": "https://www.primaryarms.com/aimpoint-micro-t-2-2-moa-red-dot-sight-with-39mm-lrp-mount"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:32Z",
+     "inStock": false,
+     "note": null,
+     "price": 1108.0,
+     "regular": null,
+     "retailer": "Bauer Precision",
+     "status": "ok",
+     "url": "https://www.bauer-precision.com/aimpoint-micro-t-2-with-lrp-mount/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:34Z",
+     "inStock": false,
+     "note": null,
+     "price": 1108.0,
+     "regular": null,
+     "retailer": "Mile High Shooting",
+     "status": "ok",
+     "url": "https://www.milehighshooting.com/aimpoint-200198-micro-t-2-2moa-lrp/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:32Z",
+     "inStock": false,
+     "note": null,
+     "price": 1109.0,
+     "regular": null,
+     "retailer": "AR15Discounts",
+     "status": "ok",
+     "url": "https://ar15discounts.com/products/aimpoint-micro-t-2-2-moa-ar15-ready-lrp-mount-39mm-spacer/"
+    }
+   ],
+   "price": 1044.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/172716/200198/aimpoint-micro-t-2-2-moa-red-dot-reflex-sight-(ar15-ready"
+  },
   "alg-act": {
    "bestRetailer": "Sportsman's Outdoor Superstore",
    "checkedAt": "2026-12-22T20:28:53Z",
@@ -2931,6 +2994,245 @@
    "regular": null,
    "status": "ok",
    "url": "https://www.stngrusa.com/at3-pro-builder-ar-15-lower-parts-kit-no-grip-or-trigger-assembly/"
+  },
+  "b5-bravo": {
+   "bestRetailer": "Primary Arms",
+   "checkedAt": "2026-12-22T20:51:45Z",
+   "inStock": true,
+   "note": null,
+   "offers": [
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:45Z",
+     "inStock": true,
+     "note": null,
+     "price": 44.99,
+     "regular": null,
+     "retailer": "Primary Arms",
+     "status": "ok",
+     "url": "https://www.primaryarms.com/b5-systems-bravo-stock-mil-spec-black"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:46Z",
+     "inStock": false,
+     "note": null,
+     "price": 57.95,
+     "regular": null,
+     "retailer": "Big Tex Ordnance",
+     "status": "ok",
+     "url": "https://www.bigtexordnance.com/product/b5-systems-bravo-stock/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:49Z",
+     "inStock": true,
+     "note": null,
+     "price": 57.95,
+     "regular": null,
+     "retailer": "Wing Tactical",
+     "status": "ok",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/ar-15-parts/ar-stocks-and-accessories/b5-systems-bravo-stock/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:49Z",
+     "inStock": true,
+     "note": null,
+     "price": 57.95,
+     "regular": null,
+     "retailer": "Right To Bear",
+     "status": "ok",
+     "url": "https://www.righttobear.com/b5-systems-bravo-ar-15-mil-spec-stock-blk-brv-1082/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:47Z",
+     "inStock": true,
+     "note": null,
+     "price": 58.0,
+     "regular": null,
+     "retailer": "Rooftop Defense",
+     "status": "ok",
+     "url": "https://www.rooftopdefense.com/product/b5-systems-bravo-stock/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:48Z",
+     "inStock": true,
+     "note": null,
+     "price": 58.0,
+     "regular": null,
+     "retailer": "Freedom Trading",
+     "status": "ok",
+     "url": "https://freedomtrading.com/b5-systems-bravo-stock-black/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:50Z",
+     "inStock": true,
+     "note": null,
+     "price": 61.99,
+     "regular": null,
+     "retailer": "Sportsman's Warehouse",
+     "status": "ok",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/b5-systems-bravo-ar-15-stock-black/p/1697730"
+    }
+   ],
+   "price": 44.99,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.primaryarms.com/b5-systems-bravo-stock-mil-spec-black"
+  },
+  "b5-p-grip-23": {
+   "bestRetailer": "AR15Discounts",
+   "checkedAt": "2026-12-22T20:51:46Z",
+   "inStock": true,
+   "note": null,
+   "offers": [
+    {
+     "checkedAt": "2026-12-22T20:51:46Z",
+     "inStock": true,
+     "note": null,
+     "price": 19.0,
+     "regular": null,
+     "retailer": "AR15Discounts",
+     "status": "ok",
+     "url": "https://ar15discounts.com/products/b5-systems-p-grip-23-black-oem/"
+    },
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:48Z",
+     "inStock": null,
+     "note": "no price found on page",
+     "price": null,
+     "regular": null,
+     "retailer": "Primary Arms",
+     "status": "unavailable",
+     "url": "https://www.primaryarms.com/b5-systems-p-grip-23-black"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:47Z",
+     "inStock": false,
+     "note": null,
+     "price": 19.0,
+     "regular": null,
+     "retailer": "Bauer Precision",
+     "status": "ok",
+     "url": "https://www.bauer-precision.com/b5-systems-p-grip-type-23-black/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:46Z",
+     "inStock": true,
+     "note": null,
+     "price": 19.0,
+     "regular": null,
+     "retailer": "Rooftop Defense",
+     "status": "ok",
+     "url": "https://www.rooftopdefense.com/product/b5-systems-type-23-pistol-grip/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:44Z",
+     "inStock": true,
+     "note": null,
+     "price": 19.0,
+     "regular": null,
+     "retailer": "Freedom Trading",
+     "status": "ok",
+     "url": "https://freedomtrading.com/b5-systems-type-23-p-grip-black/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:44Z",
+     "inStock": true,
+     "note": null,
+     "price": 19.0,
+     "regular": null,
+     "retailer": "Wing Tactical",
+     "status": "ok",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/ar-15-parts/custom-ar-grips-and-foregrips/pistol-grips/b5-systems-type-23-p-grip/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:48Z",
+     "inStock": false,
+     "note": null,
+     "price": 20.0,
+     "regular": null,
+     "retailer": "Big Tex Ordnance",
+     "status": "ok",
+     "url": "https://www.bigtexordnance.com/product/b5-systems-p-grip/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:43Z",
+     "inStock": true,
+     "note": null,
+     "price": 27.99,
+     "regular": null,
+     "retailer": "Sportsman's Outdoor Superstore",
+     "status": "ok",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/303945/pgr1426/b5-systems-p-grip-23,-black"
+    }
+   ],
+   "price": 19.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://ar15discounts.com/products/b5-systems-p-grip-23-black-oem/"
+  },
+  "b5-sopmod": {
+   "bestRetailer": "Primary Arms",
+   "checkedAt": "2026-12-22T20:51:42Z",
+   "inStock": true,
+   "note": null,
+   "offers": [
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:42Z",
+     "inStock": true,
+     "note": null,
+     "price": 95.0,
+     "regular": null,
+     "retailer": "Primary Arms",
+     "status": "ok",
+     "url": "https://www.primaryarms.com/b5-systems-sopmod-ar-15-mil-spec-polymer-stock-with-quick-detach-mount-black-sop-201-01-blk"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:43Z",
+     "inStock": false,
+     "note": null,
+     "price": 95.0,
+     "regular": null,
+     "retailer": "Big Tex Ordnance",
+     "status": "ok",
+     "url": "https://www.bigtexordnance.com/product/b5-systems-enhanced-sopmod-stock/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:44Z",
+     "inStock": true,
+     "note": null,
+     "price": 95.0,
+     "regular": null,
+     "retailer": "Rooftop Defense",
+     "status": "ok",
+     "url": "https://www.rooftopdefense.com/product/b5-systems-enhanced-sopmod-stock/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:46Z",
+     "inStock": true,
+     "note": null,
+     "price": 95.0,
+     "regular": null,
+     "retailer": "Freedom Trading",
+     "status": "ok",
+     "url": "https://freedomtrading.com/b5-systems-sopmod-stock-black/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:45Z",
+     "inStock": true,
+     "note": null,
+     "price": 95.99,
+     "regular": null,
+     "retailer": "Sportsman's Warehouse",
+     "status": "ok",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/b5-systems-enhanced-sopmod-ar15-stock-black/p/1857713"
+    }
+   ],
+   "price": 95.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.primaryarms.com/b5-systems-sopmod-ar-15-mil-spec-polymer-stock-with-quick-detach-mount-black-sop-201-01-blk"
   },
   "ba-10-5-gov": {
    "bestRetailer": "Primary Arms",
@@ -6198,6 +6500,69 @@
    "status": "ok",
    "url": "https://www.bigtexordnance.com/product/cloud-defensive-rein-2-0/"
   },
+  "criterion-core-16": {
+   "bestRetailer": "Charlie's Custom Clones",
+   "checkedAt": "2026-12-22T20:51:29Z",
+   "inStock": null,
+   "note": null,
+   "offers": [
+    {
+     "checkedAt": "2026-12-22T20:51:29Z",
+     "inStock": null,
+     "note": null,
+     "price": 289.95,
+     "regular": null,
+     "retailer": "Charlie's Custom Clones",
+     "status": "ok",
+     "url": "https://charliescustomclones.com/criterion-ar-15-core-series-midlength-gas-barrels-223-wylde-13-9-14-5-16/"
+    },
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:32Z",
+     "inStock": false,
+     "note": null,
+     "price": 329.99,
+     "regular": null,
+     "retailer": "Criterion Barrels",
+     "status": "ok",
+     "url": "https://criterionbarrels.com/products/ar-platform/ar-15/ar-15-core-series-mid-length-gas/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:30Z",
+     "inStock": false,
+     "note": null,
+     "price": 313.49,
+     "regular": null,
+     "retailer": "AR15Discounts",
+     "status": "ok",
+     "url": "https://ar15discounts.com/products/criterion-barrels-16-223-wylde-core-phosphate-chrome-lined-midlength-barrel/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:30Z",
+     "inStock": true,
+     "note": null,
+     "price": 313.49,
+     "regular": null,
+     "retailer": "Rooftop Defense",
+     "status": "ok",
+     "url": "https://www.rooftopdefense.com/product/criterion-core-16-223-wylde-midlength-barrel-18-twist/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:29Z",
+     "inStock": true,
+     "note": null,
+     "price": 313.49,
+     "regular": null,
+     "retailer": "SOT Arms",
+     "status": "ok",
+     "url": "https://sotarms.com/product/criterion-core-16-223-wylde-chrome-lined-mid-length-ar-15-barrel/"
+    }
+   ],
+   "price": 289.95,
+   "regular": null,
+   "status": "ok",
+   "url": "https://charliescustomclones.com/criterion-ar-15-core-series-midlength-gas-barrels-223-wylde-13-9-14-5-16/"
+  },
   "dd-16-gov": {
    "checkedAt": null,
    "inStock": null,
@@ -6513,6 +6878,172 @@
    "regular": null,
    "status": "ok",
    "url": "https://www.silencershop.com/dead-air-sandman-s.html"
+  },
+  "eotech-exps2-0": {
+   "bestRetailer": "Sportsman's Outdoor Superstore",
+   "checkedAt": "2026-12-22T20:51:30Z",
+   "inStock": true,
+   "note": null,
+   "offers": [
+    {
+     "checkedAt": "2026-12-22T20:51:30Z",
+     "inStock": true,
+     "note": null,
+     "price": 665.0,
+     "regular": null,
+     "retailer": "Sportsman's Outdoor Superstore",
+     "status": "ok",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/100629/exps20/eotech-exps2-0-holographic-weapon-sight"
+    },
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:26Z",
+     "inStock": true,
+     "note": null,
+     "price": 739.0,
+     "regular": null,
+     "retailer": "EOTech",
+     "status": "ok",
+     "url": "https://www.eotechinc.com/products/eotech-hws-exps2"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:27Z",
+     "inStock": false,
+     "note": null,
+     "price": 625.0,
+     "regular": null,
+     "retailer": "Big Tex Ordnance",
+     "status": "ok",
+     "url": "https://www.bigtexordnance.com/product/eotech-exps2-0-holographic-sight-68moa-ring-with-1moa-dot-qd-lever/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:27Z",
+     "inStock": true,
+     "note": null,
+     "price": 699.0,
+     "regular": null,
+     "retailer": "Primary Arms",
+     "status": "ok",
+     "url": "https://www.primaryarms.com/eotech-exps2-0-holographic-weapon-sight"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:28Z",
+     "inStock": true,
+     "note": null,
+     "price": 699.0,
+     "regular": null,
+     "retailer": "AR15Discounts",
+     "status": "ok",
+     "url": "https://ar15discounts.com/products/eotech-exps2-0-holographic-weapon-sight/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:29Z",
+     "inStock": true,
+     "note": null,
+     "price": 699.0,
+     "regular": null,
+     "retailer": "Rooftop Defense",
+     "status": "ok",
+     "url": "https://www.rooftopdefense.com/product/eotech-exps2-0-holographic-weapon-sight-black/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:30Z",
+     "inStock": true,
+     "note": null,
+     "price": 699.0,
+     "regular": null,
+     "retailer": "AT3 Tactical",
+     "status": "ok",
+     "url": "https://www.at3tactical.com/products/eotech-exps2-holographic-weapon-sight-with-68-moa-circle-dot-and-qd-mount"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:31Z",
+     "inStock": true,
+     "note": null,
+     "price": 699.0,
+     "regular": null,
+     "retailer": "Sportsman's Warehouse",
+     "status": "ok",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/eotech-hws-exps2-1x-red-dot-moa-ring-w-dot/p/1280510"
+    }
+   ],
+   "price": 665.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/100629/exps20/eotech-exps2-0-holographic-weapon-sight"
+  },
+  "eotech-exps3-0": {
+   "bestRetailer": "Primary Arms",
+   "checkedAt": "2026-12-22T20:51:23Z",
+   "inStock": true,
+   "note": null,
+   "offers": [
+    {
+     "checkedAt": "2026-12-22T20:51:23Z",
+     "inStock": true,
+     "note": null,
+     "price": 815.0,
+     "regular": null,
+     "retailer": "Primary Arms",
+     "status": "ok",
+     "url": "https://www.primaryarms.com/eotech-exps3-0-holographic-weapon-sight"
+    },
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:23Z",
+     "inStock": true,
+     "note": null,
+     "price": 859.0,
+     "regular": null,
+     "retailer": "EOTech",
+     "status": "ok",
+     "url": "https://www.eotechinc.com/products/eotech-hws-exps3"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:24Z",
+     "inStock": false,
+     "note": null,
+     "price": 749.0,
+     "regular": null,
+     "retailer": "Big Tex Ordnance",
+     "status": "ok",
+     "url": "https://www.bigtexordnance.com/product/eotech-exps3-0-68moa-ring-w-1moa-red-dot-qd/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:24Z",
+     "inStock": true,
+     "note": null,
+     "price": 815.0,
+     "regular": null,
+     "retailer": "Bauer Precision",
+     "status": "ok",
+     "url": "https://www.bauer-precision.com/eotech-exps3-0-holographic-sight-qd-mount-nv-compatible/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:25Z",
+     "inStock": false,
+     "note": null,
+     "price": 815.0,
+     "regular": null,
+     "retailer": "AR15Discounts",
+     "status": "ok",
+     "url": "https://ar15discounts.com/products/eotech-exps3-0-holographic-weapon-sight/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:26Z",
+     "inStock": true,
+     "note": null,
+     "price": 815.0,
+     "regular": null,
+     "retailer": "Weapon Outfitters",
+     "status": "ok",
+     "url": "https://www.weaponoutfitters.com/eotech-holographic-weapon-sight-exps3-0-black-cml9.html"
+    }
+   ],
+   "price": 815.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.primaryarms.com/eotech-exps3-0-holographic-weapon-sight"
   },
   "fcd-sf50q": {
    "bestRetailer": "Forward Controls Design",
@@ -8551,6 +9082,79 @@
    "regular": null,
    "status": "ok",
    "url": "https://www.primaryarms.com/lancer-systems-l5awm-gen-2-5-56-nato-30-round-magazine-smoke"
+  },
+  "larue-mbt2s": {
+   "bestRetailer": "Primary Arms",
+   "checkedAt": "2026-12-22T20:51:37Z",
+   "inStock": true,
+   "note": null,
+   "offers": [
+    {
+     "checkedAt": "2026-12-22T20:51:37Z",
+     "inStock": true,
+     "note": null,
+     "price": 134.99,
+     "regular": null,
+     "retailer": "Primary Arms",
+     "status": "ok",
+     "url": "https://www.primaryarms.com/larue-tactical-mbt-2s-ar-15-trigger-curved"
+    },
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:38Z",
+     "inStock": false,
+     "note": null,
+     "price": 139.99,
+     "regular": null,
+     "retailer": "LaRue Tactical",
+     "status": "ok",
+     "url": "https://larue.com/mbt-2-stage-ar-triggers-mc7h/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:37Z",
+     "inStock": false,
+     "note": null,
+     "price": 115.0,
+     "regular": null,
+     "retailer": "Big Tex Ordnance",
+     "status": "ok",
+     "url": "https://www.bigtexordnance.com/product/larue-tactical-mbt-2s-trigger-ltmbt-2s/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:37Z",
+     "inStock": false,
+     "note": null,
+     "price": 115.0,
+     "regular": null,
+     "retailer": "Rooftop Defense",
+     "status": "ok",
+     "url": "https://www.rooftopdefense.com/product/larue-tactical-mbt-2-stage-trigger-curved-bow/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:35Z",
+     "inStock": true,
+     "note": null,
+     "price": 134.99,
+     "regular": null,
+     "retailer": "AT3 Tactical",
+     "status": "ok",
+     "url": "https://www.at3tactical.com/products/larue-tactical-mbt-2s-4-5lb-two-stage-trigger"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:35Z",
+     "inStock": true,
+     "note": null,
+     "price": 139.99,
+     "regular": null,
+     "retailer": "Freedom Trading",
+     "status": "ok",
+     "url": "https://freedomtrading.com/larue-tactical-mbt-2s-trigger-curved/"
+    }
+   ],
+   "price": 134.99,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.primaryarms.com/larue-tactical-mbt-2s-ar-15-trigger-curved"
   },
   "luth-commercial": {
    "checkedAt": null,
@@ -10895,6 +11499,69 @@
    "status": "unavailable",
    "url": "https://modlite.com/products/modlite-okw-18650-rifle-light-packages"
   },
+  "ocl-polonium-k": {
+   "bestRetailer": "Capitol Armory",
+   "checkedAt": "2026-12-22T20:51:28Z",
+   "inStock": true,
+   "note": null,
+   "offers": [
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:28Z",
+     "inStock": true,
+     "note": null,
+     "price": 539.0,
+     "regular": null,
+     "retailer": "Capitol Armory",
+     "status": "ok",
+     "url": "https://www.capitolarmory.com/otter-creek-labs-polonium-k-556-suppressor.html"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:25Z",
+     "inStock": false,
+     "note": null,
+     "price": 522.0,
+     "regular": null,
+     "retailer": "Big Tex Ordnance",
+     "status": "ok",
+     "url": "https://www.bigtexordnance.com/product/otter-creek-labs-polonium-k-5-56-suppressor/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:24Z",
+     "inStock": false,
+     "note": null,
+     "price": 522.0,
+     "regular": null,
+     "retailer": "Silencer Central",
+     "status": "ok",
+     "url": "https://www.silencercentral.com/products/otter-creek-polonium-k"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:27Z",
+     "inStock": true,
+     "note": null,
+     "price": 540.0,
+     "regular": null,
+     "retailer": "Bauer Precision",
+     "status": "ok",
+     "url": "https://www.bauer-precision.com/ocl-polonium-k-5-56-6mm-steel-suppressor-black-finish/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:25Z",
+     "inStock": false,
+     "note": null,
+     "price": 540.0,
+     "regular": null,
+     "retailer": "Freedom Trading",
+     "status": "ok",
+     "url": "https://freedomtrading.com/otter-creek-labs-polonium-k-5-56-suppressor-black/"
+    }
+   ],
+   "price": 539.0,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.capitolarmory.com/otter-creek-labs-polonium-k-556-suppressor.html"
+  },
   "pmag-d60": {
    "bestRetailer": "Bauer Precision",
    "checkedAt": "2026-12-22T20:31:57Z",
@@ -12058,6 +12725,69 @@
    "status": "ok",
    "url": "https://www.primaryarms.com/superlative-arms-bleed-off-adjustable-gas-block-clamp-on-750-melonite"
   },
+  "sb-sba3": {
+   "bestRetailer": "Bauer Precision",
+   "checkedAt": "2026-12-22T20:51:41Z",
+   "inStock": true,
+   "note": null,
+   "offers": [
+    {
+     "checkedAt": "2026-12-22T20:51:41Z",
+     "inStock": true,
+     "note": null,
+     "price": 99.99,
+     "regular": null,
+     "retailer": "Bauer Precision",
+     "status": "ok",
+     "url": "https://www.bauer-precision.com/sb-tactical-sba3-pistol-stabilizing-brace/"
+    },
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:43Z",
+     "inStock": null,
+     "note": null,
+     "price": 124.99,
+     "regular": null,
+     "retailer": "SB Tactical",
+     "status": "ok",
+     "url": "https://www.sb-tactical.com/product/sba3/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:40Z",
+     "inStock": true,
+     "note": null,
+     "price": 99.99,
+     "regular": null,
+     "retailer": "Wing Tactical",
+     "status": "ok",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/sb-tactical-sba3-pistol-stabilizing-brace/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:38Z",
+     "inStock": true,
+     "note": null,
+     "price": 99.99,
+     "regular": null,
+     "retailer": "Sportsman's Warehouse",
+     "status": "ok",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/sb-tactical-sba3-5-position-mil-spec-carbine-extension-pistol-brace/p/p327065"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:43Z",
+     "inStock": false,
+     "note": null,
+     "price": 117.98,
+     "regular": null,
+     "retailer": "AT3 Tactical",
+     "status": "ok",
+     "url": "https://www.at3tactical.com/products/sb-tactical-sba3-ar-pistol-brace"
+    }
+   ],
+   "price": 99.99,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.bauer-precision.com/sb-tactical-sba3-pistol-stabilizing-brace/"
+  },
   "scalarworks-peak01": {
    "bestRetailer": "Scalarworks",
    "checkedAt": "2026-12-22T20:32:14Z",
@@ -13129,6 +13859,69 @@
    "status": "unavailable",
    "url": "https://www.silencershop.com/silencerco-saker-556-asr.html"
   },
+  "sig-romeo5": {
+   "bestRetailer": "Sportsman's Outdoor Superstore",
+   "checkedAt": "2026-12-22T20:51:42Z",
+   "inStock": false,
+   "note": null,
+   "offers": [
+    {
+     "checkedAt": "2026-12-22T20:51:42Z",
+     "inStock": false,
+     "note": null,
+     "price": 104.99,
+     "regular": null,
+     "retailer": "Sportsman's Outdoor Superstore",
+     "status": "ok",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/179498"
+    },
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:39Z",
+     "inStock": false,
+     "note": null,
+     "price": 149.99,
+     "regular": null,
+     "retailer": "Bauer Precision",
+     "status": "ok",
+     "url": "https://www.bauer-precision.com/sig-sauer-romeo-5-red-dot-2-moa/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:40Z",
+     "inStock": false,
+     "note": null,
+     "price": 149.99,
+     "regular": null,
+     "retailer": "AR15Discounts",
+     "status": "ok",
+     "url": "https://ar15discounts.com/products/sig-sauer-romeo5-red-dot-2-moa/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:40Z",
+     "inStock": false,
+     "note": null,
+     "price": 149.99,
+     "regular": null,
+     "retailer": "AT3 Tactical",
+     "status": "ok",
+     "url": "https://www.at3tactical.com/products/sig-romeo5-red-dot-sight"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:42Z",
+     "inStock": false,
+     "note": null,
+     "price": 159.99,
+     "regular": null,
+     "retailer": "Sportsman's Warehouse",
+     "status": "ok",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/sig-sauer-romeo5-1x-red-dot-2-moa-dot/p/1754613"
+    }
+   ],
+   "price": 104.99,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/179498"
+  },
   "slr-jet-750": {
    "checkedAt": "2026-12-22T20:33:01Z",
    "inStock": true,
@@ -13285,6 +14078,69 @@
    "regular": null,
    "status": "ok",
    "url": "https://ar15discounts.com/products/toolcraft-223-5-56-300blk-m16-profile-bolt-carrier-group-black-nitride/?avad=190366_a4628ed09"
+  },
+  "trijicon-acog-ta31": {
+   "bestRetailer": "Sportsman's Outdoor Superstore",
+   "checkedAt": "2026-12-22T20:51:38Z",
+   "inStock": true,
+   "note": null,
+   "offers": [
+    {
+     "checkedAt": "2026-12-22T20:51:38Z",
+     "inStock": true,
+     "note": null,
+     "price": 1079.99,
+     "regular": null,
+     "retailer": "Sportsman's Outdoor Superstore",
+     "status": "ok",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/56320/ta31f/trijicon-acog-black-hardcoat-anodized-4x32mm-illuminated-red-chevron-.2235.56-bdc-reticl"
+    },
+    {
+     "baseline": true,
+     "checkedAt": "2026-12-22T20:51:35Z",
+     "inStock": true,
+     "note": null,
+     "price": 1369.99,
+     "regular": null,
+     "retailer": "Primary Arms",
+     "status": "ok",
+     "url": "https://www.primaryarms.com/trijicon-ta31f-acog-4x32-dual-illuminated-red-chevron-reticle-rifle-scope-w-ta51-mount"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:36Z",
+     "inStock": false,
+     "note": null,
+     "price": 1187.99,
+     "regular": null,
+     "retailer": "Bauer Precision",
+     "status": "ok",
+     "url": "https://www.bauer-precision.com/trijicon-acog-ta31f-4x32-dual-illuminated/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:37Z",
+     "inStock": true,
+     "note": null,
+     "price": 1259.95,
+     "regular": null,
+     "retailer": "AR15Discounts",
+     "status": "ok",
+     "url": "https://ar15discounts.com/products/trijicon-acog-4x32mm-scope-dual-illuminated-chevron-red/"
+    },
+    {
+     "checkedAt": "2026-12-22T20:51:36Z",
+     "inStock": false,
+     "note": null,
+     "price": 1299.0,
+     "regular": null,
+     "retailer": "Big Tex Ordnance",
+     "status": "ok",
+     "url": "https://www.bigtexordnance.com/product/trijicon-acog-rifle-scope-4x32-ta31f-red-chevron-reticle/"
+    }
+   ],
+   "price": 1079.99,
+   "regular": null,
+   "status": "ok",
+   "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/56320/ta31f/trijicon-acog-black-hardcoat-anodized-4x32mm-illuminated-red-chevron-.2235.56-bdc-reticl"
   },
   "unity-axon": {
    "bestRetailer": "Primary Arms",

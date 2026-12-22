@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T20:36:33Z",
+ "generatedAt": "2026-12-22T20:51:50Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -550,6 +550,12 @@
    "misses": {},
    "mpn": null
   },
+  "aimpoint-t2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
   "alg-act": {
    "cands": [],
    "discoveredAt": null,
@@ -602,6 +608,24 @@
    "discoveredAt": null,
    "misses": {},
    "mpn": null
+  },
+  "b5-bravo": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "BRV-201-01-BLK"
+  },
+  "b5-p-grip-23": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "B5PGR-1122"
+  },
+  "b5-sopmod": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SOP-201-01-BLK"
   },
   "ba-10-5-gov": {
    "cands": [
@@ -1335,6 +1359,12 @@
    "misses": {},
    "mpn": null
   },
+  "criterion-core-16": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "15160-CR8"
+  },
   "dd-grip": {
    "cands": [],
    "discoveredAt": null,
@@ -1373,6 +1403,18 @@
     "sportsmans": "2026-12-12"
    },
    "mpn": "SMS762"
+  },
+  "eotech-exps2-0": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "EXPS2-0"
+  },
+  "eotech-exps3-0": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "EXPS3-0"
   },
   "fcd-sf50q": {
    "cands": [],
@@ -1727,6 +1769,12 @@
    "mpn": "AR15-KT-015"
   },
   "lancer-l5awm": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "larue-mbt2s": {
    "cands": [],
    "discoveredAt": null,
    "misses": {},
@@ -2263,6 +2311,12 @@
    },
    "mpn": "MAG470"
   },
+  "ocl-polonium-k": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "OCL-POL556K-PARENT"
+  },
   "pmag-d60": {
    "cands": [
     {
@@ -2555,6 +2609,12 @@
    },
    "mpn": "SABO-DI-750CM"
   },
+  "sb-sba3": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SBA3X-01-SB"
+  },
   "scalarworks-peak01": {
    "cands": [],
    "discoveredAt": "2026-12-22",
@@ -2731,6 +2791,12 @@
    },
    "mpn": "XM07"
   },
+  "sig-romeo5": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SOR52001"
+  },
   "slr-jet-750": {
    "cands": [],
    "discoveredAt": "2026-12-22",
@@ -2764,6 +2830,12 @@
    "discoveredAt": null,
    "misses": {},
    "mpn": null
+  },
+  "trijicon-acog-ta31": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "TA31F"
   },
   "unity-axon": {
    "cands": [],

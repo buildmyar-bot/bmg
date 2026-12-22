@@ -1101,6 +1101,21 @@ function buildModels(K){
     X['sico-saker556-asr'] = () => glbCan('saker', 'anoBlack', () => can({len:6.8, dia:1.5, fin:'anoBlack', rear:0.62, collar:[0.1,0.95], collarFin:'knurlBlack', logo:[['SILENCERCO',0.06,0.15,0.15,900],['SAKER 556',0.06,0.33,0.12,800]]}));
     X['cgs-hyperion'] = () => glbCan('hyp', 'titanium', () => can({len:9.5, dia:1.75, fin:'titanium', rear:0.66, rings:[1.2,1.8,2.4,3.0,3.6,4.2,4.8,5.4,6.0,6.6,7.2,7.8,8.4], ringFin:'titanium', logo:[['CGS',0.06,0.15,0.17,900],['HYPERION',0.06,0.33,0.12,800]], logoX:4.6, logoCol:'rgba(30,30,32,.9)'}));
     X['kac-mcq1'] = () => glbCan('mcq', 'anoBlack2', () => can({len:4.43, dia:1.5, fin:'anoBlack2', rear:0.66, collar:[0.1,0.55], logo:[['KAC',0.06,0.15,0.17,900],['MCQ-1',0.06,0.33,0.12,800]]}));
+    // ---------- Wave 1 (v42) Stage 1 rough 3D mockups ----------
+    const coreBody = (L,gb,j) => [[3.5,0.46],[5.5,0.41],[7.5,0.36],[gb-0.50,0.325],[gb-0.45,j],[gb+0.45,j],[gb+0.50,0.3125],[L-0.75,0.3125]];
+    X['criterion-core-16'] = () => barrel({len:16, gas:'mid', journal:0.625, thread:'1/2x28', fin:'phosphate', body:coreBody});
+    X['eotech-exps3-0'] = () => glbOptic('exps') || OBJ['holosun-510c']();
+    X['eotech-exps2-0'] = () => glbOptic('exps') || OBJ['holosun-510c']();
+    X['aimpoint-t2'] = () => glbOptic('t2') || OBJ['aimpoint-pro-lrp']();
+    X['trijicon-acog-ta31'] = () => glbOptic('acog_ta31') || OBJ['vortex-spitfire3']();
+    X['sig-romeo5'] = () => glbOptic('romeo5') || OBJ['aimpoint-pro-lrp']();
+    const glbStock = v => { const g = G(); bufferTube(g,false); const sx = glbPart('stocks_' + v, 'polymer', {polymer:'polymer', rubber:'rubber', polyMatte:'polyMatte', steel:'nitride'}); if (sx) { g.add(sx); return g; } return OBJ['magpul-moe-sl'](); };
+    X['b5-sopmod'] = () => glbStock('b5_sopmod');
+    X['b5-bravo']  = () => glbStock('b5_bravo');
+    X['sb-sba3']   = () => glbStock('sba3');
+    X['b5-p-grip-23'] = () => glbPart('grips_b5_p23', 'polymer', {polymer:'polymer', gripTex:'gripTex', polyMatte:'polyMatte'}) || OBJ['magpul-k2']();
+    X['larue-mbt2s']  = () => trigger({base:'mbt2s', curved:true, shoe:'steel', body:'nitride', hammer:'nitride', pin:0.154, springs:true});
+    X['ocl-polonium-k'] = () => glbCan('polonium_k', 'anoBlack', () => can({len:4.8, dia:1.625, fin:'anoBlack', rear:0.42}));
     // ---------- muzzle devices (suppressor mounts) ----------
     function fh(o){ const g = G(), L = o.len, R = o.r, f = o.fin || 'nitride', c = o.collar;
       lathe(g,f,[[0,0],[0,R*0.82],[0.12,R*0.82],[0.16,R],[c,R],[c+0.06,R*0.86],[L,R*0.86],[L,0.24]]);

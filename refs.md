@@ -1140,3 +1140,83 @@ Detail pass additions:
 
 Triangle counts (raw) & meshopt GLB sizes: warcomp556 3,894 (26.9 KB); warcomp762 3,824 (26.8 KB); sf3p 3,849 (28.6 KB); bcm0 4,753 (35.1 KB); bcm2 3,584 (23.6 KB); bcm4 2,703 (17.9 KB); a2 3,470 (22.9 KB); ddfs 2,748 (20.0 KB); keymo 6,523 (40.5 KB); m2 6,454 (44.8 KB); r3 5,141 (32.5 KB); huxfh 6,466 (42.5 KB); huxmb 6,072 (37.0 KB); asr 5,688 (36.7 KB); kac 2,734 (20.2 KB). Total: 15 GLBs, 456.1 KB.
 Final compare sheets: previews/v41_final/muzzles_final_1..4.png, muzzles_mounted_final_1..2.png, and muzzles_suppressor_check.png (not in git).
+
+
+---
+
+## Wave 1 Catalog Expansion (v42 — Stage 1 Rough Mockups, 2026-12-22)
+
+All MSRPs and dimensions below are verified from official manufacturer pages or live retailer listings (checked 2026-12-22); any photo-fitted or unpublished dimensions are explicitly marked `approx`. No brand logos or trademark text appear on any 3D mesh.
+
+### 1. EOTech EXPS3-0 (optic)
+- **MSRP:** $859.00 (EOTech official: `https://www.eotechinc.com/products/eotech-hws-exps3`, HTTP 200)
+- **Retailer URLs:** `https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/eotech-hws-exps3-red-dot-tan/p/1734571` ($815.00, HTTP 200)
+- **Dimensions:** 3.8" L × 2.3" W × 2.9" H (96.5 × 58.4 × 73.7 mm), 11.2 oz.
+- **Mount / Axis:** Integrated 7mm raised QD lever base, lower-1/3 cowitness (~1.69" optical axis above rail, `approx`). Transverse CR123 battery housing at front, left-side brightness/NV buttons, protective aluminum hood.
+- **3D GLB:** `mockups_v42/optics_exps.glb` (shared with EXPS2-0).
+
+### 2. EOTech EXPS2-0 (optic)
+- **MSRP:** $739.00 (EOTech official: `https://www.eotechinc.com/products/eotech-hws-exps2`, HTTP 200)
+- **Retailer URLs:** `https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/eotech-hws-exps2-1x-red-dot-moa-ring-w-dot/p/1280510` ($699.00, HTTP 200)
+- **Dimensions:** 3.8" L × 2.3" W × 2.9" H, 11.2 oz. Identical exterior housing/silhouette to EXPS3-0 (non-NV).
+- **3D GLB:** Shares `mockups_v42/optics_exps.glb` with EXPS3-0.
+
+### 3. Aimpoint Micro T-2 (2 MOA, w/ 39mm LRP / Spacer Mount) (optic)
+- **MSRP:** $986.00 (standard low mount, Item 200170, Aimpoint.us) / $1,108.00 (w/ LRP + 39mm spacer mount)
+- **Retailer URLs:** `https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/aimpoint-micro-t-2-1x-red-dot-2-moa-dot/p/1937556` ($923.99, HTTP 200); `https://www.bauer-precision.com/aimpoint-micro-t-2-with-lrp-mount/` ($1,108.00, HTTP 200)
+- **Dimensions:** Optic body 3.1" L × 1.8" W × 1.9" H (79 × 46 × 48 mm w/ flip covers), 4.6 oz (standard mount). Modeled on 39mm (1.535" lower-1/3) spacer + QD/LRP riser mount (`approx` mount geometry matching `optics_lrp`). Distinctive raised turret-protection ridges (top/right), right-rear 12-position rotary rheostat dial, and flip-up lens covers.
+- **3D GLB:** `mockups_v42/optics_t2.glb`.
+
+### 4. Trijicon ACOG TA31 4x32 (w/ TA51 Flattop Mount) (optic)
+- **MSRP:** $1,637.00 (Trijicon official: `https://www.trijicon.com/products/details/ta31`, HTTP 200)
+- **Dimensions:** 5.8" L × 2.0" W × 2.5" H (height w/ TA51 mount `approx`), 9.9 oz (scope) / 15.1 oz (w/ TA51 mount). Tapered objective bell (~1.60" OD front, `approx`) into central forged prism housing, top fiber-optic light collector tube, rear ocular bell (~1.50" OD, `approx`), top/right capped turrets, TA51 flattop twin-thumbscrew Picatinny mount (~1.535" optical axis, `approx`).
+- **3D GLB:** `mockups_v42/optics_acog_ta31.glb`.
+
+### 5. Sig Sauer ROMEO5 (1x20mm, 2 MOA, w/ M1913 Riser) (optic)
+- **MSRP:** $139.99 (Sig Sauer official `sigsauer.com/romeo5-1x20-mm.html`, blocked to automated fetch)
+- **Retailer URLs:** `https://www.bauer-precision.com/sig-sauer-romeo-5-red-dot-2-moa/` ($149.99, HTTP 200); `https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/sig-sauer-romeo5-1x-red-dot-2-moa-dot/p/1754613` ($159.99, HTTP 200)
+- **Dimensions:** Optic body 2.47" L × 1.50" W × 1.52" H (62.7 × 38.1 × 38.6 mm), 5.1 oz (w/ 1.41" absolute cowitness skeletonized M1913 riser & battery). Top rubberized `+`/`-` buttons, right-side CR2032 battery cap, low-profile recessed turrets, angled skeletonized riser (`approx` riser cutouts).
+- **3D GLB:** `mockups_v42/optics_romeo5.glb`.
+
+### 6. B5 Systems Enhanced SOPMOD Stock (stock)
+- **MSRP:** $95.99 (verified at Sportsman's Warehouse & PSA; B5 site blocks automated fetch)
+- **Retailer URLs:** `https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/b5-systems-enhanced-sopmod-ar15-stock-black/p/1857713` ($95.99, HTTP 200); `https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/b5-systems-enhanced-sopmod-ar-15-stock-fde/p/1697733` ($109.99 FDE, HTTP 200)
+- **Dimensions:** 7.43" L, 11.80 oz, mil-spec carbine buffer tube. Max width ~2.25" across twin angled battery storage tubes (`approx`), height ~5.15" at vertical rubber buttpad (`approx`), anti-rotation QD socket, recessed adjustment latch, bottom sling slot.
+- **3D GLB:** `mockups_v42/stocks_b5_sopmod.glb` (carbine stock frame: front at `x = -2.55`, tube axis `y = 0`, top `y = +0.714`).
+
+### 7. B5 Systems Bravo Stock (stock)
+- **MSRP:** $58.00–$61.99 (Freedom Trading $58.00; Sportsman's Warehouse $61.99)
+- **Retailer URLs:** `https://freedomtrading.com/b5-systems-bravo-stock-black/` ($58.00, HTTP 200); `https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/b5-systems-bravo-ar-15-stock-black/p/1697730` ($61.99, HTTP 200)
+- **Dimensions:** 7.20" L, 9.3 oz, mil-spec carbine buffer tube. Slimmer SOPMOD-slope cheek weld (~1.85" max width, `approx`), angled cushioned buttpad (~5.05" tall, `approx`), anti-rotation QD socket, recessed adjustment latch, bottom sling slot.
+- **3D GLB:** `mockups_v42/stocks_b5_bravo.glb` (carbine stock frame: front at `x = -2.55`, tube axis `y = 0`, top `y = +0.714`).
+
+### 8. B5 Systems Type 23 P-Grip (grip)
+- **MSRP:** $20.00 (retail ~$19.00)
+- **Retailer URLs:** `https://www.bauer-precision.com/b5-systems-p-grip-type-23-black/` ($19.00, HTTP 200); `https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/rifle-grips/b5-systems-p-grip-23-rifle-grip-multicam-black/p/1890652` ($29.00 MultiCam Black, HTTP 200)
+- **Dimensions:** 13° steep vertical grip angle, extended beavertail tang, ~4.0" height (`approx`), ~1.15" body width (`approx`; top narrowed <= 1.0" and front `x <= 0.40` to seat cleanly inside the lower behind trigger guard ears), ~2.3 oz (`approx`).
+- **3D GLB:** `mockups_v42/grips_b5_p23.glb` (grip mount frame: level top pad at `y = 0`).
+
+### 9. SB Tactical SBA3 Pistol Stabilizing Brace (stock slot / brace)
+- **MSRP:** $124.99 (SB Tactical official: `https://www.sb-tactical.com/product/sba3/`, HTTP 200)
+- **Retailer URLs:** `https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/sb-tactical-sba3-5-position-mil-spec-carbine-extension-pistol-brace/p/p327065` ($99.99, HTTP 200)
+- **Dimensions:** ~6.75" L, ~2.0" max width, ~6.75–7.0 oz, 5-position mil-spec carbine buffer tube sleeve, split rubberized flexible arm cuff (~4.75" tall, `approx`) with twin lower flaps and nylon Velcro retention strap, front adjustment lever, ambidextrous QD socket.
+- **Compatibility (Stage 2):** Uses `brace: true` in the `stock` slot. Suppresses SBR NFA warning on `< 16"` barrels (pistol build info note instead; warn if paired with a vertical foregrip on a pistol).
+- **3D GLB:** `mockups_v42/stocks_sba3.glb` (carbine stock frame: front at `x = -2.55`, tube axis `y = 0`, top `y = +0.714`).
+
+### 10. LaRue Tactical MBT-2S Trigger (Curved Bow) (trigger)
+- **MSRP:** $139.99 (LaRue official: `https://larue.com/mbt-2-stage-ar-triggers-mc7h/`, HTTP 200)
+- **Retailer URLs:** `https://larue.com/mbt-2-stage-ar-triggers-mc7h/` ($139.99, HTTP 200)
+- **Dimensions:** CNC-machined solid S7 tool steel, 2-stage 4.5 lb pull (2.5 lb + 2.0 lb), mil-spec .154" pins (0.899" center-to-center: trigger pin `(-0.54, -0.20)`, hammer pin `(+0.30, +0.12)` in `F.trig` frame). Distinctive wider flat-faced curved trigger shoe (~0.33" wide, `approx`), notched/skeletonized S7 hammer + disconnector + springs.
+- **3D GLB:** `mockups_v42/fcg_mbt2s.glb` (`blender/fcg.py` frame).
+
+### 11. Criterion CORE 16" Mid-Length Barrel (.223 Wylde) (barrel)
+- **MSRP:** $329.99 (Criterion official: `https://criterionbarrels.com/products/ar-platform/ar-15/ar-15-core-series-mid-length-gas/`, HTTP 200)
+- **Retailer URLs:** `https://sotarms.com/product/criterion-core-16-223-wylde-chrome-lined-mid-length-ar-15-barrel/` ($313.49, HTTP 200)
+- **Specs:** 16.0" length, .223 Wylde (5.56 / .223), 1:8 twist, chrome-lined 4150 CMV, mid-length gas, **.625" gas journal** (compatible with existing `bcm-gb-625`, `aero-agb-625`, `sa-agb-625`), 1/2x28 muzzle threads, 1.70 lb (27.2 oz). Continuous tapered CORE contour (heavier over chamber, tapering smoothly to .625" at gas block).
+- **3D Note:** Barrels are rendered procedurally in `src/models.js`; no GLB needed (Stage 2 adds a `coreBody` tapered profile function).
+
+### 12. Otter Creek Labs Polonium K (suppressor)
+- **MSRP:** $540.00 (retail $522.00–$539.00; Silencer Central lists $540.00 MSRP / $522.00; OCL site blocks automated fetch)
+- **Retailer URLs:** `https://www.silencershop.com/otter-creek-labs-polonium-k.html` (HTTP 200); `https://www.capitolarmory.com/otter-creek-labs-polonium-k-556-suppressor.html` ($539.00, HTTP 200)
+- **Dimensions:** 4.8" L (body w/o mount; ~5.15" w/ included 1/2x28 direct-thread HUB mount, `approx`), 1.625" OD, 11.5 oz (w/o mount), 5.56 / 6mm bore, CNC-welded tubeless H900 17-4 stainless steel, 1.375x24 HUB rear mount (ships w/ 1/2x28 direct-thread adapter). Stepped rear taper into welded baffle rings and distinctive recessed stepped front end cap.
+- **3D GLB:** `mockups_v42/cans_polonium_k.glb` (`blender/cans.py` frame: `x = 0` rear face, `x = 4.80` front face, `y = 0` bore axis).

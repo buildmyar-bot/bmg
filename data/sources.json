@@ -5389,6 +5389,346 @@
   },
   "aero-accu-kit": {
    "url": "https://www.aeroprecisionusa.com/12-28-accu-washer-kit"
+  },
+  "eotech-exps3-0": {
+   "url": "https://www.eotechinc.com/products/eotech-hws-exps3",
+   "links": [
+    {
+     "retailer": "EOTech",
+     "url": "https://www.eotechinc.com/products/eotech-hws-exps3"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/eotech-exps3-0-holographic-weapon-sight"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/eotech-exps3-0-holographic-sight-qd-mount-nv-compatible/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/eotech-exps3-0-68moa-ring-w-1moa-red-dot-qd/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/eotech-exps3-0-holographic-weapon-sight/"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/eotech-holographic-weapon-sight-exps3-0-black-cml9.html"
+    }
+   ]
+  },
+  "eotech-exps2-0": {
+   "url": "https://www.eotechinc.com/products/eotech-hws-exps2",
+   "links": [
+    {
+     "retailer": "EOTech",
+     "url": "https://www.eotechinc.com/products/eotech-hws-exps2"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/eotech-exps2-0-holographic-weapon-sight"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/eotech-exps2-0-holographic-sight-68moa-ring-with-1moa-dot-qd-lever/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/eotech-exps2-0-holographic-weapon-sight/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/eotech-exps2-0-holographic-weapon-sight-black/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/eotech-exps2-holographic-weapon-sight-with-68-moa-circle-dot-and-qd-mount"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/100629/exps20/eotech-exps2-0-holographic-weapon-sight"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/eotech-hws-exps2-1x-red-dot-moa-ring-w-dot/p/1280510"
+    }
+   ]
+  },
+  "aimpoint-t2": {
+   "url": "https://www.primaryarms.com/aimpoint-micro-t-2-2-moa-red-dot-sight-with-39mm-lrp-mount",
+   "links": [
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aimpoint-micro-t-2-2-moa-red-dot-sight-with-39mm-lrp-mount"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aimpoint-micro-t-2-with-lrp-mount/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aimpoint-micro-t-2-2-moa-ar15-ready-lrp-mount-39mm-spacer/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/aimpoint-200198-micro-t-2-2moa-lrp/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/172716/200198/aimpoint-micro-t-2-2-moa-red-dot-reflex-sight-(ar15-ready"
+    }
+   ]
+  },
+  "trijicon-acog-ta31": {
+   "url": "https://www.primaryarms.com/trijicon-ta31f-acog-4x32-dual-illuminated-red-chevron-reticle-rifle-scope-w-ta51-mount",
+   "links": [
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/trijicon-ta31f-acog-4x32-dual-illuminated-red-chevron-reticle-rifle-scope-w-ta51-mount"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/trijicon-acog-ta31f-4x32-dual-illuminated/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/trijicon-acog-rifle-scope-4x32-ta31f-red-chevron-reticle/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/trijicon-acog-4x32mm-scope-dual-illuminated-chevron-red/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/56320/ta31f/trijicon-acog-black-hardcoat-anodized-4x32mm-illuminated-red-chevron-.2235.56-bdc-reticl"
+    }
+   ]
+  },
+  "sig-romeo5": {
+   "url": "https://www.bauer-precision.com/sig-sauer-romeo-5-red-dot-2-moa/",
+   "links": [
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/sig-sauer-romeo-5-red-dot-2-moa/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/sig-sauer-romeo5-red-dot-2-moa/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/sig-romeo5-red-dot-sight"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/sig-sauer-romeo5-1x-red-dot-2-moa-dot/p/1754613"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/179498"
+    }
+   ]
+  },
+  "b5-sopmod": {
+   "url": "https://www.primaryarms.com/b5-systems-sopmod-ar-15-mil-spec-polymer-stock-with-quick-detach-mount-black-sop-201-01-blk",
+   "links": [
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/b5-systems-sopmod-ar-15-mil-spec-polymer-stock-with-quick-detach-mount-black-sop-201-01-blk"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/b5-systems-enhanced-sopmod-stock/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/b5-systems-enhanced-sopmod-stock/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/b5-systems-sopmod-stock-black/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/b5-systems-enhanced-sopmod-ar15-stock-black/p/1857713"
+    }
+   ]
+  },
+  "b5-bravo": {
+   "url": "https://www.primaryarms.com/b5-systems-bravo-stock-mil-spec-black",
+   "links": [
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/b5-systems-bravo-stock-mil-spec-black"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/b5-systems-bravo-stock/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/b5-systems-bravo-stock/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/b5-systems-bravo-stock-black/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/ar-15-parts/ar-stocks-and-accessories/b5-systems-bravo-stock/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/b5-systems-bravo-ar-15-mil-spec-stock-blk-brv-1082/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/b5-systems-bravo-ar-15-stock-black/p/1697730"
+    }
+   ]
+  },
+  "b5-p-grip-23": {
+   "url": "https://www.primaryarms.com/b5-systems-p-grip-23-black",
+   "links": [
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/b5-systems-p-grip-23-black"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/b5-systems-p-grip-type-23-black/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/b5-systems-p-grip/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/b5-systems-p-grip-23-black-oem/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/b5-systems-type-23-pistol-grip/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/b5-systems-type-23-p-grip-black/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/ar-15-parts/custom-ar-grips-and-foregrips/pistol-grips/b5-systems-type-23-p-grip/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/303945/pgr1426/b5-systems-p-grip-23,-black"
+    }
+   ]
+  },
+  "sb-sba3": {
+   "url": "https://www.sb-tactical.com/product/sba3/",
+   "links": [
+    {
+     "retailer": "SB Tactical",
+     "url": "https://www.sb-tactical.com/product/sba3/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/sb-tactical-sba3-pistol-stabilizing-brace/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/sb-tactical-sba3-ar-pistol-brace"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/sb-tactical-sba3-pistol-stabilizing-brace/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/stocks-recoil-pads/sb-tactical-sba3-5-position-mil-spec-carbine-extension-pistol-brace/p/p327065"
+    }
+   ]
+  },
+  "larue-mbt2s": {
+   "url": "https://larue.com/mbt-2-stage-ar-triggers-mc7h/",
+   "links": [
+    {
+     "retailer": "LaRue Tactical",
+     "url": "https://larue.com/mbt-2-stage-ar-triggers-mc7h/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/larue-tactical-mbt-2s-ar-15-trigger-curved"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/larue-tactical-mbt-2s-trigger-ltmbt-2s/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/larue-tactical-mbt-2-stage-trigger-curved-bow/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/larue-tactical-mbt-2s-trigger-curved/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/larue-tactical-mbt-2s-4-5lb-two-stage-trigger"
+    }
+   ]
+  },
+  "criterion-core-16": {
+   "url": "https://criterionbarrels.com/products/ar-platform/ar-15/ar-15-core-series-mid-length-gas/",
+   "links": [
+    {
+     "retailer": "Criterion Barrels",
+     "url": "https://criterionbarrels.com/products/ar-platform/ar-15/ar-15-core-series-mid-length-gas/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/criterion-barrels-16-223-wylde-core-phosphate-chrome-lined-midlength-barrel/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/criterion-core-16-223-wylde-midlength-barrel-18-twist/"
+    },
+    {
+     "retailer": "Charlie's Custom Clones",
+     "url": "https://charliescustomclones.com/criterion-ar-15-core-series-midlength-gas-barrels-223-wylde-13-9-14-5-16/"
+    },
+    {
+     "retailer": "SOT Arms",
+     "url": "https://sotarms.com/product/criterion-core-16-223-wylde-chrome-lined-mid-length-ar-15-barrel/"
+    }
+   ]
+  },
+  "ocl-polonium-k": {
+   "url": "https://www.capitolarmory.com/otter-creek-labs-polonium-k-556-suppressor.html",
+   "links": [
+    {
+     "retailer": "Capitol Armory",
+     "url": "https://www.capitolarmory.com/otter-creek-labs-polonium-k-556-suppressor.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/ocl-polonium-k-5-56-6mm-steel-suppressor-black-finish/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/otter-creek-labs-polonium-k-5-56-suppressor/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/otter-creek-labs-polonium-k-5-56-suppressor-black/"
+    },
+    {
+     "retailer": "Silencer Central",
+     "url": "https://www.silencercentral.com/products/otter-creek-polonium-k"
+    }
+   ]
   }
  }
 }
