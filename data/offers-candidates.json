@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T20:10:08Z",
+ "generatedAt": "2026-12-22T20:36:33Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -1763,19 +1763,19 @@
     },
     {
      "fails": 0,
-     "name": "Sportsman's Warehouse",
-     "price": 28.99,
-     "retailer": "sportsmans",
-     "since": "2026-12-13",
-     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/slings-swivels/magpul-asap-qd-ambidextrous-sling-attachment-point-qd/p/1441905"
-    },
-    {
-     "fails": 0,
      "name": "Big Tex Ordnance",
      "price": 28.45,
      "retailer": "bigtex",
      "since": "2026-12-22",
      "url": "https://www.bigtexordnance.com/product/magpul-asap-qd-ambidextrous-sling-attachment-point-qd-mag529/"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 28.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-13",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/slings-swivels/magpul-asap-qd-ambidextrous-sling-attachment-point-qd/p/1441905"
     }
    ],
    "discoveredAt": "2026-12-22",
@@ -2286,6 +2286,14 @@
    "cands": [
     {
      "fails": 0,
+     "name": "Big Tex Ordnance",
+     "price": 14.2,
+     "retailer": "bigtex",
+     "since": "2026-12-22",
+     "url": "https://www.bigtexordnance.com/product/pmag-10-ar-m4-gen-m3-mag559/"
+    },
+    {
+     "fails": 0,
      "name": "Sportsman's Warehouse",
      "price": 14.99,
      "retailer": "sportsmans",
@@ -2299,14 +2307,6 @@
      "retailer": "at3",
      "since": "2026-12-12",
      "url": "https://www.at3tactical.com/products/magpul-pmag-10-round-magazine-223-5-56-nato-black-mag559-blk"
-    },
-    {
-     "fails": 0,
-     "name": "Big Tex Ordnance",
-     "price": 14.2,
-     "retailer": "bigtex",
-     "since": "2026-12-22",
-     "url": "https://www.bigtexordnance.com/product/pmag-10-ar-m4-gen-m3-mag559/"
     }
    ],
    "discoveredAt": "2026-12-22",
@@ -2319,19 +2319,19 @@
    "cands": [
     {
      "fails": 0,
-     "name": "AT3 Tactical",
-     "price": 15.15,
-     "retailer": "at3",
-     "since": "2026-12-12",
-     "url": "https://www.at3tactical.com/products/magpul-pmag-20-round-magazine-223-5-56-nato-black-mag560-blk"
-    },
-    {
-     "fails": 0,
      "name": "Big Tex Ordnance",
      "price": 14.09,
      "retailer": "bigtex",
      "since": "2026-12-22",
      "url": "https://www.bigtexordnance.com/product/pmag-pmag-20-ar-m4-gen-m3-mag560/"
+    },
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 15.15,
+     "retailer": "at3",
+     "since": "2026-12-12",
+     "url": "https://www.at3tactical.com/products/magpul-pmag-20-round-magazine-223-5-56-nato-black-mag560-blk"
     }
    ],
    "discoveredAt": "2026-12-22",
@@ -2661,19 +2661,19 @@
     },
     {
      "fails": 0,
-     "name": "Sportsman's Warehouse",
-     "price": 67.0,
-     "retailer": "sportsmans",
-     "since": "2026-12-12",
-     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/weapon-lights/surefire-st07-weaponlight-tape-switch/p/1764649"
-    },
-    {
-     "fails": 0,
      "name": "Big Tex Ordnance",
      "price": 60.0,
      "retailer": "bigtex",
      "since": "2026-12-22",
      "url": "https://www.bigtexordnance.com/product/surefire-st07-st-remote-tape-switch-for-scout-weaponlights/"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 67.0,
+     "retailer": "sportsmans",
+     "since": "2026-12-12",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/weapon-lights/surefire-st07-weaponlight-tape-switch/p/1764649"
     }
    ],
    "discoveredAt": "2026-12-22",
@@ -2985,19 +2985,19 @@
  },
  "retailers": {
   "ar15discounts": {
-   "checkedAt": "2026-12-22T20:10:08Z",
+   "checkedAt": "2026-12-22T20:36:33Z",
    "note": "ok"
   },
   "at3": {
-   "checkedAt": "2026-12-22T20:10:08Z",
+   "checkedAt": "2026-12-22T20:36:33Z",
    "note": "ok"
   },
   "bigtex": {
-   "checkedAt": "2026-12-22T20:10:08Z",
+   "checkedAt": "2026-12-22T20:36:33Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-22T20:10:08Z",
+   "checkedAt": "2026-12-22T20:36:33Z",
    "note": "ok"
   }
  }
