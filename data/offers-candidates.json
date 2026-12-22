@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T12:47:40Z",
+ "generatedAt": "2026-12-22T19:21:37Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -21,7 +21,7 @@
   },
   "aero-a2": {
    "cands": [],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -83,7 +83,7 @@
   },
   "aero-bcg": {
    "cands": [],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -356,7 +356,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-308-7-62-black-nitride-bolt-carrier-group-for-ar-10"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -600,7 +600,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-17",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -719,7 +719,7 @@
   },
   "bcm-ch-mod4": {
    "cands": [],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -821,7 +821,7 @@
   },
   "bcm-grip-mod3": {
    "cands": [],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -839,7 +839,7 @@
      "url": "https://www.at3tactical.com/products/bcm-mod-4-ar-15-pistol-grip"
     }
    ],
-   "discoveredAt": "2026-12-17",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -967,7 +967,7 @@
      "url": "https://www.at3tactical.com/products/bcm-pnt-ar-15-trigger-assembly"
     }
    ],
-   "discoveredAt": "2026-12-17",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1024,7 +1024,7 @@
      "url": "https://www.at3tactical.com/products/bcm-gunfighter-ar-15-stock-mod-0-mil-spec"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1263,7 +1263,7 @@
      "url": "https://www.at3tactical.com/products/holosun-510c-open-reflex-sight-with-solar-backup-for-rifles"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1552,7 +1552,7 @@
      "url": "https://www.at3tactical.com/products/mag310-magpul-magpul-ctr-carb-stk-milspec"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1600,7 +1600,7 @@
      "url": "https://www.at3tactical.com/products/mag522-magpul-magpul-moe-k2-ar-grip"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {},
    "mpn": "MAG522"
   },
@@ -1769,7 +1769,7 @@
      "url": "https://www.at3tactical.com/products/mag415-magpul-magpul-moe-ar-grip"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1786,7 +1786,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-slim-line-carbine-stock-mil-spec-ar15-m4-mag347"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1922,7 +1922,7 @@
      "url": "https://www.at3tactical.com/products/magpul-prs-gen3-precision-adjustable-stock-mil-spec-for-ar-15-and-308"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1947,7 +1947,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-sl-k-stock-mil-spec-ar15-m4-mag626"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {},
    "mpn": "MAG626"
   },
@@ -2036,7 +2036,7 @@
      "url": "https://www.at3tactical.com/products/magpul-m3-20-rd-magazine-308-win-7-62nato-caliber-fits-dpms-sr25-larue-obr-mag291"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -2061,7 +2061,7 @@
      "url": "https://www.at3tactical.com/products/mag557-magpul-magpul-pmag-m3-5-56-30rd"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {},
    "mpn": "MAG557"
   },
@@ -2084,7 +2084,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/magazines-clips/rifle-magazines/magpul-pmag-gen-m3-window-arm4-platform-223556-rifle-magazine-30-rounds/p/1374008"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {},
    "mpn": "MAG556"
   },
@@ -2122,7 +2122,7 @@
      "url": "https://www.at3tactical.com/products/radian-weapons-raptor-ambidextrous-charging-handle"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -2139,7 +2139,7 @@
      "url": "https://www.at3tactical.com/products/radian-weapons-raptor-lt-ambidextrous-charging-handle"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -2350,7 +2350,7 @@
      "url": "https://www.at3tactical.com/products/surefire-warcomp-ar-10-flash-hider-compensator-for-7-62-5-8x24-thread"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -2522,7 +2522,7 @@
   },
   "vortex-se16": {
    "cands": [],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -2554,7 +2554,7 @@
   },
   "vortex-spitfire3": {
    "cands": [],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -2581,11 +2581,11 @@
  },
  "retailers": {
   "at3": {
-   "checkedAt": "2026-12-22T12:47:40Z",
+   "checkedAt": "2026-12-22T19:21:37Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-22T12:47:40Z",
+   "checkedAt": "2026-12-22T19:21:37Z",
    "note": "ok"
   }
  }
