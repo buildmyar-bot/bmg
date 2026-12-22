@@ -4388,43 +4388,277 @@
    "url": "https://www.knightarmco.com/2114/shop/accessories/mil-std-1913/11-ribbed-rail-cover-panel"
   },
   "bcm-gb-750": {
-   "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-750/"
+   "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-750/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-750/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-low-profile-gas-block-750/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-mfg-low-profile-gas-block-750-set-screw-style-bcm-lgb-750"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcmgunfighter-750-low-profile-gas-block/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcm-low-profile-gas-block-7-50-black/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/bcm-low-profile-gas-block-with-set-screws-750/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-low-profile-gas-block-p/bcm-lgb-750.htm"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346632/bcmlgb750/bravo-company-ar-15m16-.750inch-low-profile-gas-block"
+    }
+   ]
   },
   "bcm-gb-625": {
-   "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-625/"
+   "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-625/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-low-profile-gas-block-steel-with-set-screws-625/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-mfg-low-profile-gas-block-625-set-screw-style-bcm-lgb-625"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/gas-systems/gas-blocks/bravo-company-625-low-profile-gas-block/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcm-low-profile-gas-block-6-25-black/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/bcm-low-profile-gas-block-with-set-screws-625/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-low-profile-gas-block-p/bcm-lgb-625.htm"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346631/bcmlgb625/bravo-company-ar-15m16-.625-inch-low-profile-gas-block"
+    }
+   ]
   },
   "aero-gb-750": {
-   "url": "https://www.aeroprecisionusa.com/750-low-profile-gas-block"
+   "url": "https://www.aeroprecisionusa.com/750-low-profile-gas-block",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/750-low-profile-gas-block"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-low-profile-750-adjustable-gas-block-nitride/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-low-profile-gas-block-750-lw-aprh101614c/"
+    }
+   ]
   },
   "kak-gb-750": {
-   "url": "https://kakindustry.com/steel-750-low-profile-gas-block"
+   "url": "https://kakindustry.com/steel-750-low-profile-gas-block",
+   "links": [
+    {
+     "retailer": "KAK Industry",
+     "url": "https://kakindustry.com/steel-750-low-profile-gas-block"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/kak-industry-low-profile-gas-block-750"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/369533/ar15up001/kak-industry-steel-.750-low-profile-gas-block"
+    }
+   ]
   },
   "aero-agb-625": {
-   "url": "https://www.aeroprecisionusa.com/adjustable-gas-block-625-low-profile"
+   "url": "https://www.aeroprecisionusa.com/adjustable-gas-block-625-low-profile",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/adjustable-gas-block-625-low-profile"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-low-profile-625-adjustable-gas-block-nitride/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345483/aprh101613c/aero-precision-inc-ar-15-.625inch-low-profile-adjustable-gas-block-with-screws"
+    }
+   ]
   },
   "sa-agb-750": {
-   "url": "https://suparms.com/750-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
+   "url": "https://suparms.com/750-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html",
+   "links": [
+    {
+     "retailer": "SUPARMS",
+     "url": "https://suparms.com/750-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/superlative-arms-bleed-off-adjustable-gas-block-clamp-on-750-melonite"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/superlative-arms-750-adjustable-gas-block-clamp-on-stainless-steel-melonite/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/superlative-arms-750-adjustable-gas-block-clamp-on-melonited/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/superlative-arms-750-adjustable-gas-block-bleed-sabo-di-750cm/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346521/sabodi750cs/superlative-arms-.750"
+    }
+   ]
   },
   "sa-agb-625": {
-   "url": "https://suparms.com/625-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
+   "url": "https://suparms.com/625-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html",
+   "links": [
+    {
+     "retailer": "SUPARMS",
+     "url": "https://suparms.com/625-adjustable-gas-block-stainless-steel-clamp-on-melonite-finish.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/superlative-arms-625-adjustable-gas-block-bleed-off-clamp-on-melonite/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/superlative-arms-bleed-off-adjustable-gas-block-clamp-on-625-melonite"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/superlative-arms-625-adjustable-gas-block-clamp-on-stainless-steel/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/superlative-arms-625-adjustable-gas-block-bleed-sabo-di-625cm/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346512/sabodi625cs/superlative-arms-.625"
+    }
+   ]
   },
   "seekins-select-750": {
-   "url": "https://seekinsprecision.com/parts/select-gas-block"
+   "url": "https://seekinsprecision.com/parts/select-gas-block",
+   "links": [
+    {
+     "retailer": "Seekinsprecision",
+     "url": "https://seekinsprecision.com/parts/select-gas-block"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/seekins-precision-750-low-profile-select-adjustable-gas-block/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/seekins-precision-low-profile-adjustable-gas-block-750/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/seekins-precision-select-adjustable-gas-block-11510065/"
+    }
+   ]
   },
   "slr-jet-750": {
-   "url": "https://slrrifleworks.com/slr-jet-adjustable-gas-block/"
+   "url": "https://slrrifleworks.com/slr-jet-adjustable-gas-block/",
+   "links": [
+    {
+     "retailer": "SLR Rifleworks",
+     "url": "https://slrrifleworks.com/slr-jet-adjustable-gas-block/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/slr-rifleworks-sentry-7-set-screw-adjustable-gas-block-.750"
+    }
+   ]
   },
   "slr-sentry7-750": {
-   "url": "https://slrrifleworks.com/sentry-7-clamp-on-adjustable-gas-block/"
+   "url": "https://slrrifleworks.com/sentry-7-clamp-on-adjustable-gas-block/",
+   "links": [
+    {
+     "retailer": "SLR Rifleworks",
+     "url": "https://slrrifleworks.com/sentry-7-clamp-on-adjustable-gas-block/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/slr-rifleworks-sentry-7-set-screw-adjustable-gas-block-.750"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/slr-rifleworks-sentry-7-clamp-premium-adjustable-g-sa7-cm/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/slr-rifleworks-sentry-7-clamp-on-adjustable-gas-block/"
+    }
+   ]
   },
   "bcm-gt-carbine": {
-   "url": "https://bravocompanyusa.com/gas-tube-carbine-length/"
+   "url": "https://bravocompanyusa.com/gas-tube-carbine-length/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/gas-tube-carbine-length/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-gas-tube-carbine-length/"
+    }
+   ]
   },
   "bcm-gt-mid": {
-   "url": "https://bravocompanyusa.com/gas-tube-mid-length/"
+   "url": "https://bravocompanyusa.com/gas-tube-mid-length/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/gas-tube-mid-length/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-gas-tube-mid-length/"
+    }
+   ]
   },
   "bcm-gt-rifle": {
-   "url": "https://bravocompanyusa.com/gas-tube-rifle-length/"
+   "url": "https://bravocompanyusa.com/gas-tube-rifle-length/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/gas-tube-rifle-length/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-gas-tube-rifle-length/"
+    }
+   ]
   },
   "aero-gt-carbine": {
    "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
@@ -4436,7 +4670,32 @@
    "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
    "opts": {
     "gas_tube_length": "Mid"
-   }
+   },
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
+     "opts": {
+      "gas_tube_length": "Mid"
+     }
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-stainless-steel-gas-tube-mid-length-aprh100144"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/ar-15-parts/ar-15-gas-system-parts/ar-15-gas-tubes/copy-of-aero-precision-stainless-steel-gas-tubes/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-stainless-steel-gas-tubes-mid-aprh100144c/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345426/aprh100282c/aero-precision-inc-ar-15-11.75inch-mid-length-gas-tube"
+    }
+   ]
   },
   "aero-gt-rifle": {
    "url": "https://www.aeroprecisionusa.com/gas-tube-stainless-steel",
@@ -4445,10 +4704,46 @@
    }
   },
   "at3-lpk-bare": {
-   "url": "https://www.stngrusa.com/at3-pro-builder-ar-15-lower-parts-kit-no-grip-or-trigger-assembly/"
+   "url": "https://www.stngrusa.com/at3-pro-builder-ar-15-lower-parts-kit-no-grip-or-trigger-assembly/",
+   "links": [
+    {
+     "retailer": "Stngrusa",
+     "url": "https://www.stngrusa.com/at3-pro-builder-ar-15-lower-parts-kit-no-grip-or-trigger-assembly/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/at3-tactical-pro-builder-ar-15-lower-parts-kit-no-grip-or-fire-control-group"
+    }
+   ]
   },
   "aero-lpk-moe": {
-   "url": "https://www.aeroprecisionusa.com/ar15-moe-lower-parts-kit-minus-fcg"
+   "url": "https://www.aeroprecisionusa.com/ar15-moe-lower-parts-kit-minus-fcg",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-moe-lower-parts-kit-minus-fcg"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-ar-15-lower-parts-kit-minus-fcg-grip-trigger-guard"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-lower-parts-kit-minus-fcg-grip/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-moe-lower-parts-kit-minus-fcg-aprh100980/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345466/aprh100980/aero-precision-inc-ar-15-moe-lower-parts-kit-with-moe-grip-and-no-fire-control-group"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/aero-precision-ar15-lower-parts-kit-no-fcg-trigger-guard-pistol-grip"
+    }
+   ]
   },
   "bcm-lpk-enh": {
    "url": "https://bravocompanyusa.com/bcm-ar-15-enhanced-lower-parts-kit-black/"
@@ -4458,10 +4753,62 @@
    "track": false
   },
   "aero-bt-carbine": {
-   "url": "https://www.aeroprecisionusa.com/carbine-buffer-tube-aero"
+   "url": "https://www.aeroprecisionusa.com/carbine-buffer-tube-aero",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/carbine-buffer-tube-aero"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/aero-precision-mil-spec-carbine-buffer-tube-kit/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-ar-15-mil-spec-carbine-receiver-extension-buffer-tube-black-anodized/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-ar-15-buffer-tube-kit-mil-spec-aprh100151"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-mil-spec-6-position-buffer-tube-kit-aprh100151/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345489/aprh101804c/aero-precision-inc-ar-15-enhanced-carbine-buffer-tube"
+    }
+   ]
   },
   "aero-enh-kit": {
-   "url": "https://www.aeroprecisionusa.com/ar15-enhanced-carbine-buffer-kit"
+   "url": "https://www.aeroprecisionusa.com/ar15-enhanced-carbine-buffer-kit",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-enhanced-carbine-buffer-kit"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-ar15-enhanced-buffer-kit/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/buffer-buffer-tubes/aero-precision-enhanced-ar15-carbine-buffer-tube-kit/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-ar-15-enhanced-buffer-kit-w-h-buffer/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-ar15-enhanced-carbine-buffer-kit/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345476/aprh101241/aero-precision-inc-ar-15-enhanced-carbine-buffer-kit-with-heavy-buffer"
+    }
+   ]
   },
   "bcm-hw-kit": {
    "url": "https://bravocompanyusa.com/bcm-milspec-carbine-stock-hardware-mounting-kit-mil-spec/",
@@ -4584,7 +4931,17 @@
    "track": false
   },
   "aero-buf-carbine": {
-   "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer"
+   "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-ar-15-mil-spec-carbine-buffer-3oz/"
+    }
+   ]
   },
   "bcm-buf-std": {
    "url": "https://bravocompanyusa.com/carbine-buffer/"
@@ -4593,73 +4950,307 @@
    "url": "https://bravocompanyusa.com/h-carbine-buffer/"
   },
   "kak-buf-h1": {
-   "url": "https://kakindustry.com/h1-carbine-buffer"
+   "url": "https://kakindustry.com/h1-carbine-buffer",
+   "links": [
+    {
+     "retailer": "KAK Industry",
+     "url": "https://kakindustry.com/h1-carbine-buffer"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/kak-industry-ar-15-h1-carbine-buffer/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/kak-industry-k-spec-buffer-and-spring-h1-3-8-oz/"
+    }
+   ]
   },
   "kak-buf-h2": {
    "url": "https://kakindustry.com/buffer-h2-4-7-oz-carbine-satin-gold-anodize/"
   },
   "kak-buf-h3": {
-   "url": "https://kakindustry.com/buffer-h3-5-6-oz-carbine-satin-gold-anodize/"
+   "url": "https://kakindustry.com/buffer-h3-5-6-oz-carbine-satin-gold-anodize/",
+   "links": [
+    {
+     "retailer": "KAK Industry",
+     "url": "https://kakindustry.com/buffer-h3-5-6-oz-carbine-satin-gold-anodize/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/kak-k-spec-enhanced-ar15-buffer-tube-kit-h3-5-5-oz/"
+    }
+   ]
   },
   "aero-buf-rifle": {
-   "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer"
+   "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345428/aprh100285c/aero-precision-inc-ar-15-rifle-buffer"
+    }
+   ]
   },
   "vltor-a5h1": {
-   "url": "https://vltor.com/products/a5h1"
+   "url": "https://vltor.com/products/a5h1",
+   "links": [
+    {
+     "retailer": "VLTOR",
+     "url": "https://vltor.com/products/a5h1"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/vltor-a5-light-weight-buffer-4-56-oz/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/vltor-a5-h1-buffer-4-5oz/"
+    }
+   ]
   },
   "vltor-a5h2": {
-   "url": "https://vltor.com/products/a5h2"
+   "url": "https://vltor.com/products/a5h2",
+   "links": [
+    {
+     "retailer": "VLTOR",
+     "url": "https://vltor.com/products/a5h2"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/vltor-a5h2-buffer-5-3oz/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/vltor-a5-standard-weight-buffer-5.3-oz"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/vltor-a5-standard-weight-buffer-5-3-oz/"
+    }
+   ]
   },
   "aero-spring-carbine": {
-   "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer-spring"
+   "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer-spring",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-carbine-buffer-spring"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/buffer-buffer-tubes/buffer-tube-accessories/aero-precision-ar-15-carbine-buffer-spring/"
+    }
+   ]
   },
   "bcm-spring-carbine": {
-   "url": "https://bravocompanyusa.com/carbine-action-spring/"
+   "url": "https://bravocompanyusa.com/carbine-action-spring/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/carbine-action-spring/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-ar-15-extractor-spring-upgrade-kit"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcmgunfighter-ar-15-extractor-spring-upgrade-kit/"
+    }
+   ]
   },
   "kak-spring-carbine": {
    "url": "https://kakindustry.com/ar-15-carbine-buffer-spring"
   },
   "aero-spring-rifle": {
-   "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer-spring"
+   "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer-spring",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-rifle-buffer-spring"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/aero-precision-ar-15-rifle-buffer-spring/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345423/aprh100277c/aero-precision-inc-ar-15-rifle-buffer-spring"
+    }
+   ]
   },
   "aero-castle": {
-   "url": "https://www.aeroprecisionusa.com/receiver-extension-lock-nut"
+   "url": "https://www.aeroprecisionusa.com/receiver-extension-lock-nut",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/receiver-extension-lock-nut"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/lower-receiver-parts/lower-receiver-parts/aero-precision-ar-castle-nut/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345408/aprh100082c/aero-precision-inc-ar-15-receiver-extension-lock-nut"
+    }
+   ]
   },
   "bcm-castle": {
    "url": "https://bravocompanyusa.com/receiver-extension-nut-castle-nut/"
   },
   "vltor-castle": {
-   "url": "https://vltor.com/products/v2-1069-m3"
+   "url": "https://vltor.com/products/v2-1069-m3",
+   "links": [
+    {
+     "retailer": "VLTOR",
+     "url": "https://vltor.com/products/v2-1069-m3"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/vltor-ar-15-m16-castle-nut/"
+    }
+   ]
   },
   "aero-endplate": {
-   "url": "https://www.aeroprecisionusa.com/receiver-extension-end-plate"
+   "url": "https://www.aeroprecisionusa.com/receiver-extension-end-plate",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/receiver-extension-end-plate"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-receiver-extension-end-plate"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/lower-receiver-parts/lower-receiver-parts/aero-precision-ar15-end-plate/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345407/aprh100081c/aero-precision-inc-ar-15-receiver-extension-end-plate"
+    }
+   ]
   },
   "bcm-endplate": {
    "url": "https://bravocompanyusa.com/receiver-end-plate/"
   },
   "bcm-qd-endplate": {
-   "url": "https://bravocompanyusa.com/bcm-qd-end-plate/"
+   "url": "https://bravocompanyusa.com/bcm-qd-end-plate/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-qd-end-plate/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcmgunfighter-qd-end-plate/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-gunfighter-qd-end-plate-bcm-epm4-qd"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-gunfighter-qd-end-plate/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/bcm-receiver-end-plate-w-qd-socket-bcm-epm4-qd/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-gunfighter-qd-end-plate/"
+    }
+   ]
   },
   "vltor-lockplate": {
-   "url": "https://vltor.com/products/v2-1069-m1"
+   "url": "https://vltor.com/products/v2-1069-m1",
+   "links": [
+    {
+     "retailer": "VLTOR",
+     "url": "https://vltor.com/products/v2-1069-m1"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/vltor-ar-15-m16-mil-spec-receiver-end-plate/"
+    }
+   ]
   },
   "aero-bn-std": {
-   "url": "https://www.aeroprecisionusa.com/ar15-barrel-nut"
+   "url": "https://www.aeroprecisionusa.com/ar15-barrel-nut",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-barrel-nut"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/handguards-rails/rail-system-parts-accessories/aero-precision-ar15-barrel-nut/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/337449/aprh100009c/aero-precision-inc-ar15-barrel-nut"
+    }
+   ]
   },
   "aero-bn-atlas": {
    "url": "https://www.aeroprecisionusa.com/ar15-atlas-barrel-nut-aluminum"
   },
   "aero-bn-bar": {
-   "url": "https://www.aeroprecisionusa.com/ar15-bar-barrel-nut"
+   "url": "https://www.aeroprecisionusa.com/ar15-bar-barrel-nut",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-bar-barrel-nut"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-ar-15-barrel-nut-for-b-a-r-handguard-systems-aprh100148"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-ar15-bar-barrel-nut/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/handguards-rails/rail-system-parts-accessories/aero-precision-ar-15-bar-barrel-nut/"
+    }
+   ]
   },
   "bcm-crush-556": {
    "url": "https://bravocompanyusa.com/crush-washer-5-56/"
   },
   "aero-crush": {
-   "url": "https://www.aeroprecisionusa.com/ar15-crush-washer"
+   "url": "https://www.aeroprecisionusa.com/ar15-crush-washer",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-crush-washer"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345443/aprh100566c/aero-precision-inc-ar-15-bead-blasted-crush-washer"
+    }
+   ]
   },
   "kak-crush-half": {
-   "url": "https://kakindustry.com/1-2-crush-washer-stainless"
+   "url": "https://kakindustry.com/1-2-crush-washer-stainless",
+   "links": [
+    {
+     "retailer": "KAK Industry",
+     "url": "https://kakindustry.com/1-2-crush-washer-stainless"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/kak-industry-crush-washer-kak-washer-5569"
+    }
+   ]
   },
   "kak-shim-half": {
    "url": "https://kakindustry.com/1-2-shim-kit/"
