@@ -18,6 +18,22 @@
    "link_re": "href=\"((?:https://www\\.sportsmans\\.com)?/[^\"#?]+/p/\\d+)\""
   },
   {
+   "id": "bigtex",
+   "name": "Big Tex Ordnance",
+   "host": "www.bigtexordnance.com",
+   "enabled": true,
+   "search": "https://www.bigtexordnance.com/?s={q}&post_type=product",
+   "link_re": "href=\"(https://www\\.bigtexordnance\\.com/product/[^\"?#]+)\""
+  },
+  {
+   "id": "ar15discounts",
+   "name": "AR15Discounts",
+   "host": "ar15discounts.com",
+   "enabled": true,
+   "search": "https://ar15discounts.com/?s={q}&post_type=product",
+   "link_re": "href=\"(https://ar15discounts\\.com/products/[^\"?#]+)\""
+  },
+  {
    "id": "tsusa",
    "name": "Target Sports USA",
    "host": "www.targetsportsusa.com",
@@ -25,7 +41,7 @@
    "skuPrefix": "TS",
    "search": "https://www.targetsportsusa.com/search?q={q}",
    "link_re": "href=\"(/products/[^\"?#]+-p-\\d+)",
-   "why": "robots.txt disallows its search URLs (/*?q=*), so we do not query it"
+   "why": "direct product pages allowed and readable; robots.txt disallows /*?q=* \u2014 add verified direct URLs in sources.json"
   },
   {
    "id": "kygunco",
@@ -88,35 +104,105 @@
    "name": "Primary Arms",
    "host": "www.primaryarms.com",
    "enabled": false,
-   "why": "robots.txt disallows /search, and results are script-rendered"
+   "why": "direct product pages allowed and readable; robots.txt disallows /search \u2014 add verified direct URLs in sources.json"
   },
   {
    "id": "bauer",
    "name": "Bauer Precision",
    "host": "www.bauer-precision.com",
    "enabled": false,
-   "why": "robots.txt disallows /search.php"
+   "why": "direct product pages allowed and readable; robots.txt disallows /search.php \u2014 add verified direct URLs in sources.json"
   },
   {
    "id": "soss",
    "name": "Sportsman's Outdoor Superstore",
    "host": "www.sportsmansoutdoorsuperstore.com",
    "enabled": false,
-   "why": "robots.txt disallows /search.cfm"
+   "why": "direct product pages allowed and readable; robots.txt disallows /search.cfm \u2014 add verified direct URLs in sources.json"
   },
   {
    "id": "ctd",
    "name": "Cheaper Than Dirt",
    "host": "www.cheaperthandirt.com",
    "enabled": false,
-   "why": "robots.txt disallows /catalogsearch/"
+   "why": "direct product pages allowed and readable; robots.txt disallows /catalogsearch/ \u2014 add verified direct URLs in sources.json"
   },
   {
    "id": "sgammo",
    "name": "SGAmmo",
    "host": "www.sgammo.com",
    "enabled": false,
-   "why": "search results are script-rendered (no product links in the page)"
+   "why": "direct product pages allowed and readable; robots.txt disallows /*?s= \u2014 add verified direct URLs in sources.json"
+  },
+  {
+   "id": "rooftop",
+   "name": "Rooftop Defense",
+   "host": "www.rooftopdefense.com",
+   "enabled": false,
+   "why": "direct product pages allowed and readable; search returns 403 challenge \u2014 add verified direct URLs in sources.json"
+  },
+  {
+   "id": "wingtactical",
+   "name": "Wing Tactical",
+   "host": "www.wingtactical.com",
+   "enabled": false,
+   "why": "direct product pages allowed and readable; robots.txt disallows /search.php \u2014 add verified direct URLs in sources.json"
+  },
+  {
+   "id": "silencershop",
+   "name": "Silencer Shop",
+   "host": "www.silencershop.com",
+   "enabled": false,
+   "why": "direct product pages allowed and readable; robots.txt disallows /catalogsearch/ (single-SKU pages only; configurable items show $0) \u2014 add verified direct URLs in sources.json"
+  },
+  {
+   "id": "capitolarmory",
+   "name": "Capitol Armory",
+   "host": "www.capitolarmory.com",
+   "enabled": false,
+   "why": "direct product pages allowed and readable; robots.txt disallows /catalogsearch/ \u2014 add verified direct URLs in sources.json"
+  },
+  {
+   "id": "freedomtrading",
+   "name": "Freedom Trading",
+   "host": "freedomtrading.com",
+   "enabled": false,
+   "why": "direct product pages allowed and readable; robots.txt disallows /search.php \u2014 add verified direct URLs in sources.json"
+  },
+  {
+   "id": "bevan",
+   "name": "Bevan Ballistic",
+   "host": "bevanballisticsolutions.com",
+   "enabled": false,
+   "why": "direct product pages allowed and readable; site search returned no usable product hits \u2014 add verified direct URLs in sources.json"
+  },
+  {
+   "id": "righttobear",
+   "name": "Right To Bear",
+   "host": "www.righttobear.com",
+   "enabled": false,
+   "why": "direct product pages allowed and readable; robots.txt disallows /search.php \u2014 add verified direct URLs in sources.json"
+  },
+  {
+   "id": "weaponoutfitters",
+   "name": "Weapon Outfitters",
+   "host": "www.weaponoutfitters.com",
+   "enabled": false,
+   "why": "direct product pages allowed and readable; robots.txt disallows /search.php \u2014 add verified direct URLs in sources.json"
+  },
+  {
+   "id": "charlies",
+   "name": "Charlie's Custom Clones",
+   "host": "charliescustomclones.com",
+   "enabled": false,
+   "why": "direct product pages allowed and readable; robots.txt disallows /search.php \u2014 add verified direct URLs in sources.json"
+  },
+  {
+   "id": "milehigh",
+   "name": "Mile High Shooting",
+   "host": "www.milehighshooting.com",
+   "enabled": false,
+   "why": "direct product pages allowed and readable; robots.txt disallows /search.php \u2014 add verified direct URLs in sources.json"
   }
  ]
 }

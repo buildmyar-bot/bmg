@@ -27,6 +27,23 @@ HOST_NAMES = {
     'www.forwardcontrolsdesign.com': 'Forward Controls Design', 'scalarworks.com': 'Scalarworks', 'blueforcegear.com': 'Blue Force Gear',
     'suparms.com': 'SUPARMS', 'slrrifleworks.com': 'SLR Rifleworks', 'www.sportsmans.com': "Sportsman's Warehouse",
     'www.at3tactical.com': 'AT3 Tactical', 'www.targetsportsusa.com': 'Target Sports USA',
+    'www.bigtexordnance.com': 'Big Tex Ordnance',
+    'ar15discounts.com': 'AR15Discounts',
+    'www.rooftopdefense.com': 'Rooftop Defense',
+    'www.wingtactical.com': 'Wing Tactical',
+    'www.capitolarmory.com': 'Capitol Armory',
+    'freedomtrading.com': 'Freedom Trading',
+    'www.freedomtrading.com': 'Freedom Trading',
+    'bevanballisticsolutions.com': 'Bevan Ballistic',
+    'www.righttobear.com': 'Right To Bear',
+    'www.weaponoutfitters.com': 'Weapon Outfitters',
+    'charliescustomclones.com': "Charlie's Custom Clones",
+    'www.milehighshooting.com': 'Mile High Shooting',
+    'www.primaryarms.com': 'Primary Arms',
+    'www.sportsmansoutdoorsuperstore.com': "Sportsman's Outdoor Superstore",
+    'www.cheaperthandirt.com': 'Cheaper Than Dirt',
+    'sgammo.com': 'SGAmmo',
+    'www.sgammo.com': 'SGAmmo',
 }
 
 
