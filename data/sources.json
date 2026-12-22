@@ -2533,75 +2533,473 @@
    ]
   },
   "sf-m600df": {
-   "url": "https://www.surefire.com/m600df-scout-light-weaponlight/"
+   "url": "https://www.surefire.com/m600df-scout-light-weaponlight/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/m600df-scout-light-weaponlight/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/surefire-m600df-dual-fuel-scout-black-1500-lumens/"
+    }
+   ]
   },
   "sf-m640dft-pro": {
-   "url": "https://www.surefire.com/m640dft-pro-turbo-scout-light-pro/"
+   "url": "https://www.surefire.com/m640dft-pro-turbo-scout-light-pro/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/m640dft-pro-turbo-scout-light-pro/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/surefire-m640-dual-fuel-turbo-scoutlight-pro-weapon-light-m640df/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/surefire-m640dft-turbo-scout-light-black/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/surefire-m640dft-pro-turbo-scout-light-pro/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/surefire-m640-turbo-dual-fuel-scout-light-pro"
+    }
+   ]
   },
   "sf-m300c": {
-   "url": "https://www.surefire.com/m300c/"
+   "url": "https://www.surefire.com/m300c/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/m300c/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/surefire-m300-ultra-scout-light-led-weaponlight-tailcap-switch-only-m600u-z68-500-lumens/"
+    }
+   ]
   },
   "streamlight-hlx": {
    "url": "https://www.streamlight.com/products/detail/protac-rail-mount-hl-x",
    "track": false
   },
   "cloud-rein2": {
-   "url": "https://www.bauer-precision.com/cloud-defensive-rein-gen-2-complete-kit-od-green/"
+   "url": "https://www.bauer-precision.com/cloud-defensive-rein-gen-2-complete-kit-od-green/",
+   "links": [
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/cloud-defensive-rein-gen-2-complete-kit-od-green/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/cloud-defensive-rein-2-0/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/cloud-defensive-rein-micro-3-0-weapon-light-1000-lumens-multiple-color-options"
+    }
+   ]
   },
   "modlite-okw": {
    "url": "https://modlite.com/products/modlite-okw-18650-rifle-light-packages",
    "track": false
   },
   "arisaka-inline-mlok": {
-   "url": "https://arisakadefense.com/inline-scout-mount-m-lok/"
+   "url": "https://arisakadefense.com/inline-scout-mount-m-lok/",
+   "links": [
+    {
+     "retailer": "Arisaka Defense",
+     "url": "https://arisakadefense.com/inline-scout-mount-m-lok/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/arisaka-defense-inline-scout-mount-m-lok"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/handguards-rails/rail-system-parts-accessories/arisaka-defense-inline-scout-mount/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/arisaka-defense-inline-scout-mount-m-lok-black/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/arisaka-defense-inline-scout-light-mount-mlok-keymod-and-picatinny"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/arisaka-defense-inline-scout-mount-m-lok.html"
+    }
+   ]
   },
   "arisaka-offset-mlok": {
-   "url": "https://arisakadefense.com/offset-scout-mount-m-lok/"
+   "url": "https://arisakadefense.com/offset-scout-mount-m-lok/",
+   "links": [
+    {
+     "retailer": "Arisaka Defense",
+     "url": "https://arisakadefense.com/offset-scout-mount-m-lok/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/arisaka-defense-offset-scout-mount-m-lok"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/handguards-rails/rail-system-parts-accessories/arisaka-defense-offset-scout-mount/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/arisaka-offset-scout-mount-mlok-picatinny-fits-modlite-surefire-lights/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/arisaka-defense-offset-light-mount-for-surefire-scout-weapon-lights"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/arisaka-defense-offset-scout-mount-m-lok.html"
+    }
+   ]
   },
   "arisaka-inline-pic": {
-   "url": "https://arisakadefense.com/inline-scout-mount-picatinny/"
+   "url": "https://arisakadefense.com/inline-scout-mount-picatinny/",
+   "links": [
+    {
+     "retailer": "Arisaka Defense",
+     "url": "https://arisakadefense.com/inline-scout-mount-picatinny/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/arisaka-defense-inline-surefire-modlite-scoutlight-mount-picatinny/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/arisaka-defense-inline-scout-mount-picatinny"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/arisaka-defense-inline-scout-mount-picatinny-black/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/arisaka-inline-scout-mount-picatinny/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/arisaka-defense-inline-scout-light-mount-mlok-keymod-and-picatinny"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/arisaka-defense-side-scout-mount-picatinny-black.html"
+    }
+   ]
   },
   "sf-m-mlok-s": {
-   "url": "https://www.surefire.com/m-mlok-s-scout-light-pro-m-lok-mount/"
+   "url": "https://www.surefire.com/m-mlok-s-scout-light-pro-m-lok-mount/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/m-mlok-s-scout-light-pro-m-lok-mount/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/surefire-scout-light-pro-m-lok-mount/"
+    }
+   ]
   },
   "sf-m-1913-s": {
-   "url": "https://www.surefire.com/m-1913-s-bk-scout-light-pro-picatinny-mount/"
+   "url": "https://www.surefire.com/m-1913-s-bk-scout-light-pro-picatinny-mount/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/m-1913-s-bk-scout-light-pro-picatinny-mount/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/surefire-scout-pro-picatinny-swivel-mount"
+    }
+   ]
   },
   "unity-axon": {
-   "url": "https://unitytactical.com/product/axon/"
+   "url": "https://unitytactical.com/product/axon/",
+   "links": [
+    {
+     "retailer": "Unity Tactical",
+     "url": "https://unitytactical.com/product/axon/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/unity-tactical-axon-sl-remote-switch-link-usb-c-7in-black"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/unity-axon-sl-surefire.html"
+    }
+   ]
   },
   "unity-axon-sl": {
-   "url": "https://unitytactical.com/product/axon-sl/"
+   "url": "https://unitytactical.com/product/axon-sl/",
+   "links": [
+    {
+     "retailer": "Unity Tactical",
+     "url": "https://unitytactical.com/product/axon-sl/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/unity-tactical-axon-sl-link-usb-c/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/unity-tactical-axon-sl-remote-switch-link-usb-c-7in-black"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/unity-axon-sl-surefire.html"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/unity-tactical-axon-sl-surefire-7-black/"
+    }
+   ]
   },
   "unity-axon-xl": {
-   "url": "https://unitytactical.com/product/axon-xl/"
+   "url": "https://unitytactical.com/product/axon-xl/",
+   "links": [
+    {
+     "retailer": "Unity Tactical",
+     "url": "https://unitytactical.com/product/axon-xl/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/unity-tactical-axon-surefire-ngal-laser-7-black/"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/unity-axon-sync.html"
+    }
+   ]
   },
   "unity-modbutton-lite": {
-   "url": "https://unitytactical.com/product/modbutton-lite/"
+   "url": "https://unitytactical.com/product/modbutton-lite/",
+   "links": [
+    {
+     "retailer": "Unity Tactical",
+     "url": "https://unitytactical.com/product/modbutton-lite/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/unity-tactical-modbutton-lite-crane-4-5-black/"
+    }
+   ]
   },
   "unity-hot-button": {
-   "url": "https://arisakadefense.com/products/unity-hot-button-rail-mount.html"
+   "url": "https://arisakadefense.com/products/unity-hot-button-rail-mount.html",
+   "links": [
+    {
+     "retailer": "Arisaka Defense",
+     "url": "https://arisakadefense.com/products/unity-hot-button-rail-mount.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/unity-tactical-hot-button-m1913-picatinny-surefire-7-black/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/unity-tactical-axon-sl-remote-switch-link-usb-c-7in-black"
+    }
+   ]
   },
   "sf-st07": {
-   "url": "https://www.surefire.com/st07/"
+   "url": "https://www.surefire.com/st07/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/st07/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/surefire-st-remote-tape-switch-for-weaponlights/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/86619/st07/surefire-st-weapon-light-switch-black-7-inch"
+    }
+   ]
   },
   "sf-xm07": {
-   "url": "https://www.surefire.com/xm07/"
+   "url": "https://www.surefire.com/xm07/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/xm07/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/surefire-switch-module-for-mu-weapon-light-includes-st07-tape-switch"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/surefire-tailcap-switch-assembly-xm07-for-1-lights/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/surefire-remote-dual-switch-7-cable-fits-x-series-weaponlights-black/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/Surefire-Scout-Light-Remote-Switch-UE-SR07-Black-p/ue-sr07-bk.htm"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/surefire-xt07-remote-dual-switch-for-x300-weapon-lights"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/81903/xt07/surefire-remote-dual-switch-assembly-for-x-series-weaponlights"
+    }
+   ]
   },
   "sf-ds-sr07": {
-   "url": "https://www.surefire.com/ds-sr07/"
+   "url": "https://www.surefire.com/ds-sr07/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/ds-sr07/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/surefire-remote-dual-switch-for-weaponlight-atpial-laser-device"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/surefire-ds-sr07-waterproof-switch-assembly-for-scoutlight-weaponlights/"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/surefire-ds-sr07-waterproof-switch-assembly-for-scoutlight-weaponlights-black.html"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/surefire-dual-tailcap-with-sr07-pressure-switch-for-scout-pattern-lights"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/surefire-ds07-dual-switch-assembly-for-scout-light-weapon-lights/"
+    }
+   ]
   },
   "holosun-le321-gr": {
-   "url": "https://www.holosun.com/products/le321-gr"
+   "url": "https://www.holosun.com/products/le321-gr",
+   "links": [
+    {
+     "retailer": "Holosun",
+     "url": "https://www.holosun.com/products/le321-gr"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/holosun-le321-gr-green-ir-laser-ir-illuminator-white-light-titanium-housing-leo"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/holosun-le321-gr-green-dot-co-axial-lasers-sight-titanium/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/holosun-elite-le321-visible-ir-laser-illuminator-red-green-le321r-le321g/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/holosun-multi-laser-device-green-ir-pointer-w-ir-illuminator/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/holosun-le321-gr-green-ir-laser-white-ir-illuminator-titanium-housing/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/holosun-iris-3-rifle-illuminator-and-laser-infrared-system"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/358416/aemsevodual/holosun-aems-evo-dual-enclosed-multi-reticle-red-dot-with-integrated-green-laser-and-ir-laser"
+    }
+   ]
   },
   "holosun-le221-gr": {
-   "url": "https://www.holosun.com/products/le221-gr"
+   "url": "https://www.holosun.com/products/le221-gr",
+   "links": [
+    {
+     "retailer": "Holosun",
+     "url": "https://www.holosun.com/products/le221-gr"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/holosun-le221-titanium-green-ir-laser-device-1913-mount-remote-switch/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/holosun-le221-gr-ir-co-axial-green-ir-laser-titanium/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/holosun-elite-le221-visible-ir-laser-red-green-le221r-le221rg/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/holosun-le321-gr-green-ir-laser-white-ir-illuminator-titanium-housing/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/holosun-p-id-pro-white-ir-light-and-green-ir-laser-night-vision-unit"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/358422/aroevodual/holosun-aro-evo-dual-enclosed-multi-reticle-red-dot-with-integrated-green-laser-and-infrared-laser"
+    }
+   ]
   },
   "holosun-le420-gr": {
-   "url": "https://www.holosun.com/products/le420-gr"
+   "url": "https://www.holosun.com/products/le420-gr",
+   "links": [
+    {
+     "retailer": "Holosun",
+     "url": "https://www.holosun.com/products/le420-gr"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/holosun-le420-gr-green-ir-laser-white-ir-illuminator-titanium/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/holosun-technologies-le420-green-visible-and-ir-laser-w-ir-illuminator-fits-1913-picatinny-rail-matte-finish-black-includes-remote-switch/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/holosun-le321-gr-green-ir-laser-ir-illuminator-white-light-titanium-housing-leo"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/holosun-le321-gr-green-ir-laser-white-ir-illuminator-titanium-housing/"
+    }
+   ]
   },
   "steiner-dbal-i2": {
-   "url": "https://www.steiner-optics.com/products/dbal-i2"
+   "url": "https://www.steiner-optics.com/products/dbal-i2",
+   "links": [
+    {
+     "retailer": "Steiner Optics",
+     "url": "https://www.steiner-optics.com/products/dbal-i2"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/steiner-dbal-i2-dual-beam-aiming-laser-intelligent-9007/"
+    }
+   ]
   },
   "magpul-afg-mlok": {
    "url": "https://magpul.com/m-lok-afg-angled-fore-grip.html",
@@ -2847,37 +3245,351 @@
    ]
   },
   "magpul-mlok-qd": {
-   "url": "https://magpul.com/m-lok-qd-sling-mount.html"
+   "url": "https://magpul.com/m-lok-qd-sling-mount.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/m-lok-qd-sling-mount.html"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/magpul-mlok-qd-socket-sling-mount/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-m-lok-qd-sling-mount/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/magpul-m-lok-qd-sling-mount/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/handguards-rails/rail-system-parts-accessories/magpul-m-lok-qd-sling-attachment/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-m-lok-qd-sling-mount/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-m-lok-qd-sling-mount/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-m-lok-qd-sling-mount-mag606/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/156483/mag606/magpul-m-lok-qd-sling-mount"
+    }
+   ]
   },
   "bcm-mcmr-sm": {
-   "url": "https://bravocompanyusa.com/bcm-mcmr-sm-quick-detachable-sling-mount-m-lok-compatible/"
+   "url": "https://bravocompanyusa.com/bcm-mcmr-sm-quick-detachable-sling-mount-m-lok-compatible/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-mcmr-sm-quick-detachable-sling-mount-m-lok-compatible/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-gunfighter-mcmr-sm-qd-sling-mount-m-lok/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-gunfighter-m-lok-qd-sling-mount"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcm-m-lok-rail-qd-sling-mount/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcmgunfighter-mcmr-sm-quick-detachable-sling-mount-black/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/bcm-gunfighter-mcmr-sm-quick-detachable-sling-mount-mlok"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/271923/bcmmcmrsm/bravo-company-m-lok-quick-detachable-sling-mount-black"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/bravo-company-manufacturing-gunfighter-mcmr-sm-qd-sling-mount-m-lok.html"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/BCM-GUNFIGHTER-Quick-Detach-Sling-Mount-M-LOK-p/bcm-mcmr-sm.htm"
+    }
+   ]
   },
   "magpul-asap-qd": {
-   "url": "https://magpul.com/asap-qd-ambidextrous-sling-attachment-point.html"
+   "url": "https://magpul.com/asap-qd-ambidextrous-sling-attachment-point.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/asap-qd-ambidextrous-sling-attachment-point.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-ambidextrous-sling-attachment-point-qd"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/lower-receiver-parts/lower-receiver-parts/magpul-ambidextrous-sling-attachment-point-asap/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-asap-qd-ambi-sling-attachment-point-mag529/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/201912/mag529/magpul-asap-qd-ambidextrous-sling-attachment-point"
+    }
+   ]
   },
   "magpul-mlok-cover-t1": {
-   "url": "https://magpul.com/m-lok-rail-covers-type1.html"
+   "url": "https://magpul.com/m-lok-rail-covers-type1.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/m-lok-rail-covers-type1.html"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/handguards-rails/rail-system-parts-accessories/magpul-m-lok-rail-cover-type-1/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-industries-m-lok-rail-cover-type-1/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-m-lok-rail-cover-type-1/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/378036/mag602odg/magpul-m-lok-rail-cover-type-1"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/magpul-industries-m-lok-type-1-rail-cover.html"
+    }
+   ]
   },
   "magpul-mlok-cover-t2": {
-   "url": "https://magpul.com/m-lok-rail-covers-type2.html"
+   "url": "https://magpul.com/m-lok-rail-covers-type2.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/m-lok-rail-covers-type2.html"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-m-lok-rail-cover-type-2/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-m-lok-rail-cover-type-2-black"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/ar-15-parts/ar-15-handguards-and-rails/ar-15-rail-parts-accessories/magpul-type-2-m-lok-rail-covers/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-m-lok-rail-cover-type-2/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-m-lok-rail-covers-type-2-black-mag603-blk/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/300530/mag1365blk/magpul-m-lok-rail-covers%2C-type-2-half-slot---black"
+    }
+   ]
   },
   "magpul-ms1": {
-   "url": "https://magpul.com/ms1-sling.html"
+   "url": "https://magpul.com/ms1-sling.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/ms1-sling.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-ms1-multi-mission-sling-black-mag513-blk"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-ms1-sling/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/shotgun/slings-and-sling-mounts/magpul-ms1-sling/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-ms1-sling-mag513/comment-page-1/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-ms1-padded-sling-mag545-blk/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-ms1-sling-blk/"
+    }
+   ]
   },
   "magpul-ms1-qdm": {
-   "url": "https://magpul.com/ms1-qdm-sling.html"
+   "url": "https://magpul.com/ms1-qdm-sling.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/ms1-qdm-sling.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-ms1-quick-detach-2-point-sling-mag939-blk"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/magpul-ms1-qdm-sling-black/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/208350/mag939blk/magpul-ms1-qdm-sling"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-ms1-sling-blk/"
+    }
+   ]
   },
   "magpul-ms3-gen2": {
-   "url": "https://magpul.com/ms3-sling-gen-2.html"
+   "url": "https://magpul.com/ms3-sling-gen-2.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/ms3-sling-gen-2.html"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-ms3-sling-gen2-mag514/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-ms3-sling-gen2/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-ms3-gen2-multi-mission-sling-black-mag514blk"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/accessories/slings-sling-mounts/magpul-ms3-sling-gen-2/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-ms3-single-qd-sling-gen2/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-ms3-multi-mission-sling-gen-2-black-mag514-blk/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/175294"
+    }
+   ]
   },
   "magpul-ms4-qd": {
-   "url": "https://magpul.com/ms4-dual-qd-sling-gen-2.html"
+   "url": "https://magpul.com/ms4-dual-qd-sling-gen-2.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/ms4-dual-qd-sling-gen-2.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-gen2-ms4-dual-qd-single-two-point-sling-black-mag518-blk"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-ms4-dual-qd-sling-gen2-mag518/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/accessories/slings-sling-mounts/magpul-ms4-dual-qd-sling-gen-2/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-industries-ms4-dual-qd-sling-gen2/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-ms4-dual-qd-sling-gen-2-black-mag518-blk/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/309764/mag518rgr/magpul-ms4-dual-qd-sling-gen2"
+    }
+   ]
   },
   "bfg-vickers": {
-   "url": "https://blueforcegear.com/vickers-sling"
+   "url": "https://blueforcegear.com/vickers-sling",
+   "links": [
+    {
+     "retailer": "Blue Force Gear",
+     "url": "https://blueforcegear.com/vickers-sling"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/blue-force-gear-vickers-padded-sling-w-qd-swivel/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/blue-force-gear-vickers-2-point-sling/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/blue-force-gear-padded-vickers-2-point-sling"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/285378/vcas2to1pb125aacb/blue-force-gear-vicker-221-push-button-sling"
+    }
+   ]
   },
   "bfg-vickers-padded": {
-   "url": "https://blueforcegear.com/padded-vickers-sling"
+   "url": "https://blueforcegear.com/padded-vickers-sling",
+   "links": [
+    {
+     "retailer": "Blue Force Gear",
+     "url": "https://blueforcegear.com/padded-vickers-sling"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/blue-force-gear-vickers-padded-sling-w-qd-swivel/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/blue-force-gear-padded-2-point-vickers-sling-black"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/blue-force-gear-vickers-2-point-sling/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/blue-force-gear-padded-vickers-2-point-sling"
+    }
+   ]
   },
   "kac-qdc-fe": {
    "url": "https://www.knightarmco.com/12813/shop/signature-reduction/muzzle-devices/12-28/556mm-qdc-flash-eliminator-kit"
@@ -2915,13 +3627,33 @@
    ]
   },
   "kac-mlok-scout": {
-   "url": "https://www.knightarmco.com/12402/shop/accessories/control-accessories-m-lok/m-lok-scout-light-mount"
+   "url": "https://www.knightarmco.com/12402/shop/accessories/control-accessories-m-lok/m-lok-scout-light-mount",
+   "links": [
+    {
+     "retailer": "Knight's Armament",
+     "url": "https://www.knightarmco.com/12402/shop/accessories/control-accessories-m-lok/m-lok-scout-light-mount"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/knights-armament-surefire-modlite-light-mount-m-lok/"
+    }
+   ]
   },
   "kac-fwd-grip": {
    "url": "https://www.knightarmco.com/2009/shop/accessories/mil-std-1913/forward-pistol-grip-k"
   },
   "kac-mlok-qd": {
-   "url": "https://www.knightarmco.com/12411/shop/accessories/control-accessories-m-lok/m-lok-sling-mount"
+   "url": "https://www.knightarmco.com/12411/shop/accessories/control-accessories-m-lok/m-lok-sling-mount",
+   "links": [
+    {
+     "retailer": "Knight's Armament",
+     "url": "https://www.knightarmco.com/12411/shop/accessories/control-accessories-m-lok/m-lok-sling-mount"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/knights-armament-m-lok-qd-sling-mount/comment-page-1/"
+    }
+   ]
   },
   "kac-rail-panel-11": {
    "url": "https://www.knightarmco.com/2114/shop/accessories/mil-std-1913/11-ribbed-rail-cover-panel"
