@@ -2,58 +2,368 @@
  "_note": "One entry per part id. url = exact product page. track:false = shown with a link but never price-checked. opts picks a variant on configurable Aero pages. links = optional extra retailer pages for a part: [{retailer, url, opts?}]; the first entry must equal url (the baseline, always checked). Extra stores are also found automatically (see tools/discover.py, data/retailers.json).",
  "parts": {
   "aero-m4e1-lower": {
-   "url": "https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black"
+   "url": "https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/m4e1-stripped-lower-receiver-anodized-black"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-m4e1-stripped-lower-receiver-anodized-black/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-m4e1-stripped-lower-receiver-black"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/aero-precision-m4e1-stripped-lower-receiver/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-m4e1-stripped-lower-receiver/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-m4e1-stripped-lower-receiver-apar600001c/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/254357/apar600001c/aero-precision-inc-m4e1-2235.56mm-ar-15-stripped-lower-receiver"
+    }
+   ]
   },
   "bcm-lower": {
-   "url": "https://www.bauer-precision.com/bcm-complete-lower-receiver-group-gunfighter-stock-mod-0/"
+   "url": "https://www.bauer-precision.com/bcm-complete-lower-receiver-group-gunfighter-stock-mod-0/",
+   "links": [
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-complete-lower-receiver-group-gunfighter-stock-mod-0/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bravo-company-manufacturing-complete-ar-15-lower-receiver-assembly-w-mod-0-stock/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-complete-ar-15-lower-mod-0-stock-complete-lower"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-lower-receiver-group-w-gunfighter-stock-p/lrg-stk-mod-0-blk.htm"
+    }
+   ]
   },
   "psa-lower": {
    "url": "https://palmettostatearmory.com/psa-stealth-lower.html"
   },
   "aero-m5-lower": {
-   "url": "https://www.aeroprecisionusa.com/m5-308-stripped-lower-receiver-anodized-black"
+   "url": "https://www.aeroprecisionusa.com/m5-308-stripped-lower-receiver-anodized-black",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/m5-308-stripped-lower-receiver-anodized-black"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-ar10-m5-stripped-lower-receiver-anodized-black/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-m5-308-stripped-lower-receiver-apar308003c/"
+    }
+   ]
   },
   "aero-m4e1-thr": {
-   "url": "https://www.aeroprecisionusa.com/m4e1-threaded-stripped-upper-receiver-anodized-black"
+   "url": "https://www.aeroprecisionusa.com/m4e1-threaded-stripped-upper-receiver-anodized-black",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/m4e1-threaded-stripped-upper-receiver-anodized-black"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-m4e1-threaded-stripped-upper-receiver/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-m4e1-stripped-upper-receiver-black/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/ar-15-upper-receiver-parts/upper-receivers/aero-precision-m4e1-threaded-ar15-upper-receiver/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-m4e1-threaded-stripped-upper-apar700201c/"
+    }
+   ]
   },
   "aero-m4e1-enh": {
-   "url": "https://www.aeroprecisionusa.com/ar15-m4e1-enhanced-upper-receiver-stripped"
+   "url": "https://www.aeroprecisionusa.com/ar15-m4e1-enhanced-upper-receiver-stripped",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-m4e1-enhanced-upper-receiver-stripped"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-m4e1-enhanced-upper-receiver-anodized-black/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-m4e1-stripped-upper-receiver-black/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-m4e1-threaded-stripped-upper-apar700201c/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/aero-precision-stripped-m4e1-slick-side-ar-15-upper-receiver?attribute_pa_color=black"
+    }
+   ]
   },
   "aero-ar15-upper": {
-   "url": "https://www.aeroprecisionusa.com/ar15-stripped-upper-receiver-anodized-black"
+   "url": "https://www.aeroprecisionusa.com/ar15-stripped-upper-receiver-anodized-black",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-stripped-upper-receiver-anodized-black"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-ar15-stripped-upper-receiver-anodized-black/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-stripped-ar-15-upper-receiver-ap501603"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/aero-precision-stripped-upper/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/ar-15-parts/ar-15-upper-receiver-kits-and-parts/ar-15-upper-receivers/aero-precision-mil-spec-ar-15-stripped-upper-receiver/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-stripped-upper-receiver-for-ar-15/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-stripped-ar-15-upper-receiver-apar501603c/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/aero-precision-ar-15-stripped-upper-receiver"
+    }
+   ]
   },
   "bcm-upper": {
-   "url": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/"
+   "url": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcm-m4-upper-receiver-assembly-w-laser-t-markings/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-m4-ar15-upper-receiver-assembly-w-laser-t-markings/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-m4-upper-receiver-assembly-w-laser-t-markings-bcm4-ur-m4"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/bcm-forged-upper-receiver-assembly-ar-m4/comment-page-1/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/bcm-m4-upper-receiver-assembly-w-laser-t-marking-bcm4-ur-m4/"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/bravo-company-manufacturing-m4-upper-receiver-assembly-black.html"
+    }
+   ]
   },
   "aero-m5-upper": {
-   "url": "https://www.aeroprecisionusa.com/m5-stripped-upper-receiver-anodized"
+   "url": "https://www.aeroprecisionusa.com/m5-stripped-upper-receiver-anodized",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/m5-stripped-upper-receiver-anodized"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-m5-stripped-upper-anodized-black/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/aero-precision-m5-308-upper-receiver/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-m5-308-stripped-upper-receiver-apar308503"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-stripped-m5-308-upper-receiver-apar308503c/"
+    }
+   ]
   },
   "bcm-16-mid": {
-   "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-barrel-stripped/"
+   "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-barrel-stripped/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-barrel-stripped/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-standard-16-mid-length-barrel-stripped-bcm-brl-s-mid-16-std"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346576/bcmelw16kit/bravo-company-bcm-ar-16-16inch-enhanced-lightweight-barrel-assembly"
+    }
+   ]
   },
   "bcm-16-mid-elw-bfh": {
-   "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-enhanced-light-weight-barrel-stripped-625/"
+   "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-enhanced-light-weight-barrel-stripped-625/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-enhanced-light-weight-barrel-stripped-625/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346576/bcmelw16kit/bravo-company-bcm-ar-16-16inch-enhanced-lightweight-barrel-assembly"
+    }
+   ]
   },
   "bcm-16-m4": {
-   "url": "https://bravocompanyusa.com/bcm-standard-16-m4-barrel-stripped/"
+   "url": "https://bravocompanyusa.com/bcm-standard-16-m4-barrel-stripped/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-standard-16-m4-barrel-stripped/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-standard-16-mid-length-barrel-stripped-bcm-brl-s-mid-16-std"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346576/bcmelw16kit/bravo-company-bcm-ar-16-16inch-enhanced-lightweight-barrel-assembly"
+    }
+   ]
   },
   "bcm-11-5": {
-   "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-barrel-stripped-nfa/"
+   "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-barrel-stripped-nfa/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-barrel-stripped-nfa/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-bcm-ar-15-barrel-11.5in-5.56-nato-carbine-length-govt-profile"
+    }
+   ]
   },
   "ba-18-rifle": {
-   "url": "https://www.ballisticadvantage.com/18-223-wylde-spr-stainless-steel-rifle-length-ar-15-barrel-w-ops-12-premium-series.html"
+   "url": "https://www.ballisticadvantage.com/18-223-wylde-spr-stainless-steel-rifle-length-ar-15-barrel-w-ops-12-premium-series.html",
+   "links": [
+    {
+     "retailer": "Ballistic Advantage",
+     "url": "https://www.ballisticadvantage.com/18-223-wylde-spr-stainless-steel-rifle-length-ar-15-barrel-w-ops-12-premium-series.html"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/ballistic-advantage-18-223-wylde-spr-stainless-steel-rifle-length-ar-15-barrel-w-ops-12-premium-series/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/ballistic-advantage-18-223-wylde-spr-stainless-r-babl223021p/"
+    }
+   ]
   },
   "aero-m5-16": {
-   "url": "https://www.aeroprecisionusa.com/308-16-cmv-mid-barrel"
+   "url": "https://www.aeroprecisionusa.com/308-16-cmv-mid-barrel",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/308-16-cmv-mid-barrel"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-10-lr-308/ar-10-barrels/308-barrel/aero-precision-16-inch-tactical-government-profile-308-cmv-barrel/"
+    }
+   ]
   },
   "geissele-mk16-13": {
-   "url": "https://geissele.com/13-5-super-modular-rail-mk16-m-lokr.html"
+   "url": "https://geissele.com/13-5-super-modular-rail-mk16-m-lokr.html",
+   "links": [
+    {
+     "retailer": "Geissele",
+     "url": "https://geissele.com/13-5-super-modular-rail-mk16-m-lokr.html"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/geissele-mk16-smr-super-modular-rail-13-5-mlok-black/"
+    }
+   ]
   },
   "geissele-mk16-9": {
-   "url": "https://geissele.com/9-3-super-modular-rail-mk16-m-lokr.html"
+   "url": "https://geissele.com/9-3-super-modular-rail-mk16-m-lokr.html",
+   "links": [
+    {
+     "retailer": "Geissele",
+     "url": "https://geissele.com/9-3-super-modular-rail-mk16-m-lokr.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/geissele-automatics-super-modular-rail-mk16-m-lok-handguard-black-9.3in"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/geissele-mk16-smr-super-modular-rail-9-3-mlok-black/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/geissele-super-modular-rail-mk16-m-lok-9-3/"
+    }
+   ]
   },
   "bcm-raider-m13": {
-   "url": "https://bravocompanyusa.com/bcm-raider-m13-rail-m-lok-compatible-mounting-slots/"
+   "url": "https://bravocompanyusa.com/bcm-raider-m13-rail-m-lok-compatible-mounting-slots/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-raider-m13-rail-m-lok-compatible-mounting-slots/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcm-raider-m-rail-5-56-13-inch-black-m-lok-compatible-mounting-slots/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-raider-m13-ar-15-handguard-m-lok-13in"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346561/bcmraiderm10/bravo-company-10-inch-m-lok-fee-floating-rail"
+    }
+   ]
   },
   "bcm-mcmr-13": {
    "url": "https://bravocompanyusa.com/bcm-mcmr-13-m-lok-compatible-modular-rail/",
@@ -65,6 +375,18 @@
     {
      "retailer": "Bauer Precision",
      "url": "https://www.bauer-precision.com/bcm-mcmr-13-m-lok-compatible-modular-rail/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bcm-13-mlok-compatible-modular-rail-bcm-mcmr-13-556-blk"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/bcm-mcmr-m-lok-free-float-handguard-13-bcm-mcmr-13-556-blk/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346635/bcmmcmr13556blk/bravo-company-13-inch-m-lok-free-floating-handguard"
     }
    ]
   },
@@ -73,7 +395,37 @@
    "opts": {
     "finish": "Anodized Black",
     "handguard_length": "15\""
-   }
+   },
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-s-one-mlok-handguard",
+     "opts": {
+      "finish": "Anodized Black",
+      "handguard_length": "15\""
+     }
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-atlas-s-one-m-lok-handguard-black-15"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-ar15-atlas-s-one-m-lok-handguard/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/aero-precision-atlas-s-one-m-lok-handguard?attribute_pa_color=flat-dark-earth"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/15-inch-atlas-s-one-m-lok-handguard-apra500105a/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345316/apra500103a/aero-precision-inc-ar-15-atlas-s-one-10.3inch-m-lok-free-float-handguard"
+    }
+   ]
   },
   "aero-enh-15": {
    "url": "https://www.aeroprecisionusa.com/ar15-enhanced-mlok-handguards",
@@ -81,7 +433,34 @@
     "finish": "Anodized Black",
     "handguard_length": "15\"",
     "bar_barrel_nut": "No, I am attaching this to an enhanced upper"
-   }
+   },
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-enhanced-mlok-handguards",
+     "opts": {
+      "finish": "Anodized Black",
+      "handguard_length": "15\"",
+      "bar_barrel_nut": "No, I am attaching this to an enhanced upper"
+     }
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-ar15-15-enhanced-m-lok-handguard-gen-2-ano-w-bar-barrel-nut/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-ar-15-enhanced-mlok-rail-gen2-blk-apra100218as/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/aero-precision-gen-2-enhanced-m-lok-ar-15-handguard"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345294/apra100294c/aero-precision-inc-15inch-gen-2-m-lok-enhanced-free-float-handguard"
+    }
+   ]
   },
   "sf-warcomp-556": {
    "url": "https://www.surefire.com/warcomp-flash-hider/?sku=WARCOMP-556-1%2F2-28",
@@ -1022,78 +1401,386 @@
    ]
   },
   "ba-lower": {
-   "url": "https://www.ballisticadvantage.com/ar15-lower-receiver.html"
+   "url": "https://www.ballisticadvantage.com/ar15-lower-receiver.html",
+   "links": [
+    {
+     "retailer": "Ballistic Advantage",
+     "url": "https://www.ballisticadvantage.com/ar15-lower-receiver.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/ballistic-advantage-stripped-ar15-lower-receiver/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/ballistic-advantage-ar-15-stripped-enhanced-lower-receiver/"
+    }
+   ]
   },
   "ba-enh-lower": {
-   "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-lower-receiver.html"
+   "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-lower-receiver.html",
+   "links": [
+    {
+     "retailer": "Ballistic Advantage",
+     "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-lower-receiver.html"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/ballistic-advantage-ar-15-stripped-enhanced-lower-receiver/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/ballistic-advantage-enhanced-ar15-stripped-lower-black/"
+    }
+   ]
   },
   "ba-enh-upper": {
-   "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-upper-receiver.html"
+   "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-upper-receiver.html",
+   "links": [
+    {
+     "retailer": "Ballistic Advantage",
+     "url": "https://www.ballisticadvantage.com/ba-ar-15-enhanced-upper-receiver.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/ballistic-advantage-enhanced-upper-receiver-black/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/ballistic-advantage-ar-15-assembled-enhanced-upper-receiver/"
+    }
+   ]
   },
   "bcm-urg-16-mid-mcmr15": {
-   "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-upper-receiver-group-w-bcm-mcmr-15-handguard/"
+   "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-upper-receiver-group-w-bcm-mcmr-15-handguard/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-standard-16-mid-length-upper-receiver-group-w-bcm-mcmr-15-handguard/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcm-standard-16-mid-length-enhanced-light-weight-complete-upper-receiver-group-w-mcmr-15-handguard/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-556-nato-mid-length-barreled-upper-mcmr-15-16in"
+    }
+   ]
   },
   "bcm-urg-bfh-16-mid-mcmr15": {
-   "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-upper-receiver-group-w-mcmr-15-handguard/"
+   "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-upper-receiver-group-w-mcmr-15-handguard/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-upper-receiver-group-w-mcmr-15-handguard/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-556-nato-mid-length-bhf-barreled-upper-mcmr-15-16in"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcm-mk2-bfh-16-mid-length-enhanced-light-weight-complete-upper-receiver-group-w-mcmr-15-handguard/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-bfh-16-mid-length-upper-receiver-group-w-mcmr-15-handguard-no-charging-handle/"
+    }
+   ]
   },
   "bcm-urg-14-5-mid-mcmr13": {
-   "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-upper-receiver-group-w-mcmr-13-handguard/"
+   "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-upper-receiver-group-w-mcmr-13-handguard/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-upper-receiver-group-w-mcmr-13-handguard/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcm-standard-14-5-mid-length-complete-upper-receiver-group-w-mcmr-13-handguard/"
+    }
+   ]
   },
   "bcm-urg-11-5-mcmr10": {
-   "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-upper-receiver-group-w-bcm-mcmr-10-handguard/"
+   "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-upper-receiver-group-w-bcm-mcmr-10-handguard/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-standard-11-5-carbine-upper-receiver-group-w-bcm-mcmr-10-handguard/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcm-standard-11-5-carbine-complete-upper-receiver-group-w-mcmr-10-handguard/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-5-56-nato-standard-carbine-complete-upper-receiver-mcmr-10-11-5in"
+    }
+   ]
   },
   "aero-urg-m4e1-rone": {
    "url": "https://www.aeroprecisionusa.com/m4e1-threaded-16in-556-mid-length-complete-upper-atlas-rone",
    "opts": {
     "finish": "Anodized Black",
     "rifle_handguard": "15\" M-LOK"
-   }
+   },
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/m4e1-threaded-16in-556-mid-length-complete-upper-atlas-rone",
+     "opts": {
+      "finish": "Anodized Black",
+      "rifle_handguard": "15\" M-LOK"
+     }
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-m4e1-threaded-barreled-upper-556-mid-length-atlas-r-one-16"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-m4e1-threaded-complete-upper-16-5-56-mid-pencil-length-barrel-atlas-r-one-15-m-lok-hg-anodized/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/complete-upper-receiver-assemblies/5-56-223-complete-uppers/aero-precision-16-m4e1-5-56-mid-length-complete-upper-assembly/"
+    }
+   ]
   },
   "dd-urg-ddm4v7": {
    "url": "https://danieldefense.com/ddm4-v7-upper-receiver-group.html",
    "track": false
   },
   "bcm-14-5-mid": {
-   "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-barrel-stripped/"
+   "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-barrel-stripped/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-barrel-stripped/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346575/bcmelw14kit/bravo-company-ar-15-14.5-inch-enhanced-lightweight-barrel-assembly"
+    }
+   ]
   },
   "bcm-bfh-16-mid": {
-   "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-barrel-stripped/"
+   "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-barrel-stripped/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-bfh-16-mid-length-barrel-stripped/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346576/bcmelw16kit/bravo-company-bcm-ar-16-16inch-enhanced-lightweight-barrel-assembly"
+    }
+   ]
   },
   "aero-16-mid-556": {
-   "url": "https://www.aeroprecisionusa.com/556-16-mid-cmv-barrel"
+   "url": "https://www.aeroprecisionusa.com/556-16-mid-cmv-barrel",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/556-16-mid-cmv-barrel"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-16-5-56-4150-cmv-barrel-mid-length/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-5-56-mid-length-ar-15-barrel-pinned-vg6-epsilon-sl-14-5-16-oal/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/aero-precision-16-3-5-56-cold-hammer-forged-barrel-w-dimple-mid-length"
+    }
+   ]
   },
   "aero-11-5-gov": {
-   "url": "https://www.aeroprecisionusa.com/11-5-5-56-government-profile-cmv-barrel-carbine-length"
+   "url": "https://www.aeroprecisionusa.com/11-5-5-56-government-profile-cmv-barrel-carbine-length",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/11-5-5-56-government-profile-cmv-barrel-carbine-length"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-government-profile-cmv-barrel-11-5-5-56/"
+    }
+   ]
   },
   "ba-10-5-gov": {
-   "url": "https://www.ballisticadvantage.com/10-5-5-56-government-profile-carbine-length-ar-15-barrel-modern-series.html"
+   "url": "https://www.ballisticadvantage.com/10-5-5-56-government-profile-carbine-length-ar-15-barrel-modern-series.html",
+   "links": [
+    {
+     "retailer": "Ballistic Advantage",
+     "url": "https://www.ballisticadvantage.com/10-5-5-56-government-profile-carbine-length-ar-15-barrel-modern-series.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/ballistic-advantage-modern-series-556-barrel-gov-carbine-10.5"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/ballistic-advantage-10-5-5-56-government-profile-carbine-length-ar-15-barrel-modern-series/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/ballistic-advantage-10-5-5-56-gov-profile-carbine-modern-series/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/ballistic-advantage-modern-series-5-56-ar-15-barrel-government-profile/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/ballistic-advantage-10-5-5-56-govt-profile-barrel-babl556005m/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/285110/babl556005m/ballistic-advantage-llc-modern-series-5.56x45mm-nato-10.50"
+    }
+   ]
   },
   "dd-16-gov": {
    "url": "https://danieldefense.com/16-5-56mm-1-7-gov-profile.html",
    "track": false
   },
   "bcm-mcmr-15": {
-   "url": "https://bravocompanyusa.com/bcm-mcmr-15-m-lok-compatible-modular-rail/"
+   "url": "https://bravocompanyusa.com/bcm-mcmr-15-m-lok-compatible-modular-rail/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-mcmr-15-m-lok-compatible-modular-rail/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bcm-15-mlok-compatible-modular-rail-bcm-mcmr-15-556-blk"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-mcmr-15-m-lok-compatible-modular-rail/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/bcm-mcmr-m-lok-free-float-handguard-15-bcm-mcmr-15-556-blk/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346636/bcmmcmr15556blk/bravo-company-15-inch-m-lok-free-float-handguard"
+    }
+   ]
   },
   "bcm-mcmr-10": {
-   "url": "https://bravocompanyusa.com/bcm-mcmr-10-m-lok-compatible-modular-rail/"
+   "url": "https://bravocompanyusa.com/bcm-mcmr-10-m-lok-compatible-modular-rail/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-mcmr-10-m-lok-compatible-modular-rail/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-mfg-mcmr-10-modular-rail-handguard-m-lok-compatible-10.5in"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcm-mcmr-10-modular-rail-ar-15-handguard/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346634/bcmmcmr10556blk/bravo-company-ar-15-10-inch-m-lok-free-float-handguard"
+    }
+   ]
   },
   "aero-r-one-15": {
    "url": "https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard",
    "opts": {
     "finish": "Anodized Black",
     "handguard_length": "15\""
-   }
+   },
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard",
+     "opts": {
+      "finish": "Anodized Black",
+      "handguard_length": "15\""
+     }
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-atlas-r-one-m-lok-handguard-15in-black"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/handguards-rails/rail-systems/aero-precision-atlas-r-one-m-lok-handguard/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/305340/apra500705a/aero-precision-inc-ar15-15-inch-atlas-r-one-m-lok-handguard-with-anodized-black-finish"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-15-inch-atlas-r-one-m-lok-handguard-apra500705a/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/aero-precision-atlas-r-one-m-lok-handguard-for-ar-15-full-top-rail"
+    }
+   ]
   },
   "aero-r-one-12-7": {
    "url": "https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard",
    "opts": {
     "finish": "Anodized Black",
     "handguard_length": "12.7\""
-   }
+   },
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-r-one-mlok-handguard",
+     "opts": {
+      "finish": "Anodized Black",
+      "handguard_length": "12.7\""
+     }
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/12-inch-atlas-r-one-m-lok-handguard-apra500704a/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345367/apra538287a/aero-precision-inc-ar-308-12.7-inch--atlas-r-one-handguard"
+    }
+   ]
   },
   "aero-r-one-10-3": {
-   "url": "https://www.aeroprecisionusa.com/ar15-10-3-atlas-r-one-m-lok-handguard-anodized-black"
+   "url": "https://www.aeroprecisionusa.com/ar15-10-3-atlas-r-one-m-lok-handguard-anodized-black",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-10-3-atlas-r-one-m-lok-handguard-anodized-black"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-atlas-r-one-m-lok-hg-10-3in-black"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-r-one-m-lok-10-3-ar15-handguard-gold-anodized/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-ar15-atlas-r-one-m-lok-handguard-apra500703a/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345345/apra501397a/aero-precision-inc-ar-15-10.3inch-atlas-r-one-m-lok-free-float-handguard"
+    }
+   ]
   },
   "dd-mfr-15": {
    "url": "https://danieldefense.com/mfrtm-15-0-m-lokr-rail.html",
@@ -2229,7 +2916,25 @@
    ]
   },
   "hux-flow556ti": {
-   "url": "https://huxwrx.com/flow-556-ti"
+   "url": "https://huxwrx.com/flow-556-ti",
+   "links": [
+    {
+     "retailer": "HUXWRX",
+     "url": "https://huxwrx.com/flow-556-ti"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/huxwrx-flow-556-ti-suppressor-flash-hider-kit/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/huxwrx-flow-556-ti-flash-hider-1-2x28/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/358743/3292/huxwrx-flow-556-ti-suppressor-with-flow-through-technology"
+    }
+   ]
   },
   "sico-omega300": {
    "url": "https://silencerco.com/silencers/omega-300/",
@@ -2240,7 +2945,21 @@
    "track": false
   },
   "cgs-hyperion": {
-   "url": "https://cgsgroup.com/product/hyperion/"
+   "url": "https://cgsgroup.com/product/hyperion/",
+   "links": [
+    {
+     "retailer": "Cgsgroup",
+     "url": "https://cgsgroup.com/product/hyperion/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/cgs-group-hyperion-762-30-cal-7-62mm-titanium-suppressor/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/cgs-hyperion-7-62mm-qd-suppressor-black/"
+    }
+   ]
   },
   "unity-fast-lpvo": {
    "url": "https://unitytactical.com/product/fast-lpvo/",
@@ -3595,7 +4314,17 @@
    "url": "https://www.knightarmco.com/12813/shop/signature-reduction/muzzle-devices/12-28/556mm-qdc-flash-eliminator-kit"
   },
   "kac-mcq1": {
-   "url": "https://www.knightarmco.com/36001/shop/signature-reduction/rifle-suppressors/5-56mm/5-56mm-mcq1"
+   "url": "https://www.knightarmco.com/36001/shop/signature-reduction/rifle-suppressors/5-56mm/5-56mm-mcq1",
+   "links": [
+    {
+     "retailer": "Knight's Armament",
+     "url": "https://www.knightarmco.com/36001/shop/signature-reduction/rifle-suppressors/5-56mm/5-56mm-mcq1"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/knights-armament-qdc-mcq-prt-5-56-rifle-suppressor/"
+    }
+   ]
   },
   "kac-30mm-mount": {
    "url": "https://www.knightarmco.com/1949/shop/sighting/optic-mounts/30mm/30-mm-mount-2",
@@ -3735,19 +4464,117 @@
    "url": "https://www.aeroprecisionusa.com/ar15-enhanced-carbine-buffer-kit"
   },
   "bcm-hw-kit": {
-   "url": "https://bravocompanyusa.com/bcm-milspec-carbine-stock-hardware-mounting-kit-mil-spec/"
+   "url": "https://bravocompanyusa.com/bcm-milspec-carbine-stock-hardware-mounting-kit-mil-spec/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-milspec-carbine-stock-hardware-mounting-kit-mil-spec/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-stock-hardware-mounting-kit-mil-spec/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/bcm-ar-m4-stock-mounting-hardware-kit-milspec/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-mfg-mil-spec-stock-hardware-kit-bcm-stock-hardware-kit"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcm-milspec-carbine-stock-hardware-mounting-kit-mil-spec/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/bcm-stock-hardware-mount-kit-buffer-tube-spring-more"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-milspec-carbine-stock-hardware-mounting-kit/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/bcm-milspec-carbine-stock-hardware-mounting-kit-m/"
+    }
+   ]
   },
   "kak-bt-carbine": {
-   "url": "https://kakindustry.com/mil-spec-carbine-buffer-tube"
+   "url": "https://kakindustry.com/mil-spec-carbine-buffer-tube",
+   "links": [
+    {
+     "retailer": "KAK Industry",
+     "url": "https://kakindustry.com/mil-spec-carbine-buffer-tube"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/kak-industry-ar-15-mil-spec-carbine-buffer"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/kak-ar-15-mil-spec-carbine-buffer-tube-receiver-extension-kit/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/369519/5150604001/kak-industry-a5-style-ar15-buffer-tube-9-position-black"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/kak-industry-k-spec-enhanced-ar-15-buffer-with-flatwire-spring"
+    }
+   ]
   },
   "kak-h2-kit": {
-   "url": "https://kakindustry.com/milspec-h2-buffer-tube-kit/"
+   "url": "https://kakindustry.com/milspec-h2-buffer-tube-kit/",
+   "links": [
+    {
+     "retailer": "KAK Industry",
+     "url": "https://kakindustry.com/milspec-h2-buffer-tube-kit/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/kak-k-spec-enhanced-ar15-buffer-kit-a5h2-5-6oz/"
+    }
+   ]
   },
   "kak-bt-a5": {
-   "url": "https://kakindustry.com/a5-style-buffer-tube-9-position/"
+   "url": "https://kakindustry.com/a5-style-buffer-tube-9-position/",
+   "links": [
+    {
+     "retailer": "KAK Industry",
+     "url": "https://kakindustry.com/a5-style-buffer-tube-9-position/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/kak-industry-a5-style-9-position-buffer-tube/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/kak-industry-a5-ar-15-buffer-tube-9-position"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/369519/5150604001/kak-industry-a5-style-ar15-buffer-tube-9-position-black"
+    }
+   ]
   },
   "kak-bt-a2": {
-   "url": "https://kakindustry.com/a2-standard-rifle-buffer-tube"
+   "url": "https://kakindustry.com/a2-standard-rifle-buffer-tube",
+   "links": [
+    {
+     "retailer": "KAK Industry",
+     "url": "https://kakindustry.com/a2-standard-rifle-buffer-tube"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/kak-industry-ar-15-retro-rifle-length-a2-buffer/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/369519/5150604001/kak-industry-a5-style-ar15-buffer-tube-9-position-black"
+    }
+   ]
   },
   "vltor-a5-kit": {
    "url": "https://vltor.com/products/re-a5-and-sp-a5"
