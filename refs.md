@@ -1095,3 +1095,30 @@ SB2 stays shared with the RC2 model (cans_rc2), as on main; SB2 and RC2 have the
 
 Triangle counts (raw): RC2/SB2 5,044; MINI2 6,217; RC4 8,218; Sandman S/L 7,084; Razor 9,217; HUX 9,552; Omega 8,484; Saker 12,966; Hyperion 6,592; MCQ-1 10,194.
 Compare sheets: previews/v40_final/suppressors_final_1..4.png and suppressors_mounted_final.png (not in git).
+
+## v41 rough mockups: muzzle devices (branch muzzles-v41, blender/muzzles_mock_v41.py; GLBs in blender/mockups_v41/; render helper blender/mz_render_v41.py; NOT wired into the app)
+Rough silhouette pass only, for Chad's shape review. Frame = app muzzle frame: x = 0 at the barrel thread shoulder, +x toward the muzzle, +y up. Length = overall length including the part that covers the ~0.6 in of barrel threads. Each mockup has a rear thread socket and a bore. Maker/dealer photos are tracing references only, never textures. No logos or text. Knurl, fine chamfers, serrations and small holes are left for the detail pass; QD interfaces are coarse stand-ins (threads as ridges, ratchet teeth as bars).
+Catalog: 16 muzzle devices (src/template.html `muzzle` slot). Diameters are not published by any of these makers, so every OD is approx (fitted from photos). "Catalog" = `spec.length` in src/template.html.
+
+| Part (variant) | Published length | Mockup L x max OD (in) | Mockup silhouette / features | Finish |
+|---|---|---|---|---|
+| SureFire WARCOMP 5.56, 1/2-28 (warcomp556) | 2.7 in (SureFire) | 2.70 x 1.03 (flange) | rear boss, SOCOM flange, wrench-flat band, two staggered rings of round comp ports, 3 open tines with rounded tips | black (DLC) |
+| SureFire WARCOMP 7.62, 5/8-24 (warcomp762) | not published by SureFire; catalog 2.6 (approx); one dealer lists 3 in | 2.60 x 1.17 | same as 5.56, scaled up | black (DLC) |
+| SureFire SOCOM 3-Prong (sf3p) | 2.6 in (SureFire); catalog says 2.3 | 2.60 x 1.00 | SOCOM flange, wrench flats, two labyrinth seal grooves, 3 open prongs | black (DLC) |
+| BCM Compensator Mod 0 (bcm0) | BCM: "shorter, similar in length to an A2"; Global Ordnance lists 6.25 cm (2.46 in); catalog 2.0 (approx) | 2.00 x 0.88 | birdcage-style comp: 6 slots around (incl. bottom), closed front ring, step collar | black |
+| BCM Compensator Mod 2 (bcm2) | not published; catalog 1.9 (approx) | 1.90 x 0.89 | large left/right side windows, smaller top window, closed front | black |
+| BCM Compensator Mod 4 (bcm4) | not published; catalog 2.2 (approx) | 2.20 x 0.88 | rear wrench-flat collar, slightly tapered body, one elongated window per side opening into a forward scoop, one top port, closed front, no bottom openings | black |
+| Aero Precision A2 Birdcage (aeroa2) | not published; catalog 2.1 (approx) | 2.10 x 0.88 | stepped rear with side wrench flats, 5 slots, closed at 6 o'clock, closed front ring | phosphate |
+| BCM A2 Flash Hider (bcma2) | not published; catalog 2.1 (approx) | 2.10 x 0.88 | same A2 geometry as Aero | phosphate |
+| Daniel Defense Flash Suppressor Assembly, standard (ddfs) | 1.875 in standard, 2.25 in extended (Daniel Defense) | 1.875 x 0.88 | rear hex, shallow longitudinal flats between slots, 5 elongated slots (bottom closed), scalloped front rim | black |
+| Dead Air KeyMo GOV Flash Hider (keymo) | 2.70 in (Dead Air); catalog says 2.2 | 2.70 x 1.00 | rear hex, KeyMo threads (coarse ridges), 3 flat-faced open prongs | black |
+| Rugged M2 Brake (m2) | Rugged page gives no length; Silencer Shop says 1.3 in and 1.5 oz; catalog 1.9 (approx, conflicting) | 1.90 x 1.09 | rear hex, Dual-Taper threads (coarse ridges), tapered nose with a ring of round ports alternating with oval recesses | black |
+| Rugged R3 Flash Mitigation System (r3) | 1.9 in, 2.9 oz (Rugged); catalog says 2.0 | 1.90 x 1.09 | rear hex, Dual-Taper threads, 3 open prongs | black |
+| HUXWRX Flash Hider-QD 556 (huxfh) | 2.3 in, adds 1.7 in to barrel (HUXWRX) | 2.30 x 1.06 | rear hex, stepped HUX QD collar, 3 helical slots, closed front ring | black |
+| HUXWRX Muzzle Brake-QD 556 (huxmb) | 2.3 in, adds 1.7 in (HUXWRX); catalog says 2.2 | 2.30 x 1.06 | same QD collar, 4 square ports per side (left/right) | black |
+| SilencerCo ASR Flash Hider 5.56 (asr) | 2.46 in, 4.1 oz (AT3 Tactical listing); catalog says 2.1 | 2.40 x 1.04 | rear ASR ratchet ring (coarse teeth), 3 prongs with flat faces | black |
+| KAC 5.56 QDC 3-Prong Flash Eliminator (kac) | 2.15 in, 2.3 oz (KAC); catalog says 2.4 | 2.15 x 1.03 (incl. pin) | QDC collar with ring of holes and bottom pin, 3 open prongs | black |
+
+Findings: catalog `spec.length` differs from the published length for SF3P (2.3 vs 2.6), KeyMo GOV (2.2 vs 2.70), R3 (2.0 vs 1.9), HUX MB-QD (2.2 vs 2.3), ASR FH (2.1 vs 2.46) and KAC QDC (2.4 vs 2.15). The mockups use the published lengths. Catalog lengths not changed in this pass.
+Approx sub-dimensions (photo-fitted): SOCOM flange OD/length, wrench-flat depth, port sizes, tine gap widths, QD thread ridge pitch, HUX collar steps, ASR ratchet teeth, KAC collar holes.
+Compare sheets: previews/v41_rough/muzzles_compare_1..4.png and muzzles_mounted_1..2.png.
