@@ -181,68 +181,628 @@
     {
      "retailer": "Bauer Precision",
      "url": "https://www.bauer-precision.com/magpul-moe-sl-carbine-stock-mil-spec/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-moe-slim-line-carbine-stock-mil-spec-black-mag347-blk"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/stocks-accessories/collapsible-stocks/magpul-moe-sl-s-carbine-stock-mil-spec/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-industries-moe-slim-line-carbine-stock-mil-spec/comment-page-1/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-moe-sl-carbine-stock-mil-spec/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/296132/mag347fde/magpul-moe-sl-carbine-stock---mil-spec"
     }
    ]
   },
   "magpul-ctr": {
-   "url": "https://magpul.com/ctr-carbine-stock-mil-spec.html"
+   "url": "https://magpul.com/ctr-carbine-stock-mil-spec.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/ctr-carbine-stock-mil-spec.html"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/stocks-accessories/magpul-ctr-compact-type-restricted-stock-mil-spec/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-industries-ctr-carbine-stock-mil-spec-mil-spec-mag10/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-industries-ctr-carbine-stock-mil-spec/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/magpul-ctr-carbine-stock-milspec-diameter/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/117466"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/magpul-industries-ctr-mil-spec-carbine-stock.html"
+    }
+   ]
   },
   "magpul-sl-k": {
-   "url": "https://magpul.com/moe-sl-k-stock-mil-spec.html"
+   "url": "https://magpul.com/moe-sl-k-stock-mil-spec.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/moe-sl-k-stock-mil-spec.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-moe-sl-k-mil-spec-stock-black-mag626-blk"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/stocks-accessories/collapsible-stocks/magpul-moe-sl-k-carbine-stock-mil-spec/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-moe-sl-carbine-stock-mil-spec/"
+    }
+   ]
   },
   "bcm-stock-mod0": {
-   "url": "https://bravocompanyusa.com/bcm-stock-mod-0-black/"
+   "url": "https://bravocompanyusa.com/bcm-stock-mod-0-black/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-stock-mod-0-black/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcm-stock-mod-0/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/stocks-accessories/bravo-company-bcmgunfighter-mod-0-stock/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346599/bcmgfskmod0fde/bravo-company-ar-mod-0-stock-tube-kit-"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-gunfighter-stock-assembly-mod-0-sopmod-black/"
+    }
+   ]
   },
   "magpul-prs-g3": {
-   "url": "https://magpul.com/prs-gen3-precision-adjustable-stock.html"
+   "url": "https://magpul.com/prs-gen3-precision-adjustable-stock.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/prs-gen3-precision-adjustable-stock.html"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/stocks-accessories/magpul-prs-gen-3-precision-adjustable-stock/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-prs-gen3-precision-adjustable-stock/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-industries-prs-gen3-precision-rifle-sniper-stock/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/203007/mag672blk/magpul-prs-gen3-precision-adjustable-stock"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-prs-gen3-precision-adjustable-stock-blac-mag672-blk/"
+    }
+   ]
   },
   "bcm-grip-mod3": {
-   "url": "https://bravocompanyusa.com/bcm-grip-mod-3-black/"
+   "url": "https://bravocompanyusa.com/bcm-grip-mod-3-black/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-grip-mod-3-black/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcm-grip-mod-3-ar-15-pistol-grip/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/grips-foregrips/pistol-grips/bravo-company-bcmgunfighter-pistol-grip-mod-3/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-gunfighter-grip-mod-3/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/bcm-gunfighter-ar-15-pistol-grip-mod-3"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/bcm-gunfighter-grip-mod-3-black-bcm-gfg-mod-3-blk/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-gunfighter-grip-mod-3-black/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346552/bcmgfgmod3blk/bravo-company-ar-15-mod-3-grip-with-storage-compartment"
+    }
+   ]
   },
   "magpul-moe-grip": {
-   "url": "https://magpul.com/moe-grip-ar15-m4.html"
+   "url": "https://magpul.com/moe-grip-ar15-m4.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/moe-grip-ar15-m4.html"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-moe-k2-grip-ar15-m4-mag532/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-moe-grip-ar15-m4-1/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/magpul-moe-sl-pistol-grip-ar15-m4/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/ar-15-parts/ar-15-pistol-grips-and-foregrips/ar-15-pistol-grips/magpul-moe-ar-15-polymer-grip/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/142969/mag416blk/magpul-ar15m4-moe-grip"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/magpul-industries-moe-k2-pistol-grip-ar-15-m4.html"
+    }
+   ]
   },
   "magpul-k2": {
-   "url": "https://magpul.com/moe-k2-grip-ar15-m4.html"
+   "url": "https://magpul.com/moe-k2-grip-ar15-m4.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/moe-k2-grip-ar15-m4.html"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-moe-k2-grip-ar15-m4/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-industries-moe-k-2-grip/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/grips-accessories/pistol-grips/magpul-moe-k2-grip/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-moe-k2-grip-ar15-m4/"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/magpul-industries-moe-k2-pistol-grip-ar-15-m4.html"
+    }
+   ]
   },
   "dd-grip": {
-   "url": "https://danieldefense.com/daniel-defense-pistol-grip-black.html"
+   "url": "https://danieldefense.com/daniel-defense-pistol-grip-black.html",
+   "links": [
+    {
+     "retailer": "Daniel Defense",
+     "url": "https://danieldefense.com/daniel-defense-pistol-grip-black.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/daniel-defense-overmolded-pistol-grip-with-trigger-guard-black"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/daniel-defense-overmolded-pistol-grip-with-trigger-guard-black/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/grips-foregrips/pistol-grips/daniel-defense-enhanced-ar-pistol-grip/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/daniel-defense-enhanced-ar-15-pistol-grip"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/daniel-defense-overmolded-pistol-grip-with-trigger-guard-black/"
+    }
+   ]
   },
   "geissele-ssae": {
-   "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger.html"
+   "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger.html",
+   "links": [
+    {
+     "retailer": "Geissele",
+     "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger.html"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/geissele-automatics-ssa-e-super-semi-automatic-enhanced-2-stage-trigger/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/geissele-super-semi-automatic-enhanced-ssa-e-trigger/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/geissele-super-semi-automatic-enhanced-ssa-e-trigger/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/geissele-super-semi-automatic-enhanced-ssa-e-trigger/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/geissele-ssa-e-super-semi-automatic-enhanced-ar15-ar10-combat-trigger"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/geissele-super-semi-automatic-enhanced-ssa-e-trigger/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/geissele-super-semi-automatic-enhanced-ssa-e-ssa-e/"
+    }
+   ]
   },
   "geissele-ssa": {
-   "url": "https://geissele.com/super-semi-automatic-ssar-trigger.html"
+   "url": "https://geissele.com/super-semi-automatic-ssar-trigger.html",
+   "links": [
+    {
+     "retailer": "Geissele",
+     "url": "https://geissele.com/super-semi-automatic-ssar-trigger.html"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/geissele-super-semi-automatic-ssa-trigger-small-standard-mil-spec-pin/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/geissele-super-semi-automatic-ssa-trigger/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/lower-receiver-parts/trigger-groups/geissele-ssa-super-semi-automatic-trigger/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/geissele-super-semi-automatic-ssa-two-stage-trigge-ssa/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/geissele-super-semi-automatic-ssa-trigger/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/164554/05101/geissele-super-semi-automatic-(ssa"
+    }
+   ]
   },
   "geissele-ssae-lp": {
-   "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger-large-pin.html"
+   "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger-large-pin.html",
+   "links": [
+    {
+     "retailer": "Geissele",
+     "url": "https://geissele.com/super-semi-automatic-enhanced-ssa-e-trigger-large-pin.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/geissele-automatics-large-pin-super-semi-automatic-ssa-two-stage-ar-15-trigger-.170in"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/geissele-automatics-ssa-e-super-semi-automatic-enhanced-2-stage-trigger/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/geissele-super-semi-automatic-enhanced-ssa-e-trigger/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/geissele-super-semi-automatic-enhanced-ssa-e-trigger/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/geissele-super-semi-automatic-enhanced-ssa-e-trigger/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/geissele-ssa-e-super-semi-automatic-enhanced-ar15-ar10-combat-trigger"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/geissele-super-semi-automatic-enhanced-ssa-e-ssa-e/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/geissele-super-semi-automatic-enhanced-ssa-e-trigger/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/316922/05160/geissele-ssa-e-two-stage-curved-trigger"
+    }
+   ]
   },
   "alg-act": {
-   "url": "https://geissele.com/alg-combat-trigger-act.html"
+   "url": "https://geissele.com/alg-combat-trigger-act.html",
+   "links": [
+    {
+     "retailer": "Geissele",
+     "url": "https://geissele.com/alg-combat-trigger-act.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/alg-defense-combat-trigger-act"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/alg-act-ar-15-combat-trigger/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/alg-defense-act-trigger-advanced-combat-trigger/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/alg-defense-advanced-combat-trigger-act"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/alg-defense-ar-15-advanced-combat-trigger.html"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/alg-advnaced-combat-trigger-act-axrtb-05-199/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/290154/05199/alg-defense-combat-trigger-(act"
+    }
+   ]
   },
   "bcm-bcg": {
-   "url": "https://bravocompanyusa.com/bcm-bolt-carrier-group-mpi-auto/"
+   "url": "https://bravocompanyusa.com/bcm-bolt-carrier-group-mpi-auto/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-bolt-carrier-group-mpi-auto/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-bolt-carrier-group-black/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346566/bcmbcgauto/bravo-company-m16-5.56-bolt-carrier-group"
+    }
+   ]
   },
   "aero-bcg": {
-   "url": "https://www.aeroprecisionusa.com/ar15-556-bolt-carrier-group"
+   "url": "https://www.aeroprecisionusa.com/ar15-556-bolt-carrier-group",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-556-bolt-carrier-group"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-5-56-bolt-carrier-group-complete-phosphate/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/upper-receiver-parts/bolts-carriers/aero-precision-complete-5-56-bolt-carrier-group/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-pro-series-556-ar-15-bolt-carrier-group-black-nitride"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-5-56-bcg-with-9310-bolt/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-5-56-bolt-carrier-group-phosphate-w-aero-logo-aprh100019c/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345404/aprh100019c/aero-precision-inc-ar-15-5.56x45-nato-bolt-carrier-group"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/aero-precision-ar-15-black-nitride-bolt-carrier-group"
+    }
+   ]
   },
   "toolcraft-bcg": {
-   "url": "https://dirtybirdusa.com/products/toolcraft-223-5-56-300-blk-m16-profile-bolt-carrier-group-black-nitride/"
+   "url": "https://dirtybirdusa.com/products/toolcraft-223-5-56-300-blk-m16-profile-bolt-carrier-group-black-nitride/",
+   "links": [
+    {
+     "retailer": "Dirtybirdusa",
+     "url": "https://dirtybirdusa.com/products/toolcraft-223-5-56-300-blk-m16-profile-bolt-carrier-group-black-nitride/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/toolcraft-223-5-56-300blk-m16-profile-bolt-carrier-group-black-nitride/?avad=190366_a4628ed09"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/toolcraft-black-nitride-mpi-m16-bcg-tooauto-016/"
+    }
+   ]
   },
   "aero-m5-bcg": {
-   "url": "https://www.aeroprecisionusa.com/308-bcg-black-nitride"
+   "url": "https://www.aeroprecisionusa.com/308-bcg-black-nitride",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/308-bcg-black-nitride"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-308-7-62-bolt-carrier-group-bcg-complete-black-nitride/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-pro-series-bolt-carrier-group-308-762-ar10-black-nitride/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-10-lr-308/ar-10-lr-308-upper-receiver-parts/ar-10-lr-308-bolts-carriers/aero-precision-308-bolt-carrier-group/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-308-7-62-bolt-carrier-group-com-aprh308186c/"
+    }
+   ]
   },
   "radian-raptor": {
-   "url": "https://radianweapons.com/product/raptor"
+   "url": "https://radianweapons.com/product/raptor",
+   "links": [
+    {
+     "retailer": "Radian Weapons",
+     "url": "https://radianweapons.com/product/raptor"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/radian-ar-15-raptor-ambidextrous-charging-handle/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/radian-weapons-ar15-m16-raptor-ambidextrous-charging-handle-black"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/radian-raptor-ambidextrous-charging-handle-5-56/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/radian-raptor-ambidextrous-charging-handle-5-56mm-black/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/radian-raptor-ambidextrous-charging-handle-223-r0001/"
+    }
+   ]
   },
   "radian-raptor-lt": {
-   "url": "https://radianweapons.com/product/raptor-lt"
+   "url": "https://radianweapons.com/product/raptor-lt",
+   "links": [
+    {
+     "retailer": "Radian Weapons",
+     "url": "https://radianweapons.com/product/raptor-lt"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/radian-raptor-lt-ambidextrous-ar15-charging-handle-black"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/radian-raptor-lt-ambidextrous-charging-handle-556-black/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/solgw-radian-raptor-lt-charging-handle-5-56-ar15-m16/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/radian-raptor-lt-ambi-charging-handle-r0148/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/radian-raptor-ambidextrous-charging-handle-5-56/"
+    }
+   ]
   },
   "bcm-ch-mod4": {
-   "url": "https://bravocompanyusa.com/bcm-asymmetric-mk2-charging-handle-medium-latch-5-56mm-223/"
+   "url": "https://bravocompanyusa.com/bcm-asymmetric-mk2-charging-handle-medium-latch-5-56mm-223/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-asymmetric-mk2-charging-handle-medium-latch-5-56mm-223/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcm-asymmetric-mk2-ar-15-ambidextrous-charging-handle-large-latch/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bcm-gunfighter-mk2-charging-handle-medium-latch"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/bcm-mk2-ambidextrous-charging-handle-for-ar15-m4/comment-page-1/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcmgunfighter-charging-handle-5-56mm-223-w-mod-4-medium-latch/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346588/bcmgfhmk2med/bravo-company-medium-latch-charge-handle"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-gunfighter-mk2-ambidextrous-charging-handle-medium-latch/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/bcm-vltor-charging-handle-mod-4b-medium-latch-bcm-gfh-mod4b-556/"
+    }
+   ]
   },
   "geissele-ach": {
-   "url": "https://geissele.com/airborne-charging-handle-ach.html"
+   "url": "https://geissele.com/airborne-charging-handle-ach.html",
+   "links": [
+    {
+     "retailer": "Geissele",
+     "url": "https://geissele.com/airborne-charging-handle-ach.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/geissele-airborne-charging-handle/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/geissele-automatics-airborne-charging-handle-for-ar15-5-56"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/noveske-super-badass-ambi-charging-handle-by-geissele-5-56-black/"
+    }
+   ]
   },
   "aimpoint-pro-lrp": {
    "url": "https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-lrp-mount/",
@@ -336,7 +896,17 @@
    ]
   },
   "pmag30-window": {
-   "url": "https://magpul.com/pmag-30-ar-m4-gen-m3-window.html"
+   "url": "https://magpul.com/pmag-30-ar-m4-gen-m3-window.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/pmag-30-ar-m4-gen-m3-window.html"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-mag556-pmag-30-ar-m4-gen-m3-window/"
+    }
+   ]
   },
   "pmag30": {
    "url": "https://magpul.com/pmag-30-ar-m4-gen-m3.html",
@@ -348,20 +918,108 @@
     {
      "retailer": "Primary Arms",
      "url": "https://www.primaryarms.com/magpul-pmag-30-ar15-m4-gen-m3-5.56-nato-magazine-black-polymer"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-tmag-30-ar-m4-gen-m3/"
     }
    ]
   },
   "lancer-l5awm": {
-   "url": "https://lancer-systems.com/product/l5awm-30-magazine/"
+   "url": "https://lancer-systems.com/product/l5awm-30-magazine/",
+   "links": [
+    {
+     "retailer": "Lancer Systems",
+     "url": "https://lancer-systems.com/product/l5awm-30-magazine/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/lancer-l5awm30-223-5-56-translucent-smoke-30rd/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/lancer-systems-l5awm-gen-2-5-56-nato-30-round-magazine-smoke"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/lancer-l5-223-5-56-30-round-smoke-ar-magazine-999-000-2320-01/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/369212/l5g230smk/lancer-l5awm-gen-2-.2235.56-30-round-magazine"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/lancer-30-round-5-56-advanced-warfighter-l5awm-gen-2-ar-15-magazine"
+    }
+   ]
   },
   "pmag20-lr": {
-   "url": "https://magpul.com/pmag-20-lr-sr-gen-m3.html"
+   "url": "https://magpul.com/pmag-20-lr-sr-gen-m3.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/pmag-20-lr-sr-gen-m3.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-pmag-7-62-lr-sr-gen-m3-magazine-20rd/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/134612/mag291blk/magpul-pmag-gen-m3-7.62-nato-20-round-black-magazine"
+    }
+   ]
   },
   "bcm-pnt": {
-   "url": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/"
+   "url": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-pnt-trigger-assembly-ar15/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-pnt-trigger-assembly-ar-15-bcm-pnt-ta1"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcm-pnt-polished-nickel-teflon-trigger-assembly/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/bcm-enhanced-lower-parts-kit-w-pnt-trigger-black/comment-page-1/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcm-ar-15-pnt-trigger-assembly/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/BCM-PNT-Trigger-Assembly-for-AR-15-p/bcm-pnt-ta1.htm"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346648/bcmpntta1/bravo-company-ar-15-trigger-and-hammer"
+    }
+   ]
   },
   "bcm-grip-mod4": {
-   "url": "https://bravocompanyusa.com/bcm-grip-mod-4-black/"
+   "url": "https://bravocompanyusa.com/bcm-grip-mod-4-black/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-grip-mod-4-black/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/bcm-gunfighter-mod-4-pistol-grip/"
+    }
+   ]
   },
   "ba-lower": {
    "url": "https://www.ballisticadvantage.com/ar15-lower-receiver.html"
@@ -475,40 +1133,352 @@
    "track": false
   },
   "bcm-stock-mod3": {
-   "url": "https://bravocompanyusa.com/bcm-stock-mod-3-black/"
+   "url": "https://bravocompanyusa.com/bcm-stock-mod-3-black/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-stock-mod-3-black/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-stock-mod-3-black"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/384118/bcmgfsmod3k85blk/bravo-company-mod-3-stock-with-stock-risers---black"
+    }
+   ]
   },
   "magpul-str": {
-   "url": "https://magpul.com/str-carbine-stock-mil-spec.html"
+   "url": "https://magpul.com/str-carbine-stock-mil-spec.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/str-carbine-stock-mil-spec.html"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/stocks-accessories/magpul-str-storage-type-restricted-stock-mil-spec/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-str-carbine-stock-mil-spec/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-str-carbine-stock-mil-spec-black/comment-page-1/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/magpul-str-carbine-stock/"
+    }
+   ]
   },
   "magpul-moe-sl-s": {
-   "url": "https://magpul.com/moe-sl-s-carbine-stock-mil-spec.html"
+   "url": "https://magpul.com/moe-sl-s-carbine-stock-mil-spec.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/moe-sl-s-carbine-stock-mil-spec.html"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/stocks-accessories/collapsible-stocks/magpul-moe-sl-s-carbine-stock-mil-spec/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-industries-moe-sl-s-stock/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/MAG653-BLK"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-industries-moe-slim-line-carbine-stock-mil-spec/comment-page-1/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-moe-sl-carbine-stock-mil-spec/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-moe-sl-s-mil-spec-stock-blk-mag653-blk/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/268816/mag653blk/magpul-moe-sl-s-carbine-stock---mil-spec"
+    }
+   ]
   },
   "aero-a2-stock": {
-   "url": "https://www.aeroprecisionusa.com/a2-fixed-buttstock-black"
+   "url": "https://www.aeroprecisionusa.com/a2-fixed-buttstock-black",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/a2-fixed-buttstock-black"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-a2-fixed-stock-black/"
+    }
+   ]
   },
   "bcm-grip-mod2": {
-   "url": "https://bravocompanyusa.com/bcm-grip-mod-2-modular-black/"
+   "url": "https://bravocompanyusa.com/bcm-grip-mod-2-modular-black/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-grip-mod-2-modular-black/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bravo-company-manufacturing-bcmgunfighter-grip-mod-2-modular-black"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-gunfighter-grip-mod-2/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/grips-foregrips/pistol-grips/bravo-company-bcmgunfighter-pistol-grip-mod-2/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcm-grip-mod-2-ar-15-pistol-grip/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/bcm-gunfighter-grip-mod-2-modular-ar-15-pistol-grip-black/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/bcm-gunfighter-ar-15-pistol-grip-mod-2"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346550/bcmgfgmod2blk/bravo-company-ar-15-mod-2-grip-with-storage-compartment"
+    }
+   ]
   },
   "bcm-jc-mod4": {
-   "url": "https://bravocompanyusa.com/bcm-jack-carr-mod-4-pistol-grip-black/"
+   "url": "https://bravocompanyusa.com/bcm-jack-carr-mod-4-pistol-grip-black/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-jack-carr-mod-4-pistol-grip-black/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/bcm-gunfighter-mod-4-pistol-grip/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/bcm-mod-4-ar-15-pistol-grip"
+    }
+   ]
   },
   "magpul-moe-sl-grip": {
-   "url": "https://magpul.com/moeslgrip-ar15-m4.html"
+   "url": "https://magpul.com/moeslgrip-ar15-m4.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/moeslgrip-ar15-m4.html"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-moe-sl-grip-ar15-m4-all-colors/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/magpul-moe-sl-pistol-grip-ar15-m4/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/grips-foregrips/pistol-grips/magpul-moe-sl-grip/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-moe-grip-ar15-m4-1/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/377985/mag539blk/magpul-moe-sl-grip-ar15m4-black"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/magpul-industries-moe-sl-grip-ar-15-m4.html"
+    }
+   ]
   },
   "magpul-k2-plus": {
-   "url": "https://magpul.com/moe-k2-plus-grip-ar15-m4.html"
+   "url": "https://magpul.com/moe-k2-plus-grip-ar15-m4.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/moe-k2-plus-grip-ar15-m4.html"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-moe-k2-grip-ar15-m4-mag532/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/grips-foregrips/pistol-grips/magpul-moe-k2-ar-15-grip/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-industries-moe-k-2-grip/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/208597/mag532blk/magpul-moe-k2-grip-for-ar15m4"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-moe-k2-plus-pistol-grip-ar-15-blk-mag532-blk/"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/magpul-industries-moe-k2-pistol-grip-ar-15-m4.html"
+    }
+   ]
   },
   "geissele-g2s": {
-   "url": "https://www.aeroprecisionusa.com/geissele-2-stage-trigger"
+   "url": "https://www.aeroprecisionusa.com/geissele-2-stage-trigger",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/geissele-2-stage-trigger"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/geissele-automatics-g2s-2-stage-trigger/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/geissele-automatics-2-stage-trigger-g2s/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/326350/05145/geissele-2-stage-(g2s"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/geissele-two-stage-g2s-trigger/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/geissele-2-stage-trigger-g2s-g2s/"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/geissele-automatics-2-stage-trigger.html"
+    }
+   ]
   },
   "geissele-s3g": {
-   "url": "https://www.aeroprecisionusa.com/geissele-super-3-gun-s3g-trigger"
+   "url": "https://www.aeroprecisionusa.com/geissele-super-3-gun-s3g-trigger",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/geissele-super-3-gun-s3g-trigger"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/geissele-automatics-s3g-super-3-gun-trigger/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/geissele-automatics-s3g-super-3-gun-trigger/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/geissele-super-3-gun-s3g-trigger/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/geissele-super-3-gun-trigger/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/326353/05152/geissele-super-3-gun-(s3g"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/geissele-super-3-gun-s3g-trigger.html"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/geissele-s3g-super-3-gun-competition-trigger-curved-bow"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/geissele-super-3-gun-s3g-trigger-s3g/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/geissele-super-dynamic-sd3g-3-gun-trigger/"
+    }
+   ]
   },
   "alg-qms": {
-   "url": "https://www.aeroprecisionusa.com/alg-defense-quality-mil-spec-trigger-qms"
+   "url": "https://www.aeroprecisionusa.com/alg-defense-quality-mil-spec-trigger-qms",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/alg-defense-quality-mil-spec-trigger-qms"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/alg-defense-quality-milspec-trigger-qms"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/alg-defense-qms-trigger/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/alg-defense-qms-quality-mil-spec-trigger/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/alg-quality-mil-spec-trigger-qms/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/alg-defense-quality-mil-spec-trigger-qms"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/372348/05198/alg-defense-quality-mil-spec-trigger-(qms"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/alg-defense-ar-15-quality-mil-spec-trigger.html"
+    }
+   ]
   },
   "bcm-ast-bcg": {
-   "url": "https://bravocompanyusa.com/bcm-ast-bolt-carrier-group-mpi-auto/"
+   "url": "https://bravocompanyusa.com/bcm-ast-bolt-carrier-group-mpi-auto/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-ast-bolt-carrier-group-mpi-auto/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-bolt-carrier-group-black/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346566/bcmbcgauto/bravo-company-m16-5.56-bolt-carrier-group"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/bravo-company-manufacturing-complete-auto-bolt-carrier-group-mpi-black.html"
+    }
+   ]
   },
   "dd-bcg": {
    "url": "https://danieldefense.com/complete-bolt-carrier-group.html",
@@ -518,10 +1488,58 @@
    "url": "https://www.aeroprecisionusa.com/ar15-charging-handle"
   },
   "aero-ch-ambi": {
-   "url": "https://www.aeroprecisionusa.com/ar15-ambi-charging-handle"
+   "url": "https://www.aeroprecisionusa.com/ar15-ambi-charging-handle",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-ambi-charging-handle"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/aero-precision-ar-15-m4-5-56-ambidextrous-charging-handle-black/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/upper-receiver-parts/charging-handles/aero-precision-ar-15-ambidextrous-charging-handle/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/aero-precision-breach-ar-15-ambidextrous-charging-handle-large-lever"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/aero-precision-breach-ambi-charging-handle-w-large-lever-ar15-purple-anodized/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-ar15-m4-5-56-charging-handle-aprh100388c/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/305365/aprh100388c/aero-precision-inc-ar15m4-5.56-ambidextrous-charging-handle"
+    }
+   ]
   },
   "aero-breach-ambi": {
-   "url": "https://www.aeroprecisionusa.com/ar15-breach-ambi-charging-handle-w-small-lever-black"
+   "url": "https://www.aeroprecisionusa.com/ar15-breach-ambi-charging-handle-w-small-lever-black",
+   "links": [
+    {
+     "retailer": "Aero Precision",
+     "url": "https://www.aeroprecisionusa.com/ar15-breach-ambi-charging-handle-w-small-lever-black"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/ar-15-parts/ar-15-upper-receiver-kits-and-parts/ar-15-charging-handles/aero-precision-ar-15-breach-ambidextrous-charging-handle/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/aero-precision-ar15-breach-ambi-charging-handle-apra700100c/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/345395/apra700140c/aero-precision-inc-ar-15-ambidextrous-small-lever-charging-handle"
+    }
+   ]
   },
   "bcm-ch-ambi-mk2": {
    "url": "https://bravocompanyusa.com/bcm-ambidextrous-mk2-charging-handle-medium-latch-5-56mm-223/",
@@ -533,6 +1551,34 @@
     {
      "retailer": "Primary Arms",
      "url": "https://www.primaryarms.com/bravo-company-manufacturing-gunfighter-mk2-ambidextrous-charging-handle-medium-latch"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/ar-15-upper-receiver-parts/charging-handles/bravo-company-ar-15-bcmgunfighter-ambidextrous-charging-handle/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcmgunfighter-charging-handle-5-56mm-223-w-mod-4-medium-latch/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/bcm-mk2-ambidextrous-charging-handle-for-ar15-m4/comment-page-1/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-gunfighter-mk2-ambidextrous-charging-handle-medium-latch/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346589/bcmgfhmk2medambi/bravo-company-ambidextrous-medium-latch-charging-handle"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/bravo-company-manufacturing-gunfighter-ambidextrous-charging-handles.html"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/bcm-vltor-charging-handle-mod-4b-medium-latch-bcm-gfh-mod4b-556/"
     }
    ]
   },
@@ -682,16 +1728,108 @@
    ]
   },
   "pmag40": {
-   "url": "https://magpul.com/pmag-40-ar-m4-gen-m3.html"
+   "url": "https://magpul.com/pmag-40-ar-m4-gen-m3.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/pmag-40-ar-m4-gen-m3.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-pmag-40-ar-m4-gen-m3-5.56-magazine-black"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/magpul-pmag-40-ar-m4-gen-m3-magazine/comment-page-1/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-mag233-pmag-40-ar-m4-gen-m3/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/270669/pmag40genm3/magpul-pmag-40-arm4-gen-m3-5.56mm-magazine"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/pmag-40-round-ar-m4-gen-m3-5-56x45-magazine-mag233-blk/"
+    }
+   ]
   },
   "pmag20": {
-   "url": "https://magpul.com/pmag-20-ar-m4-gen-m3.html"
+   "url": "https://magpul.com/pmag-20-ar-m4-gen-m3.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/pmag-20-ar-m4-gen-m3.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-industries-pmag-m3-5-56-20-rounds-black/"
+    }
+   ]
   },
   "pmag10": {
-   "url": "https://magpul.com/pmag-10-ar-m4-gen-m3.html"
+   "url": "https://magpul.com/pmag-10-ar-m4-gen-m3.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/pmag-10-ar-m4-gen-m3.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-pmag-10-ar15-m4-gen-m3-5.56-nato-magazine-black-polymer"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/magpul-pmag-10-30-ar-m4-gen-m3-magazines/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/ar-15-magazine-accessories/ar-15-magazines/magpul-10-round-ar-15-magazine-pmag-gen-m3/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-industries-pmag-5-56nato-223-remington-10-rounds/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-industries-pmag-10-round-blk-mag559-blk/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-mag559blk-pmag-m-5-56-10-round/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/377583/mag1183mct/magpul-pmag-10-arm4-gen-m3"
+    }
+   ]
   },
   "pmag-d60": {
-   "url": "https://magpul.com/pmag-d-60-ar-m4-gen-m3.html"
+   "url": "https://magpul.com/pmag-d-60-ar-m4-gen-m3.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/pmag-d-60-ar-m4-gen-m3.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-pmag-d-60-223-remington-556nato-60-round-drum/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-pmag-5-56mm-d-60-drum-magazine-black-mag576-blk"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-mag576-pmag-d-60-ar-m4-5-56x45mm-nato/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/d60-pmag-5-56-drum-magazine-60-round-mag576-blk/"
+    }
+   ]
   },
   "sf-socom-3prong": {
    "url": "https://www.surefire.com/socom-3-prong-flash-hider/",
@@ -836,16 +1974,108 @@
    "track": false
   },
   "radian-talon": {
-   "url": "https://radianweapons.com/product/talon-4590-2-lever-kit"
+   "url": "https://radianweapons.com/product/talon-4590-2-lever-kit",
+   "links": [
+    {
+     "retailer": "Radian Weapons",
+     "url": "https://radianweapons.com/product/talon-4590-2-lever-kit"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/lower-receiver-parts/lower-receiver-parts/radian-talon-ambi-45-90-safety-selector-2-lever-set/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/radian-weapons-talon-ambidextrous-safety-selector-2-lever-kit-r0018"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/radian-weapons-talon-ambi-safety-selector/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/talon-ambidextrous-safety-selector-2-lever-kit-ar15-1"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/radian-talon-ambi-45-90-safety-selector-black-p/r0018.htm"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/radian-weapons-ar-15-talon-ambidextrous-45-90-safety-selector-2-lever-kit-black.html"
+    }
+   ]
   },
   "bad-elite-ambi": {
-   "url": "https://battlearmsdevelopment.com/shop/bad-ass-elite-bad-ass-elite-ambidextrous-safety-selector-kit-lightweight-billet-aluminum-standard-and-short-levers-reversible-9060-degrees-with-fiber-optic-channel-299"
+   "url": "https://battlearmsdevelopment.com/shop/bad-ass-elite-bad-ass-elite-ambidextrous-safety-selector-kit-lightweight-billet-aluminum-standard-and-short-levers-reversible-9060-degrees-with-fiber-optic-channel-299",
+   "links": [
+    {
+     "retailer": "Battlearmsdevelopment",
+     "url": "https://battlearmsdevelopment.com/shop/bad-ass-elite-bad-ass-elite-ambidextrous-safety-selector-kit-lightweight-billet-aluminum-standard-and-short-levers-reversible-9060-degrees-with-fiber-optic-channel-299"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/battle-arms-bad-ass-elite-fiber-optic-ready-ambidextrous-safety-selector-reversible-90-60/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts-accessories/battle-arms-development-reversible-90-60-ambi-safety-selector-bad-ass-pro/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/battle-arms-bad-ass-elite-ambidextrous-safety-selector/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/battle-arms-development-bad-ass-elite-fiber-optic-ready-ambidextrous-safety-selector-reversible-90-60"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/battle-arms-development-bad-ass-elite-ambidextrous-60-90-degree-ar-safety-selector-black/"
+    }
+   ]
   },
   "fcd-sf50q": {
-   "url": "https://www.forwardcontrolsdesign.com/SF-50Q-50-degree-single-sided-semi-auto-safety-Q-offset-lever_p_659.html"
+   "url": "https://www.forwardcontrolsdesign.com/SF-50Q-50-degree-single-sided-semi-auto-safety-Q-offset-lever_p_659.html",
+   "links": [
+    {
+     "retailer": "Forward Controls Design",
+     "url": "https://www.forwardcontrolsdesign.com/SF-50Q-50-degree-single-sided-semi-auto-safety-Q-offset-lever_p_659.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/forward-controls-design-single-sided-safety-selector-50-degree-throw-q-lever"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/forward-controls-design-asf-90q-asf-50q-offset-selectors-long-short/comment-page-2/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/forward-controls-design-asf-50q/"
+    }
+   ]
   },
   "fcd-sf90": {
-   "url": "https://www.forwardcontrolsdesign.com/SF-90-single-sided-semi-auto-safety-non-offset-lever_p_660.html"
+   "url": "https://www.forwardcontrolsdesign.com/SF-90-single-sided-semi-auto-safety-non-offset-lever_p_660.html",
+   "links": [
+    {
+     "retailer": "Forward Controls Design",
+     "url": "https://www.forwardcontrolsdesign.com/SF-90-single-sided-semi-auto-safety-non-offset-lever_p_660.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/forward-controls-design-single-sided-safety-selector-90-degree-throw-standard-lever"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/forward-controls-design-asf-90q-ambi-safety-90-degree-throw-offset-levers/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/forward-controls-design-ambi-safety-selector-asf-90q-standard-q-short-q-levers/"
+    }
+   ]
   },
   "sf-socom556-rc2": {
    "url": "https://www.surefire.com/socom556-rc2/",
@@ -1374,13 +2604,103 @@
    "url": "https://www.steiner-optics.com/products/dbal-i2"
   },
   "magpul-afg-mlok": {
-   "url": "https://magpul.com/m-lok-afg-angled-fore-grip.html"
+   "url": "https://magpul.com/m-lok-afg-angled-fore-grip.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/m-lok-afg-angled-fore-grip.html"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-afg-m-lok-angled-foregrip/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/grips-foregrips/foregrips/magpul-m-lok-afg-angled-foregrip/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/magpul-m-lok-afg-angled-foregrip-black/"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/magpul-industries-m-lok-afg-angled-fore-grip.html"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/378032/mag598blk/magpul-m-lok-angled-fore-grip"
+    }
+   ]
   },
   "magpul-mvg-mlok": {
-   "url": "https://magpul.com/m-lok-mvg-vertical-grip.html"
+   "url": "https://magpul.com/m-lok-mvg-vertical-grip.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/m-lok-mvg-vertical-grip.html"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-mvg-m-lok-vertical-grip-black"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/grips-foregrips/foregrips/magpul-mvg-m-lok-vertical-grip/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/magpul-mvg-vertical-grip-m-lok/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-moe-rvg/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/magpul-m-lok-mvg-vertical-grip/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-moe-m-lok-mvg-vertical-grip-blk-mag597-blk/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/363365/mag597mcb/magpul-m-lok-mvg-vertical-grip---mcb"
+    }
+   ]
   },
   "magpul-handstop-mlok": {
-   "url": "https://magpul.com/m-lok-handstop-kit.html"
+   "url": "https://magpul.com/m-lok-handstop-kit.html",
+   "links": [
+    {
+     "retailer": "Magpul",
+     "url": "https://magpul.com/m-lok-handstop-kit.html"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/handguards-rails/rail-system-parts-accessories/magpul-m-lok-handstop-kit/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/magpul-m-lok-handstop-kit-black"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/magpul-m-lok-hand-stop-kit/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/magpul-industries-m-lok-hand-stop-kit/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/magpul-m-lok-hand-stop-kit-mag608-blk/"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/magpul-industries-m-lok-hand-stop-kit.html"
+    }
+   ]
   },
   "bcm-vg-mod3-mlok": {
    "url": "https://bravocompanyusa.com/bcm-vertical-grip-mod-3-m-lok-compatible-black/",
@@ -1392,17 +2712,139 @@
     {
      "retailer": "Primary Arms",
      "url": "https://www.primaryarms.com/bcm-gunfighter-mod-3-vertical-grip-m-lok-black"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/grips-foregrips/foregrips/bravo-company-bcmgunfighter-mod-3-m-lok-vertical-grip/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/bcmgunfighter-vertical-grip-mod-3/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/bcm-gunfighter-mod-3-vertical-grip-m-lok/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-gunftr-vert-grp-mlok-mod3/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/bcmgunfighter-vertical-grip-m-lok-bcm-vg-mcmr-mod-3-blk/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-gunfighter-vertical-grip-mod-3-m-lok-black/"
     }
    ]
   },
   "bcm-kag-mlok": {
-   "url": "https://bravocompanyusa.com/bcm-kag-black-m-lok-compatible/"
+   "url": "https://bravocompanyusa.com/bcm-kag-black-m-lok-compatible/",
+   "links": [
+    {
+     "retailer": "Bravo Company USA",
+     "url": "https://bravocompanyusa.com/bcm-kag-black-m-lok-compatible/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/bcm-gunfighter-kag-grip-m-lok-black"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/bcm-gunfighter-kag-m-lok/"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15-parts/grips-foregrips/foregrips/bravo-company-bcmgunfighter-kag/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/bcm-kag-m-lok/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/bcm-gunfighter-kag-kinesthetic-angled-foregrip-mcmr-mlok"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/bcm-gunfighter-kag-black-m-lok/"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/bravo-company-manufacturing-gunfighter-kag-kinesthetic-angled-grips-m-lok.html"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/346613/bcmkagmcmrblk/bravo-company-m-lok-rail-mod-3-kinesthetic-angled-grip"
+    }
+   ]
   },
   "arisaka-handstop-mlok": {
-   "url": "https://arisakadefense.com/hand-stop-m-lok/"
+   "url": "https://arisakadefense.com/hand-stop-m-lok/",
+   "links": [
+    {
+     "retailer": "Arisaka Defense",
+     "url": "https://arisakadefense.com/hand-stop-m-lok/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/arisaka-defense-hand-stop-for-mlok/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/arisaka-defense-m-lok-hand-stop"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/arisaka-hand-stop-m-lok/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/arisaka-defense-ar-15-handstop/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/arisaka-defense-hand-stop-mlok-and-picatinny"
+    },
+    {
+     "retailer": "Weapon Outfitters",
+     "url": "https://www.weaponoutfitters.com/arisaka-defense-picatinny-handstop.html"
+    }
+   ]
   },
   "arisaka-vg-mlok": {
-   "url": "https://arisakadefense.com/vertical-grip-m-lok/"
+   "url": "https://arisakadefense.com/vertical-grip-m-lok/",
+   "links": [
+    {
+     "retailer": "Arisaka Defense",
+     "url": "https://arisakadefense.com/vertical-grip-m-lok/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/arisaka-defense-vertical-grip-m-lok-vfg-m"
+    },
+    {
+     "retailer": "Wing Tactical",
+     "url": "https://www.wingtactical.com/firearm-parts/ar-15/grips-foregrips/foregrips/arisaka-defense-m-lok-vertical-grip/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/arisaka-defense-vertical-grip-m-lok/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/arisaka-vertical-grip-mlok/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/arisaka-defense-m-lok-vertical-grip/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/arisaka-defense-mlok-vertical-grip"
+    }
+   ]
   },
   "magpul-mlok-qd": {
    "url": "https://magpul.com/m-lok-qd-sling-mount.html"
