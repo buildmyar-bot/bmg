@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T12:50:23Z",
+ "generatedAt": "2026-12-22T12:47:40Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -39,7 +39,7 @@
   },
   "aero-accu-kit": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-15",
     "sportsmans": "2026-12-15"
@@ -65,7 +65,7 @@
   },
   "aero-ar15-upper": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -74,7 +74,7 @@
   },
   "aero-atlas-s1-15": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -92,7 +92,7 @@
   },
   "aero-bn-atlas": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-15",
     "sportsmans": "2026-12-15"
@@ -110,7 +110,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-bar-barrel-nut-for-enhanced-and-quantum-ar-15-handguards"
     }
    ],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-15"
    },
@@ -206,7 +206,7 @@
   },
   "aero-crush": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-15",
     "sportsmans": "2026-12-15"
@@ -224,7 +224,7 @@
   },
   "aero-enh-15": {
    "cands": [],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -295,7 +295,7 @@
   },
   "aero-m4e1-enh": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -330,7 +330,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-stripped-m4e1-threaded-upper-for-ar-15"
     }
    ],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -338,7 +338,7 @@
   },
   "aero-m5-16": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -390,7 +390,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-m5-308-stripped-upper-receiver-for-ar-10"
     }
    ],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -549,7 +549,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-premium-series-ar-15-barrel-18-223-wylde-spr-ops-12-profile-rifle-length-18-twist"
     }
    ],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -614,7 +614,7 @@
   },
   "bcm-11-5": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -632,7 +632,7 @@
   },
   "bcm-16-m4": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -641,7 +641,7 @@
   },
   "bcm-16-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -650,7 +650,7 @@
   },
   "bcm-16-mid-elw-bfh": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-11",
     "sportsmans": "2026-12-11"
@@ -737,7 +737,7 @@
      "url": "https://www.at3tactical.com/products/bcm-compensator-mod0-556-blk-1-2x28-bcm-gfc-mod-0-556"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -763,7 +763,7 @@
   },
   "bcm-crush-556": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-15",
     "sportsmans": "2026-12-15"
@@ -927,7 +927,7 @@
      "url": "https://www.at3tactical.com/products/bcm-gunfighter-mcmr-556-rail-mlok"
     }
    ],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1001,7 +1001,7 @@
      "url": "https://www.at3tactical.com/products/bcm-raider-m-free-float-m-lok-handguard"
     }
    ],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1058,7 +1058,7 @@
      "url": "https://www.at3tactical.com/products/bravo-company-mil-spec-ar-15-upper-receiver"
     }
    ],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -1444,7 +1444,7 @@
   },
   "kak-crush-half": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-15",
     "sportsmans": "2026-12-15"
@@ -1479,7 +1479,7 @@
   },
   "kak-shim-half": {
    "cands": [],
-   "discoveredAt": "2026-12-15",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "at3": "2026-12-15",
     "sportsmans": "2026-12-15"
@@ -2070,7 +2070,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 18.0,
+     "price": 17.1,
      "retailer": "at3",
      "since": "2026-12-11",
      "url": "https://www.at3tactical.com/products/mag556-magpul-magpul-pmag-m3-5-56-window-30rd"
@@ -2333,7 +2333,7 @@
      "url": "https://www.at3tactical.com/products/surefire-warcomp-ar-15-flash-hider-compensator-for-5-56-1-2x28-thread"
     }
    ],
-   "discoveredAt": "2026-12-16",
+   "discoveredAt": "2026-12-22",
    "misses": {
     "sportsmans": "2026-12-11"
    },
@@ -2581,11 +2581,11 @@
  },
  "retailers": {
   "at3": {
-   "checkedAt": "2026-12-21T12:50:23Z",
+   "checkedAt": "2026-12-22T12:47:40Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-21T12:50:23Z",
+   "checkedAt": "2026-12-22T12:47:40Z",
    "note": "ok"
   }
  }
