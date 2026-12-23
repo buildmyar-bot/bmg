@@ -60,7 +60,7 @@ H = HDR + ROWS * (LBL + TH + GAP) + GAP
 
 SHEETS = {
     'slx1x': dict(
-        title='Primary Arms SLx 1x MicroPrism (710034) - Stage 2 detail',
+        title='Primary Arms SLx 1x - detail check',
         rows=[
             [('photo', 'slx1x_pa_03.jpg', None, 'Real photo (front-left 3/4)'),
              ('render', 'optics_slx1x_pa03.png', None, 'Render (same side and tilt)')],
@@ -72,7 +72,7 @@ SHEETS = {
              ('render', 'optics_slx1x_grey_34.png', None, 'Render (lighter grey)')],
         ]),
     'slx3x': dict(
-        title='Primary Arms SLx 3x MicroPrism (710036) - Stage 2 detail',
+        title='Primary Arms SLx 3x - detail check',
         rows=[
             [('photo', 'slx3x_pa_03.jpg', None, 'Real photo (front-left 3/4)'),
              ('render', 'optics_slx3x_pa03.png', None, 'Render (same side and tilt)')],
@@ -88,7 +88,7 @@ SHEETS = {
 # close-up render crops (render pixels, 800x640 frames)
 RCROP = {
     ('slx1x', 'optics_slx1x_pa02.png'): (170, 60, 800, 640),
-    ('slx3x', 'optics_slx3x_pa03.png'): (0, 150, 560, 640),
+    ('slx3x', 'optics_slx3x_pa03.png'): (0, 150, 520, 640),
 }
 
 for key, spec in SHEETS.items():
