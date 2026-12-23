@@ -754,6 +754,9 @@ def build_aems():
     parts.append(fin(cyl('aems_xbolt_r_ctr', (0.0, 0.10, 0.635), 'z', 0.055, 0.02, 12), ms['hole']))
 
     detail_aems(ms, parts)
+    # Stage 2 proportion fix: body was 1.60" tall (y 0.84..2.44) vs published 1.70" body height.
+    # Stretch the optic body (not the mount) vertically about the body bottom y=0.84 by 1.70/1.60.
+    aems_stretch_body(parts)
     save_part('optics_aems.glb', parts)
 
 
@@ -1023,7 +1026,23 @@ BUILDERS = {
     'optics_romeo4t': build_romeo4t,
 }
 
+def aems_stretch_body(parts, y0=0.84, k=1.70 / 1.60):
+    """Scale body parts vertically (Blender Z = BMG up) about y0; mount parts untouched."""
+    mount = ('aems_mount', 'aems_clamp_l', 'aems_xbolt')
+    for o in parts:
+        if o.name.startswith(mount):
+            continue
+        mw = o.matrix_world.copy()
+        inv = mw.inverted()
+        for v in o.data.vertices:
+            w = mw @ v.co
+            w.z = y0 + (w.z - y0) * k
+            v.co = inv @ w
+        o.data.update()
+
+
 if __name__ == '__main__':
     for name, fn in BUILDERS.items():
         if TARGETS is None or name in TARGETS:
             fn()
+
