@@ -318,89 +318,124 @@ def lobed_ring_x(name, x0, x1, r, y0, z0, lobes=12, depth=0.035):
     return join(objs)
 
 def build_iris3():
-    """Stage 1 rough, pass 2. Rebuilt from iris3_1/4/5 photos.
-    Layout (front view): illuminator tube on the shooter's right (+z) with lobed focus ring and
-    flip-open lens cap; battery tube on the left (-z) with lobed cap; angular housing between and
-    behind them with chamfered top edges and stepped side panels; round side cover + small dial on
-    the left flank (both real, see iris3_4); top buttons; Picatinny clamp with thumb nut."""
+    """Stage 1 rough, pass 4. Housing rebuilt as one chamfered slab-sided block (not two tubes).
+    Published 3.20 L x 1.97 W x 1.34 H. All feature positions/sizes below are traced from
+    iris3_1/2/4/5 and are approx. Frame: +x muzzle, y=0 rail top, +z shooter's right.
+    Front view (iris3_2): blue illuminator on image left (= +z), ribbed battery cap on image right (= -z).
+    iris3_4/3/5 show the -z (battery) flank: small slotted dial near the rear, badge strip, and the
+    open illuminator flip cap swung forward/outboard at the front."""
     reset(); MATS.clear()
     parts = []
-    # main housing: side profile (x, y), extruded across z
-    side_poly = [
-        (-1.50, 0.16), (-1.50, 1.02), (-1.36, 1.16),
-        ( 0.62, 1.16), ( 0.78, 1.02), ( 0.78, 0.16),
-        ( 0.60, 0.06), (-1.34, 0.06)
-    ]
-    core = prism('core', side_poly, -0.50, 0.50)
-    # chamfer the top side edges: cut 45-degree wedges along x at the top corners
-    for sgn in (-1, 1):
-        w = box('chw', -1.7, 0.95, 0.0, 0.30, 0.0, 0.30)
-        w.rotation_euler = (math.radians(45), 0, 0); apply_all(w)
-        w.location = (0, -sgn * 0.50, 1.16); apply_all(w)
-        boolean(core, w)
-    parts.append(prep(core, 'body', bev=0.02, segs=1, ang=32))
+    XR, XF = -1.58, 0.98          # housing rear / front faces (approx)
+    HW = 0.90                    # housing half width (approx)
+    YB, YT = 0.12, 1.20          # housing bottom / top (approx)
+    CT, CB = 0.17, 0.09          # top / bottom edge chamfers (approx)
+    sec = [(-HW + CB, YB), (HW - CB, YB), (HW, YB + CB), (HW, YT - CT), (HW - CT, YT),
+           (-HW + CT, YT), (-HW, YT - CT), (-HW, YB + CB)]
+    core = xprism('core', sec, XR, XF)
+    # chamfer the rear vertical edges and the front vertical edges (45 deg cuts)
+    for sx in (XR, XF):
+        for sz in (-1, 1):
+            w = box('chv', sx - 0.16, sx + 0.16, YB - 0.1, YT + 0.1, -0.16, 0.16)
+            w.rotation_euler = (0, 0, math.radians(45)); apply_all(w)
+            w.location = (0, -sz * HW, 0) if False else w.location
+            # rotate about vertical axis: rotation around blender Z
+            w.rotation_euler = (0, 0, 0)
+            bpy.data.objects.remove(w)
+    parts_core = core
 
-    # stepped angular side panels (raised plates with angled ends)
-    panel_l = [(-1.30, 0.30), (-1.18, 0.22), (0.10, 0.22), (0.22, 0.34), (0.22, 0.78),
-               (0.08, 0.90), (-1.16, 0.90), (-1.30, 0.78)]
-    pl = prism('panel_l', panel_l, -0.56, -0.49)
-    parts.append(prep(pl, 'body', bev=0.012, segs=1))
-    panel_r = [(-1.30, 0.30), (-1.18, 0.22), (0.40, 0.22), (0.52, 0.34), (0.52, 0.80),
-               (0.40, 0.90), (-1.16, 0.90), (-1.30, 0.78)]
-    pr = prism('panel_r', panel_r, 0.49, 0.56)
-    parts.append(prep(pr, 'body', bev=0.012, segs=1))
-    # raised rounded badge strip on the left panel
-    parts.append(prep(box('badge', -0.70, 0.02, 0.46, 0.66, -0.585, -0.555), 'knurl', bev=0.02, segs=2))
+    def vchamfer(ob, sx, sz, c):
+        # vertical edge at (sx, sz*HW): cut with a box rotated 45 deg about the vertical (model y = blender z)
+        w = box('chv', -0.2, 0.2, YB - 0.2, YT + 0.2, -0.2, 0.2)
+        w.rotation_euler = (0, 0, math.radians(45)); apply_all(w)
+        # shift so the cut removes a corner of size c: move outward along the diagonal
+        d = 0.2 * math.sqrt(2) - c / math.sqrt(2)
+        ox = (1 if sx > 0 else -1); oz = sz
+        w.location = (sx + ox * d, -oz * (HW + d), 0); apply_all(w)
+        boolean(ob, w)
+    for sx in (XR, XF):
+        for sz in (-1, 1):
+            vchamfer(core, sx, sz, 0.13 if sx == XR else 0.10)
+    # rear top edge chamfer (across z)
+    w = box('chr', -0.12, 0.12, -0.12, 0.12, -1.2, 1.2)
+    w.rotation_euler = (0, math.radians(45), 0); apply_all(w)
+    d = 0.12 * math.sqrt(2) - 0.10 / math.sqrt(2)
+    w.location = (XR - d, 0, YT + d); apply_all(w)
+    boolean(core, w)
+    # rear lower skirt: the rear ~30% of the housing drops lower (iris3_4 / iris3_5), approx
+    skirt_poly = [(-1.60, -0.04), (-0.62, -0.04), (-0.50, 0.16), (-0.50, 0.40), (-1.60, 0.40)]
+    skirt = prism('skirt', skirt_poly, -HW + 0.02, HW - 0.02)
+    core = join([core, skirt])
+    parts.append(prep(core, 'body', bev=0.008, segs=1, ang=30))
 
-    # big round side cover on the left flank, front end (real)
-    # (no big round side cover: photos 3/4 show flat stepped side panels; the big round disc seen from the side is the open flip cap)
-    # small slotted dial on the left flank, rear half (real)
-    parts.append(prep(cyl('dial', (-0.92, 0.60, -0.60), 'z', 0.19, 0.08, 28), 'dark', bev=0.01, segs=1))
+    # stepped angular side panels (shallow raised plates with angled ends), both flanks
+    pan_l = [(-1.36, 0.36), (-1.24, 0.26), (0.22, 0.26), (0.36, 0.38), (0.36, 0.86),
+             (0.22, 0.98), (-1.22, 0.98), (-1.36, 0.86)]
+    parts.append(prep(prism('panel_l', pan_l, -HW - 0.035, -HW + 0.01), 'body', bev=0.008, segs=1))
+    pan_r = [(-1.36, 0.36), (-1.24, 0.26), (0.50, 0.26), (0.64, 0.38), (0.64, 0.86),
+             (0.50, 0.98), (-1.22, 0.98), (-1.36, 0.86)]
+    parts.append(prep(prism('panel_r', pan_r, HW - 0.01, HW + 0.035), 'body', bev=0.008, segs=1))
+    # raised rounded badge strip on the -z panel
+    parts.append(prep(box('badge', -0.62, 0.02, 0.50, 0.68, -HW - 0.06, -HW - 0.03), 'knurl', bev=0.015, segs=2))
+    # small slotted dial on the -z flank, rear half
+    parts.append(prep(cyl('dial', (-0.98, 0.64, -HW - 0.06), 'z', 0.20, 0.06, 28), 'dark', bev=0.008, segs=1))
+    parts.append(prep(box('dialslot', -1.12, -0.84, 0.625, 0.655, -HW - 0.10, -HW - 0.085), 'screw'))
 
-    # illuminator tube (right, +z)
-    iy, iz = 0.60, 0.47
-    ill = lathe_x_at('illum', [(-0.95, 0.0), (-0.95, 0.40), (0.70, 0.40), (0.70, 0.0)], iy, iz, segs=40)
-    parts.append(prep(ill, 'body'))
-    parts.append(prep(lobed_ring_x('focus', 0.70, 1.22, 0.43, iy, iz, lobes=10, depth=0.055), 'knurl'))
-    parts.append(prep(lathe_x_at('illbezel', [(1.22, 0.0), (1.22, 0.40), (1.36, 0.40), (1.40, 0.36),
-                                             (1.40, 0.33), (1.24, 0.33), (1.24, 0.0)], iy, iz, segs=40), 'body'))
-    parts.append(prep(cyl('ill_lens', (1.25, iy, iz), 'x', 0.33, 0.02, 36), 'lens'))
-    # flip-open lens cap: round cap swung open ~180 deg to the outside (+z), face toward the front,
-    # hinged on a small knuckle at the top-outer edge of the bezel (photos 1, 3, 4)
-    hinge = cyl('hinge', (1.30, iy + 0.40, iz + 0.30), 'x', 0.07, 0.30, 16)
-    arm = box('cap_arm', 1.36, 1.46, iy + 0.30, iy + 0.46, iz + 0.30, iz + 0.86)
-    cap = cyl('cap', (1.41, iy + 0.02, iz + 0.86), 'x', 0.46, 0.10, 40)
-    caprim = cyl('caprim', (1.35, iy + 0.02, iz + 0.86), 'x', 0.40, 0.04, 40)
-    parts.append(prep(join([hinge, arm, cap, caprim]), 'rubber', bev=0.015, segs=1))
-    # small round button on top of the illuminator tube near the front (photos 1, 3)
-    parts.append(prep(cyl('illbtn', (1.02, iy + 0.42, iz), 'y', 0.13, 0.08, 24), 'rubber', bev=0.01, segs=1))
+    # front stubs
+    iy, iz = 0.64, 0.46          # illuminator axis (+z)
+    by, bz = 0.64, -0.46         # battery axis (-z)
+    parts.append(prep(lathe_x_at('illum', [(0.90, 0.0), (0.90, 0.40), (1.12, 0.40), (1.12, 0.0)], iy, iz, segs=40), 'body'))
+    parts.append(prep(lobed_ring_x('focus', 1.10, 1.46, 0.43, iy, iz, lobes=12, depth=0.035), 'knurl'))
+    parts.append(prep(lathe_x_at('illbezel', [(1.46, 0.0), (1.46, 0.39), (1.55, 0.39), (1.58, 0.35),
+                                             (1.58, 0.32), (1.48, 0.32), (1.48, 0.0)], iy, iz, segs=40), 'body'))
+    parts.append(prep(cyl('ill_lens', (1.49, iy, iz), 'x', 0.32, 0.02, 36), 'lens'))
+    # flip-open lens cap swung open to the outboard (+z) side and turned so its face points mostly
+    # outboard/forward (iris3_4 shows the cap face nearly face-on from the side), approx
+    ca = math.radians(62)             # face normal yaw from +x toward +z
+    nx, nz = math.cos(ca), math.sin(ca)
+    hx, hz = 1.12, iz + 0.40         # hinge (side of the focus ring), approx
+    ccx, ccz = 1.30, 1.02   # cap centre, swung out
+    hinge = cyl('hinge', (hx, iy - 0.05, hz), 'y', 0.06, 0.26, 14)
+    dx, dz = ccx - hx, ccz - hz; L = math.hypot(dx, dz)
+    arm = cyl('cap_arm', ((hx + ccx) / 2, iy - 0.05, (hz + ccz) / 2), (dx / L, 0, dz / L), 0.07, L, 12)
+    cap = cyl('cap', (ccx, iy - 0.06, ccz), (nx, 0, nz), 0.44, 0.08, 40)
+    caprim = cyl('caprim', (ccx - 0.05 * nx, iy - 0.06, ccz - 0.05 * nz), (nx, 0, nz), 0.38, 0.03, 40)
+    parts.append(prep(join([hinge, arm, cap, caprim]), 'rubber', bev=0.012, segs=1))
+    # small round button on top of the illuminator near the front
+    parts.append(prep(cyl('illbtn', (1.25, iy + 0.40, iz + 0.02), 'y', 0.12, 0.06, 24), 'rubber', bev=0.008, segs=1))
 
-    # battery tube (left, -z) with lobed cap
-    by, bz = 0.60, -0.47
-    bat = lathe_x_at('batt', [(-1.25, 0.0), (-1.25, 0.40), (0.92, 0.40), (0.92, 0.0)], by, bz, segs=40)
-    parts.append(prep(bat, 'body'))
-    parts.append(prep(lobed_ring_x('batcap', 0.92, 1.34, 0.44, by, bz, lobes=10, depth=0.055), 'knurl'))
-    parts.append(prep(lathe_x_at('batcapf', [(1.34, 0.0), (1.34, 0.41), (1.46, 0.38), (1.50, 0.30), (1.50, 0.0)], by, bz, segs=36), 'body'))
+    # battery stub with ribbed round cap
+    parts.append(prep(lathe_x_at('batt', [(0.90, 0.0), (0.90, 0.40), (1.14, 0.40), (1.14, 0.0)], by, bz, segs=40), 'body'))
+    parts.append(prep(lobed_ring_x('batcap', 1.12, 1.52, 0.43, by, bz, lobes=14, depth=0.03), 'knurl'))
+    parts.append(prep(lathe_x_at('batcapf', [(1.52, 0.0), (1.52, 0.40), (1.60, 0.36), (1.60, 0.0)], by, bz, segs=36), 'body'))
 
-    # top deck: big round FIRE button, slotted mode selector, ridged slider, small round button
-    parts.append(prep(cyl('fire', (-0.95, 1.18, -0.22), 'y', 0.27, 0.10, 32), 'rubber', bev=0.015, segs=1))
-    parts.append(prep(cyl('mode', (-0.92, 1.18, 0.30), 'y', 0.20, 0.10, 28), 'dark', bev=0.01, segs=1))
-    parts.append(prep(box('slider', -0.45, 0.30, 1.14, 1.26, -0.18, 0.20), 'knurl', bev=0.02, segs=1))
-    parts.append(prep(cyl('btn2', (0.40, 1.18, -0.28), 'y', 0.12, 0.06, 24), 'dark', bev=0.01, segs=1))
+    # top deck: big round FIRE button (rear, -z), slotted mode dial (rear, +z), raised central block, small front button
+    parts.append(prep(cyl('fire', (-1.02, YT + 0.03, -0.30), 'y', 0.27, 0.08, 32), 'rubber', bev=0.012, segs=1))
+    parts.append(prep(cyl('mode', (-1.00, YT + 0.03, 0.36), 'y', 0.21, 0.08, 28), 'dark', bev=0.01, segs=1))
+    parts.append(prep(box('cblock', -0.62, 0.30, YT - 0.01, YT + 0.09, -0.20, 0.22), 'knurl', bev=0.015, segs=1))
+    parts.append(prep(cyl('btn2', (0.52, YT + 0.02, -0.30), 'y', 0.11, 0.05, 24), 'dark', bev=0.008, segs=1))
 
-    # rear face: two rotary selector levers
-    for sz in (-0.30, 0.22):
-        d = cyl('rd', (-1.53, 0.62, sz), 'x', 0.17, 0.07, 24)
-        lv = box('lv', -1.60, -1.52, 0.58, 0.66, sz - 0.04, sz + 0.30)
-        parts.append(prep(join([d, lv]), 'dark', bev=0.012, segs=1))
+    # rear face: two winged selector knobs
+    for sz in (-0.32, 0.30):
+        d = cyl('rd', (XR - 0.03, 0.66, sz), 'x', 0.16, 0.07, 24)
+        lv = box('lv', XR - 0.08, XR - 0.01, 0.62, 0.70, sz - 0.05, sz + 0.05)
+        wing = box('wing', XR - 0.08, XR - 0.005, 0.64, 0.98, sz - 0.045, sz + 0.045)
+        wing.rotation_euler = (math.radians(-25 if sz < 0 else 25), 0, 0)
+        # rotate wing about x through the knob centre: do it manually via transform
+        apply_all(wing)
+        ang = math.radians(30 if sz < 0 else -30)
+        import mathutils
+        piv = V(0, 0.66, sz)
+        Rm = mathutils.Matrix.Rotation(ang, 4, 'X')
+        wing.data.transform(mathutils.Matrix.Translation(piv) @ Rm @ mathutils.Matrix.Translation(-piv))
+        parts.append(prep(join([d, wing]), 'dark', bev=0.01, segs=1))
 
-    # Picatinny clamp under the body, thumb nut on the left
-    clamp = box('clamp', -1.00, 0.55, -0.20, 0.08, -0.46, 0.46)
-    boolean(clamp, box('rslot', -1.06, 0.61, -0.26, -0.03, -0.33, 0.33))
-    parts.append(prep(clamp, 'mount', bev=0.015, segs=1))
-    nut = cyl('nut', (-0.22, -0.06, -0.56), 'z', 0.17, 0.20, 12)
-    parts.append(prep(nut, 'screw', bev=0.012, segs=1))
-    parts.append(prep(cyl('nutpost', (-0.22, -0.06, -0.46), 'z', 0.09, 0.08, 16), 'screw'))
+    # low Picatinny clamp under the body, thumb nut on the left (-z)
+    clamp = box('clamp', -0.95, 0.50, -0.14, 0.14, -0.44, 0.44)
+    boolean(clamp, box('rslot', -1.0, 0.55, -0.20, -0.02, -0.32, 0.32))
+    parts.append(prep(clamp, 'mount', bev=0.012, segs=1))
+    parts.append(prep(cyl('nut', (-0.22, -0.04, -0.56), 'z', 0.16, 0.18, 12), 'screw', bev=0.01, segs=1))
+    parts.append(prep(cyl('nutpost', (-0.22, -0.04, -0.45), 'z', 0.08, 0.08, 16), 'screw'))
     save_parts(parts, 'lasers_iris3.glb')
 
 
