@@ -402,11 +402,119 @@ def build_romeo4t():
     save_part('optics_romeo4t.glb', parts)
 
 
+
+# ==============================================================================
+# 5. PRIMARY ARMS SLx 1x MicroPrism (optics_slx1x.glb)
+# Published: Optic Length 2.48", 17mm obj, 15.6mm exit pupil, ruggedized riser mount
+# Optical centerline: y = 1.64" (standard lower-1/3 straight riser shown in slx1x_k1/k2/k3)
+# ==============================================================================
+def build_slx1x():
+    reset(); ms = make_mats(); parts = []
+    yc = 1.64  # lower-1/3 centerline with tall straight riser
+
+    # 1. Compact hollow cylindrical prism body (L = 2.48", x = -1.24 .. +1.24)
+    # Slightly trimmer diameter (r=0.58-0.61") so the tall narrow riser proportions match slx1x_k1.webp!
+    body_prof = [
+        (0.96, 0.0), (0.96, 0.40), (1.24, 0.40), (1.24, 0.53), (1.16, 0.58),
+        (0.54, 0.58), (0.42, 0.61), (-0.42, 0.61), (-0.54, 0.58),
+        (-0.84, 0.59), (-0.90, 0.62), (-1.18, 0.62), (-1.24, 0.56),
+        (-1.24, 0.44), (-0.98, 0.44), (-0.98, 0.0)
+    ]
+    parts.append(fin(lathe_x_at('slx1x_body', body_prof, yc, 0.0, 40), ms['anoBlack']))
+    parts.append(fin(cyl('slx1x_obj_lens', (0.98, yc, 0.0), 'x', 0.39, 0.03, 28), ms['lensCoat']))
+    parts.append(fin(cyl('slx1x_ocu_lens', (-1.00, yc, 0.0), 'x', 0.43, 0.03, 28), ms['glass']))
+
+    # 2. Integrated underside saddle block
+    parts.append(fin(box('slx1x_saddle', -0.50, 0.50, yc - 0.66, yc - 0.24, -0.40, 0.40), ms['anoBlack'], 0.03, 1))
+
+    # 3. Large prominent knurled illumination dial on LEFT side (-z), set slightly rearward (matching slx1x_k1!)
+    parts.append(fin(cyl('slx1x_il_neck', (-0.28, yc + 0.02, -0.60), 'z', 0.36, 0.22, 28), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(cyl('slx1x_il_dial', (-0.28, yc + 0.02, -0.78), 'z', 0.43, 0.22, 28), ms['knurlBlack'], 0.03, 1))
+
+    # 4. Low-profile flush elevation (top) & windage (right +z) turret bosses
+    parts.append(fin(cyl('slx1x_el_boss', (0.04, yc + 0.60, 0.0), 'y', 0.24, 0.12, 24), ms['anoBlack2'], 0.02, 1))
+    parts.append(fin(cyl('slx1x_wd_boss', (0.04, yc, 0.60), 'z', 0.24, 0.12, 24), ms['anoBlack2'], 0.02, 1))
+
+    # 5. Primary Arms Ruggedized Tall Slim Riser Mount (y=-0.16..+1.02)
+    mnt_poly = [
+        (-0.76, -0.16), (0.76, -0.16), (0.76, 0.18), (0.56, 0.28),
+        (0.42, 0.94), (0.54, 1.02), (-0.54, 1.02), (-0.42, 0.94),
+        (-0.50, 0.28), (-0.76, 0.18)
+    ]
+    mnt = prism('slx1x_mount', mnt_poly, -0.38, 0.38)
+    cut_poly = [(-0.22, 0.26), (0.24, 0.26), (0.18, 0.84), (-0.18, 0.84)]
+    boolean(mnt, prism('slx1x_mnt_cut', cut_poly, -0.58, 0.58), 'DIFFERENCE')
+    parts.append(fin(mnt, ms['anoBlack'], 0.025, 1))
+
+    # Rail clamp bar & dual dark anodized hex cross-bolts on left side (-z)
+    parts.append(fin(box('slx1x_clamp', -0.72, 0.72, -0.14, 0.16, -0.46, -0.34), ms['anoBlack2'], 0.02, 1))
+    for bx in (-0.44, 0.44):
+        parts.append(fin(hex_prism_z(f'slx1x_bolt_{bx}', bx, 0.02, -0.54, -0.40, 0.12), ms['anoBlack2'], 0.015, 1))
+
+    save_part('optics_slx1x.glb', parts)
+
+
+# ==============================================================================
+# 6. PRIMARY ARMS SLx 3x MicroPrism (optics_slx3x.glb)
+# Published: Optic Length 2.95", 23mm obj (0.91"), 7.4mm exit pupil
+# Mounted on ruggedized rearward cantilever riser (matching slx3x_k3.webp!)
+# Rail clamp centered near x=0 (x=-0.50..+1.05), optic body offset rearward (x=-2.10..+0.85, L=2.95")
+# Optical centerline: y = 1.535" (lower-1/3 AR height on cantilever spacer)
+# ==============================================================================
+def build_slx3x():
+    reset(); ms = make_mats(); parts = []
+    yc = 1.535
+
+    # 1. Longer stepped 3x prism hollow body (L = 2.95", front x=+0.85 to rear x=-2.10)
+    body_prof = [
+        (0.56, 0.0), (0.56, 0.48), (0.85, 0.48), (0.85, 0.63), (0.76, 0.68),
+        (-0.28, 0.68), (-0.46, 0.64), (-1.02, 0.64),
+        (-1.14, 0.54), (-1.78, 0.54),
+        (-1.82, 0.58), (-2.04, 0.58), (-2.10, 0.52),
+        (-2.10, 0.41), (-1.86, 0.41), (-1.86, 0.0)
+    ]
+    parts.append(fin(lathe_x_at('slx3x_body', body_prof, yc, 0.0, 40), ms['anoBlack']))
+    parts.append(fin(cyl('slx3x_obj_lens', (0.58, yc, 0.0), 'x', 0.47, 0.03, 28), ms['lensCoat']))
+    parts.append(fin(cyl('slx3x_ocu_lens', (-1.88, yc, 0.0), 'x', 0.40, 0.03, 28), ms['glass']))
+    parts.append(fin(lathe_x_at('slx3x_diop', [(-1.81, 0.55), (-1.83, 0.59), (-2.03, 0.59), (-2.05, 0.55)], yc, 0.0, 32), ms['serrBlack']))
+
+    # 2. Integrated underside saddle block
+    parts.append(fin(box('slx3x_saddle', -0.92, 0.36, yc - 0.70, yc - 0.25, -0.42, 0.42), ms['anoBlack'], 0.03, 1))
+
+    # 3. Large knurled illumination dial on LEFT side (-z) near front-middle
+    parts.append(fin(cyl('slx3x_il_neck', (0.14, yc - 0.02, -0.66), 'z', 0.36, 0.24, 28), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(cyl('slx3x_il_dial', (0.14, yc - 0.02, -0.84), 'z', 0.44, 0.20, 28), ms['knurlBlack'], 0.03, 1))
+
+    # 4. Low-profile flush elevation (top) & windage (right +z) turret bosses
+    parts.append(fin(cyl('slx3x_el_boss', (-0.32, yc + 0.67, 0.0), 'y', 0.25, 0.11, 24), ms['anoBlack2'], 0.02, 1))
+    parts.append(fin(cyl('slx3x_wd_boss', (-0.32, yc, 0.67), 'z', 0.25, 0.11, 24), ms['anoBlack2'], 0.02, 1))
+
+    # 5. Primary Arms Ruggedized Cantilever Mount (projects forward of objective just like slx3x_k3.webp!)
+    mnt_poly = [
+        (-0.10, -0.16), (1.58, -0.16), (1.58, 0.18), (1.30, 0.28),
+        (0.36, 0.86), (-0.92, 0.86), (-0.92, 0.66), (-0.18, 0.38),
+        (-0.10, 0.18)
+    ]
+    mnt = prism('slx3x_mount', mnt_poly, -0.40, 0.40)
+    cut_poly = [(0.36, 0.24), (1.02, 0.24), (0.34, 0.66), (-0.14, 0.66)]
+    boolean(mnt, prism('slx3x_mnt_cut', cut_poly, -0.58, 0.58), 'DIFFERENCE')
+    parts.append(fin(mnt, ms['anoBlack'], 0.025, 1))
+
+    # Rail clamp bar & dual dark anodized hex cross-bolts
+    parts.append(fin(box('slx3x_clamp', -0.06, 1.54, -0.14, 0.16, -0.48, -0.36), ms['anoBlack2'], 0.02, 1))
+    for bx in (0.28, 1.18):
+        parts.append(fin(hex_prism_z(f'slx3x_bolt_{bx}', bx, 0.02, -0.56, -0.42, 0.12), ms['anoBlack2'], 0.015, 1))
+
+    save_part('optics_slx3x.glb', parts)
+
+
 BUILDERS = {
     'optics_g33': build_g33,
     'optics_g45': build_g45,
     'optics_aems': build_aems,
     'optics_romeo4t': build_romeo4t,
+    'optics_slx1x': build_slx1x,
+    'optics_slx3x': build_slx3x,
 }
 
 if __name__ == '__main__':
