@@ -34,10 +34,10 @@ OUT_DIR = OUT_DIR_DETAIL
 
 # ---------------------------------------------------------------- materials
 DETAIL_RGB = {
-    'anoBlack':   ((0.034, 0.035, 0.039), 0.45, 0.42),   # optic body, satin black
-    'anoBlack2':  ((0.058, 0.060, 0.066), 0.40, 0.50),   # mount / spacer, slightly lighter matte
-    'knurlBlack': ((0.026, 0.027, 0.030), 0.30, 0.56),   # knobs, bolt heads
-    'serrBlack':  ((0.030, 0.031, 0.035), 0.35, 0.52),
+    'anoBlack':   ((0.013, 0.0135, 0.015), 0.25, 0.50),  # optic body, near-black satin (darkened in Stage 2)
+    'anoBlack2':  ((0.020, 0.021, 0.023), 0.22, 0.55),   # mount / spacer, near-black, slightly lighter
+    'knurlBlack': ((0.012, 0.0125, 0.014), 0.20, 0.58),  # knobs, bolt heads
+    'serrBlack':  ((0.013, 0.0135, 0.015), 0.22, 0.55),
     'hole':       ((0.006, 0.006, 0.007), 0.05, 0.95),
     'lensCoat':   ((0.035, 0.150, 0.330), 0.20, 0.04),   # blue AR-coated glass
     'steel':      ((0.30, 0.31, 0.34), 0.85, 0.30),
@@ -388,7 +388,8 @@ def build_slx1x(ms):
     panel_cut(housing, 'slx1x_panel_f', x_turret + 0.44, 2.232, math.radians(-22), 0.095, 0.180, 0.028)
     panel_cut(housing, 'slx1x_panel_r', x_turret - 0.43, 2.228, math.radians(30), 0.095, 0.180, 0.028)
     # shallow circular shoulder relief on the right shoulder toward the objective (no logo)
-    relief_cut(housing, 'slx1x_relief', x_turret + 0.70, y0 + 0.60, 0.25, (0.05, 0.93, 0.36), 0.105, 0.030)
+    # very shallow circular flat on the right shoulder (depth 0.006; was 0.030, which read as a dark dent)
+    relief_cut(housing, 'slx1x_relief', x_turret + 0.70, y0 + 0.60, 0.25, (0.05, 0.93, 0.36), 0.105, 0.006)
     parts.append(fin(housing, ms['anoBlack']))
 
     y_top_flat = y0 + 0.650 + 0.225 * 0.84
@@ -405,14 +406,15 @@ def build_slx1x(ms):
                                     r_collar=0.595, r_diopter=0.555, r_hood=0.505,
                                     collar_len=0.14, diopter_len=0.18, hood_len=0.16, n_flutes=18))
 
-    # Saddle plate: FLUSH with the spacer below (z +/-0.40, was +/-0.43).
-    lug_poly = [(-0.96, 0.65), (0.38, 0.65), (0.54, 0.74), (0.54, 0.94), (-0.96, 0.94)]
+    # Saddle plate: one continuous block with the Straight Spacer below. Same footprint
+    # (x -0.96..0.34, z +/-0.40), flat bottom meeting the spacer top, no lower chamfer,
+    # no nose overhang; only the fine seam where the two faces meet.
+    lug_poly = [(-0.96, 0.635), (0.34, 0.635), (0.34, 0.94), (-0.96, 0.94)]
     lug = prism('slx1x_lug', lug_poly, -0.40, 0.40)
-    chamfer_lower_edges(lug, 'slx1x_lug', 0.40, 0.65, 0.055, -1.10, 0.70)
-    parts.append(fin(lug, ms['anoBlack'], 0.012, 1))
+    parts.append(fin(lug, ms['anoBlack'], 0.0))
 
     spacer_poly = [(-0.96, 0.18), (0.34, 0.18), (0.34, 0.635), (-0.96, 0.635)]
-    parts.append(fin(prism('slx1x_spacer', spacer_poly, -0.40, 0.40), ms['anoBlack2'], 0.014, 1))
+    parts.append(fin(prism('slx1x_spacer', spacer_poly, -0.40, 0.40), ms['anoBlack2'], 0.0))
 
     parts.extend(build_pa_clamp('slx1x', ms, length=2.04, bolt_x=0.57, front_deck=0.64, rear_deck=0.06, jaw_bot=-0.23))
     save_part('optics_slx1x.glb', parts)
