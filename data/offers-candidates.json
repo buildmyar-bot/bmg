@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T20:51:50Z",
+ "generatedAt": "2026-12-23T12:57:26Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -75,7 +75,7 @@
   },
   "aero-ar15-upper": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -349,7 +349,7 @@
   },
   "aero-m4e1-enh": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -369,7 +369,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-m4e1-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -388,7 +388,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-stripped-m4e1-threaded-upper-for-ar-15"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -398,7 +398,7 @@
   },
   "aero-m5-16": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -437,7 +437,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-m5-308-stripped-ar-10-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -456,7 +456,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-m5-308-stripped-upper-receiver-for-ar-10"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -611,20 +611,35 @@
   },
   "b5-bravo": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-23",
+   "misses": {
+    "ar15discounts": "2026-12-23",
+    "at3": "2026-12-23",
+    "bigtex": "2026-12-23",
+    "sportsmans": "2026-12-23"
+   },
    "mpn": "BRV-201-01-BLK"
   },
   "b5-p-grip-23": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-23",
+   "misses": {
+    "ar15discounts": "2026-12-23",
+    "at3": "2026-12-23",
+    "bigtex": "2026-12-23",
+    "sportsmans": "2026-12-23"
+   },
    "mpn": "B5PGR-1122"
   },
   "b5-sopmod": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-23",
+   "misses": {
+    "ar15discounts": "2026-12-23",
+    "at3": "2026-12-23",
+    "bigtex": "2026-12-23",
+    "sportsmans": "2026-12-23"
+   },
    "mpn": "SOP-201-01-BLK"
   },
   "ba-10-5-gov": {
@@ -657,7 +672,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-premium-series-ar-15-barrel-18-223-wylde-spr-ops-12-profile-rifle-length-18-twist"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -730,7 +745,7 @@
   },
   "bcm-11-5": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -752,7 +767,7 @@
   },
   "bcm-16-m4": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -763,7 +778,7 @@
   },
   "bcm-16-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -774,7 +789,7 @@
   },
   "bcm-16-mid-elw-bfh": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1051,7 +1066,7 @@
      "url": "https://www.bigtexordnance.com/product/bcm-complete-lower-bcm-gunfighter-stock/"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1254,7 +1269,7 @@
      "url": "https://www.at3tactical.com/products/bravo-company-mil-spec-ar-15-upper-receiver"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-23",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1361,8 +1376,13 @@
   },
   "criterion-core-16": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-23",
+   "misses": {
+    "ar15discounts": "2026-12-23",
+    "at3": "2026-12-23",
+    "bigtex": "2026-12-23",
+    "sportsmans": "2026-12-23"
+   },
    "mpn": "15160-CR8"
   },
   "dd-grip": {
@@ -1405,15 +1425,46 @@
    "mpn": "SMS762"
   },
   "eotech-exps2-0": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "retailer": "at3",
+     "since": "2026-12-23",
+     "url": "https://www.at3tactical.com/products/eotech-exps2-holographic-weapon-sight-with-68-moa-circle-dot-and-qd-mount"
+    },
+    {
+     "fails": 0,
+     "name": "Big Tex Ordnance",
+     "retailer": "bigtex",
+     "since": "2026-12-23",
+     "url": "https://www.bigtexordnance.com/product/eotech-exps2-0-holographic-sight-68moa-ring-with-1moa-dot-qd-lever/"
+    }
+   ],
+   "discoveredAt": "2026-12-23",
+   "misses": {
+    "ar15discounts": "2026-12-23",
+    "sportsmans": "2026-12-23"
+   },
    "mpn": "EXPS2-0"
   },
   "eotech-exps3-0": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 815.0,
+     "retailer": "at3",
+     "since": "2026-12-23",
+     "url": "https://www.at3tactical.com/products/eotech-exps3-holographic-weapon-sight-with-68-moa-circle-dot-and-qd-mount"
+    }
+   ],
+   "discoveredAt": "2026-12-23",
+   "misses": {
+    "ar15discounts": "2026-12-23",
+    "bigtex": "2026-12-23",
+    "sportsmans": "2026-12-23"
+   },
    "mpn": "EXPS3-0"
   },
   "fcd-sf50q": {
@@ -2313,8 +2364,13 @@
   },
   "ocl-polonium-k": {
    "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "discoveredAt": "2026-12-23",
+   "misses": {
+    "ar15discounts": "2026-12-23",
+    "at3": "2026-12-23",
+    "bigtex": "2026-12-23",
+    "sportsmans": "2026-12-23"
+   },
    "mpn": "OCL-POL556K-PARENT"
   },
   "pmag-d60": {
@@ -2610,9 +2666,22 @@
    "mpn": "SABO-DI-750CM"
   },
   "sb-sba3": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 99.99,
+     "retailer": "at3",
+     "since": "2026-12-23",
+     "url": "https://www.at3tactical.com/products/sb-tactical-sba3x-ar-15-pistol-brace-no-buffer-tube"
+    }
+   ],
+   "discoveredAt": "2026-12-23",
+   "misses": {
+    "ar15discounts": "2026-12-23",
+    "bigtex": "2026-12-23",
+    "sportsmans": "2026-12-23"
+   },
    "mpn": "SBA3X-01-SB"
   },
   "scalarworks-peak01": {
@@ -2792,9 +2861,21 @@
    "mpn": "XM07"
   },
   "sig-romeo5": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "retailer": "at3",
+     "since": "2026-12-23",
+     "url": "https://www.at3tactical.com/products/sig-romeo5-red-dot-sight"
+    }
+   ],
+   "discoveredAt": "2026-12-23",
+   "misses": {
+    "ar15discounts": "2026-12-23",
+    "bigtex": "2026-12-23",
+    "sportsmans": "2026-12-23"
+   },
    "mpn": "SOR52001"
   },
   "slr-jet-750": {
@@ -2832,9 +2913,35 @@
    "mpn": null
   },
   "trijicon-acog-ta31": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 1549.99,
+     "retailer": "at3",
+     "since": "2026-12-23",
+     "url": "https://www.at3tactical.com/products/trijicon-acog-4x32-scope"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 1179.99,
+     "retailer": "sportsmans",
+     "since": "2026-12-23",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/trijicon-acog-4x32mm-rifle-scope-red-chevron/p/1646837"
+    },
+    {
+     "fails": 0,
+     "name": "Big Tex Ordnance",
+     "retailer": "bigtex",
+     "since": "2026-12-23",
+     "url": "https://www.bigtexordnance.com/product/trijicon-acog-rifle-scope-4x32-ta31f-red-chevron-reticle/"
+    }
+   ],
+   "discoveredAt": "2026-12-23",
+   "misses": {
+    "ar15discounts": "2026-12-23"
+   },
    "mpn": "TA31F"
   },
   "unity-axon": {
@@ -3057,19 +3164,19 @@
  },
  "retailers": {
   "ar15discounts": {
-   "checkedAt": "2026-12-22T20:36:33Z",
+   "checkedAt": "2026-12-23T12:57:26Z",
    "note": "ok"
   },
   "at3": {
-   "checkedAt": "2026-12-22T20:36:33Z",
+   "checkedAt": "2026-12-23T12:57:26Z",
    "note": "ok"
   },
   "bigtex": {
-   "checkedAt": "2026-12-22T20:36:33Z",
+   "checkedAt": "2026-12-23T12:57:26Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-22T20:36:33Z",
+   "checkedAt": "2026-12-23T12:57:26Z",
    "note": "ok"
   }
  }
