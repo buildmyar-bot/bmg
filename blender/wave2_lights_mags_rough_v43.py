@@ -133,7 +133,9 @@ def build_rein3():
         (0.04, 0.480), (0.48, 0.480),                                # sleek rear tailcap
         (0.50, 0.460), (0.54, 0.460), (0.56, 0.485),                 # tailcap groove
         (0.98, 0.485), (1.02, 0.465), (1.42, 0.465),                 # dual-switch tailcap body
-        (1.48, 0.432), (3.82, 0.432),                                # clean smooth 18650 tube (0.864" dia)
+        (1.48, 0.432), (1.62, 0.432), (1.64, 0.452), (2.30, 0.452),   # tube segment 1 (slightly raised), approx
+        (2.32, 0.432), (2.62, 0.432), (2.64, 0.449), (3.30, 0.449),   # tube segment 2, approx
+        (3.32, 0.432), (3.82, 0.432),                                # tube to shoulder
         (3.88, 0.465), (4.16, 0.648),                                # crisp tapered REIN 3.0 shoulder
         (4.20, 0.650), (4.94, 0.650),                                # rear head barrel (1.30" dia)
         (4.96, 0.625), (5.02, 0.625), (5.05, 0.650),                 # head-to-bezel joint groove
@@ -193,17 +195,17 @@ def build_plhv2():
     prof += [
         (1.04, 0.430), (1.14, 0.430), (1.17, 0.408), (1.20, 0.428),
         (3.18, 0.428),                                                # slim 18650 cylindrical body
-        (3.26, 0.485), (3.48, 0.59375),                               # smooth tapered PLHv2 shoulder
-        (L - 0.05, 0.59375), (L, 0.558), (L, 0.502),                  # long sleek 1.1875" cylindrical head
+        (3.22, 0.500), (3.44, 0.500), (3.46, 0.575),                  # stepped collar (short step, not a cone), approx
+        (L - 0.05, 0.560), (L, 0.528), (L, 0.480),                    # near-straight head, slightly narrower
         (L - 0.22, 0.502), (L - 0.22, 0.000)
     ]
     body = lathe_x_at('body', prof, segs=48)
     # 6 clean longitudinal round-ended flutes along the PLHv2 head
     for i in range(6):
         a = 2 * math.pi * i / 6
-        fl = box('fl', 3.74, 4.92, -0.082, 0.082, 0.545, 0.78)
-        e1 = cyl('e1', (3.74, 0, 0.66), 'z', 0.082, 0.24, 16)
-        e2 = cyl('e2', (4.92, 0, 0.66), 'z', 0.082, 0.24, 16)
+        fl = box('fl', 3.74, 4.92, -0.082, 0.082, 0.515, 0.78)
+        e1 = cyl('e1', (3.74, 0, 0.645), 'z', 0.082, 0.24, 16)
+        e2 = cyl('e2', (4.92, 0, 0.645), 'z', 0.082, 0.24, 16)
         for f in (fl, e1, e2):
             f.rotation_euler = (a, 0, 0); apply_all(f)
             boolean(body, f)
@@ -211,8 +213,8 @@ def build_plhv2():
 
     # Two signature Modlite Scout mounting lugs — protruding ONLY on -z side (flush on +z side like plhv2_1.png!)
     for x0, x1 in ((1.18, 1.50), (2.06, 2.38)):
-        collar = cyl('col', ((x0 + x1) / 2, 0, 0), 'x', 0.442, x1 - x0, 36)
-        tab = box('tab', x0 + 0.01, x1 - 0.01, -0.22, 0.22, -0.60, -0.28)
+        collar = octo_x(0.47, x0 - 0.03, x1 + 0.03, n=6, rot=math.pi / 6)   # hex clamp ring, taller along axis, approx
+        tab = box('tab', x0 + 0.01, x1 - 0.01, -0.25, 0.25, -0.72, -0.28)
         parts.append(prep(join([collar, tab]), 'body', bev=0.018, segs=1))
 
     parts.append(prep(cyl('btn', (0.07, 0, 0), 'x', 0.27, 0.05, 28), 'rubber'))
@@ -330,20 +332,6 @@ def build_iris3():
     HW = 0.90                    # housing half width (approx)
     YB, YT = 0.12, 1.20          # housing bottom / top (approx)
     CT, CB = 0.17, 0.09          # top / bottom edge chamfers (approx)
-    sec = [(-HW + CB, YB), (HW - CB, YB), (HW, YB + CB), (HW, YT - CT), (HW - CT, YT),
-           (-HW + CT, YT), (-HW, YT - CT), (-HW, YB + CB)]
-    core = xprism('core', sec, XR, XF)
-    # chamfer the rear vertical edges and the front vertical edges (45 deg cuts)
-    for sx in (XR, XF):
-        for sz in (-1, 1):
-            w = box('chv', sx - 0.16, sx + 0.16, YB - 0.1, YT + 0.1, -0.16, 0.16)
-            w.rotation_euler = (0, 0, math.radians(45)); apply_all(w)
-            w.location = (0, -sz * HW, 0) if False else w.location
-            # rotate about vertical axis: rotation around blender Z
-            w.rotation_euler = (0, 0, 0)
-            bpy.data.objects.remove(w)
-    parts_core = core
-
     def vchamfer(ob, sx, sz, c):
         # vertical edge at (sx, sz*HW): cut with a box rotated 45 deg about the vertical (model y = blender z)
         w = box('chv', -0.2, 0.2, YB - 0.2, YT + 0.2, -0.2, 0.2)
@@ -353,19 +341,38 @@ def build_iris3():
         ox = (1 if sx > 0 else -1); oz = sz
         w.location = (sx + ox * d, -oz * (HW + d), 0); apply_all(w)
         boolean(ob, w)
-    for sx in (XR, XF):
+    # pass 7: body from masses - battery bay (-z, chamfered top), rounded emitter tube (+z), lower valley between
+    # front/middle cross-section (z, y), approx, traced from iris3_1 / iris3_5
+    sec = [(-HW + CB, YB), (HW - 0.06, YB), (HW, YB + 0.10),
+           (HW, 0.70)]
+    # rounded emitter tube on +z: arc from (HW, 0.70) over the top to the valley
+    import math as _m
+    cz, cy, rr = 0.47, 0.70, 0.49
+    for k in range(1, 13):
+        t = _m.radians(0 + 150 * k / 12)
+        sec.append((cz + rr * _m.cos(t), cy + rr * _m.sin(t)))
+    sec += [(0.10, 0.95), (-0.22, 0.95),                         # valley floor
+            (-0.30, 1.06), (-0.36, YT),                           # step up to battery bay top
+            (-HW + CT, YT), (-HW, YT - CT), (-HW, YB + CB)]
+    core = xprism('core', sec, -0.78, XF)
+    # taller full-width rear section
+    RT = YT + 0.08
+    rsec = [(-HW + CB, YB - 0.02), (HW - CB, YB - 0.02), (HW, YB + CB), (HW, RT - CT), (HW - CT, RT),
+            (-HW + CT, RT), (-HW, RT - CT), (-HW, YB + CB)]
+    rear = xprism('rear', rsec, XR, -0.70)
+    for sz in (-1, 1):
+        vchamfer(rear, XR, sz, 0.13)
+    for sx in (XF,):
         for sz in (-1, 1):
-            vchamfer(core, sx, sz, 0.13 if sx == XR else 0.10)
-    # rear top edge chamfer (across z)
+            vchamfer(core, sx, sz, 0.10)
     w = box('chr', -0.12, 0.12, -0.12, 0.12, -1.2, 1.2)
     w.rotation_euler = (0, math.radians(45), 0); apply_all(w)
     d = 0.12 * math.sqrt(2) - 0.10 / math.sqrt(2)
-    w.location = (XR - d, 0, YT + d); apply_all(w)
-    boolean(core, w)
-    # rear lower skirt: the rear ~30% of the housing drops lower (iris3_4 / iris3_5), approx
-    skirt_poly = [(-1.60, -0.04), (-0.62, -0.04), (-0.50, 0.16), (-0.50, 0.40), (-1.60, 0.40)]
-    skirt = prism('skirt', skirt_poly, -HW + 0.02, HW - 0.02)
-    core = join([core, skirt])
+    w.location = (XR - d, 0, RT + d); apply_all(w)
+    boolean(rear, w)
+    # shallow arch cut out of the bottom edge of the rear section (across z), approx
+    boolean(rear, cyl('arch', (XR + 0.40, YB - 0.10, 0), 'z', 0.26, 2.4, 32))
+    core = join([core, rear])
     parts.append(prep(core, 'body', bev=0.008, segs=1, ang=30))
 
     # stepped angular side panels (shallow raised plates with angled ends), both flanks
@@ -375,6 +382,7 @@ def build_iris3():
     pan_r = [(-1.36, 0.36), (-1.24, 0.26), (0.50, 0.26), (0.64, 0.38), (0.64, 0.86),
              (0.50, 0.98), (-1.22, 0.98), (-1.36, 0.86)]
     parts.append(prep(prism('panel_r', pan_r, HW - 0.01, HW + 0.06), 'body', bev=0.008, segs=1))
+    parts.append(prep(cyl('wdial', (-0.30, 0.66, HW + 0.07), 'z', 0.17, 0.06, 28), 'dark', bev=0.008, segs=1))   # windage dial, emitter side
     # raised rounded badge strip on the -z panel
     parts.append(prep(box('badge', -0.62, 0.02, 0.50, 0.68, -HW - 0.06, -HW - 0.03), 'knurl', bev=0.015, segs=2))
     # small slotted dial on the -z flank, rear half
@@ -411,9 +419,9 @@ def build_iris3():
     parts.append(prep(lathe_x_at('batcapf', [(1.52, 0.0), (1.52, 0.40), (1.60, 0.36), (1.60, 0.0)], by, bz, segs=36), 'body'))
 
     # top deck: big round FIRE button (rear, -z), slotted mode dial (rear, +z), raised central block, small front button
-    parts.append(prep(cyl('fire', (-1.02, YT + 0.03, -0.30), 'y', 0.27, 0.08, 32), 'rubber', bev=0.012, segs=1))
-    parts.append(prep(cyl('mode', (-1.00, YT + 0.03, 0.36), 'y', 0.21, 0.08, 28), 'dark', bev=0.01, segs=1))
-    parts.append(prep(box('cblock', -0.62, 0.30, YT - 0.01, YT + 0.09, -0.20, 0.22), 'knurl', bev=0.015, segs=1))
+    parts.append(prep(cyl('fire', (-1.02, RT + 0.03, -0.30), 'y', 0.27, 0.08, 32), 'rubber', bev=0.012, segs=1))
+    parts.append(prep(cyl('mode', (-1.00, RT + 0.03, 0.36), 'y', 0.21, 0.08, 28), 'dark', bev=0.01, segs=1))
+    parts.append(prep(box('cblock', -0.62, 0.30, 0.94, 1.10, -0.20, 0.22), 'knurl', bev=0.015, segs=1))
     parts.append(prep(cyl('btn2', (0.52, YT + 0.02, -0.30), 'y', 0.11, 0.05, 24), 'dark', bev=0.008, segs=1))
 
     # rear face: two winged selector knobs
@@ -578,8 +586,8 @@ def seam_y(x):
     # seam line perpendicular to axis: axis direction going down = (sin LEAN, -cos LEAN); perpendicular slope dy/dx = tan(LEAN)
     return SEAM_F[1] + (x - SEAM_F[0]) * math.tan(LEAN)
 
-RIBS = ((0.255, 0.050, 0.030), (0.565, 0.048, 0.028))   # (centre fraction from front, half width, flat-bottom half width), approx
-def section(rx, fx, hw_extra=0.0, ribs=True, rib_h=0.075, spine=True):
+RIBS = ((0.25, 0.050, 0.028), (0.55, 0.048, 0.026), (0.80, 0.048, 0.026))   # three ribs: two toward front, one toward spine   # (centre fraction from front, half width, flat-bottom half width), approx
+def section(rx, fx, hw_extra=0.0, ribs=True, rib_h=0.10, spine=True):
     """Cross-section (u along depth, z across width). u=-hw rear, +hw front. Rounded corners, two wide raised
     pressed ribs per side, stepped-out rear spine. Closed, non-self-intersecting loop."""
     hw = (fx - rx) / 2 + hw_extra
@@ -702,23 +710,25 @@ def build_mag3(variant):
     # ---- open mouth and feed lips
     rx, fx = edges_at_y(200)
     wall = 0.075
-    mouth = box('mouth', rx + 0.17, fx - 0.17, TOP - 0.75, TOP + 0.5, -0.31, 0.31)
+    mouth = box('mouth', rx + 0.17, fx - 0.17, TOP - 0.75, TOP + 0.5, -0.325, 0.325)   # open top
     boolean(body, mouth)
     # front lip lower than rear lip: cut front part of top down (traced: front lip top y=150, rear lip higher)
     boolean(body, box('fcut', 0.55, fx + 0.6, TOP - 0.0, TOP + 0.6, -W, W))
     # rear lip is higher than the front lip by ~0.05 (photo: rear lip top ~y=140 vs 150) -> raise rear lip
-    lip_r = box('rearlip', rx - 0.005, rx + 0.12, TOP - 0.3, TOP + 0.0, -W / 2, W / 2)
-    body = join([body, lip_r])
     # lips curl inward: add thin ledges at top inside edges
     for sz in (-1, 1):
-        z0, z1 = sorted([sz * (W / 2 - wall - 0.11), sz * (W / 2 - wall + 0.01)])
+        z0, z1 = sorted([sz * (W / 2 - wall - 0.05), sz * (W / 2 - wall + 0.005)])   # thin rolled lips
         lg = box('lip', rx + 0.11, 0.55, TOP - 0.10, TOP + 0.0, z0, z1)
         body = join([body, lg])
         lg = box('lipf', 0.55, fx - 0.11, TOP - 0.10, TOP, z0, z1)
         body = join([body, lg])
     # mag-catch slot on left side (-z), upper body, toward the rear (photo: slot right of centre)
-    slot = box('slot', -0.62, -0.30, TOP - 1.15, TOP - 0.86, -W / 2 - 0.1, -W / 2 + 0.035)
+    # catch hole near top front (photo: right side), cut through the wall
+    fr0_, ff0_ = edges_at_y(300)
+    slot = box('slot', ff0_ - 0.62, ff0_ - 0.30, TOP - 0.95, TOP - 0.62, -W / 2 - 0.2, -W / 2 + 0.26)   # through the wall
     boolean(body, slot)
+    dim = cyl('dimple', (ff0_ - 0.46, TOP - 1.12, -W / 2 - 0.035), 'z', 0.06, 0.05, 16)   # shallow dimple
+    boolean(body, dim)
     clean(body); finish_normals(body, 40); setm(body, body_m)
     parts.append(body)
 
