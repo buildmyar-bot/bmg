@@ -1220,3 +1220,39 @@ All MSRPs and dimensions below are verified from official manufacturer pages or 
 - **Retailer URLs:** `https://www.silencershop.com/otter-creek-labs-polonium-k.html` (HTTP 200); `https://www.capitolarmory.com/otter-creek-labs-polonium-k-556-suppressor.html` ($539.00, HTTP 200)
 - **Dimensions:** 4.8" L (body w/o mount; ~5.15" w/ included 1/2x28 direct-thread HUB mount, `approx`), 1.625" OD, 11.5 oz (w/o mount), 5.56 / 6mm bore, CNC-welded tubeless H900 17-4 stainless steel, 1.375x24 HUB rear mount (ships w/ 1/2x28 direct-thread adapter). Stepped rear taper into welded baffle rings and distinctive recessed stepped front end cap.
 - **3D GLB:** `mockups_v42/cans_polonium_k.glb` (`blender/cans.py` frame: `x = 0` rear face, `x = 4.80` front face, `y = 0` bore axis).
+
+
+## Wave 2 Catalog Expansion (v43 — data only, 2026-12-23, branch `wave2-parts-v43`)
+
+15 parts. 3D GLBs are not in the repo yet; each part is mapped to its agreed GLB name and is not drawn until that file exists (no stand-in shape from another product).
+
+| Part id | Exact variant / SKU | MSRP | GLB key |
+|---|---|---|---|
+| eotech-g33 | G33.STS, black, 3x with QD switch-to-side mount + 7mm riser | $679.00 (EOTech) | optics_g33 |
+| eotech-g45 | G45.STS, black, 5x with QD switch-to-side mount + 7mm riser | $755.00 (EOTech) | optics_g45 |
+| pa-slx-1x-microprism | PA-SLX-1XMP-CYCLOPS / MPN 710034, red ACSS Cyclops Gen II, black | $299.99 (Primary Arms Optics) | optics_slx1x |
+| pa-slx-3x-microprism | PA-SLX-3XMP-RAPTOR-5YP / MPN 710036, red ACSS Raptor 5.56/.308 Yard, black | $399.99 (Primary Arms Optics) | optics_slx3x |
+| holosun-aems | AEMS-211301, red 2 MOA dot + 65 MOA circle, lower-1/3 mount. Original AEMS no longer listed by Holosun | approx $470.58 (last Holosun MSRP, archived) | optics_aems |
+| sig-romeo4t-pro | SOR44101, black, quad reticle | $569.99 (Sig current regular price; older sell sheet $719.99) | optics_romeo4t |
+| trijicon-credo-16 | CR624-C-2900015, SFP red BDC segmented circle .223/55gr, 30mm tube, no mount | $1,338.00 (Trijicon retail) | optics_credo16 |
+| nightforce-nx8 | C654, NX8 1-8x24 F1, FC-DMx, capped, black, 30mm tube, no mount | approx $2,000 (dealer listings; Nightforce publishes no MSRP) | optics_nx8 |
+| nightforce-atacr-18 | C653, ATACR 1-8x24 F1, FC-DMx, black, 34mm tube, no mount | approx $2,800 (dealer listings) | optics_atacr18 |
+| cloud-rein3 | REIN 3.0-DF-S-650 BLK, black complete kit with M-LOK mount and switch. Cloud now lists it as "Cloud Defensive REIN" | $369.99 (Cloud Defensive) | lights_rein3 |
+| modlite-plhv2 | PLHV2-650-WML-BLK, black complete package, no mount. Discontinued by Modlite (replaced by PLHv3) | approx $309 (dealer list price) | lights_plhv2 |
+| sf-m340dft-pro | M340DFT-BK-PRO, black, Picatinny + M-LOK mount included | $419.00 (SureFire) | lights_m340dft |
+| holosun-iris3 | IRIS-GR3 (green version of IRIS-3) | $1,058.81 (Holosun) | lasers_iris3 |
+| duramag-30 | 3023001178CPD, black aluminum, orange follower | $20.10 (DuraMag) | mags_duramag |
+| okay-surefeed-30 | OK483-BLK-P, black aluminum | approx $18.95 (dealer listings) | mags_surefeed |
+
+Dimensions used (maker or dealer listing): G33 4" x 2.2" x 3.3", 10.6 oz with STS; G45 3.9" x 2.3" x 3.3", 12.8 oz with STS; SLx 1x 2.48" long; SLx 3x 2.95" long; Credo 10.9" long, 18.9 oz; NX8 8.7" long; ATACR 10.1" long; REIN 3.0 6.17" long, 1.3" bezel; PLHv2 5.5" with clicky tailcap, 1-3/16" head; M340DFT-PRO 4.8" long, 1.258" bezel; IRIS-GR3 3.2" x 1.97" x 1.34", 6.4 oz.
+
+### Magnifier slot and compatibility rules
+- New optional slot `magnifier` (Upper section, right after Optic) holding the G33 and G45.
+- Warn "Magnifier without an optic" when no optic is picked. Source: EOTech G-Series quick reference — the magnifier mounts directly behind an EOTech HWS; EOTech lists G33/G45 as compatible with all HWS models.
+- Warn "Magnifier behind an LPVO" when the optic is an LPVO. Source: magnifiers are used behind non-magnified sights; an LPVO is the alternative variable-magnification setup (RECOIL, LPVO vs red dot + magnifier).
+- Warn "Magnifier behind a magnified prism" when the optic is a prism with magnification above 1x (SLx 3x, Spitfire 3x, ACOG 4x). The SLx 1x MicroPrism (1x) does not trigger it.
+- Warn "Magnifier and rear sight share rail space" when a rear BUIS or front+rear set is picked, except 45° offset sights. Source: EOTech mounts the magnifier on the top rail directly behind the sight; the rear BUIS also mounts at the rear of the upper's top rail (build guide).
+- Scope tubes: Credo 1-6x24 = 30mm (Trijicon), NX8 1-8x24 = 30mm (Nightforce), ATACR 1-8x24 = 34mm (Nightforce). Existing ring-size rule flags a mismatch; "Optic needs a mount" names the tube size.
+- Lights: REIN 3.0 kit includes an inline M-LOK mount (Cloud / AT3 listing) and uses the Scout-style mount interface, so `mountIncl:'mlok'`, `body:'scout'`, `tail:'cloud'`, switch included. New info note if a separate light mount is also picked. PLHv2 uses a Scout-style body, Modlite tail, mount sold separately (`mountIncl:'none'`). M340DFT-PRO is a Scout Light Pro body with Picatinny + M-LOK cleats included (`mountIncl:'both'`), SureFire tail.
+- IRIS-GR3 clamps to Picatinny (`mount:'pic'`), same as the other lasers.
+- Mags: DuraMag and SureFeed are AR-15 / 5.56 magazines (`platform:'ar15'`); the existing platform-mismatch rule flags them on an AR-10 lower.
