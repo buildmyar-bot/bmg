@@ -1,0 +1,847 @@
+"""Wave 2 (v43) STAGE 1 FROM-SCRATCH REBUILD — 4 Optics (Sheet 1):
+  1. optics_g33.glb     (EOTech G33 3x Magnifier on STS mount — 4.00" L, y=1.69")
+  2. optics_g45.glb     (EOTech G45 5x Magnifier on STS mount — 3.90" L, y=1.69")
+  3. optics_aems.glb    (Holosun AEMS on lower-1/3 skeletonized mount — 2.20" L, y=1.63")
+  4. optics_romeo4t.glb (Sig Sauer ROMEO4T-Pro on 1/2" hex mount — 2.66" L, y=1.41" absolute co-witness)
+
+Frame: BMG inch frame (+x muzzle, +y up, +z right).
+Origin (0,0,0) = Picatinny rail top under mount center.
+No brand logos or trademark text on any mesh.
+Usage: blender -b --python blender/wave2_optics_rebuild4_v43.py -- <out_dir> [part_names...]
+"""
+import sys, os, math, bpy, bmesh
+from mathutils import Vector, Matrix
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bmg import *
+from bmg import _obj
+
+argv = sys.argv[sys.argv.index('--') + 1:]
+OUT_DIR = argv[0]
+TARGETS = set(argv[1:]) if len(argv) > 1 else None
+os.makedirs(OUT_DIR, exist_ok=True)
+
+OPT_RGB = {
+    'anoBlack':   ((0.048, 0.050, 0.055), 0.72, 0.38),
+    'anoBlack2':  ((0.078, 0.081, 0.088), 0.65, 0.44),
+    'knurlBlack': ((0.038, 0.040, 0.045), 0.75, 0.50),
+    'serrBlack':  ((0.042, 0.044, 0.049), 0.72, 0.46),
+    'rubber':     ((0.030, 0.031, 0.035), 0.04, 0.84),
+    'glass':      ((0.10,  0.18,  0.22 ), 0.15, 0.06),
+    'lensCoat':   ((0.08,  0.26,  0.22 ), 0.25, 0.08),
+    'amberLens':  ((0.46,  0.14,  0.07 ), 0.20, 0.10),
+    'ember':      ((0.55,  0.14,  0.05 ), 0.20, 0.10),
+    'solar':      ((0.04,  0.07,  0.16 ), 0.30, 0.15),
+    'steel':      ((0.44,  0.46,  0.50 ), 0.90, 0.24),
+    'hole':       ((0.010, 0.010, 0.012), 0.10, 0.92),
+    'polymer':    ((0.045, 0.047, 0.052), 0.03, 0.68),
+}
+
+def make_mats():
+    ms = {}
+    for name, (rgb, met, rough) in OPT_RGB.items():
+        cc = 0.8 if name in ('glass', 'lensCoat', 'amberLens', 'ember', 'solar') else 0.0
+        ms[name] = material(name, rgb, met, rough, clearcoat=cc)
+    return ms
+
+def set_mat(ob, m):
+    ob.data.materials.clear()
+    ob.data.materials.append(m)
+    return ob
+
+def triangulate(ob):
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    bmesh.ops.triangulate(bm, faces=bm.faces, quad_method='BEAUTY', ngon_method='EAR_CLIP')
+    bm.to_mesh(ob.data); bm.free()
+    return ob
+
+def drop_slivers(ob, amin=1e-7):
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    bad = [f for f in bm.faces if f.calc_area() < amin]
+    if bad: bmesh.ops.delete(bm, geom=bad, context='FACES')
+    bm.to_mesh(ob.data); bm.free()
+    return ob
+
+def fin(ob, mat, bev=0.0, segs=2, ang=35):
+    clean(ob)
+    if bev > 0:
+        bevel(ob, bev, segs, ang)
+    drop_slivers(ob)
+    triangulate(ob)
+    finish_normals(ob)
+    set_mat(ob, mat)
+    return ob
+
+def lathe_x_at(name, prof, y0=0.0, z0=0.0, segs=36):
+    bm = bmesh.new(); rings = []
+    for i in range(segs):
+        a = 2.0 * math.pi * i / segs
+        ca, sa = math.cos(a), math.sin(a)
+        rings.append([bm.verts.new(V(x, y0 + r * ca, z0 + r * sa)) for x, r in prof])
+    n = len(prof)
+    for i in range(segs):
+        a, b = rings[i], rings[(i + 1) % segs]
+        for j in range(n):
+            k = (j + 1) % n
+            bm.faces.new([a[j], a[k], b[k], b[j]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _obj(name, bm)
+
+def loft_x(name, stations, cap_start=True, cap_end=True):
+    bm = bmesh.new(); rings = []
+    for x, sec in stations:
+        rings.append([bm.verts.new(V(x, y, z)) for z, y in sec])
+    m = len(rings[0])
+    if cap_start:
+        bm.faces.new(rings[0])
+    if cap_end:
+        bm.faces.new(list(reversed(rings[-1])))
+    for s in range(len(rings) - 1):
+        r0, r1 = rings[s], rings[s + 1]
+        for i in range(m):
+            j = (i + 1) % m
+            bm.faces.new([r0[i], r0[j], r1[j], r1[i]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _obj(name, bm)
+
+def extrude_x(name, poly_zy, x0, x1):
+    """Extrude a 2D polygon in (z, y) plane along X from x0 to x1."""
+    return loft_x(name, [(x0, poly_zy), (x1, poly_zy)])
+
+def extrude_y(name, poly_xz, y0, y1):
+    """Extrude a 2D polygon in (x, z) plane along Y from y0 to y1."""
+    bm = bmesh.new()
+    lo = [bm.verts.new(V(x, y0, z)) for x, z in poly_xz]
+    hi = [bm.verts.new(V(x, y1, z)) for x, z in poly_xz]
+    n = len(poly_xz)
+    bm.faces.new(lo)
+    bm.faces.new(list(reversed(hi)))
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new([lo[i], lo[j], hi[j], hi[i]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _obj(name, bm)
+
+def fluted_ring_x(name, x0, x1, yc, zc, r_in, r_val, r_out, n_flutes=16, bevel_x=0.03):
+    """Hollow coarsely fluted/lobed ring along X (e.g., G33/G45 eyepiece diopter ring)."""
+    pts_per = 4  # valley, rise, crest, fall
+    N = n_flutes * pts_per
+    def ring_pts(r_v, r_o):
+        sec = []
+        for i in range(n_flutes):
+            for k, frac, rr in [(0, 0.0, r_v), (1, 0.22, r_o), (2, 0.58, r_o), (3, 0.80, r_v)]:
+                ang = 2.0 * math.pi * (i + frac) / n_flutes
+                sec.append((zc + rr * math.sin(ang), yc + rr * math.cos(ang)))
+        return sec
+    def circle_pts(r):
+        sec = []
+        for i in range(n_flutes):
+            for frac in (0.0, 0.22, 0.58, 0.80):
+                ang = 2.0 * math.pi * (i + frac) / n_flutes
+                sec.append((zc + r * math.sin(ang), yc + r * math.cos(ang)))
+        return sec
+
+    r_cham = 0.5 * (r_val + r_out) - 0.02
+    st = [
+        (x0, circle_pts(r_in)),
+        (x0, circle_pts(r_cham)),
+        (x0 + bevel_x, ring_pts(r_val, r_out)),
+        (x1 - bevel_x, ring_pts(r_val, r_out)),
+        (x1, circle_pts(r_cham)),
+        (x1, circle_pts(r_in)),
+    ]
+    bm = bmesh.new(); rings = []
+    for x, sec in st:
+        rings.append([bm.verts.new(V(x, y, z)) for z, y in sec])
+    M = len(rings[0])
+    # Connect consecutive rings and wrap last to first to close hollow bore
+    for s in range(len(rings)):
+        r0 = rings[s]
+        r1 = rings[(s + 1) % len(rings)]
+        for i in range(M):
+            j = (i + 1) % M
+            bm.faces.new([r0[i], r0[j], r1[j], r1[i]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _obj(name, bm)
+
+def lobed_turret(name, center, axis, r_out=0.25, h=0.21, n_lobes=8):
+    """Coarsely lobed EOTech-style windage/elevation turret with equatorial groove & domed top."""
+    # Build in local Y-up space (y=0..h), then rotate to target axis and translate
+    bm = bmesh.new()
+    def lobed_sec(r_val, r_pk):
+        pts = []
+        for i in range(n_lobes):
+            for frac, rr in [(0.0, r_val), (0.20, r_pk), (0.60, r_pk), (0.80, r_val)]:
+                a = 2.0 * math.pi * (i + frac) / n_lobes
+                pts.append((rr * math.cos(a), rr * math.sin(a)))
+        return pts
+    def circ_sec(r):
+        pts = []
+        for i in range(n_lobes):
+            for frac in (0.0, 0.20, 0.60, 0.80):
+                a = 2.0 * math.pi * (i + frac) / n_lobes
+                pts.append((r * math.cos(a), r * math.sin(a)))
+        return pts
+
+    r_v = r_out * 0.84
+    r_g = r_out * 0.78
+    stations = [
+        (0.00, circ_sec(r_g)),
+        (0.02, lobed_sec(r_v, r_out)),
+        (h * 0.36, lobed_sec(r_v, r_out)),
+        (h * 0.43, circ_sec(r_g)),
+        (h * 0.56, circ_sec(r_g)),
+        (h * 0.63, lobed_sec(r_v, r_out)),
+        (h * 0.86, lobed_sec(r_v, r_out)),
+        (h * 0.94, circ_sec(r_out * 0.74)),
+        (h * 1.00, circ_sec(r_out * 0.46)),
+    ]
+    rings = []
+    for yy, sec in stations:
+        rings.append([bm.verts.new(Vector((x, z, yy))) for x, z in sec])
+    M = len(rings[0])
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    for s in range(len(rings) - 1):
+        r0, r1 = rings[s], rings[s + 1]
+        for i in range(M):
+            j = (i + 1) % M
+            bm.faces.new([r0[i], r0[j], r1[j], r1[i]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    # Rotate Blender +Z (local axis) to model axis
+    d = {'x': (1, 0, 0), 'y': (0, 1, 0), 'z': (0, 0, 1)}.get(axis, axis) if isinstance(axis, str) else axis
+    dv = V(*d).normalized()
+    q = Vector((0, 0, 1)).rotation_difference(dv)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=q.to_matrix())
+    bmesh.ops.translate(bm, verts=bm.verts, vec=V(*center))
+    return _obj(name, bm)
+
+def rounded_oct_sec(hw, hh, ch, yc=0.0, zc=0.0, r_bulge=0.0):
+    """16-point chamfered octagonal cross-section with optional subtle barrel bulge."""
+    b = r_bulge
+    return [
+        (zc + hw - ch, yc + hh + b),
+        (zc + hw - ch * 0.45, yc + hh - ch * 0.25),
+        (zc + hw - ch * 0.25, yc + hh - ch * 0.45),
+        (zc + hw + b, yc + hh - ch),
+        (zc + hw + b, yc - hh + ch),
+        (zc + hw - ch * 0.25, yc - hh + ch * 0.45),
+        (zc + hw - ch * 0.45, yc - hh + ch * 0.25),
+        (zc + hw - ch, yc - hh - b),
+        (zc - hw + ch, yc - hh - b),
+        (zc - hw + ch * 0.45, yc - hh + ch * 0.25),
+        (zc - hw + ch * 0.25, yc - hh + ch * 0.45),
+        (zc - hw - b, yc - hh + ch),
+        (zc - hw - b, yc + hh - ch),
+        (zc - hw + ch * 0.25, yc + hh - ch * 0.45),
+        (zc - hw + ch * 0.45, yc + hh - ch * 0.25),
+        (zc - hw + ch, yc + hh + b),
+    ]
+
+def circle16_sec(r, yc=0.0, zc=0.0):
+    """16-point circle matching the winding/phase of rounded_oct_sec."""
+    # Start near top-right and go clockwise in (z, y)
+    pts = []
+    for i in range(16):
+        ang = math.radians(78.75 - i * 22.5)
+        pts.append((zc + r * math.cos(ang), yc + r * math.sin(ang)))
+    return pts
+
+def save_part(filename, parts):
+    p = os.path.join(OUT_DIR, filename)
+    export_glb(p, parts)
+    print(f'Built {filename} ({sum(tris(o) for o in parts)} tris)')
+
+
+# ==============================================================================
+# SHARED EOTECH STS FLIP-TO-SIDE QD MOUNT (used by G33 & G45)
+# Traced directly from g33_1, g33_k1, g33_k2, g45_1, g45_2, g45_3, g45_k1.
+# Rail top y=0.0; optical centerline y=1.69" (with 7mm spacer for EXPS height).
+# ==============================================================================
+def build_sts_mount(ms, x0=-0.16, x1=1.16, y_cradle_top=1.08):
+    out = []
+    xc = 0.5 * (x0 + x1)
+    L = x1 - x0
+
+    # 1. Lower Picatinny QD base with real rail dovetail channel cut out
+    # Profile in (z, y) extruded along X from x0+0.06 to x1-0.06
+    base_zy = [
+        (-0.50, -0.17), (-0.36, -0.17), (-0.36, -0.10), (-0.43, -0.02),
+        (-0.41,  0.00), ( 0.41,  0.00), ( 0.43, -0.02), ( 0.36, -0.10),
+        ( 0.36, -0.17), ( 0.56, -0.17), ( 0.62, -0.06), ( 0.62,  0.34),
+        ( 0.54,  0.40), (-0.44,  0.40), (-0.50,  0.34),
+    ]
+    base = extrude_x('sts_base', base_zy, x0 + 0.04, x1 - 0.04)
+    out.append(fin(base, ms['anoBlack'], 0.015, 1))
+
+    # Right-side (+z) STS flip-to-side hinge tower & cylindrical knuckle (g33_k2, g45_2, g45_3)
+    hinge_tower = box('sts_hinge_tower', x0 + 0.06, x1 - 0.06, 0.28, 0.58, 0.26, 0.64)
+    out.append(fin(hinge_tower, ms['anoBlack'], 0.02, 1))
+    out.append(fin(cyl('sts_hinge_knuckle', (xc, 0.58, 0.45), 'x', 0.19, L - 0.10, 24), ms['anoBlack'], 0.015, 1))
+    # Bright stainless pivot pin visible on front & rear of hinge knuckle
+    out.append(fin(cyl('sts_hinge_pin', (xc, 0.58, 0.45), 'x', 0.075, L - 0.06, 16), ms['steel'], 0.005, 1))
+    # Right-side lower tension screw boss (g33_k2)
+    out.append(fin(cyl('sts_tension_nut', (xc, 0.14, 0.62), 'z', 0.13, 0.10, 18), ms['anoBlack2'], 0.01, 1))
+
+    # 2. Left-side (-z) EOTech QD Throw Lever Assembly (traced from g33_1, g45_1, g45_2, g45_3)
+    # Front serrated safety release block (x1-0.28 .. x1-0.04)
+    safety = box('sts_qd_safety', x1 - 0.30, x1 - 0.04, -0.10, 0.28, -0.59, -0.46)
+    out.append(fin(safety, ms['serrBlack'], 0.015, 1))
+    # 3 vertical grip ribs on front safety block
+    for i in range(3):
+        rx = x1 - 0.25 + i * 0.075
+        out.append(fin(box(f'sts_qd_srib_{i}', rx, rx + 0.03, -0.07, 0.25, -0.615, -0.58), ms['anoBlack2'], 0.005, 1))
+
+    # Main shaped QD throw lever (pivots near front, sweeps rearward past x0, flares outward at rear tip)
+    # Build in top-down (x, z) profile extruded vertically y=-0.07..+0.27 so the S-curve flare is authentic!
+    lev_xz = [
+        (x1 - 0.26, -0.46),
+        (x1 - 0.26, -0.60),
+        (x0 + 0.24, -0.60),
+        (x0 - 0.10, -0.58),
+        (x0 - 0.56, -0.64),
+        (x0 - 0.72, -0.68),
+        (x0 - 0.78, -0.64),
+        (x0 - 0.76, -0.56),
+        (x0 - 0.44, -0.50),
+        (x0 + 0.10, -0.48),
+    ]
+    lever = extrude_y('sts_qd_lever', lev_xz, -0.07, 0.27)
+    # Cut central rectangular window near the front of the lever for the locking latch button (g33_1, g45_1)
+    boolean(lever, box('sts_qd_win', x0 + 0.42, x0 + 0.88, 0.01, 0.19, -0.70, -0.50), 'DIFFERENCE')
+    out.append(fin(lever, ms['anoBlack2'], 0.015, 1))
+    # Locking latch tab sitting inside the lever window
+    out.append(fin(box('sts_qd_latch', x0 + 0.48, x0 + 0.82, 0.03, 0.17, -0.63, -0.48), ms['anoBlack'], 0.015, 1))
+    # Top pivot pins on QD lever knuckle (g45_2)
+    out.append(fin(cyl('sts_qd_pin1', (x1 - 0.20, 0.10, -0.54), 'y', 0.04, 0.38, 12), ms['steel']))
+    out.append(fin(cyl('sts_qd_pin2', (x1 - 0.44, 0.10, -0.54), 'y', 0.04, 0.38, 12), ms['steel']))
+
+    # 3. Articulated Flip Bridge (connects right hinge knuckle up to 7mm spacer, leaving realistic open gap on left!)
+    bridge_zy = [
+        (-0.34, 0.68), ( 0.36, 0.68), ( 0.50, 0.56),
+        ( 0.50, 0.42), ( 0.26, 0.42), (-0.18, 0.48), (-0.34, 0.56),
+    ]
+    out.append(fin(extrude_x('sts_bridge', bridge_zy, x0 + 0.16, x1 - 0.16), ms['anoBlack'], 0.018, 1))
+    # Central recessed slot/pocket on left face of bridge (visible in g33_1, g45_1)
+    out.append(fin(box('sts_bridge_lug', x0 + 0.08, x1 - 0.08, 0.40, 0.68, -0.44, -0.32), ms['anoBlack2'], 0.012, 1))
+
+    # 4. 7mm Riser Spacer Plate (lower flange y=0.68..0.85, wider lip) + Upper Cradle Block (y=0.85..y_cradle_top)
+    out.append(fin(box('sts_spacer_plate', x0 - 0.03, x1 + 0.04, 0.67, 0.85, -0.50, 0.50), ms['anoBlack'], 0.015, 1))
+    # Subtle horizontal seam groove & upper cradle block (slightly narrower front/rear, g33_1 & g45_3)
+    out.append(fin(box('sts_cradle_blk', x0 + 0.02, x1 + 0.02, 0.85, y_cradle_top, -0.47, 0.47), ms['anoBlack2'], 0.015, 1))
+    # Front dovetail interlock rib visible on front face of spacer/cradle (g33_k1, g45_3)
+    out.append(fin(box('sts_front_key', x1 + 0.01, x1 + 0.055, 0.72, 1.00, -0.18, 0.18), ms['anoBlack'], 0.008, 1))
+
+    return out
+
+
+# ==============================================================================
+# 1. EOTECH G33 3x Magnifier on STS Mount (optics_g33.glb)
+# Published: 4.0" L x 2.2" W x 3.3" H; centerline y = 1.69"
+# Traced directly from g33_1.webp, g33_k1.webp, g33_k2.webp:
+#   Front objective face x = +1.18, rear eyepiece face x = -2.82 (total 4.00")
+# ==============================================================================
+def build_g33():
+    reset(); ms = make_mats(); parts = []
+    yc = 1.69
+
+    # STS Mount under front objective housing
+    parts += build_sts_mount(ms, x0=-0.16, x1=1.14, y_cradle_top=1.08)
+
+    # 1. Front smooth rounded anodized objective housing + integral vertical mounting foot (x=+0.02..+1.18)
+    # Cross-section in (z, y): semicircular top arc (r=0.59" around yc) seamlessly tangent to flat vertical sides down to y=1.06!
+    r_obj = 0.59
+    obj_zy = []
+    # Top semicircle from -z to +z (16 segments for smooth curve)
+    for i in range(17):
+        ang = math.pi - i * (math.pi / 16.0)  # pi -> 0
+        obj_zy.append((r_obj * math.cos(ang), yc + r_obj * math.sin(ang)))
+    # Right side straight down to foot, bottom flat, left side straight up
+    obj_zy += [(0.59, yc - 0.16), (0.48, 1.06), (-0.48, 1.06), (-0.59, yc - 0.16)]
+    front_hsg = extrude_x('g33_front_hsg', obj_zy, 0.00, 1.18)
+    # Hollow front objective bore (deep clean tube)
+    boolean(front_hsg, cyl('g33_front_bore', (1.02, yc, 0.0), 'x', 0.47, 0.60, 32), 'DIFFERENCE')
+    parts.append(fin(front_hsg, ms['anoBlack'], 0.015, 1))
+
+    # Front objective lens + inner glare step ring
+    parts.append(fin(cyl('g33_obj_lens', (0.86, yc, 0.0), 'x', 0.46, 0.03, 28), ms['lensCoat']))
+
+    # 2. Rubber-armored mid-body & rear body (traced silhouette from g33_1.webp!)
+    # Section A: Front angular turret housing (x = +0.06 down to -0.94)
+    #   Broad chamfered-octagonal body with flat cheeks and 45-deg shoulders,
+    #   tapering sharply at x = -0.84..-0.96 into the narrower ribbed rear section!
+    # Section B: Ribbed rear housing (x = -0.96 down to -2.26)
+    armor_st = [
+        ( 0.06, circle16_sec(0.62, yc)),
+        ( 0.00, rounded_oct_sec(0.75, 0.74, 0.22, yc, r_bulge=0.02)),
+        (-0.08, rounded_oct_sec(0.78, 0.77, 0.23, yc, r_bulge=0.02)),
+        (-0.78, rounded_oct_sec(0.78, 0.77, 0.23, yc, r_bulge=0.02)),
+        # Iconic G33 angular shoulder taper into narrower ribbed rear section!
+        (-0.94, rounded_oct_sec(0.72, 0.71, 0.22, yc, r_bulge=0.02)),
+        (-1.02, rounded_oct_sec(0.71, 0.70, 0.22, yc, r_bulge=0.02)),
+        (-2.14, rounded_oct_sec(0.71, 0.70, 0.22, yc, r_bulge=0.02)),
+        (-2.24, rounded_oct_sec(0.65, 0.64, 0.22, yc, r_bulge=0.01)),
+        (-2.30, circle16_sec(0.55, yc)),
+    ]
+    armor = loft_x('g33_armor', armor_st)
+    # Recessed lower-left port pocket (visible in g33_1.webp at x=-0.52..-0.18, y=1.12)
+    boolean(armor, cyl('g33_port_cut', (-0.36, yc - 0.56, -0.70), 'z', 0.12, 0.22, 16), 'DIFFERENCE')
+    parts.append(fin(armor, ms['rubber'], 0.0, 1))
+    # Small plug/screw inside left lower pocket
+    parts.append(fin(cyl('g33_port_plug', (-0.42, yc - 0.56, -0.66), 'z', 0.09, 0.08, 16), ms['anoBlack2'], 0.01, 1))
+
+    # 3. Signature G33 raised/recessed ribbed panels on rear armor (x = -2.14 .. -1.04)
+    # Look at g33_1.webp & g33_k2.webp:
+    #   On each side (-z, +z):
+    #     - Top raised oblong pill rib (y = yc + 0.41) with shallow recessed center
+    #     - Bottom raised oblong pill rib (y = yc - 0.41) with shallow recessed center
+    #     - Middle framed flat panel (y = yc)
+    #   Plus top center rib (z=0, y = yc + 0.71)
+    for sgn in (-1, 1):
+        # Upper and lower raised rounded-rectangle ribs sitting proud on the chamfered shoulders
+        for dy in (0.44, -0.44):
+            rib_outer = box(f'g33_rib_o_{sgn}_{dy}', -2.10, -1.04, yc + dy - 0.14, yc + dy + 0.14,
+                            sgn * 0.50, sgn * 0.745)
+            boolean(rib_outer, box(f'g33_rib_c_{sgn}_{dy}', -2.01, -1.13, yc + dy - 0.065, yc + dy + 0.065,
+                                   sgn * 0.70, sgn * 0.79), 'DIFFERENCE')
+            parts.append(fin(rib_outer, ms['rubber'], 0.025, 1))
+
+        # Middle wide raised border panel (no text/logo)
+        mid_p = box(f'g33_mid_p_{sgn}', -2.12, -1.04, yc - 0.23, yc + 0.23,
+                    sgn * 0.69, sgn * 0.775)
+        boolean(mid_p, box(f'g33_mid_pc_{sgn}', -2.04, -1.12, yc - 0.15, yc + 0.15,
+                           sgn * 0.74, sgn * 0.80), 'DIFFERENCE')
+        parts.append(fin(mid_p, ms['rubber'], 0.02, 1))
+
+    # Top longitudinal rib behind elevation turret
+    top_rib = box('g33_top_rib', -2.10, -1.06, yc + 0.68, yc + 0.745, -0.22, 0.22)
+    boolean(top_rib, box('g33_top_rib_c', -2.02, -1.14, yc + 0.715, yc + 0.77, -0.14, 0.14), 'DIFFERENCE')
+    parts.append(fin(top_rib, ms['rubber'], 0.02, 1))
+
+    # 4. Lobed Top Elevation Turret & Right-Side Windage Turret (x = -0.32)
+    # Recessed collar seat + coarsely lobed knob (matches g33_1 & g33_k2!)
+    parts.append(fin(cyl('g33_el_seat', (-0.32, yc + 0.75, 0.0), 'y', 0.28, 0.06, 20), ms['rubber'], 0.01, 1))
+    parts.append(fin(lobed_turret('g33_el_knob', (-0.34, yc + 0.75, 0.0), 'y', r_out=0.275, h=0.28, n_lobes=8), ms['anoBlack'], 0.0, 1))
+    parts.append(fin(cyl('g33_wd_seat', (-0.34, yc, 0.75), 'z', 0.29, 0.06, 18), ms['rubber'], 0.01, 1))
+    parts.append(fin(lobed_turret('g33_wd_knob', (-0.34, yc, 0.75), 'z', r_out=0.275, h=0.28, n_lobes=8), ms['anoBlack'], 0.0, 1))
+
+    # 5. Rear Ocular Neck & Coarsely Fluted Eyepiece Diopter Ring (x = -2.26 .. -2.82)
+    neck_prof = [
+        (-2.24, 0.56), (-2.38, 0.56), (-2.38, 0.45), (-2.24, 0.45),
+    ]
+    parts.append(fin(lathe_x_at('g33_ocu_neck', neck_prof, yc, 0.0, 28), ms['anoBlack2']))
+
+    # Coarsely lobed/fluted eyepiece ring (18 bold axial flutes, x = -2.82 .. -2.38)
+    parts.append(fin(fluted_ring_x('g33_eyepiece', -2.82, -2.38, yc, 0.0,
+                                   r_in=0.45, r_val=0.585, r_out=0.650, n_flutes=16, bevel_x=0.03),
+                     ms['anoBlack'], 0.0, 1))
+    # Rear ocular lens recessed inside bore
+    parts.append(fin(cyl('g33_ocu_lens', (-2.60, yc, 0.0), 'x', 0.445, 0.03, 28), ms['glass']))
+
+    save_part('optics_g33.glb', parts)
+
+
+# ==============================================================================
+# 2. EOTECH G45 5x Magnifier on STS Mount (optics_g45.glb)
+# Published: 3.9" L x 2.2" W x 3.3" H; centerline y = 1.69"
+# Traced directly from g45_1.webp, g45_2.webp, g45_3.webp, g45_k1.webp:
+#   Distinct body from G33:
+#   - Shorter front anodized objective tube (x = +0.26 .. +1.15)
+#   - Ribbed panel collar DIRECTLY behind front tube (x = -0.80 .. +0.28)
+#   - Long sharp hex/octagonal faceted rear housing (x = -2.30 .. -0.80) with
+#     turrets set further back (x = -1.32)
+#   - Bold coarsely fluted eyepiece ring (x = -2.75 .. -2.38)
+# ==============================================================================
+def build_g45():
+    reset(); ms = make_mats(); parts = []
+    yc = 1.69
+
+    # Shared EOTech STS mount under front objective + forward collar
+    parts += build_sts_mount(ms, x0=-0.16, x1=1.14, y_cradle_top=1.08)
+
+    # 1. Shorter front rounded anodized objective housing + integral mounting foot (x = +0.20 .. +1.15)
+    r_obj = 0.59
+    obj_zy = []
+    for i in range(17):
+        ang = math.pi - i * (math.pi / 16.0)
+        obj_zy.append((r_obj * math.cos(ang), yc + r_obj * math.sin(ang)))
+    obj_zy += [(0.59, yc - 0.16), (0.48, 1.06), (-0.48, 1.06), (-0.59, yc - 0.16)]
+    front_hsg = extrude_x('g45_front_hsg', obj_zy, 0.20, 1.15)
+    boolean(front_hsg, cyl('g45_front_bore', (1.00, yc, 0.0), 'x', 0.47, 0.56, 30), 'DIFFERENCE')
+    parts.append(fin(front_hsg, ms['anoBlack'], 0.015, 1))
+    parts.append(fin(cyl('g45_obj_lens', (0.85, yc, 0.0), 'x', 0.46, 0.03, 24), ms['lensCoat']))
+
+    # 2. G45 Main Rubber-Armored Body:
+    #    Front ribbed collar (x = +0.26 .. -0.78, slightly narrower cylindrical-octagonal)
+    #    transitions sharply outward at x = -0.78 .. -0.98 into the
+    #    LONG SHARP HEX/OCTAGONAL FACETED REAR HOUSING (x = -0.98 .. -2.26)!
+    def g45_facet_sec(hw, hh, ch, yc=0.0):
+        # Crisp 8-facet octagonal profile (16 verts paired so loft_x keeps razor-sharp longitudinal facets!)
+        pts = [
+            ( hw - ch, yc + hh), ( hw - ch, yc + hh),
+            ( hw, yc + hh - ch), ( hw, yc + hh - ch),
+            ( hw, yc - hh + ch), ( hw, yc - hh + ch),
+            ( hw - ch, yc - hh), ( hw - ch, yc - hh),
+            (-hw + ch, yc - hh), (-hw + ch, yc - hh),
+            (-hw, yc - hh + ch), (-hw, yc - hh + ch),
+            (-hw, yc + hh - ch), (-hw, yc + hh - ch),
+            (-hw + ch, yc + hh), (-hw + ch, yc + hh),
+        ]
+        # Slightly offset duplicates by 1e-3 so clean() keeps crisp bevels without degenerate faces
+        out = []
+        for i in range(0, 16, 2):
+            p = pts[i]
+            n = pts[(i + 2) % 16]
+            pr = pts[(i - 2) % 16]
+            out.append((p[0] + 0.025 * (pr[0] - p[0]), p[1] + 0.025 * (pr[1] - p[1])))
+            out.append((p[0] + 0.025 * (n[0] - p[0]),  p[1] + 0.025 * (n[1] - p[1])))
+        return out
+
+    g45_st = [
+        ( 0.28, circle16_sec(0.61, yc)),
+        ( 0.22, rounded_oct_sec(0.73, 0.72, 0.24, yc, r_bulge=0.01)),
+        (-0.74, rounded_oct_sec(0.73, 0.72, 0.24, yc, r_bulge=0.01)),
+        # Crisp transition shoulder into the longer faceted rear section (signature G45 silhouette!)
+        (-0.96, g45_facet_sec(0.79, 0.78, 0.30, yc)),
+        (-2.22, g45_facet_sec(0.79, 0.78, 0.30, yc)),
+        (-2.32, g45_facet_sec(0.71, 0.70, 0.28, yc)),
+        (-2.38, circle16_sec(0.58, yc)),
+    ]
+    parts.append(fin(loft_x('g45_armor', g45_st), ms['rubber'], 0.0, 1))
+
+    # 3. Signature G45 FORWARD Ribbed Panels (directly behind front tube: x = -0.70 .. +0.18!)
+    #    3 bold raised pill-shaped horizontal ribs on each side + 1 on top (matches g45_1, g45_2, g45_3!)
+    for sgn in (-1, 1):
+        for dy, h_half, z_out in [(0.45, 0.135, 0.73), (0.0, 0.21, 0.78), (-0.45, 0.135, 0.73)]:
+            rib = box(f'g45_frib_{sgn}_{dy}', -0.70, 0.18, yc + dy - h_half, yc + dy + h_half,
+                      sgn * 0.50, sgn * z_out)
+            # Subtle recessed center on top/bottom ribs
+            if abs(dy) > 0.1:
+                boolean(rib, box(f'g45_fribc_{sgn}_{dy}', -0.62, 0.10, yc + dy - 0.06, yc + dy + 0.06,
+                                 sgn * (z_out - 0.04), sgn * (z_out + 0.04)), 'DIFFERENCE')
+            parts.append(fin(rib, ms['rubber'], 0.025, 1))
+    # Top forward rib
+    trib = box('g45_top_frib', -0.70, 0.18, yc + 0.68, yc + 0.765, -0.22, 0.22)
+    parts.append(fin(trib, ms['rubber'], 0.025, 1))
+
+    # 4. Lobed Top Elevation & Right-Side Windage Turrets — set FURTHER BACK at x = -1.36!
+    parts.append(fin(cyl('g45_el_seat', (-1.36, yc + 0.76, 0.0), 'y', 0.29, 0.06, 18), ms['rubber'], 0.01, 1))
+    parts.append(fin(lobed_turret('g45_el_knob', (-1.36, yc + 0.77, 0.0), 'y', r_out=0.275, h=0.25, n_lobes=8), ms['anoBlack'], 0.0, 1))
+    parts.append(fin(cyl('g45_wd_seat', (-1.36, yc, 0.77), 'z', 0.29, 0.06, 18), ms['rubber'], 0.01, 1))
+    parts.append(fin(lobed_turret('g45_wd_knob', (-1.36, yc, 0.78), 'z', r_out=0.275, h=0.25, n_lobes=8), ms['anoBlack'], 0.0, 1))
+
+    # 5. Short Rear Ocular Neck & Bold Coarsely Fluted Eyepiece Ring (x = -2.75 .. -2.38)
+    parts.append(fin(lathe_x_at('g45_ocu_neck', [(-2.30, 0.59), (-2.41, 0.59), (-2.41, 0.48), (-2.30, 0.48)], yc, 0.0, 26), ms['anoBlack2']))
+    parts.append(fin(fluted_ring_x('g45_eyepiece', -2.75, -2.38, yc, 0.0,
+                                   r_in=0.48, r_val=0.615, r_out=0.680, n_flutes=16, bevel_x=0.03),
+                     ms['anoBlack'], 0.0, 1))
+    parts.append(fin(cyl('g45_ocu_lens', (-2.58, yc, 0.0), 'x', 0.475, 0.03, 24), ms['glass']))
+
+    save_part('optics_g45.glb', parts)
+
+
+
+# ==============================================================================
+# 3. HOLOSUN AEMS on Lower-1/3 Skeletonized Mount (optics_aems.glb)
+# Published: 2.20" L x 1.54" W x 1.70" H (body); optical centerline y = 1.63"
+# Traced directly from aems_d1..d5.jpg (front-right, rear-left, side, front, rear-right):
+#   - Stepped chamfered side armor with recessed mid-panel & 3 front/rear corner ribs
+#   - Left (-z): raised contoured +/- button pod low on side + round windage dial
+#   - Right (+z): 2-screw battery tray cover + round elevation dial
+#   - Top: recessed solar panel, front/rear finger wells, flip-cover release latches
+#   - Front/rear: flip-down lens cover frames with bottom hinge knuckle & recessed lenses
+#   - Mount: tapered lower-1/3 skeletonized A-frame with 3 side cutouts & cross-bolt
+# ==============================================================================
+def build_aems():
+    reset(); ms = make_mats(); parts = []
+    yc = 1.63
+
+    # 1. Main AEMS Housing Body (x = -1.08 .. +1.08, y = 0.84 .. 2.44, z = -0.77 .. +0.77)
+    # Build by lofting chamfered-octagonal cross-sections along X so front/rear armor pillars
+    # and the recessed side-panel contour are clean & sharp.
+    def aems_sec(hw, ylo, yhi, ch_top, ch_bot):
+        return [
+            ( hw - ch_top, yhi),
+            ( hw,          yhi - ch_top),
+            ( hw,          ylo + ch_bot),
+            ( hw - ch_bot, ylo),
+            (-hw + ch_bot, ylo),
+            (-hw,          ylo + ch_bot),
+            (-hw,          yhi - ch_top),
+            (-hw + ch_top, yhi),
+        ]
+
+    # Slightly canted front/rear faces on lower chin (matches aems_d3 side profile!)
+    body_st = [
+        ( 1.08, aems_sec(0.71, 0.90, 2.38, 0.19, 0.18)),
+        ( 1.00, aems_sec(0.77, 0.84, 2.44, 0.21, 0.18)),
+        (-1.00, aems_sec(0.77, 0.84, 2.44, 0.21, 0.18)),
+        (-1.08, aems_sec(0.71, 0.90, 2.38, 0.19, 0.18)),
+    ]
+    body = loft_x('aems_body', body_st)
+
+    # Cut rectangular viewing window tunnel through X (centered at yc = 1.63, W=1.08", H=0.90")
+    boolean(body, box('aems_win_cut', -1.25, 1.25, yc - 0.44, yc + 0.46, -0.54, 0.54), 'DIFFERENCE')
+
+    # Cut recessed side armor pockets on BOTH left (-z) and right (+z) upper sides (x=-0.64..+0.64, y=1.46..2.28)
+    # Using a tapered prism cut so the side walls slope smoothly into the recessed armor pocket!
+    for sgn in (-1, 1):
+        rec_poly = [(-0.66, 1.46), (0.66, 1.46), (0.58, 2.28), (-0.58, 2.28)]
+        rec_cut = prism(f'aems_rec_cut_{sgn}', rec_poly, sgn * 0.67, sgn * 0.86)
+        boolean(body, rec_cut, 'DIFFERENCE')
+        # Cut 3 crisp horizontal armor grip grooves on front & rear corner pillars (aems_d1..d5!)
+        for x_lo, x_hi in [(0.74, 1.12), (-1.12, -0.74)]:
+            for gy in (1.58, 1.78, 1.98):
+                boolean(body, box(f'aems_grv_{sgn}_{x_lo}_{gy}', x_lo, x_hi, gy - 0.032, gy + 0.032,
+                                  sgn * 0.725, sgn * 0.84), 'DIFFERENCE')
+
+    # Cut top recessed solar-panel trough & front/rear finger wells (aems_d1, aems_d4)
+    boolean(body, box('aems_solar_cut', -0.46, 0.46, 2.38, 2.52, -0.37, 0.37), 'DIFFERENCE')
+    boolean(body, cyl('aems_well_f', ( 0.70, 2.45, 0.0), 'y', 0.23, 0.12, 18), 'DIFFERENCE')
+    boolean(body, cyl('aems_well_r', (-0.70, 2.45, 0.0), 'y', 0.23, 0.12, 18), 'DIFFERENCE')
+
+    parts.append(fin(body, ms['anoBlack'], 0.0, 1))
+
+    # Clean blank raised side pill-pad inside each recessed side pocket (no logo/text!)
+    for sgn in (-1, 1):
+        parts.append(fin(box(f'aems_side_boss_{sgn}', -0.44, 0.44, 1.74, 2.02, sgn * 0.65, sgn * 0.71),
+                         ms['anoBlack2'], 0.03, 1))
+
+    # Top solar panel sitting cleanly in recessed trough
+    parts.append(fin(box('aems_solar', -0.44, 0.44, 2.36, 2.41, -0.35, 0.35), ms['solar'], 0.008, 1))
+
+    # 2. Front & Rear Flip-Down Clear Lens Cover Frames, Bottom Hinges, and Top Release Latches
+    for x_end, sgn_x, nm in [(1.08, 1, 'f'), (-1.08, -1, 'r')]:
+        # Chamfered outer bezel frame of the flip-down cover
+        bez = box(f'aems_bez_{nm}', x_end - 0.045, x_end + 0.045, 1.09, 2.26, -0.66, 0.66)
+        boolean(bez, box(f'aems_bez_c_{nm}', x_end - 0.09, x_end + 0.09, 1.20, 2.10, -0.53, 0.53), 'DIFFERENCE')
+        parts.append(fin(bez, ms['anoBlack2'], 0.02, 1))
+        # Bottom flip-cover hinge knuckle + twin Torx screw bosses (aems_d1, aems_d4, aems_d5)
+        parts.append(fin(box(f'aems_bhinge_{nm}', x_end - 0.06, x_end + 0.06, 0.88, 1.12, -0.44, 0.44),
+                         ms['anoBlack'], 0.015, 1))
+        for zs in (-0.24, 0.24):
+            parts.append(fin(cyl(f'aems_hscr_{nm}_{zs}', (x_end + sgn_x * 0.04, 0.96, zs), 'x', 0.065, 0.05, 12),
+                             ms['steel'], 0.005, 1))
+        # Top release latch tab overhanging the front/rear edge (aems_d1..d5)
+        latch_poly = [
+            (x_end - sgn_x * 0.14, 2.40), (x_end + sgn_x * 0.06, 2.40),
+            (x_end + sgn_x * 0.06, 2.52), (x_end - sgn_x * 0.06, 2.55),
+            (x_end - sgn_x * 0.18, 2.48),
+        ]
+        parts.append(fin(prism(f'aems_latch_{nm}', latch_poly, -0.22, 0.22), ms['anoBlack2'], 0.012, 1))
+
+    # Recessed front & rear lenses (red/amber front coating, clear/blue rear glass)
+    parts.append(fin(box('aems_lens_f',  0.84,  0.88, 1.20, 2.08, -0.53, 0.53), ms['amberLens']))
+    parts.append(fin(box('aems_lens_r', -0.88, -0.84, 1.20, 2.08, -0.53, 0.53), ms['glass']))
+
+    # 3. Left Side (-z) Lower Controls: Raised Contoured +/- Button Pod + Round Windage Dial (aems_d2, aems_d3)
+    # Outer contoured bezel frame (trapezoidal, matching aems_d3!)
+    pod_poly = [(-0.14, 0.90), (0.82, 0.90), (0.88, 1.36), (-0.10, 1.36)]
+    parts.append(fin(prism('aems_btn_pod', pod_poly, -0.835, -0.73), ms['anoBlack2'], 0.025, 1))
+    # Two raised sculpted rubber buttons inside the pod (+ forward, - aft)
+    parts.append(fin(box('aems_btn_plus',  0.39, 0.78, 0.97, 1.29, -0.86, -0.81), ms['rubber'], 0.02, 1))
+    parts.append(fin(box('aems_btn_minus', -0.05, 0.33, 0.97, 1.29, -0.86, -0.81), ms['rubber'], 0.02, 1))
+    # Round recessed windage turret dial on left-rear (x=-0.56, y=1.12, z=-0.77)
+    parts.append(fin(cyl('aems_wd_bezel', (-0.56, 1.12, -0.76), 'z', 0.21, 0.06, 20), ms['anoBlack'], 0.01, 1))
+    parts.append(fin(cyl('aems_wd_dial',  (-0.56, 1.12, -0.78), 'z', 0.15, 0.06, 18), ms['anoBlack2'], 0.008, 1))
+    parts.append(fin(box('aems_wd_slot',  -0.66, -0.46, 1.10, 1.14, -0.82, -0.79), ms['hole']))
+
+    # 4. Right Side (+z) Lower Controls: 2-Screw Battery Tray Cover + Round Elevation Dial (aems_d1, aems_d5)
+    tray_poly = [(-0.26, 0.95), (0.64, 0.95), (0.72, 1.04), (0.72, 1.16), (0.64, 1.23), (-0.26, 1.23), (-0.34, 1.14), (-0.34, 1.03)]
+    parts.append(fin(prism('aems_batt_tray', tray_poly, 0.73, 0.835), ms['anoBlack2'], 0.02, 1))
+    for xs in (-0.20, 0.58):
+        parts.append(fin(cyl(f'aems_tray_scr_{xs}', (xs, 1.09, 0.83), 'z', 0.085, 0.04, 14), ms['steel'], 0.005, 1))
+    # Round recessed elevation turret dial on right-rear (x=-0.68, y=1.12, z=+0.77)
+    parts.append(fin(cyl('aems_el_bezel', (-0.68, 1.12, 0.76), 'z', 0.21, 0.06, 20), ms['anoBlack'], 0.01, 1))
+    parts.append(fin(cyl('aems_el_dial',  (-0.68, 1.12, 0.78), 'z', 0.15, 0.06, 18), ms['anoBlack2'], 0.008, 1))
+    parts.append(fin(box('aems_el_slot',  -0.70, -0.66, 1.02, 1.22, 0.79, 0.82), ms['hole']))
+
+    # 5. Sculpted Lower-1/3 Skeletonized Mount (y = -0.16 .. +0.86, traced from aems_d1..d5!)
+    # Outer tapered profile: wider at top (x=-0.96..+0.96), narrower at rail (x=-0.74..+0.74)
+    mnt_poly = [
+        (-0.74, -0.16), ( 0.74, -0.16), ( 0.80, -0.04),
+        ( 0.96,  0.86), (-0.96,  0.86), (-0.80, -0.04),
+    ]
+    mnt = prism('aems_mount', mnt_poly, -0.58, 0.58)
+    # Cut Picatinny rail grabber channel along the bottom (y=-0.18..0.00)
+    rail_zy = [(-0.42, -0.18), (-0.36, -0.10), (-0.43, -0.02), (-0.41, 0.00),
+               ( 0.41,  0.00), ( 0.43, -0.02), ( 0.36, -0.10), ( 0.42, -0.18)]
+    boolean(mnt, extrude_x('aems_rail_cut', rail_zy, -1.10, 1.10), 'DIFFERENCE')
+    # Cut 3 separate angled lightening windows across Z (front, middle, rear — aems_d3!)
+    win_polys = [
+        [( 0.34, 0.38), ( 0.74, 0.38), ( 0.80, 0.68), ( 0.38, 0.68)],
+        [(-0.22, 0.38), ( 0.22, 0.38), ( 0.24, 0.68), (-0.24, 0.68)],
+        [(-0.74, 0.38), (-0.34, 0.38), (-0.38, 0.68), (-0.80, 0.68)],
+    ]
+    for i, wp in enumerate(win_polys):
+        boolean(mnt, prism(f'aems_mwin_{i}', wp, -0.75, 0.75), 'DIFFERENCE')
+    # Cut longitudinal front-to-rear lightening tunnel through the middle of the mount (aems_d4!)
+    boolean(mnt, box('aems_mtunnel', -1.10, 1.10, 0.36, 0.68, -0.34, 0.34), 'DIFFERENCE')
+    parts.append(fin(mnt, ms['anoBlack'], 0.018, 1))
+
+    # Rail clamp bar on left (-z) & large round Torx cross-bolt on right (+z)
+    parts.append(fin(box('aems_clamp_l', -0.44, 0.44, -0.14, 0.24, -0.62, -0.52), ms['anoBlack2'], 0.015, 1))
+    parts.append(fin(cyl('aems_xbolt_l', (0.0, 0.10, -0.61), 'z', 0.11, 0.05, 16), ms['steel'], 0.008, 1))
+    parts.append(fin(cyl('aems_xbolt_r', (0.0, 0.10,  0.58), 'z', 0.17, 0.10, 20), ms['anoBlack2'], 0.015, 1))
+    parts.append(fin(cyl('aems_xbolt_r_ctr', (0.0, 0.10, 0.635), 'z', 0.055, 0.02, 12), ms['hole']))
+
+    save_part('optics_aems.glb', parts)
+
+
+
+# ==============================================================================
+# 4. SIG SAUER ROMEO4T-PRO on 1/2" Hex Mount (optics_romeo4t.glb)
+# Published: 2.66" L x 1.80" W; modeled at 1.41" absolute co-witness height
+# (stock mount WITHOUT lower-1/3 spacer, matching product photos romeo4t_eo1.jpg & r4t_bp1.jpg).
+# Traced directly from romeo4t_eo1.jpg & r4t_bp1.jpg:
+#   - Faceted angular wedge-top shroud wrapping the optical tube (rising front->rear)
+#   - Top 3-button rubber pad (+, NV, -) on sloped deck + recessed rear-top elevation turret
+#   - Thick stepped front & rear lens cover bells with bottom flip-up hinges & top lugs
+#   - Right-side (+z) chunky knurled CR2032 battery cap + windage turret
+#   - Chunky angular skeletonized mount with side slot, front window, beveled clamp bar & 1/2" hex nut
+# ==============================================================================
+def build_romeo4t():
+    reset(); ms = make_mats(); parts = []
+    yc = 1.41
+
+    # 1. Inner Cylindrical Optical Tube + Stepped Front & Rear Bells (x = -1.33 .. +1.33 = 2.66" L)
+    # Hollow front objective bore (to x=+0.84) & hollow rear ocular bore (to x=-0.94)
+    tube_prof = [
+        ( 0.84, 0.00), ( 0.84, 0.48), ( 1.33, 0.48), ( 1.33, 0.62), ( 1.28, 0.66),
+        ( 0.96, 0.66), ( 0.92, 0.62), ( 0.62, 0.62),
+        # Central body core inside angular shroud
+        ( 0.56, 0.58), (-0.86, 0.58),
+        # Rear ocular bell & flip-cover ring
+        (-0.92, 0.63), (-1.06, 0.63), (-1.08, 0.67), (-1.29, 0.67), (-1.33, 0.63),
+        (-1.33, 0.49), (-0.94, 0.49), (-0.94, 0.00),
+    ]
+    parts.append(fin(lathe_x_at('r4t_tube', tube_prof, yc, 0.0, 32), ms['anoBlack'], 0.0, 1))
+    # Front amber/red-coated objective lens & rear clear/tinted ocular lens
+    parts.append(fin(cyl('r4t_obj_lens', ( 0.86, yc, 0.0), 'x', 0.475, 0.03, 24), ms['amberLens']))
+    parts.append(fin(cyl('r4t_ocu_lens', (-0.96, yc, 0.0), 'x', 0.485, 0.03, 24), ms['glass']))
+
+    # Front & rear flip-up cover hinges & top finger lugs (signature details in romeo4t_eo1 & r4t_bp1!)
+    # Front bottom hinge block (chunky twin-ear hinge under front bell, x=+0.86..+1.30, y=0.64..0.94)
+    f_hinge = box('r4t_f_hinge', 0.86, 1.30, 0.64, 0.95, -0.34, 0.34)
+    boolean(f_hinge, box('r4t_f_hinge_c', 0.96, 1.36, 0.60, 0.78, -0.14, 0.14), 'DIFFERENCE')
+    parts.append(fin(f_hinge, ms['anoBlack2'], 0.015, 1))
+    parts.append(fin(cyl('r4t_f_hpin', (1.14, 0.73, 0.0), 'z', 0.05, 0.70, 12), ms['steel']))
+    # Front upper-side cover release lugs (twin tabs at top-left & top-right of front collar)
+    for sgn in (-1, 1):
+        parts.append(fin(box(f'r4t_f_lug_{sgn}', 1.04, 1.24, yc + 0.32, yc + 0.66, sgn * 0.44, sgn * 0.68),
+                         ms['anoBlack2'], 0.02, 1))
+    # Rear bottom hinge ear + steel pin (x=-1.26..-0.96, y=0.65..0.90)
+    parts.append(fin(box('r4t_r_hinge', -1.26, -0.96, 0.66, 0.90, -0.22, 0.22), ms['anoBlack2'], 0.015, 1))
+    parts.append(fin(cyl('r4t_r_hpin', (-1.14, 0.74, 0.0), 'z', 0.045, 0.46, 12), ms['steel']))
+    # Rear top cover finger tab
+    parts.append(fin(box('r4t_r_lug', -1.28, -1.10, yc + 0.56, yc + 0.74, -0.24, 0.24), ms['anoBlack2'], 0.02, 1))
+
+    # 2. Faceted Angular Outer Shroud / Cage Wrapping the Tube (x = -1.02 .. +0.76)
+    # Iconic wedge-top profile rising from front (y=2.03) to rear turret guard (y=2.25),
+    # with bold 45-deg upper bevels, sharp mid-side ridge, flat side cheeks, and tapered lower base!
+    def shroud_sec(w_top, y_top, w_mid, y_mid_hi, y_mid_lo, w_bot, y_bot):
+        return [
+            ( w_top, y_top),
+            ( w_mid, y_mid_hi),
+            ( w_mid, y_mid_lo),
+            ( w_bot, y_bot),
+            (-w_bot, y_bot),
+            (-w_mid, y_mid_lo),
+            (-w_mid, y_mid_hi),
+            (-w_top, y_top),
+        ]
+
+    shroud_st = [
+        ( 0.76, shroud_sec(0.28, 1.98, 0.64, 1.62, 1.18, 0.48, 0.86)),
+        ( 0.60, shroud_sec(0.36, 2.05, 0.73, 1.66, 1.14, 0.52, 0.80)),
+        (-0.56, shroud_sec(0.38, 2.25, 0.74, 1.68, 1.14, 0.52, 0.80)),
+        (-0.78, shroud_sec(0.36, 2.25, 0.74, 1.68, 1.14, 0.52, 0.80)),
+        (-0.98, shroud_sec(0.28, 1.96, 0.65, 1.62, 1.18, 0.48, 0.84)),
+    ]
+    shroud = loft_x('r4t_shroud', shroud_st)
+    # Cut U-shaped turret protection notch at top-rear of shroud (r4t_bp1.jpg!)
+    boolean(shroud, box('r4t_el_notch', -0.78, -0.44, 2.00, 2.38, -0.25, 0.25), 'DIFFERENCE')
+    # Cut subtle recessed left-side flat panel (clean blank bevel, no text/logo)
+    boolean(shroud, box('r4t_side_rec', -0.76, 0.42, 1.24, 1.56, -0.78, -0.715), 'DIFFERENCE')
+    parts.append(fin(shroud, ms['anoBlack'], 0.015, 1))
+
+    # Top 3-Button Illumination Pad (+, NV, -) on the forward-sloping top deck (r4t_bp1.jpg!)
+    # Slope goes from y=2.05 at x=+0.60 to y=2.25 at x=-0.56 -> dy/dx ≈ -0.172
+    def top_y(x):
+        return 2.05 + (0.60 - x) * 0.172
+    pad_poly = [
+        ( 0.54, top_y( 0.54) - 0.04), ( 0.54, top_y( 0.54) + 0.04),
+        (-0.30, top_y(-0.30) + 0.04), (-0.30, top_y(-0.30) - 0.04),
+    ]
+    parts.append(fin(prism('r4t_btn_pad', pad_poly, -0.22, 0.22), ms['rubber'], 0.015, 1))
+    for i, bx in enumerate([0.34, 0.10, -0.14]):
+        by = top_y(bx)
+        b_poly = [
+            (bx + 0.09, by + 0.01), (bx + 0.09, by + 0.075),
+            (bx - 0.09, by + 0.105), (bx - 0.09, by + 0.04),
+        ]
+        parts.append(fin(prism(f'r4t_btn_{i}', b_poly, -0.15, 0.15), ms['polymer'], 0.015, 1))
+
+    # Recessed Rear-Top Knurled Elevation Turret inside the U-notch (x=-0.61)
+    parts.append(fin(lobed_turret('r4t_el_turret', (-0.61, 1.98, 0.0), 'y', r_out=0.20, h=0.26, n_lobes=8),
+                     ms['knurlBlack'], 0.0, 1))
+
+    # 3. Right-Side (+z) Prominent Knurled CR2032 Battery Cap & Windage Turret (r4t_bp1.jpg!)
+    # Battery housing boss + bold knurled cylindrical cap sticking out on right-front (+z)
+    parts.append(fin(cyl('r4t_batt_boss', (0.24, 1.54, 0.64), 'z', 0.36, 0.26, 20), ms['anoBlack'], 0.015, 1))
+    parts.append(fin(lobed_turret('r4t_batt_cap', (0.24, 1.54, 0.74), 'z', r_out=0.35, h=0.24, n_lobes=8),
+                     ms['knurlBlack'], 0.0, 1))
+    # Right-side windage turret at rear-right (x=-0.61)
+    parts.append(fin(lobed_turret('r4t_wd_turret', (-0.61, 1.41, 0.64), 'z', r_out=0.19, h=0.20, n_lobes=10),
+                     ms['knurlBlack'], 0.0, 1))
+
+    # 4. Chunky Angular Skeletonized Mount with Big 1/2" Hex Clamp Nut (y = -0.16 .. +0.82)
+    # Upper riser & rail base block (traced from romeo4t_eo1.jpg & r4t_bp1.jpg)
+    mnt_poly = [
+        (-0.84, -0.16), ( 0.84, -0.16), ( 0.84,  0.14), ( 0.74,  0.28),
+        ( 0.78,  0.76), ( 0.84,  0.82), (-0.84,  0.82), (-0.78,  0.76),
+        (-0.74,  0.28), (-0.84,  0.14),
+    ]
+    mnt = prism('r4t_mount', mnt_poly, -0.50, 0.50)
+    # Cut real Picatinny rail dovetail channel along bottom (y=-0.18..0.00)
+    rail_zy = [(-0.42, -0.18), (-0.36, -0.10), (-0.43, -0.02), (-0.41, 0.00),
+               ( 0.41,  0.00), ( 0.43, -0.02), ( 0.36, -0.10), ( 0.42, -0.18)]
+    boolean(mnt, extrude_x('r4t_rail_cut', rail_zy, -1.00, 1.00), 'DIFFERENCE')
+    # Cut horizontal lightening slot through side (x=-0.46..+0.26, y=0.44..0.63)
+    boolean(mnt, box('r4t_side_slot', -0.46, 0.26, 0.45, 0.63, -0.65, 0.65), 'DIFFERENCE')
+    # Cut vertical front-to-rear lightening window (z=-0.24..+0.24, y=0.18..0.66)
+    boolean(mnt, box('r4t_front_win', -1.00, 1.00, 0.18, 0.64, -0.24, 0.24), 'DIFFERENCE')
+    parts.append(fin(mnt, ms['anoBlack'], 0.015, 1))
+
+    # Left-side (-z) chunky beveled/chamfered clamp bar (trapezoidal angular faces on both ends!)
+    clamp_poly = [
+        (-0.78, -0.12), ( 0.62, -0.12), ( 0.68,  0.14), ( 0.48,  0.34),
+        (-0.62,  0.34), (-0.82,  0.14),
+    ]
+    parts.append(fin(prism('r4t_clamp_bar', clamp_poly, -0.70, -0.45), ms['anoBlack2'], 0.025, 1))
+
+    # Big 1/2" Hex Clamp Nut on left side (-z) with recessed circular end & cross-bolt (romeo4t_eo1 & r4t_bp1!)
+    def hex_prism_z_local(name, cx, cy, z0, z1, r):
+        pts = [(cx + r * math.cos(math.radians(60 * i + 30)), cy + r * math.sin(math.radians(60 * i + 30))) for i in range(6)]
+        return prism(name, pts, z0, z1)
+    nut = hex_prism_z_local('r4t_hex_nut', -0.32, 0.10, -0.94, -0.68, 0.27)
+    boolean(nut, cyl('r4t_nut_rec', (-0.32, 0.10, -0.92), 'z', 0.13, 0.12, 16), 'DIFFERENCE')
+    parts.append(fin(nut, ms['anoBlack'], 0.02, 1))
+    # Cross-bolt steel center visible inside hex nut recess & flush on right side
+    parts.append(fin(cyl('r4t_xbolt', (-0.32, 0.10, -0.89), 'z', 0.085, 0.06, 14), ms['steel'], 0.005, 1))
+    parts.append(fin(cyl('r4t_xbolt_r', (-0.32, 0.10, 0.50), 'z', 0.11, 0.04, 14), ms['anoBlack2'], 0.005, 1))
+
+    save_part('optics_romeo4t.glb', parts)
+
+
+BUILDERS = {
+    'optics_g33': build_g33,
+    'optics_g45': build_g45,
+    'optics_aems': build_aems,
+    'optics_romeo4t': build_romeo4t,
+}
+
+if __name__ == '__main__':
+    for name, fn in BUILDERS.items():
+        if TARGETS is None or name in TARGETS:
+            fn()
