@@ -1,49 +1,36 @@
-
-exec(open('/workspace/bmg-scratch/scp3_finish/sh/prep.py').read().split('from PIL import ImageDraw')[0])
-from PIL import ImageDraw, ImageFont
+from PIL import Image,ImageDraw,ImageFont,ImageChops
 import os
-OUT='/workspace/bmg-scratch/wt_wave2_scopes/previews/v43_wave2_rough/'
-try:
-    F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',40)
-    f2=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',24)
-except: F=f2=ImageFont.load_default()
-TW,TH=800,520
-def tile(im,label):
-    t=Image.new('RGB',(TW,TH),'white'); im=im.copy(); im.thumbnail((TW-30,TH-60))
-    t.paste(im,((TW-im.width)//2, 40+(TH-60-im.height)//2))
-    ImageDraw.Draw(t).text((14,8),label,fill=(20,20,20),font=f2)
-    return t
-def turret(im, cx, w=0.36):
-    W,H=im.size; return im.crop((max(int((cx-w/2)*W),0),0,min(int((cx+w/2)*W),W),H))
-def grey34(s, flip): return rend(S+s+'_34_g.png', flip)
-specs={
- 'credo16': dict(title='Trijicon Credo 1-6x24 (CR624-C-2900015) - Stage 1 rough',
-   side_p=(R+'extra/credo15_tj_90.jpg','Real side: Trijicon gallery spin image (credo15_tj_90, used as side ref)'),
-   side_r=rend(S+'credo16_side_d.png',False), tside=0.653, tsr=0.646,
-   p34=(R+'credo16_1.jpg','Real 3/4: EuroOptic CR624-C-2900015 slant photo'),
-   r34=rend(S+'credo16_34_d.png',False), g34=grey34('credo16',False), t34=0.40),
- 'nx8': dict(title='Nightforce NX8 1-8x24 F1 C654 (capped) - Stage 1 rough',
-   side_p=(R+'extra/nx8_c654_4_w.png','Real side: Nightforce NX8 C654 gallery side view'),
-   side_r=rend(S+'nx8_side_d.png',True), tside=0.403, tsr=0.262,
-   p34=(R+'extra/nx8_c654_1_w.png','Real 3/4: Nightforce NX8 C654 gallery view'),
-   r34=rend(S+'nx8_34_d.png'), g34=grey34('nx8',False), t34=0.46),
- 'atacr18': dict(title='Nightforce ATACR 1-8x24 F1 C653 - Stage 1 rough',
-   side_p=(R+'extra/atacr_c653_4_w.png','Real side: Nightforce ATACR C653 gallery side view'),
-   side_r=rend(S+'atacr18_side_d.png',True), tside=0.354, tsr=0.237,
-   p34=(R+'extra/atacr_c653_1_w.png','Real 3/4: Nightforce ATACR C653 gallery view'),
-   r34=rend(S+'atacr18_34_d.png'), g34=grey34('atacr18',False), t34=0.46),
-}
-for k,v in specs.items():
-    sp=photo(v['side_p'][0]); p34=photo(v['p34'][0])
-    rows=[
-     (tile(sp,v['side_p'][1]), tile(v['side_r'],'Render, side (near-black)')),
-     (tile(p34,v['p34'][1]), tile(v['r34'],'Render, 3/4 approx same view (near-black)')),
-     (tile(turret(sp,v['tside']),'Real turret area, side photo crop'), tile(turret(v['side_r'],v['tsr']),'Render turret area, side crop')),
-     (tile(p34,'Real 3/4 (same photo)'), tile(v['g34'],'Render 3/4, lighter grey')),
-    ]
-    TOP=90
-    sh=Image.new('RGB',(TW*2+30, TOP+len(rows)*(TH+10)+10),'white')
-    d=ImageDraw.Draw(sh); d.text((20,22),v['title'],fill='black',font=F)
-    for i,(a,b) in enumerate(rows):
-        y=TOP+i*(TH+10); sh.paste(a,(10,y)); sh.paste(b,(TW+20,y))
-    sh.save(OUT+'sheet3_'+k+'.png'); print(k, sh.size)
+P='/workspace/bmg-scratch/wt_wave2_scopes/previews/v43_wave2_rough/'
+def find(f):
+    for d in ('extra/','_refs/extra/','_refs/',''):
+        if os.path.exists(P+d+f): return P+d+f
+    raise SystemExit(f)
+F=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
+W,H=680,460
+def crop(im,flat):
+    im=im.convert('RGBA'); b=Image.new('RGBA',im.size,flat); b.alpha_composite(im); b=b.convert('RGB')
+    bg=Image.new('RGB',b.size,b.getpixel((2,2))); d=ImageChops.difference(b,bg).convert('L').point(lambda v:255 if v>14 else 0)
+    x=d.getbbox(); return b.crop(x) if x else b
+def tile(path,flat):
+    im=crop(Image.open(path),flat); k=min((W-50)/im.width,(H-50)/im.height); im=im.resize((int(im.width*k),int(im.height*k)),Image.LANCZOS)
+    t=Image.new('RGB',(W,H),flat[:3]); t.paste(im,((W-im.width)//2,(H-im.height)//2)); return t
+Wt=(255,255,255,255); G=(236,236,236,255)
+def sheet(out,title,rows):
+    s=Image.new('RGB',(W*2+30,80+len(rows)*(H+54)),(255,255,255)); d=ImageDraw.Draw(s); d.text((14,20),title,fill=0,font=F(32))
+    y=80
+    for r in rows:
+        for i,(lab,p,f) in enumerate(r):
+            x=10+i*(W+10); d.rectangle([x,y,x+W,y+38],fill=(30,36,46)); d.text((x+10,y+8),lab,fill='white',font=F(19)); s.paste(tile(p,f),(x,y+38))
+        y+=H+54
+    s.save(P+out); print(out,s.size)
+f='/workspace/bmg-scratch/fixv/f_'
+for k,n,t in(('nx8','nx8_c654','Nightforce NX8 1-8x24 (C654)'),('atacr18','atacr_c653','Nightforce ATACR 1-8x24 (C653)')):
+    sheet(f'sheet3_{k}.png',t+' - shape check',[
+     [('Real photo: side',find(n+'_4_w.png'),Wt),('3D model: side',f+k+'_side.png',G)],
+     [('Real photo: front angle',find(n+'_1_w.png'),Wt),('3D model: front angle',f+k+'_front.png',G)],
+     [('Real photo: rear angle',find(n+'_2_w.png'),Wt),('3D model: rear angle',f+k+'_rear.png',G)],
+     [('Real photo: other side',find(n+'_3_w.png'),Wt),('3D model: lighter grey',f+k+'_grey.png',G)]])
+sheet('sheet3_credo16.png','Trijicon Credo 1-6x24 - shape check',[
+ [('Real photo: side (Trijicon gallery)',find('credo15_tj_90.jpg'),Wt),('3D model: side',f+'credo16_side.png',G)],
+ [('Real photo: front angle',find('credo16_1.jpg'),Wt),('3D model: front angle',f+'credo16_front.png',G)],
+ [('3D model: from the other side',f+'credo16_rear.png',G),('3D model: lighter grey',f+'credo16_grey.png',G)]])
