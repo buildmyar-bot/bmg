@@ -579,7 +579,8 @@ def seam_y(x):
     # seam line perpendicular to axis: axis direction going down = (sin LEAN, -cos LEAN); perpendicular slope dy/dx = tan(LEAN)
     return SEAM_F[1] + (x - SEAM_F[0]) * math.tan(LEAN)
 
-def section(rx, fx, hw_extra=0.0, ribs=True, rib_h=0.06, spine=True):
+RIBS = ((0.255, 0.050, 0.030), (0.565, 0.048, 0.028))   # (centre fraction from front, half width, flat-bottom half width), approx
+def section(rx, fx, hw_extra=0.0, ribs=True, rib_h=0.075, spine=True):
     """Cross-section (u along depth, z across width). u=-hw rear, +hw front. Rounded corners, two wide raised
     pressed ribs per side, stepped-out rear spine. Closed, non-self-intersecting loop."""
     hw = (fx - rx) / 2 + hw_extra
@@ -590,16 +591,17 @@ def section(rx, fx, hw_extra=0.0, ribs=True, rib_h=0.06, spine=True):
         z = wz
         ff = (hw - u) / depth          # 0 at front, 1 at rear
         if ribs:
-            for c, hwd in ((0.30, 0.12), (0.64, 0.12)):
-                d = abs(ff - c) / hwd
-                if d < 1.0:
-                    z -= rib_h * 0.5 * (1 + math.cos(math.pi * d))
+            # crisp pressed channels: flat bottom, short steep walls (traced from sf_upright.png)
+            for c, hwd, fl in RIBS:
+                d = abs(ff - c)
+                if d < hwd:
+                    z -= rib_h if d < fl else rib_h * (hwd - d) / (hwd - fl)
         if spine and 0.87 < ff < 0.975:
             e = min(ff - 0.87, 0.975 - ff) / 0.02
             z += 0.03 * min(1.0, e)
         return z
     side = []
-    N = 40
+    N = 150
     u0, u1 = -hw + wz, hw - wz
     for i in range(N + 1):
         u = u0 + (u1 - u0) * i / N
@@ -710,10 +712,10 @@ def build_mag3(variant):
     body = join([body, lip_r])
     # lips curl inward: add thin ledges at top inside edges
     for sz in (-1, 1):
-        z0, z1 = sorted([sz * (W / 2 - wall - 0.035), sz * (W / 2 - wall + 0.01)])
-        lg = box('lip', rx + 0.11, 0.55, TOP - 0.07, TOP + 0.0, z0, z1)
+        z0, z1 = sorted([sz * (W / 2 - wall - 0.11), sz * (W / 2 - wall + 0.01)])
+        lg = box('lip', rx + 0.11, 0.55, TOP - 0.10, TOP + 0.0, z0, z1)
         body = join([body, lg])
-        lg = box('lipf', 0.55, fx - 0.11, TOP - 0.07, TOP, z0, z1)
+        lg = box('lipf', 0.55, fx - 0.11, TOP - 0.10, TOP, z0, z1)
         body = join([body, lg])
     # mag-catch slot on left side (-z), upper body, toward the rear (photo: slot right of centre)
     slot = box('slot', -0.62, -0.30, TOP - 1.15, TOP - 0.86, -W / 2 - 0.1, -W / 2 + 0.035)
@@ -721,13 +723,21 @@ def build_mag3(variant):
     clean(body); finish_normals(body, 40); setm(body, body_m)
     parts.append(body)
 
-    # ---- follower
-    fr0, ff0 = rx + 0.13, fx - 0.13
-    top_f = TOP - 0.02
-    fol = prism('fol', [(fr0, TOP - 0.7), (ff0, TOP - 0.7), (ff0, TOP - 0.20), (ff0 - 0.35, TOP - 0.12),
-                        (fr0 + 0.45, TOP - 0.005), (fr0, TOP - 0.06)], -0.29, 0.29)
-    ridge = box('ridge', fr0 + 0.55, ff0 - 0.40, TOP - 0.12, TOP + 0.0, -0.13, 0.13)
-    fol = join([fol, ridge])
+    # ---- follower: base platform between the lips + tall shaped central ridge (DuraMag: stepped ridge with a notch, approx)
+    fr0, ff0 = rx + 0.15, fx - 0.15
+    fol = prism('fol', [(fr0, TOP - 0.75), (ff0, TOP - 0.75), (ff0, TOP - 0.17), (fr0, TOP - 0.15)], -0.27, 0.27)
+    if variant == 'duramag':
+        # raised ridge along the length, front portion taller, transverse notch in the middle, rear slope
+        ridge = prism('ridge', [(fr0 + 0.25, TOP - 0.16), (ff0 - 0.12, TOP - 0.16), (ff0 - 0.12, TOP + 0.03),
+                                (ff0 - 0.55, TOP + 0.05), (fr0 + 0.25, TOP - 0.04)], -0.13, 0.13)
+        ridge = join([ridge])
+        notch = box('notch', fr0 + 0.95, fr0 + 1.15, TOP - 0.07, TOP + 0.2, -0.2, 0.2)
+        boolean(ridge, notch)
+        fol = join([fol, ridge])
+    else:
+        ridge = prism('ridge', [(fr0 + 0.30, TOP - 0.16), (ff0 - 0.15, TOP - 0.16), (ff0 - 0.15, TOP - 0.02),
+                                (fr0 + 0.55, TOP - 0.04), (fr0 + 0.30, TOP - 0.08)], -0.13, 0.13)
+        fol = join([fol, ridge])
     clean(fol); finish_normals(fol, 40); setm(fol, fol_m)
     parts.append(fol)
 
@@ -749,6 +759,10 @@ def build_mag3(variant):
     parts.append(fp)
 
     # export
+    VSCALE = 1.147
+    for o in parts:
+        for v in o.data.vertices:
+            v.co.z = TOP + (v.co.z - TOP) * VSCALE
     path = os.path.join(OUT, f'mags_{variant}.glb')
     export_glb(path, parts)
     pts = [o.matrix_world @ Vector(cn) for o in parts for cn in o.bound_box]
