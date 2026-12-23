@@ -23,6 +23,7 @@ VIEWS = {
     },
     'optics_aems': {
         'fr34':    Vector(( 1.9, -2.1,  1.15)),
+        'fl34':    Vector(( 1.9,  2.1,  1.15)),   # front-left 3/4, buttons side, lens at right
         'left':    Vector(( 0.0,  3.0,  0.04)),
         'rl34':    Vector((-1.9,  2.1,  1.05)),
         'rr34':    Vector((-1.9, -2.1,  1.05)),
@@ -56,12 +57,14 @@ def render_glb(glb_path, prefix, views):
     scene.eevee.taa_render_samples = 48
     scene.render.resolution_x = 900
     scene.render.resolution_y = 760
-    scene.view_settings.view_transform = 'Standard'
-    scene.view_settings.exposure = -0.55
+    scene.render.film_transparent = True
+    scene.view_settings.view_transform = 'AgX'
+    scene.view_settings.look = 'AgX - Punchy'
+    scene.view_settings.exposure = 0.0
     world = bpy.data.worlds.new('W'); scene.world = world; world.use_nodes = True
     bg = world.node_tree.nodes.get('Background')
     bg.inputs[0].default_value = (0.90, 0.91, 0.93, 1.0)
-    bg.inputs[1].default_value = 0.55
+    bg.inputs[1].default_value = 0.40
 
     def add_light(name, loc, energy, size):
         ld = bpy.data.lights.new(name, 'AREA'); ld.energy = energy; ld.size = size
@@ -69,10 +72,11 @@ def render_glb(glb_path, prefix, views):
         lo.location = ctr + Vector(loc) * span
         lo.rotation_euler = (ctr - lo.location).to_track_quat('-Z', 'Y').to_euler()
 
-    add_light('Key1', ( 1.4,  2.2,  2.4), 260.0 * span * span, 1.6 * span)
-    add_light('Key2', ( 1.4, -2.2,  2.4), 260.0 * span * span, 1.6 * span)
-    add_light('Fill', (-2.0,  0.0,  1.2), 120.0 * span * span, 3.0 * span)
-    add_light('Rim',  (-0.5,  0.0,  3.0), 160.0 * span * span, 1.2 * span)
+    # softer, larger lights: no hard white streaks on satin near-black
+    add_light('Key1', ( 1.4,  2.2,  2.4), 150.0 * span * span, 3.2 * span)
+    add_light('Key2', ( 1.4, -2.2,  2.4), 150.0 * span * span, 3.2 * span)
+    add_light('Fill', (-2.0,  0.0,  1.2), 80.0 * span * span, 4.0 * span)
+    add_light('Rim',  (-0.5,  0.0,  3.0), 70.0 * span * span, 3.0 * span)
 
     cd = bpy.data.cameras.new('Cam'); cd.type = 'ORTHO'
     cam = bpy.data.objects.new('Cam', cd); scene.collection.objects.link(cam); scene.camera = cam
@@ -83,7 +87,7 @@ def render_glb(glb_path, prefix, views):
                 for m in o.data.materials:
                     m['_bc'] = list(m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)
                     m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.16, 0.165, 0.175, 1)
-            scene.view_settings.exposure = -0.9
+            scene.view_settings.exposure = -0.3
         cam.location = ctr + vdir.normalized() * (span * 3.5)
         cam.rotation_euler = (ctr - cam.location).to_track_quat('-Z', 'Y').to_euler()
         bpy.context.view_layer.update()
@@ -102,7 +106,7 @@ def render_glb(glb_path, prefix, views):
             for o in obs:
                 for m in o.data.materials:
                     if '_bc' in m: m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = m['_bc']
-            scene.view_settings.exposure = -0.55
+            scene.view_settings.exposure = 0.0
 
 for key, views in VIEWS.items():
     if TARGETS is not None and key not in TARGETS:
