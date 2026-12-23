@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T20:51:50Z",
+ "generatedAt": "2026-12-23T13:10:42Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -1359,6 +1359,12 @@
    "misses": {},
    "mpn": null
   },
+  "cloud-rein3": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
   "criterion-core-16": {
    "cands": [],
    "discoveredAt": null,
@@ -1404,6 +1410,12 @@
    },
    "mpn": "SMS762"
   },
+  "duramag-30": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "3023001178CPD"
+  },
   "eotech-exps2-0": {
    "cands": [],
    "discoveredAt": null,
@@ -1415,6 +1427,18 @@
    "discoveredAt": null,
    "misses": {},
    "mpn": "EXPS3-0"
+  },
+  "eotech-g33": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "G33.STS"
+  },
+  "eotech-g45": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "G45.STS"
   },
   "fcd-sf50q": {
    "cands": [],
@@ -1526,6 +1550,12 @@
    },
    "mpn": "510C-SPACER"
   },
+  "holosun-aems": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "AEMS-211301"
+  },
   "holosun-he510c-gr": {
    "cands": [
     {
@@ -1544,6 +1574,12 @@
     "sportsmans": "2026-12-11"
    },
    "mpn": "HE510C-GR"
+  },
+  "holosun-iris3": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "IRIS-GR3"
   },
   "holosun-le221-gr": {
    "cands": [],
@@ -2311,11 +2347,47 @@
    },
    "mpn": "MAG470"
   },
+  "modlite-plhv2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "nightforce-atacr-18": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "C653"
+  },
+  "nightforce-nx8": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "C654"
+  },
   "ocl-polonium-k": {
    "cands": [],
    "discoveredAt": null,
    "misses": {},
    "mpn": "OCL-POL556K-PARENT"
+  },
+  "okay-surefeed-30": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "OK483-BLK-P"
+  },
+  "pa-slx-1x-microprism": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "PA-SLX-1XMP-CYCLOPS"
+  },
+  "pa-slx-3x-microprism": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "PA-SLX-3XMP-RAPTOR-5YP"
   },
   "pmag-d60": {
    "cands": [
@@ -2667,6 +2739,12 @@
    "misses": {},
    "mpn": null
   },
+  "sf-m340dft-pro": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
   "sf-m600df": {
    "cands": [],
    "discoveredAt": null,
@@ -2791,6 +2869,12 @@
    },
    "mpn": "XM07"
   },
+  "sig-romeo4t-pro": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "SOR44101"
+  },
   "sig-romeo5": {
    "cands": [],
    "discoveredAt": null,
@@ -2836,6 +2920,12 @@
    "discoveredAt": null,
    "misses": {},
    "mpn": "TA31F"
+  },
+  "trijicon-credo-16": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": "CR624-C-2900015"
   },
   "unity-axon": {
    "cands": [],
