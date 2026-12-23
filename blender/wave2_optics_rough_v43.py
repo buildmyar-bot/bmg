@@ -508,6 +508,177 @@ def build_slx3x():
     save_part('optics_slx3x.glb', parts)
 
 
+
+# ==============================================================================
+# SHARED LPVO HELPER (axis at y=0, z=0; x=0 at midpoint: -L/2 rear, +L/2 front)
+# No scope mount included (app mounts LPVOs at spec.height and draws mount separately).
+# ==============================================================================
+def add_throw_lever(parts, ms, x_pos, r_base, ang_deg, length=0.46, r_shaft=0.075, r_tip=0.095, name='ptl'):
+    """Add a cylindrical Power Throw Lever / repositionable fin radiating from (x_pos, 0, 0) at angle ang_deg (0=+y, 90=+z)."""
+    a = math.radians(ang_deg)
+    dy, dz = math.cos(a), math.sin(a)
+    ax = (0.0, dy, dz)
+    # Base collar
+    c0 = (x_pos, dy * (r_base + 0.04), dz * (r_base + 0.04))
+    parts.append(fin(cyl(f'{name}_base', c0, ax, r_shaft * 1.35, 0.14, 16), ms['anoBlack2'], 0.015, 1))
+    # Main shaft
+    c1 = (x_pos, dy * (r_base + length * 0.5), dz * (r_base + length * 0.5))
+    parts.append(fin(cyl(f'{name}_shaft', c1, ax, r_shaft, length, 16), ms['anoBlack'], 0.015, 1))
+    # Knurled/flared tip
+    c2 = (x_pos, dy * (r_base + length), dz * (r_base + length))
+    parts.append(fin(cyl(f'{name}_tip', c2, ax, r_tip, 0.14, 16), ms['knurlBlack'], 0.02, 1))
+
+
+# ==============================================================================
+# 7. TRIJICON CREDO 1-6x24 (optics_credo16.glb — bare LPVO, axis at y=0)
+# Published: 10.9" L (-5.45..+5.45), 30mm tube (r=0.591"), 24mm straight obj, 2.8" W, 2.0" H
+# ==============================================================================
+def build_credo16():
+    reset(); ms = make_mats(); parts = []
+    L = 10.9; xf = L / 2.0; xr = -L / 2.0
+    rT = 30.0 / 25.4 / 2.0   # 0.591"
+    rE = 0.87                # ~1.74" ocular OD (approx from credo16_1.jpg)
+    xc = 0.75                # turret saddle center
+
+    prof = [
+        (xf - 0.36, 0.0), (xf - 0.36, 0.47), (xf, 0.47), (xf, rT + 0.01),
+        (xf - 0.08, rT + 0.02), (xf - 0.55, rT + 0.02), (xf - 0.60, rT),
+        (-1.82, rT),
+        (-2.10, rE - 0.03), (-2.94, rE - 0.03),
+        (-3.02, rE - 0.07), (-4.78, rE - 0.07),
+        (-4.84, rE - 0.02), (-5.36, rE - 0.02), (xr, rE - 0.08),
+        (xr, 0.62), (xr + 0.28, 0.62), (xr + 0.28, 0.0)
+    ]
+    parts.append(fin(lathe_x_at('credo_body', prof, 0.0, 0.0, 44), ms['anoBlack']))
+    parts.append(fin(cyl('credo_obj_lens', (xf - 0.34, 0, 0), 'x', 0.46, 0.03, 28), ms['lensCoat']))
+    parts.append(fin(cyl('credo_ocu_lens', (xr + 0.26, 0, 0), 'x', 0.61, 0.03, 28), ms['glass']))
+
+    parts.append(fin(lathe_x_at('credo_mag', [(-2.10, rE - 0.06), (-2.16, rE + 0.02), (-2.90, rE + 0.02), (-2.96, rE - 0.06)], 0, 0, 40), ms['serrBlack']))
+    parts.append(fin(lathe_x_at('credo_diop', [(-4.84, rE - 0.06), (-4.88, rE), (-5.34, rE), (-5.38, rE - 0.06)], 0, 0, 40), ms['knurlBlack']))
+    add_throw_lever(parts, ms, -2.52, rE, -30.0, length=0.36, r_shaft=0.07, r_tip=0.085, name='credo_ptl')
+
+    # Sleeker rounded turret saddle matching credo16_1.jpg
+    saddle = loft_x('credo_saddle', [
+        (xc + 0.66, chamfer_oct_sec(rT + 0.03, rT + 0.03, 0.26)),
+        (xc + 0.50, chamfer_oct_sec(rT + 0.13, rT + 0.13, 0.26)),
+        (xc - 0.50, chamfer_oct_sec(rT + 0.13, rT + 0.13, 0.26)),
+        (xc - 0.66, chamfer_oct_sec(rT + 0.03, rT + 0.03, 0.26)),
+    ])
+    parts.append(fin(saddle, ms['anoBlack'], 0.0, 1))
+
+    # Proportional low-capped turrets standing cleanly proud of the 30mm saddle (matching credo16_1.jpg!)
+    parts.append(fin(cyl('credo_el_neck', (xc, rT + 0.18, 0.0), 'y', 0.52, 0.16, 28), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(cyl('credo_el_cap',  (xc, rT + 0.42, 0.0), 'y', 0.60, 0.40, 32), ms['knurlBlack'], 0.035, 1))
+    parts.append(fin(cyl('credo_wd_neck', (xc, 0.0, rT + 0.18), 'z', 0.52, 0.16, 28), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(cyl('credo_wd_cap',  (xc, 0.0, rT + 0.42), 'z', 0.60, 0.40, 32), ms['knurlBlack'], 0.035, 1))
+    parts.append(fin(cyl('credo_il_neck', (xc, 0.0, -(rT + 0.22)), 'z', 0.50, 0.22, 28), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(cyl('credo_il_cap',  (xc, 0.0, -(rT + 0.46)), 'z', 0.62, 0.28, 32), ms['serrBlack'], 0.035, 1))
+
+    save_part('optics_credo16.glb', parts)
+
+
+def build_nx8():
+    reset(); ms = make_mats(); parts = []
+    L = 8.7; xf = L / 2.0; xr = -L / 2.0
+    rT = 30.0 / 25.4 / 2.0   # 0.591"
+    rE = 0.855               # ~1.71" ocular OD (approx from nx8_1.png)
+    xc = 0.68                # turret saddle center
+
+    prof = [
+        (xf - 0.34, 0.0), (xf - 0.34, 0.47), (xf, 0.47), (xf, rT + 0.01),
+        (xf - 0.06, rT + 0.02), (xf - 0.44, rT + 0.02), (xf - 0.48, rT),
+        (-1.60, rT),
+        (-1.88, rE - 0.03), (-2.68, rE - 0.03),
+        (-2.76, rE - 0.07), (-3.85, rE - 0.07),
+        (-3.90, rE - 0.02), (-4.28, rE - 0.02), (xr, rE - 0.08),
+        (xr, 0.60), (xr + 0.26, 0.60), (xr + 0.26, 0.0)
+    ]
+    parts.append(fin(lathe_x_at('nx8_body', prof, 0.0, 0.0, 44), ms['anoBlack']))
+    parts.append(fin(cyl('nx8_obj_lens', (xf - 0.32, 0, 0), 'x', 0.46, 0.03, 28), ms['lensCoat']))
+    parts.append(fin(cyl('nx8_ocu_lens', (xr + 0.24, 0, 0), 'x', 0.59, 0.03, 28), ms['glass']))
+
+    parts.append(fin(lathe_x_at('nx8_mag', [(-1.88, rE - 0.06), (-1.94, rE + 0.02), (-2.64, rE + 0.02), (-2.70, rE - 0.06)], 0, 0, 40), ms['serrBlack']))
+    parts.append(fin(lathe_x_at('nx8_diop', [(-3.90, rE - 0.06), (-3.94, rE + 0.01), (-4.26, rE + 0.01), (-4.30, rE - 0.06)], 0, 0, 40), ms['knurlBlack']))
+
+    # Prominent PTL angled at -125 deg (down-left, visible in nx8_1.png!)
+    add_throw_lever(parts, ms, -2.28, rE + 0.01, -125.0, length=0.50, r_shaft=0.08, r_tip=0.105, name='nx8_ptl')
+
+    # Compact chamfered Nightforce turret saddle so tall turrets dominate silhouette
+    saddle = loft_x('nx8_saddle', [
+        (xc + 0.70, chamfer_oct_sec(rT + 0.04, rT + 0.04, 0.26)),
+        (xc + 0.54, chamfer_oct_sec(rT + 0.14, rT + 0.14, 0.26)),
+        (xc - 0.54, chamfer_oct_sec(rT + 0.14, rT + 0.14, 0.26)),
+        (xc - 0.70, chamfer_oct_sec(rT + 0.04, rT + 0.04, 0.26)),
+    ])
+    parts.append(fin(saddle, ms['anoBlack'], 0.0, 1))
+
+    # TALL EXPOSED ZeroStop elevation turret (dominant NX8 1-8x24 F1 silhouette!)
+    parts.append(fin(cyl('nx8_el_neck', (xc, rT + 0.26, 0.0), 'y', 0.52, 0.24, 32), ms['anoBlack2'], 0.02, 1))
+    parts.append(fin(cyl('nx8_el_drum', (xc, rT + 0.68, 0.0), 'y', 0.66, 0.64, 36), ms['knurlBlack'], 0.04, 1))
+    parts.append(fin(cyl('nx8_el_top',  (xc, rT + 1.02, 0.0), 'y', 0.54, 0.08, 32), ms['anoBlack2'], 0.02, 1))
+
+    # Right-side windage drum
+    parts.append(fin(cyl('nx8_wd_neck', (xc, 0.0, rT + 0.22), 'z', 0.50, 0.20, 28), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(cyl('nx8_wd_cap',  (xc, 0.0, rT + 0.50), 'z', 0.62, 0.42, 32), ms['knurlBlack'], 0.035, 1))
+
+    # Prominent left-side illumination dial + stepped NF cap (matching nx8_1.png!)
+    parts.append(fin(cyl('nx8_il_neck', (xc, 0.0, -(rT + 0.24)), 'z', 0.52, 0.24, 28), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(cyl('nx8_il_dial', (xc, 0.0, -(rT + 0.50)), 'z', 0.66, 0.30, 32), ms['serrBlack'], 0.035, 1))
+    parts.append(fin(cyl('nx8_il_cap',  (xc, 0.0, -(rT + 0.68)), 'z', 0.52, 0.12, 28), ms['anoBlack2'], 0.025, 1))
+
+    save_part('optics_nx8.glb', parts)
+
+
+def build_atacr18():
+    reset(); ms = make_mats(); parts = []
+    L = 10.1; xf = L / 2.0; xr = -L / 2.0
+    rT = 34.0 / 25.4 / 2.0   # 0.669" (34mm stout tube!)
+    rE = 0.915               # ~1.83" ocular OD (approx from atacr18_1.png)
+    xc = 0.72                # turret saddle center
+
+    prof = [
+        (xf - 0.38, 0.0), (xf - 0.38, 0.52), (xf, 0.52), (xf, rT + 0.01),
+        (xf - 0.06, rT + 0.02), (xf - 0.48, rT + 0.02), (xf - 0.52, rT),
+        (-1.66, rT),
+        (-1.96, rE - 0.03), (-2.88, rE - 0.03),
+        (-2.96, rE - 0.07), (-4.52, rE - 0.07),
+        (-4.58, rE - 0.02), (-4.98, rE - 0.02), (xr, rE - 0.08),
+        (xr, 0.64), (xr + 0.28, 0.64), (xr + 0.28, 0.0)
+    ]
+    parts.append(fin(lathe_x_at('atacr_body', prof, 0.0, 0.0, 44), ms['anoBlack']))
+    parts.append(fin(cyl('atacr_obj_lens', (xf - 0.36, 0, 0), 'x', 0.51, 0.03, 28), ms['lensCoat']))
+    parts.append(fin(cyl('atacr_ocu_lens', (xr + 0.26, 0, 0), 'x', 0.63, 0.03, 28), ms['glass']))
+
+    parts.append(fin(lathe_x_at('atacr_mag', [(-1.96, rE - 0.06), (-2.02, rE + 0.02), (-2.82, rE + 0.02), (-2.88, rE - 0.06)], 0, 0, 40), ms['serrBlack']))
+    parts.append(fin(lathe_x_at('atacr_diop', [(-4.58, rE - 0.05), (-4.62, rE + 0.01), (-4.96, rE + 0.01), (-5.00, rE - 0.05)], 0, 0, 40), ms['knurlBlack']))
+
+    # Integrated PTL angled at -125 deg (down-left, visible in atacr18_1.png!)
+    add_throw_lever(parts, ms, -2.42, rE + 0.01, -125.0, length=0.46, r_shaft=0.08, r_tip=0.105, name='atacr_ptl')
+
+    # Heavy 34mm saddle
+    saddle = loft_x('atacr_saddle', [
+        (xc + 0.78, chamfer_oct_sec(rT + 0.04, rT + 0.04, 0.28)),
+        (xc + 0.60, chamfer_oct_sec(rT + 0.16, rT + 0.16, 0.28)),
+        (xc - 0.60, chamfer_oct_sec(rT + 0.16, rT + 0.16, 0.28)),
+        (xc - 0.78, chamfer_oct_sec(rT + 0.04, rT + 0.04, 0.28)),
+    ])
+    parts.append(fin(saddle, ms['anoBlack'], 0.0, 1))
+
+    # WIDE HEAVY CAPPED elevation & windage turrets (signature ATACR 1-8 silhouette!)
+    parts.append(fin(cyl('atacr_el_neck', (xc, rT + 0.20, 0.0), 'y', 0.64, 0.18, 32), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(cyl('atacr_el_cap',  (xc, rT + 0.52, 0.0), 'y', 0.76, 0.48, 36), ms['knurlBlack'], 0.045, 1))
+
+    parts.append(fin(cyl('atacr_wd_neck', (xc, 0.0, rT + 0.20), 'z', 0.64, 0.18, 32), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(cyl('atacr_wd_cap',  (xc, 0.0, rT + 0.52), 'z', 0.76, 0.48, 36), ms['knurlBlack'], 0.045, 1))
+
+    # Chunky left-side illumination dial + stepped NF cap (matching atacr18_1.png!)
+    parts.append(fin(cyl('atacr_il_neck', (xc, 0.0, -(rT + 0.24)), 'z', 0.58, 0.22, 28), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(cyl('atacr_il_dial', (xc, 0.0, -(rT + 0.50)), 'z', 0.72, 0.30, 32), ms['serrBlack'], 0.035, 1))
+    parts.append(fin(cyl('atacr_il_cap',  (xc, 0.0, -(rT + 0.68)), 'z', 0.56, 0.12, 28), ms['anoBlack2'], 0.025, 1))
+
+    save_part('optics_atacr18.glb', parts)
+
+
 BUILDERS = {
     'optics_g33': build_g33,
     'optics_g45': build_g45,
@@ -515,6 +686,9 @@ BUILDERS = {
     'optics_romeo4t': build_romeo4t,
     'optics_slx1x': build_slx1x,
     'optics_slx3x': build_slx3x,
+    'optics_credo16': build_credo16,
+    'optics_nx8': build_nx8,
+    'optics_atacr18': build_atacr18,
 }
 
 if __name__ == '__main__':
