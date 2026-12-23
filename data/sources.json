@@ -5729,6 +5729,437 @@
      "url": "https://www.silencercentral.com/products/otter-creek-polonium-k"
     }
    ]
+  },
+  "eotech-g33": {
+   "url": "https://www.eotechinc.com/products/eotech-magnifier-g33",
+   "links": [
+    {
+     "retailer": "EOTech",
+     "url": "https://www.eotechinc.com/products/eotech-magnifier-g33"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/eotech-g33-sts-3x-magnifier-w-switch-to-side-mount/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/eotech-g33-3x-magnifier-with-switch-to-side-quick-detach-mount"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/eotech-g33-3x-magnifier/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/eotech-g33-3x-magnifier-sts-mount/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/eotech-g33-sts-3x-magnifier-quick-disconnect-sts-mount/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/eotech-g33-3x-magnifier/p/1294943"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/eotech-g33-gen-iii-magnifier-w-sts-mount-black-g33-sts"
+    }
+   ]
+  },
+  "eotech-g45": {
+   "url": "https://www.eotechinc.com/products/eotech-magnifier-g45",
+   "links": [
+    {
+     "retailer": "EOTech",
+     "url": "https://www.eotechinc.com/products/eotech-magnifier-g45"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/eotech-g45-compact-5x-magnifier-sts-mount-matte-black/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/eotech-g45-5x-mini-magnifier-with-switch-to-side-mount"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/eotech-g45-5x-magnifier/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/eotech-5-power-magnifier-w-quick-disconnect-switch-to-side-sts-mount-black/"
+    },
+    {
+     "retailer": "Big Tex Ordnance",
+     "url": "https://www.bigtexordnance.com/product/eotech-magnifier-g45-with-qd-flip-mount-black/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/eotech-g45-5x-magnifier-w-mount/p/1734570"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/eotech-g45-5x-magnifier/"
+    },
+    {
+     "retailer": "Arax Systems",
+     "url": "https://www.araxsystemsllc.com/product/eotech-g45-magnifier-5x-sts/"
+    }
+   ]
+  },
+  "pa-slx-1x-microprism": {
+   "url": "https://www.primaryarms.com/primary-arms-slx-1x-microprism-with-red-illuminated-acss-cyclops-gen-2-reticle",
+   "links": [
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/primary-arms-slx-1x-microprism-with-red-illuminated-acss-cyclops-gen-2-reticle"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/primary-arms-slx-1x-microprism-with-red-illuminated-acss-cyclops-gen-ii-reticle/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/primary-arms-slx-microprism-1x-red-dot-acss-cyclops-gen-2/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/primary-arms-slx-1x-microprism-red-dot-css-cyclops-gen-2/p/1730444"
+    },
+    {
+     "retailer": "R1 Tactical",
+     "url": "https://redcon1tactical.com/primary-arms-slx-1x-microprism-with-red-illuminated-acss-cyclops-gen-2-reticle.html"
+    }
+   ]
+  },
+  "pa-slx-3x-microprism": {
+   "url": "https://www.primaryarms.com/primary-arms-slx-3x-microprism-with-red-illuminated-acss-raptor-556-308-reticle-yard",
+   "links": [
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/primary-arms-slx-3x-microprism-with-red-illuminated-acss-raptor-556-308-reticle-yard"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/primary-arms-slx-3x-microprism-with-red-illuminated-acss-raptor-5-56-308-reticle-yard/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/primary-arms-slx-3x-microprism-scope-red-illuminated-acss-raptor-reticle-5-56-308-yard/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/primary-arms-slx-microprism-3x-red-dot-sight/p/1759344"
+    },
+    {
+     "retailer": "Arax Systems",
+     "url": "https://www.araxsystemsllc.com/product/primary-arms-slx-3x-prism-sight-710036/"
+    }
+   ]
+  },
+  "holosun-aems": {
+   "url": "https://www.bauer-precision.com/holosun-aems-lower-1-3-red-multi-reticle-shake-awake/",
+   "links": [
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/holosun-aems-lower-1-3-red-multi-reticle-shake-awake/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/holosun-aems-red-multi-reticle-2-moa-dot-65-moa-circle/"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/holosun-aems-211301-multi-reticle-red-dot-enclosed-sight/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/holosun-aems-211301-aems-black-anodized-1x-2-65-moa-illuminated-red-circle-w-center-dot-reticle-features-lower-1-3-co-witness-mount/"
+    },
+    {
+     "retailer": "ABC Sportz",
+     "url": "https://abcsportz.com/holosun-technologies-aems-211301-h-sun-aems-red-multi-ret-solar-sight/"
+    },
+    {
+     "retailer": "Rifle Supply",
+     "url": "https://riflesupply.com/Holosun-AEMS-Red-Multi-Reticle-System-2MOA-Dot-With-65MOA-Circle-Lower-13-Mount-Black-AEMS-211301_p_6205.html"
+    }
+   ]
+  },
+  "sig-romeo4t-pro": {
+   "url": "https://www.primaryarms.com/sig-sauer-romeo-4t-pro-red-dot-sight-quad-reticle",
+   "links": [
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/sig-sauer-romeo-4t-pro-red-dot-sight-quad-reticle"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/sig-sauer-romeo4t-pro-red-dot"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/sig-sauer-romeo-4t-pro-black/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/sig-sauer-romeo4t-pro-1x-20mm-red-dot-quad-ballistic-circle-dot/p/1814310"
+    },
+    {
+     "retailer": "Bud's Gun Shop",
+     "url": "https://www.budsgunshop.com/product_info.php/products_id/167904/sig+sauer+electro-optics+sor44101+romeo4t+pro+black+1x20mm+2+moa+red+quad+ballistic+circle+dot+reticle"
+    }
+   ]
+  },
+  "trijicon-credo-16": {
+   "url": "https://www.trijicon.com/products/details/cr624-c-2900015",
+   "links": [
+    {
+     "retailer": "Trijicon",
+     "url": "https://www.trijicon.com/products/details/cr624-c-2900015"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/350375/cr624c2900015/trijicon-trijicon-credo-1-6x24-blk-30mm-bdc-red"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/trijicon-credo-1-6x24-red-55gr-223-bdc-sfp-scope/p/1662091"
+    },
+    {
+     "retailer": "Sportsmen's Outpost",
+     "url": "https://sportsmensoutpost.com/p/trijicon-credo-1-6x24mm-30mm-moa/2900015/"
+    },
+    {
+     "retailer": "Patriot Defense Gear",
+     "url": "https://patriotdefensegear.com/trijicon-credo-1-6x24-second-focal-plane-sfp-riflescope-w-red-bdc-segmented-circle-223-55gr-30mm-tube-matte-black-low-capped-adjusters/"
+    },
+    {
+     "retailer": "Arax Systems",
+     "url": "https://www.araxsystemsllc.com/product/trijicon-credo-1-6x24mm-sfp-scope-red-bdc-segmented/"
+    },
+    {
+     "retailer": "Gunprime",
+     "url": "https://gunprime.com/products/trijicon-credo-1-6x24-2nd-focal-plane-red-bdc-segmented-circle-223-55gr-30mm-tube-cr624c2900015"
+    },
+    {
+     "retailer": "The Range at Austin",
+     "url": "https://therangeaustin.com/shop1/trijicon-credo-1-6x24mm-second-focal-plane-riflescope-bdc-223-55gr-red-led-reticle/"
+    }
+   ]
+  },
+  "nightforce-nx8": {
+   "url": "https://www.primaryarms.com/nightforce-nx8-1-8x24mm-ffp-rifle-scope-fc-dmx-reticle",
+   "links": [
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/nightforce-nx8-1-8x24mm-ffp-rifle-scope-fc-dmx-reticle"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/nightforce-nx8-1-8x24mm-ffp-rifle-scope-fc-dmx-reticle/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/nightforce-nx8-1-8x24-f1-fc-dmx/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/nightforce-optics-nx8-1-8x24mm-f1-capped-e-w-2-mil-radian-ptl-fc-dmx/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/nightforce-nx8-f1-1-8x-24mm-illuminated-black-rifle-scope-fc-dmx/p/1783065"
+    },
+    {
+     "retailer": "Charlie's Custom Clones",
+     "url": "https://charliescustomclones.com/nightforce-nx8-1-8x24mm-f1-capped-milrad-illuminated-ptl-fc-dmx-black-c654/"
+    }
+   ]
+  },
+  "nightforce-atacr-18": {
+   "url": "https://www.bauer-precision.com/nightforce-atacr-1-8x24mm-f1-capped-illuminated-riflescope-fc-dmx-reticle/",
+   "links": [
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/nightforce-atacr-1-8x24mm-f1-capped-illuminated-riflescope-fc-dmx-reticle/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/nightforce-atacr-1-8x24mm-ffp-rifle-scope-fc-dmx-reticle/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/nightforce-atacr-1-8x24-f1-mil-nvd-ptl-fc-dmx-c653/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/nightforce-atacr-1-8x24mm-f1-dmx-reticle/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/nightforce-atacr-1-8x-24mm-rifle-scope-fc-dmx/p/1735503"
+    },
+    {
+     "retailer": "Badlands Munitions",
+     "url": "https://badlandsmunitionsco.com/product/nightforce-atacr-1-8x24-f1-1-mil-radian-nvd-ptl-fc-dmx-riflescope-c653/"
+    }
+   ]
+  },
+  "cloud-rein3": {
+   "url": "https://www.bauer-precision.com/cloud-defense-rein-3-0-complete-kit-black/",
+   "links": [
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/cloud-defense-rein-3-0-complete-kit-black/"
+    },
+    {
+     "retailer": "Rifle Supply",
+     "url": "https://riflesupply.com/cld-def-rein-3-0-complete-kit-blk/"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/cloud-defensive-rein-gen-3-high-output-weapon-light/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/weapon-lights/cloud-defensive-rein-30-complete-weapon-light-kit-black/p/1808408"
+    },
+    {
+     "retailer": "ACME Machine",
+     "url": "https://acmemachine.com/lights/cloud-defensive-rein-3-0-complete-kit-black/"
+    }
+   ]
+  },
+  "modlite-plhv2": {
+   "url": "https://www.atomicdefense.com/products/merge-plhv2-18650-wml-packages",
+   "links": [
+    {
+     "retailer": "Atomic Defense",
+     "url": "https://www.atomicdefense.com/products/merge-plhv2-18650-wml-packages"
+    },
+    {
+     "retailer": "Rifle Crafters",
+     "url": "https://riflecrafters.com/modlite-plhv2-18650-complete-light-package--black.html"
+    }
+   ]
+  },
+  "sf-m340dft-pro": {
+   "url": "https://www.surefire.com/m340dft-pro-turbo-mini-scout-light-pro/",
+   "links": [
+    {
+     "retailer": "SureFire",
+     "url": "https://www.surefire.com/m340dft-pro-turbo-mini-scout-light-pro/"
+    },
+    {
+     "retailer": "Freedom Trading",
+     "url": "https://freedomtrading.com/surefire-m340dft-pro-turbo-mini-scout-light-pro-black/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/surefire-m340dft-pro-turbo-scout-light-black/"
+    },
+    {
+     "retailer": "Rooftop Defense",
+     "url": "https://www.rooftopdefense.com/product/surefire-m340-dual-fuel-turbo-mini-scoutlight-weapon-light/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/surefire-m340df-dual-fuel-turbo-mini-scout-light-pro-weapon-light-550-lumens-black"
+    }
+   ]
+  },
+  "holosun-iris3": {
+   "url": "https://www.holosun.com/products/iris-gr3",
+   "links": [
+    {
+     "retailer": "Holosun",
+     "url": "https://www.holosun.com/products/iris-gr3"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/holosun-iris-3-ir-illuminator-green-ir-laser/"
+    },
+    {
+     "retailer": "Mile High Shooting",
+     "url": "https://www.milehighshooting.com/holosun-iris-3-green-ir/"
+    },
+    {
+     "retailer": "Primary Arms",
+     "url": "https://www.primaryarms.com/holosun-iris-gr3-vcsel-ir-illuminator-laser-with-green-laser"
+    },
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/holosun-iris-ir-green-laser-illuminator/"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/gun-sights-lasers/holosun-iris-gr3-laser-green-and-ir/p/1932670"
+    },
+    {
+     "retailer": "DNR Sports",
+     "url": "https://dnrsports.com/products/holosun-iris-gr3-weapon-laser-sight"
+    }
+   ]
+  },
+  "duramag-30": {
+   "url": "https://dura-mag.com/duramag-speed-ar-5-56-223-300blk-aluminum/",
+   "links": [
+    {
+     "retailer": "DuraMag",
+     "url": "https://dura-mag.com/duramag-speed-ar-5-56-223-300blk-aluminum/"
+    },
+    {
+     "retailer": "Bauer Precision",
+     "url": "https://www.bauer-precision.com/duramag-223-556-30rd-aluminum-black/"
+    },
+    {
+     "retailer": "AT3 Tactical",
+     "url": "https://www.at3tactical.com/products/duramag-speed-ar-15-30-round-aluminum-magazine-223-5-56-nato-orange-follower"
+    },
+    {
+     "retailer": "Right To Bear",
+     "url": "https://www.righttobear.com/duramag-speed-ar-15-30-round-aluminum-magazine-for-5-56-223-300-blk-orange-follower/"
+    },
+    {
+     "retailer": "Global Ordnance",
+     "url": "https://globalordnance.com/duramag-3023001178cpd-speed-30rd-223-rem300-blackout556x45mm-nato-for-ar-15-black-w-orange-follower-detachable/"
+    },
+    {
+     "retailer": "Bosque Outdoors",
+     "url": "https://bosqueoutdoors.com/duramag-3023001178cpd-speed-replacement-magazine-black-with-orange-follower-detachable-30rd-223-rem-300-blackout-5-56x45mm-nato-for-ar-15/"
+    }
+   ]
+  },
+  "okay-surefeed-30": {
+   "url": "https://ar15discounts.com/products/okay-industries-surefeed-ar-15-magazine-5-56-30rd-black/",
+   "links": [
+    {
+     "retailer": "AR15Discounts",
+     "url": "https://ar15discounts.com/products/okay-industries-surefeed-ar-15-magazine-5-56-30rd-black/"
+    },
+    {
+     "retailer": "Sportsman's Outdoor Superstore",
+     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/188392/ok483blkp/okay-industries-surefeed-5-56mm-30-round-ar15-magazine"
+    },
+    {
+     "retailer": "Tombstone Tactical",
+     "url": "https://tombstonetactical.com/product/surefeed-ar-15-30rd-magazine-223-5-56-black"
+    },
+    {
+     "retailer": "Limitless America",
+     "url": "https://limitlessamerica.com/okay-surefeed-ar-15-223-556-magazine-30-round-black/"
+    },
+    {
+     "retailer": "Ventura Munitions",
+     "url": "https://www.venturamunitions.com/okay-ind-surefeed-5-56nato-ar15-blk-30rd-magazine/"
+    },
+    {
+     "retailer": "Mi-Tac",
+     "url": "https://mi-tac.net/okay-industries-surefeed-ar-15-magazine-30rd-black/"
+    }
+   ]
   }
  }
 }

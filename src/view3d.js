@@ -129,6 +129,11 @@ function init3D(){
       if (mount?.spec.kind === 'riser' && mount.spec.fits.includes(optic.id)) m.position.y += mount.spec.adds;
     }
     if (slot === 'suppressor') { const dt = p.spec.mounts.includes('direct'), mz = part('muzzle'); m.position.set(muzzleX + (dt || !mz ? 0 : 0.3), 0, 0); }
+    if (slot === 'magnifier') {   // Wave 2: on the top rail directly behind the optic (optic origin = its center); rear BUIS sits at x 0.8
+      m.updateMatrixWorld(true); const mb = new THREE.Box3().setFromObject(m);
+      let rear = F.optX - 1.6; const om = optic ? modelOf('optic', optic) : null;
+      if (om) { om.updateMatrixWorld(true); rear = new THREE.Box3().setFromObject(om).min.x + F.optX; om.traverse(o => o.geometry?.dispose()); }
+      m.position.set(rear - 0.15 - mb.max.x, F.railTop, 0); }
     if (slot === 'buis') { m.position.set(0.8, F.railTop, 0); const fr = m.getObjectByName('front'); if (fr) fr.position.x = H.end - 0.7 - 0.8; }   // rear sight starts just ahead of the charging-handle latch
     if (slot === 'buisf') m.position.set(H.end - 0.7, H.top, 0);
     const lm = part('lightmount'), light = part('light'), lightX = lightPosX(F, H, light?.spec.len ?? 6);

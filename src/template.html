@@ -530,6 +530,7 @@ const PARTS = {
       {id:'bcg',      label:'Bolt carrier',   color:0x40a0c0, required:true,  section:'upper', internal:true},
       {id:'charging', label:'Charging handle',color:0xd06060, required:true,  section:'upper'},
       {id:'optic',    label:'Optic',          color:0x3a7bd5, required:false, section:'upper'},
+      {id:'magnifier',label:'Magnifier',      color:0x4f9bd5, required:false, section:'upper'},
       {id:'mount',    label:'Optic mount / riser', color:0x5a8fe0, required:false, section:'upper'},
       {id:'buis',     label:'Rear sight / BUIS set', color:0x7aa2c8, required:false, section:'upper'},
       {id:'buisf',    label:'Front sight',    color:0x6c94ba, required:false, section:'upper'},
@@ -1069,6 +1070,35 @@ const PARTS = {
         {id:'sig-romeo5', brand:'Sig Sauer', name:'ROMEO5 1x20mm 2 MOA Red Dot (M1913 Riser)', price:139.99,
          url:'https://www.bauer-precision.com/sig-sauer-romeo-5-red-dot-2-moa/', note:'MOTAC motion-activated 2 MOA red dot with 1.41" absolute-cowitness M1913 riser (SKU SOR52001), 5.1 oz. SigSauer.com blocks automated checks; tracked via retailers.',
          spec:{type:'reddot', height:1.41, mountIncluded:true}},
+        {id:'pa-slx-1x-microprism', brand:'Primary Arms', name:'SLx 1X MicroPrism (Red ACSS Cyclops Gen II, Black)', price:299.99,
+         url:'https://www.primaryarms.com/primary-arms-slx-1x-microprism-with-red-illuminated-acss-cyclops-gen-2-reticle', note:'SKU PA-SLX-1XMP-CYCLOPS (MPN 710034). Etched ACSS Cyclops reticle, 2.48" long, includes 8 mounting height options (absolute and lower-1/3). MSRP $299.99 from Primary Arms Optics; primaryarmsoptics.com blocks automated checks, tracked via retailers.',
+         spec:{type:'prism', mag:1, height:1.41, mountIncluded:true}},
+        {id:'pa-slx-3x-microprism', brand:'Primary Arms', name:'SLx 3X MicroPrism (Red ACSS Raptor 5.56/.308 Yard, Black)', price:399.99,
+         url:'https://www.primaryarms.com/primary-arms-slx-3x-microprism-with-red-illuminated-acss-raptor-556-308-reticle-yard', note:'SKU PA-SLX-3XMP-RAPTOR-5YP (MPN 710036). Fixed 3x prism, etched ACSS Raptor reticle, 2.95" long, 2.7" eye relief, includes mounting height options. MSRP $399.99 from Primary Arms Optics.',
+         spec:{type:'prism', mag:3, height:1.41, mountIncluded:true}},
+        {id:'holosun-aems', brand:'Holosun', name:'AEMS Red Multi-Reticle Enclosed Sight (Lower 1/3 Mount)', price:470.58, approx:true,
+         url:'https://www.bauer-precision.com/holosun-aems-lower-1-3-red-multi-reticle-shake-awake/', note:'Original AEMS, SKU AEMS-211301 (red 2 MOA dot + 65 MOA circle), 1.63" lower-1/3 mount. Holosun no longer lists the original AEMS (its AEMS pages now show AEMS-PRO-X2, AEMS-CORE-X2 and AEMS-EVO), and dealers show it out of stock. MSRP approx: $470.58 is Holosun's last listed MSRP for it (archived Dec 2025, per reddotsightreviews.com).',
+         spec:{type:'reflex', height:1.63, mountIncluded:true}},
+        {id:'sig-romeo4t-pro', brand:'Sig Sauer', name:'ROMEO4T-PRO 1x20mm Quad Ballistic Circle Dot (Black)', price:569.99,
+         url:'https://www.primaryarms.com/sig-sauer-romeo-4t-pro-red-dot-sight-quad-reticle', note:'SKU SOR44101 (black). Quad reticle, top buttons, T1/T2 footprint, 2 mounting heights in the box. MSRP $569.99 is Sig's current regular price on sigsauer.com (older Sig sell sheet listed $719.99). SigSauer.com blocks automated checks; tracked via retailers.',
+         spec:{type:'reddot', height:1.41, mountIncluded:true}},
+        {id:'trijicon-credo-16', brand:'Trijicon', name:'Credo 1-6x24 SFP LPVO (Red BDC Segmented Circle .223/55gr, 30mm)', price:1338.00,
+         url:'https://www.trijicon.com/products/details/cr624-c-2900015', note:'SKU CR624-C-2900015, matte black, low capped adjusters, 10.9" long, 18.9 oz. Ships without a mount: needs a 30mm scope mount. Trijicon.com shows the price but blocks automated checks; tracked via retailers.',
+         spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
+        {id:'nightforce-nx8', brand:'Nightforce', name:'NX8 1-8x24 F1 LPVO (FC-DMx Reticle, Capped, Black)', price:2000.00, approx:true,
+         url:'https://www.primaryarms.com/nightforce-nx8-1-8x24mm-ffp-rifle-scope-fc-dmx-reticle', note:'SKU C654 (30mm tube, 8.7" long, FFP). Ships without a mount: needs a 30mm scope mount. Nightforce does not publish MSRP online; approx MSRP from dealer listings (Primary Arms, Mile High, Sportsman's list $2,000).',
+         spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
+        {id:'nightforce-atacr-18', brand:'Nightforce', name:'ATACR 1-8x24 F1 LPVO (FC-DMx Reticle, Capped, Black)', price:2800.00, approx:true,
+         url:'https://www.bauer-precision.com/nightforce-atacr-1-8x24mm-f1-capped-illuminated-riflescope-fc-dmx-reticle/', note:'SKU C653 (34mm tube, 10.1" long, FFP). Ships without a mount: needs a 34mm scope mount. Nightforce does not publish MSRP online; approx MSRP from dealer listings (Primary Arms, Bauer, Mile High, Sportsman's list $2,800).',
+         spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:34}},
+      ],
+      magnifier: [
+        {id:'eotech-g33', brand:'EOTech', name:'G33 3x Magnifier with STS Mount (Black)', price:679.00,
+         url:'https://www.eotechinc.com/products/eotech-magnifier-g33', note:'SKU G33.STS: 3x magnifier with the QD switch-to-side (STS) mount and 7mm riser, 10.6 oz with mount. Sits on the top rail directly behind a red dot or holographic sight (EOTech: compatible with all HWS models).',
+         spec:{mag:3, mountIncluded:true}},
+        {id:'eotech-g45', brand:'EOTech', name:'G45 5x Magnifier with STS Mount (Black)', price:755.00,
+         url:'https://www.eotechinc.com/products/eotech-magnifier-g45', note:'SKU G45.STS: 5x magnifier with the QD switch-to-side (STS) mount and 7mm riser, 12.8 oz with mount. Sits on the top rail directly behind a red dot or holographic sight (EOTech: compatible with all HWS models).',
+         spec:{mag:5, mountIncluded:true}},
       ],
       selector: [
         {id:'radian-talon', brand:'Radian Weapons', name:'Talon 45/90 Ambidextrous Safety Selector – 2 Lever Kit', price:64.95,
@@ -1160,6 +1190,15 @@ const PARTS = {
          url:'https://www.bauer-precision.com/cloud-defensive-rein-gen-2-complete-kit-od-green/', note:'Cloud Defensive blocks automated checks, so this is a dealer page (Bauer Precision, OD Green). Kit includes the light, remote switch/tail, 18650 battery and a Picatinny mount.', spec:{body:'integral', tail:'cloud', mountIncl:'pic', switchIncl:true, len:5.96, head:1.2}},
         {id:'modlite-okw', brand:'Modlite', name:'OKW-18650 Light Package', price:309.00, approx:true,
          url:'https://modlite.com/products/modlite-okw-18650-rifle-light-packages', note:'Modlite blocks automated checks; price from search results (not tracked live). Light head, body, tail, battery and charger; no mount.', spec:{body:'scout', tail:'modlite', mountIncl:'none', len:5.62, head:1.1875}},
+        {id:'cloud-rein3', brand:'Cloud Defensive', name:'REIN 3.0 Weapon Light Kit (Black, M-LOK Mount)', price:369.99,
+         url:'https://www.bauer-precision.com/cloud-defense-rein-3-0-complete-kit-black/', note:'SKU REIN 3.0-DF-S-650 BLK. Cloud now sells the REIN 3.0 simply as "Cloud Defensive REIN". 1,250 lm / 100,000 cd, 6.17" long, 1.3" bezel. Kit: light, single-button constant remote switch + tailcap, 18650 battery, charging cable, inline M-LOK mount. Scout-style mount interface. Cloud Defensive blocks automated checks; tracked via retailers.',
+         spec:{body:'scout', tail:'cloud', mountIncl:'mlok', switchIncl:true, len:6.17, head:1.3}},
+        {id:'modlite-plhv2', brand:'Modlite', name:'PLHv2-18650 Rifle Light Package (Black, Complete Package)', price:309.00, approx:true,
+         url:'https://www.atomicdefense.com/products/merge-plhv2-18650-wml-packages', note:'Discontinued by Modlite: replaced by the PLHv3 (May 2026); Modlite's PLHv2 pages now return 404. Still listed by dealers. Black complete package: PLHv2 head, 18650 body, click tailcap, battery, charger; no mount (Scout-style body). MSRP approx: $309 is the dealer list price for the complete package; Modlite no longer lists it.',
+         spec:{body:'scout', tail:'modlite', mountIncl:'none', len:5.5, head:1.1875}},
+        {id:'sf-m340dft-pro', brand:'SureFire', name:'M340DFT-PRO Turbo Mini Scout Light Pro (Black)', price:419.00,
+         url:'https://www.surefire.com/m340dft-pro-turbo-mini-scout-light-pro/', note:'SKU M340DFT-BK-PRO. 650 lm / 95,000 cd on the included SF18350, 4.8" long, 1.258" bezel. Low-Profile Mount with MIL-STD-1913 and M-LOK cleats included.',
+         spec:{body:'scout-pro', tail:'surefire', mountIncl:'both', len:4.8, head:1.258}},
       ],
       lightmount: [
         {id:'arisaka-inline-mlok', brand:'Arisaka Defense', name:'Inline Scout Mount M-LOK', price:45.00,
@@ -1202,6 +1241,9 @@ const PARTS = {
          url:'https://www.holosun.com/products/le420-gr', note:'Has its own white light, so a separate weapon light is optional.', spec:{beams:'green + IR + white light', mount:'pic', size:'l', light:true}},
         {id:'steiner-dbal-i2', brand:'Steiner', name:'DBAL-I2 Visible + IR Laser / IR Illuminator', price:2010.99,
          url:'https://www.steiner-optics.com/products/dbal-i2', spec:{beams:'visible + IR', mount:'pic', size:'l'}},
+        {id:'holosun-iris3', brand:'Holosun', name:'IRIS-GR3 Green + IR Laser with VCSEL IR Illuminator', price:1058.81,
+         url:'https://www.holosun.com/products/iris-gr3', note:'Holosun's IRIS-3 in green (IRIS-GR3); the red version is IRIS-RD3. Visible green laser, IR laser and IR illuminator, Picatinny mount, Crane-plug pressure pad included, 3.2" x 1.97" x 1.34", 6.4 oz.',
+         spec:{beams:'green + IR', mount:'pic', size:'s'}},
       ],
       foregrip: [
         {id:'magpul-afg-mlok', brand:'Magpul', name:'M-LOK AFG Angled Fore Grip', price:26.95,
@@ -1274,6 +1316,12 @@ const PARTS = {
         {id:'pmag-d60', brand:'Magpul', name:'PMAG D-60 AR/M4 GEN M3 (60-round drum)', price:139.95,
          url:'https://magpul.com/pmag-d-60-ar-m4-gen-m3.html',
          spec:{platform:'ar15', rounds:60}},
+        {id:'duramag-30', brand:'DuraMag', name:'Speed 30-Round 5.56/.223 Aluminum Magazine (Black, Orange Follower)', price:20.10,
+         url:'https://dura-mag.com/duramag-speed-ar-5-56-223-300blk-aluminum/', note:'MPN 3023001178CPD. Aluminum USGI-pattern body, orange anti-tilt follower, Everflex spring. DuraMag lists MSRP $20.10.',
+         spec:{platform:'ar15', rounds:30}},
+        {id:'okay-surefeed-30', brand:'Okay Industries', name:'SureFeed 30-Round 5.56/.223 Aluminum Magazine (Black)', price:18.95, approx:true,
+         url:'https://ar15discounts.com/products/okay-industries-surefeed-ar-15-magazine-5-56-30rd-black/', note:'MPN OK483-BLK-P, black PTFE-finished aluminum USGI-pattern magazine. Okay Industries has no working online store; MSRP approx from dealer listings (Northwest Armory, Tactical Surplus list $18.95; AR15Discounts lists $18.49).',
+         spec:{platform:'ar15', rounds:30}},
       ],
     },
     presets: {
@@ -1767,6 +1815,19 @@ function checkBuild() {
     if (riser && riser.spec.fits.includes(optic.id))
       add('info', 'Riser height', `${om.name} raises the ${optic.name} above its ${optic.spec.height}" factory height. ${om.brand} does not list the exact added height, so the 3D view shows an estimate.`, ['mount']);
   } else if (om) add('warn', 'Mount without an optic', `${om.brand} ${om.name} needs an optic. Pick one under Optic or set the mount to None.`, ['mount','optic']);
+  // Magnifier (Wave 2): sits on the top rail directly behind a non-magnified optic
+  const mag = P.magnifier;
+  if (mag) {
+    if (!optic)
+      add('warn', 'Magnifier without an optic', `${mag.name} magnifies the sight in front of it. Pick a red dot or holographic sight under Optic.`, ['magnifier','optic']);
+    else if (optic.spec.type === 'lpvo')
+      add('warn', 'Magnifier behind an LPVO', `An LPVO like the ${optic.name} already zooms, and it blocks the ${mag.brand} ${mag.name} behind it. A red dot with a magnifier and an LPVO are alternative setups; pick one.`, ['magnifier','optic']);
+    else if (optic.spec.type === 'prism' && (optic.spec.mag ?? opticMag(optic) ?? 1) > 1)
+      add('warn', 'Magnifier behind a magnified prism', `The ${optic.name} is already magnified, so putting the ${mag.brand} ${mag.name} behind it stacks magnification and shortens eye relief. Magnifiers are meant for red dots and holographic sights.`, ['magnifier','optic']);
+    const buis = P.buis;
+    if (buis && buis.spec.style !== 'offset')
+      add('warn', 'Magnifier and rear sight share rail space', `The ${mag.name} mounts on the top rail directly behind the optic, where the ${buis.name} also goes. Use 45° offset sights, or remove the rear sight.`, ['magnifier','buis']);
+  }
   fitRules(P, add, platform);
   accessoryRules(P, add, platform);
   return guided() ? out.filter(w => !w.todo) : out;
@@ -1812,6 +1873,8 @@ function accessoryRules(P, add, platform){
   if (light) {
     if (light.spec.mountIncl === 'none' && !lm)
       add('warn', 'Light needs a mount', `${light.name} doesn't include a mount. Pick one under Rail → Light mount.`, ['light','lightmount']);
+    else if (light.spec.mountIncl === 'mlok' && lm)
+      add('info', 'Mount already in the kit', `${light.name} already includes an M-LOK mount, so the ${lm.name} is only needed if you want a different position.`, ['light','lightmount']);
     else if (light.spec.mountIncl === 'pic' && !lm && mlokHg)
       add('info', 'Light mount', `${light.name} comes with a Picatinny clamp. On the M-LOK ${hg.name} it can go on the top rail, or add an M-LOK scout mount (Rail → Light mount) to put it on the side.`, ['light','lightmount']);
   }
@@ -1939,7 +2002,8 @@ const ACC_SPEC = {
   mount: s => s.kind === 'rings' ? [s.tubes.join('/') + 'mm rings', s.height + '" height'] : ['riser'],
   buis: s => [s.kind === 'set' ? 'front + rear set' : 'rear only', s.style],
   buisf: s => ['front only', s.style],
-  light: s => [s.body === 'integral' ? 'built-in rail clamp' : s.body === 'scout-pro' ? 'Scout Light Pro body' : 'scout-style body', {pic:'Picatinny mount included', both:'Picatinny + M-LOK mount included', none:'no mount'}[s.mountIncl]],
+  light: s => [s.body === 'integral' ? 'built-in rail clamp' : s.body === 'scout-pro' ? 'Scout Light Pro body' : 'scout-style body', {pic:'Picatinny mount included', both:'Picatinny + M-LOK mount included', mlok:'M-LOK mount included', none:'no mount'}[s.mountIncl]],
+  magnifier: s => [s.mag + 'x', s.mountIncluded ? 'mount included' : 'no mount'],
   lightmount: s => [s.iface === 'mlok' ? 'M-LOK' : 'Picatinny', s.style],
   switch: s => ['fits ' + s.fits.map(f => ({surefire:'SureFire', modlite:'Modlite', cloud:'Cloud'}[f])).join(' / ') + (s.laser ? ' + laser' : '')],
   laser: s => [s.beams, 'Picatinny'],

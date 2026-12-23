@@ -1013,6 +1013,15 @@ function buildModels(K){
     }
     return null; };
   accessoryModels(X);
+    // ---------- Wave 2 (v43): GLBs named exactly as agreed; until each file exists the part is not drawn ----------
+    // (no stand-in shape from another product). glbPart returns null when the key is not loaded.
+    const w2 = (key, kind) => () => { const s = glbPart(key, 'anoBlack', kind === 'optic' ? OPT_FIN : undefined); if (!s) return null; const g = G(); g.add(s); return g; };
+    for (const [id, key] of [['eotech-g33','optics_g33'],['eotech-g45','optics_g45'],['pa-slx-1x-microprism','optics_slx1x'],['pa-slx-3x-microprism','optics_slx3x'],
+      ['holosun-aems','optics_aems'],['sig-romeo4t-pro','optics_romeo4t'],['trijicon-credo-16','optics_credo16'],['nightforce-nx8','optics_nx8'],['nightforce-atacr-18','optics_atacr18']])
+      X[id] = w2(key, 'optic');
+    for (const [id, key] of [['cloud-rein3','lights_rein3'],['modlite-plhv2','lights_plhv2'],['sf-m340dft-pro','lights_m340dft'],
+      ['holosun-iris3','lasers_iris3'],['duramag-30','mags_duramag'],['okay-surefeed-30','mags_surefeed']])
+      X[id] = w2(key);
   Object.assign(OBJ, X);
   // v32 stock GLBs (Blender, silhouette traced from maker photos; blender/stocks.py), baked at the app's single stock position. The procedural models above stay as the fallback until a GLB has loaded.
   const stockGlb = (key, rifle) => { const sx = glbPart(key, 'polymer', {rubber:'rubber', steel:'nitride', knob:'knurlBlack'}); if (!sx) return null; const g = G(); bufferTube(g, rifle); g.add(sx); return g; };
