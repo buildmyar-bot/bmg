@@ -912,6 +912,25 @@ def sts_detail(ms, parts):
     return parts
 
 
+def turret_cross(parts, ms, name, axis, xc, top, r=0.15, w=0.034, d=0.012):
+    """Crossed coin/screwdriver slot recessed into the flat top of an EOTech adjuster turret (g33_k2, g45_3).
+    Modelled as two dark inlay strips sunk into the top face, showing d above it."""
+    if axis == 'y':
+        y0, y1 = top - 0.03, top + d
+        parts.append(fin(box(name + '_a', xc - r, xc + r, y0, y1, -w / 2, w / 2), ms['hole']))
+        parts.append(fin(box(name + '_b', xc - w / 2, xc + w / 2, y0, y1, -r, r), ms['hole']))
+    else:
+        z0, z1 = top - 0.03, top + d
+        parts.append(fin(box(name + '_a', xc - r, xc + r, 1.69 - w / 2, 1.69 + w / 2, z0, z1), ms['hole']))
+        parts.append(fin(box(name + '_b', xc - w / 2, xc + w / 2, 1.69 - r, 1.69 + r, z0, z1), ms['hole']))
+
+def sts_screws(ms, parts):
+    """Small Phillips screws on the right hinge bracket and the cross-bolt nut slot (g45_2, g45_3, g33_k2)."""
+    # right-side (+z) hinge tower outer face z ~ 0.64
+    for sx in (0.02, 0.98):
+        parts.append(fin(screw(f'sts_hscr_{sx}', 'z', None, sx, 0.47, 0.635, 0.652, 0.052, 'phillips', 12), ms['steel']))
+    return parts
+
 def detail_g33(ms, parts):
     yc = 1.69
     # Objective: stepped glare-stop rings inside the front bore (visible in g45_2 / g45_3 front views)
@@ -921,7 +940,10 @@ def detail_g33(ms, parts):
     parts.append(fin(ring_axis('g33_ocu_ret', 'x', yc, 0.0, -2.775, -2.72, 0.432, 0.452, 28), ms['anoBlack2'], 0.004, 1))
     # Coin-slot adjuster screws in the middle of the elevation (top) and windage (right) turrets
     parts.append(fin(screw('g33_el_scr', 'y', None, -0.34, 0.0, yc + 0.985, yc + 1.004, 0.105, 'slot', 16), ms['anoBlack2']))
-    parts.append(fin(screw('g33_wd_scr', 'z', None, -0.34, yc, 0.985, 1.004, 0.105, 'slot', 16), ms['anoBlack2']))
+    # crossed slots on the flat turret tops (the coin-slot screws above sit inside the domed top)
+    turret_cross(parts, ms, 'g33_el_x', 'y', -0.34, yc + 0.75 + 0.28)
+    turret_cross(parts, ms, 'g33_wd_x', 'z', -0.34, 0.75 + 0.28)
+    sts_screws(ms, parts)
     return parts
 
 def detail_g45(ms, parts):
@@ -930,7 +952,9 @@ def detail_g45(ms, parts):
     parts.append(fin(ring_axis('g45_obj_step', 'x', yc, 0.0, 0.92, 1.07, 0.462, 0.473, 32), ms['hole']))
     parts.append(fin(ring_axis('g45_ocu_ret', 'x', yc, 0.0, -2.705, -2.65, 0.462, 0.48, 28), ms['anoBlack2'], 0.004, 1))
     parts.append(fin(screw('g45_el_scr', 'y', None, -1.36, 0.0, yc + 0.985, yc + 1.004, 0.105, 'slot', 16), ms['anoBlack2']))
-    parts.append(fin(screw('g45_wd_scr', 'z', None, -1.36, yc, 0.985, 1.004, 0.105, 'slot', 16), ms['anoBlack2']))
+    turret_cross(parts, ms, 'g45_el_x', 'y', -1.36, yc + 0.77 + 0.25, r=0.12)
+    turret_cross(parts, ms, 'g45_wd_x', 'z', -1.36, 0.78 + 0.25, r=0.12)
+    sts_screws(ms, parts)
     return parts
 
 def plus_minus(parts, ms, kind, x, y, z_face, sgn, size=0.15, t=0.034, h=0.02):
