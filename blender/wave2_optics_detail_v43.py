@@ -933,13 +933,13 @@ def detail_g45(ms, parts):
     parts.append(fin(screw('g45_wd_scr', 'z', None, -1.36, yc, 0.985, 1.004, 0.105, 'slot', 16), ms['anoBlack2']))
     return parts
 
-def plus_minus(parts, ms, kind, x, y, z_face, sgn, size=0.11, t=0.028, h=0.012):
+def plus_minus(parts, ms, kind, x, y, z_face, sgn, size=0.15, t=0.034, h=0.02):
     """Raised + or - symbol on a button face normal to z. z_face = outer face coordinate."""
     z0, z1 = z_face, z_face + sgn * h
     lo, hi = min(z0, z1), max(z0, z1)
-    parts.append(fin(box(f'pm_h_{kind}_{x}', x - size / 2, x + size / 2, y - t / 2, y + t / 2, lo, hi), ms['rubber']))
+    parts.append(fin(box(f'pm_h_{kind}_{x}', x - size / 2, x + size / 2, y - t / 2, y + t / 2, lo, hi), ms['anoBlack2']))
     if kind == 'plus':
-        parts.append(fin(box(f'pm_v_{kind}_{x}', x - t / 2, x + t / 2, y - size / 2, y + size / 2, lo, hi), ms['rubber']))
+        parts.append(fin(box(f'pm_v_{kind}_{x}', x - t / 2, x + t / 2, y - size / 2, y + size / 2, lo, hi), ms['anoBlack2']))
 
 def detail_aems(ms, parts):
     # Left (-z) button pod: raised + (forward) and - (rear) symbols, as in aems_d2 / aems_d3
@@ -964,13 +964,28 @@ def detail_romeo4t(ms, parts):
         return 2.05 + (0.60 - x) * 0.172
     # + and - symbols on the outer two top buttons (r4t_bp1); middle NV button left plain
     for kind, bx in (('plus', 0.34), ('minus', -0.14)):
-        by = top_y(bx) + 0.075
+        by = top_y(bx) + 0.112
         # buttons are tilted with the deck; lay flat symbols slightly above button top
         z0 = 0.0
         s = 0.09; t = 0.022
-        parts.append(fin(box(f'r4t_sym_h_{kind}', bx - s / 2, bx + s / 2, by - 0.012, by + 0.012, -t * 2, t * 2), ms['polymer']))
+        parts.append(fin(box(f'r4t_sym_h_{kind}', bx - s / 2, bx + s / 2, by - 0.012, by + 0.012, -t * 2, t * 2), ms['anoBlack2']))
         if kind == 'plus':
-            parts.append(fin(box(f'r4t_sym_v_{kind}', bx - t / 2, bx + t / 2, by - 0.012, by + 0.012, -s / 2, s / 2), ms['polymer']))
+            parts.append(fin(box(f'r4t_sym_v_{kind}', bx - t / 2, bx + t / 2, by - 0.012, by + 0.012, -s / 2, s / 2), ms['anoBlack2']))
+    # Replace coarse 8/10-lobe knobs with fine straight knurling (r4t_bp1: battery cap ~24 fine grooves,
+    # windage & elevation turrets finely knurled). Same outer radius and height, so the silhouette is unchanged.
+    drop = ('r4t_batt_cap', 'r4t_wd_turret', 'r4t_el_turret')
+    for o in [o for o in parts if o.name.startswith(drop)]:
+        parts.remove(o); bpy.data.objects.remove(o)
+    # battery cap: z 0.74 .. 0.98, r 0.35
+    parts.append(fin(knurl_band('r4t_batt_cap_k', 'z', 0.24, 1.54, 0.745, 0.955, 0.35, 0.022, 26), ms['knurlBlack'], 0.008, 1))
+    parts.append(fin(cyl_ab('r4t_batt_cap_top', 'z', None, 0.24, 1.54, 0.95, 0.98, 0.325, 28), ms['knurlBlack'], 0.006, 1))
+    parts.append(fin(box('r4t_batt_slot', 0.24 - 0.17, 0.24 + 0.17, 1.54 - 0.022, 1.54 + 0.022, 0.972, 0.982), ms['hole']))
+    # windage turret right-rear: z 0.64 .. 0.84, r 0.19
+    parts.append(fin(knurl_band('r4t_wd_turret_k', 'z', -0.61, 1.41, 0.645, 0.825, 0.19, 0.016, 18), ms['knurlBlack'], 0.006, 1))
+    parts.append(fin(cyl_ab('r4t_wd_turret_top', 'z', None, -0.61, 1.41, 0.82, 0.84, 0.172, 20), ms['knurlBlack'], 0.004, 1))
+    # elevation turret top rear: y 1.98 .. 2.24, r 0.20
+    parts.append(fin(knurl_band('r4t_el_turret_k', 'y', -0.61, 0.0, 1.985, 2.215, 0.20, 0.016, 18), ms['knurlBlack'], 0.006, 1))
+    parts.append(fin(cyl_ab('r4t_el_turret_top', 'y', None, -0.61, 0.0, 2.21, 2.24, 0.18, 20), ms['knurlBlack'], 0.004, 1))
     # Windage turret slot on the right side
     parts.append(fin(screw('r4t_wd_scr', 'z', None, -0.61, 1.41, 0.80, 0.815, 0.08, 'slot', 14), ms['anoBlack2']))
     return parts
