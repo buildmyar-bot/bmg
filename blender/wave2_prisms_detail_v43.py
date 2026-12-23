@@ -41,6 +41,7 @@ DETAIL_RGB = {
     'hole':       ((0.006, 0.006, 0.007), 0.05, 0.95),
     'lensCoat':   ((0.035, 0.150, 0.330), 0.20, 0.04),   # blue AR-coated glass
     'steel':      ((0.30, 0.31, 0.34), 0.85, 0.30),
+    'nutMetal':   ((0.165, 0.167, 0.172), 0.70, 0.32),   # clamp nuts, slightly lighter metal-looking
 }
 def make_mats():
     ms = {}
@@ -257,48 +258,89 @@ def build_pa_clamp(prefix, ms, length=1.90, bolt_x=0.56, front_deck=0.22, rear_d
         boolean(base, box(f'{prefix}_fcut', hl - front_deck, hl + 0.05, 0.18, 0.34, -0.62, 0.62), 'DIFFERENCE')
     if rear_deck > 0:
         boolean(base, box(f'{prefix}_rcut', -hl - 0.05, -hl + rear_deck, 0.18, 0.34, -0.62, 0.62), 'DIFFERENCE')
-    waist_l = box(f'{prefix}_waist_l', -bolt_x + 0.27, bolt_x - 0.27, jaw_bot - 0.04, 0.17, -0.66, -0.50)
-    boolean(base, waist_l, 'DIFFERENCE')
-    parts.append(fin(base, ms['anoBlack2'], 0.016, 1))
 
-    # Left side (-z): octagonal nut bosses with hex-socket nuts
+    # Mount fix (Stage 2 round 2): tall octagonal ends, recessed waist with sloped top between them.
+    # Sizes traced from slx1x_pa_03 / slx3x_pa_03 / *_pa_04, all approx.
+    cy = -0.03
+    y_top = 0.30            # boss top, slightly above the 0.29 deck lip (approx)
+    y_bot = -0.25            # same bottom as the previous bosses, keeps overall bounds (approx)
+    hw = 0.25               # boss half width (approx)
+    ch_t = 0.115            # big top chamfers ~45 deg (approx)
+    ch_b = 0.075
+    y_wt = 0.125            # waist top in the middle (approx)
+    xi0, xi1 = -bolt_x + hw, bolt_x - hw      # inner faces of the two bosses
+    run = 0.15                                 # slope run from boss inner edge to waist flat
+
+    def top_line(x):
+        """Top edge of the side: boss top, sloping down to the waist between the bosses."""
+        if xi0 <= x <= xi0 + run:
+            return y_top - ch_t - (y_top - ch_t - y_wt) * (x - xi0) / run
+        if xi1 - run <= x <= xi1:
+            return y_top - ch_t - (y_top - ch_t - y_wt) * (xi1 - x) / run
+        if xi0 + run < x < xi1 - run:
+            return y_wt
+        return None
+
+    # ---- Left side (-z): body side between/around the bosses gets the sloped-top waist, then recessed
+    xs = sorted(set([-hl - 0.01, hl + 0.01, xi0, xi0 + run, xi1 - run, xi1]))
+    top_poly = [(x, top_line(x) if top_line(x) is not None else 0.60) for x in xs]
+    cut_poly = top_poly + [(hl + 0.01, 0.60), (-hl - 0.01, 0.60)]
+    boolean(base, prism(f'{prefix}_ltop', cut_poly, -0.64, -0.40), 'DIFFERENCE')
+    boolean(base, box(f'{prefix}_waist_l', xi0, xi1, jaw_bot - 0.04, 0.17, -0.66, -0.515), 'DIFFERENCE')
+
+    # front deck gussets: triangular sloped wedges rising from the deck lip into the front boss top
+    if front_deck > 0:
+        gx0, gx1 = bolt_x - hw + 0.02, bolt_x + hw - ch_t
+        for sz in (-1, 1):
+            za, zb = sorted((sz * 0.565, sz * 0.395))
+            g = hull(f'{prefix}_gusset_{sz}', [
+                (gx0, 0.17, za), (gx1, 0.17, za), (gx1, y_top - 0.005, za),
+                (gx0, 0.17, zb), (gx1, 0.17, zb), (gx1, 0.285, zb)])
+            boolean(base, g, 'UNION')
+    parts.append(fin(base, ms['anoBlack2'], 0.010, 1))
+
+    # Left nut bosses: wide tall octagons, part of the clamp, big chamfers
+    zf = -0.705          # boss outer face
     for bx in (-bolt_x, bolt_x):
-        cx, cy = bx, -0.03
-        hw, hh, ch = 0.27, 0.22, 0.085
+        cx = bx
         oct_pts = [
-            (cx - hw + ch, cy - hh), (cx + hw - ch, cy - hh),
-            (cx + hw, cy - hh + ch), (cx + hw, cy + hh - ch),
-            (cx + hw - ch, cy + hh), (cx - hw + ch, cy + hh),
-            (cx - hw, cy + hh - ch), (cx - hw, cy - hh + ch),
+            (cx - hw + ch_b, y_bot), (cx + hw - ch_b, y_bot),
+            (cx + hw, y_bot + ch_b), (cx + hw, y_top - ch_t),
+            (cx + hw - ch_t, y_top), (cx - hw + ch_t, y_top),
+            (cx - hw, y_top - ch_t), (cx - hw, y_bot + ch_b),
         ]
-        boss = prism(f'{prefix}_nutboss_{bx:+.2f}', oct_pts, -0.70, -0.50)
-        cb = cyl(f'{prefix}_nutcb_{bx:+.2f}', (cx, cy, -0.685), 'z', 0.148, 0.065, 14)
-        boolean(boss, cb, 'DIFFERENCE')
-        parts.append(fin(boss, ms['anoBlack2'], 0.016, 1))
-        nut = cyl(f'{prefix}_nutin_{bx:+.2f}', (cx, cy, -0.652), 'z', 0.128, 0.03, 18)
-        hx = profile_prism(f'{prefix}_nuthex_{bx:+.2f}', 'z', cy, [(cx + u, cy + v) for u, v in hex_profile(0.062, 0.3)], -0.690, -0.652)
-        boolean(nut, hx, 'DIFFERENCE')
-        parts.append(fin(nut, ms['knurlBlack'], 0.006, 1))
-        parts.append(fin(cyl(f'{prefix}_nutpin_{bx:+.2f}', (cx, cy, -0.664), 'z', 0.058, 0.012, 6), ms['hole']))
+        boss = prism(f'{prefix}_nutboss_{bx:+.2f}', oct_pts, zf, -0.50)
+        # counterbore: narrow gap around the nut
+        boolean(boss, cyl(f'{prefix}_nutcb_{bx:+.2f}', (cx, cy, zf + 0.03), 'z', 0.163, 0.12, 20), 'DIFFERENCE')
+        parts.append(fin(boss, ms['anoBlack2'], 0.008, 1))
+        # nut: round, nearly fills the counterbore, face 0.015 behind the boss face
+        nf = zf + 0.015
+        nut = cyl(f'{prefix}_nutin_{bx:+.2f}', (cx, cy, nf + 0.035), 'z', 0.153, 0.07, 24)
+        boolean(nut, cyl(f'{prefix}_nutsk_{bx:+.2f}', (cx, cy, nf - 0.01), 'z', 0.050, 0.05, 16), 'DIFFERENCE')
+        parts.append(fin(nut, ms['nutMetal'], 0.005, 1))
+        parts.append(fin(cyl(f'{prefix}_nutpin_{bx:+.2f}', (cx, cy, nf + 0.014), 'z', 0.048, 0.012, 6), ms['hole']))
 
-    # Right side (+z): beveled clamp bar spanning both bolts
-    bar_pts = [
-        (-hl + 0.06, jaw_bot + 0.02), (hl - 0.06, jaw_bot + 0.02),
-        (hl - 0.03, -0.13),           (hl - 0.03,  0.14),
-        (hl - 0.15,  0.24),           (-hl + 0.15, 0.24),
-        (-hl + 0.03, 0.14),           (-hl + 0.03, -0.13),
-    ]
-    bar = prism(f'{prefix}_clampbar', bar_pts, 0.44, 0.65)
-    mid_cut = box(f'{prefix}_bar_mid', -bolt_x + 0.25, bolt_x - 0.25, jaw_bot - 0.04, 0.28, 0.56, 0.71)
-    boolean(bar, mid_cut, 'DIFFERENCE')
-    parts.append(fin(bar, ms['anoBlack2'], 0.016, 1))
+    # ---- Right side (+z): clamp bar with tall octagonal ends and sloped-top waist
+    zr_out = 0.665
+    prof = [(-bolt_x - hw, y_bot + ch_b), (-bolt_x - hw + ch_b, y_bot)]
+    prof += [(bolt_x + hw - ch_b, y_bot), (bolt_x + hw, y_bot + ch_b), (bolt_x + hw, y_top - ch_t),
+             (bolt_x + hw - ch_t, y_top), (bolt_x + hw - ch_t - 0.0, y_top)]
+    prof += [(xi1, y_top - ch_t), (xi1 - run, y_wt), (xi0 + run, y_wt), (xi0, y_top - ch_t)]
+    prof += [(-bolt_x - hw + ch_t, y_top), (-bolt_x - hw, y_top - ch_t)]
+    # dedupe consecutive
+    clean = []
+    for p in prof:
+        if not clean or abs(clean[-1][0] - p[0]) > 1e-6 or abs(clean[-1][1] - p[1]) > 1e-6:
+            clean.append(p)
+    bar = prism(f'{prefix}_clampbar', clean, 0.44, zr_out)
+    parts.append(fin(bar, ms['anoBlack2'], 0.010, 1))
 
     # Right side: socket-head bolts with 6-lobe Torx recesses
     for bx in (-bolt_x, bolt_x):
-        cx, cy = bx, -0.03
-        hd = cyl(f'{prefix}_torx_{bx:+.2f}', (cx, cy, 0.69), 'z', 0.18, 0.19, 18)
+        cx = bx
+        hd = cyl(f'{prefix}_torx_{bx:+.2f}', (cx, cy, zr_out + 0.045), 'z', 0.18, 0.19, 18)
         tx = profile_prism(f'{prefix}_tx_{bx:+.2f}', 'z', cy,
-                           [(cx + u, cy + v) for u, v in torx_profile(0.100, 0.052, per=4, rot=0.26)], 0.725, 0.83)
+                           [(cx + u, cy + v) for u, v in torx_profile(0.100, 0.052, per=4, rot=0.26)], zr_out + 0.085, zr_out + 0.19)
         boolean(hd, tx, 'DIFFERENCE')
         parts.append(fin(hd, ms['knurlBlack'], 0.012, 1))
 
@@ -411,10 +453,19 @@ def build_slx1x(ms):
     # no nose overhang; only the fine seam where the two faces meet.
     lug_poly = [(-0.96, 0.635), (0.34, 0.635), (0.34, 0.94), (-0.96, 0.94)]
     lug = prism('slx1x_lug', lug_poly, -0.40, 0.40)
+    spacer = prism('slx1x_spacer', [(-0.96, 0.18), (0.34, 0.18), (0.34, 0.635), (-0.96, 0.635)], -0.40, 0.40)
+    # real fine grooves (~0.012 wide and deep) at the plate/spacer seam and the spacer/clamp seam
+    gw, gd = 0.012, 0.012
+    def seam_groove(name, y):
+        outer = box(name + '_o', -0.96 - 0.02, 0.34 + 0.02, y - gw / 2, y + gw / 2, -0.40 - 0.02, 0.40 + 0.02)
+        inner = box(name + '_i', -0.96 + gd, 0.34 - gd, y - gw / 2 - 0.01, y + gw / 2 + 0.01, -0.40 + gd, 0.40 - gd)
+        boolean(outer, inner, 'DIFFERENCE')
+        return outer
+    boolean(lug, seam_groove('slx1x_seam_top_a', 0.635), 'DIFFERENCE')
+    boolean(spacer, seam_groove('slx1x_seam_top_b', 0.635), 'DIFFERENCE')
+    boolean(spacer, seam_groove('slx1x_seam_bot', 0.18 + gw / 2), 'DIFFERENCE')
     parts.append(fin(lug, ms['anoBlack'], 0.0))
-
-    spacer_poly = [(-0.96, 0.18), (0.34, 0.18), (0.34, 0.635), (-0.96, 0.635)]
-    parts.append(fin(prism('slx1x_spacer', spacer_poly, -0.40, 0.40), ms['anoBlack2'], 0.0))
+    parts.append(fin(spacer, ms['anoBlack2'], 0.0))
 
     parts.extend(build_pa_clamp('slx1x', ms, length=2.04, bolt_x=0.57, front_deck=0.64, rear_deck=0.06, jaw_bot=-0.23))
     save_part('optics_slx1x.glb', parts)
@@ -462,11 +513,16 @@ def build_slx3x(ms):
     cant = prism('slx3x_cant', cant_poly, -0.40, 0.40)
     # ramp top line: (-0.62, 0.735) -> (0.70, 0.34); pocket floor 0.10 below ramp (Stage 1 depths)
     def ramp(x): return 0.735 + (x + 0.62) * (0.34 - 0.735) / (0.70 + 0.62)
-    pock = slot_cutter_ramp('slx3x_cant_pock', -0.52, 0.54, 0.23,
-                            lambda x: ramp(x) + 0.30, lambda x: ramp(x) - 0.10)
+    # deep, narrow, straight-sided slot running up the ramp, nearly reaching the front lip (x 0.70);
+    # thin side walls; square ends. Traced from slx3x_pa_03, approx.
+    px0, px1, phw, pdepth = -0.50, 0.60, 0.125, 0.20
+    pock = prism('slx3x_cant_pock', [(px0, ramp(px0) - pdepth), (px1, ramp(px1) - pdepth),
+                                    (px1, ramp(px1) + 0.30), (px0, ramp(px0) + 0.30)], -phw, phw)
     boolean(cant, pock, 'DIFFERENCE')
-    parts.append(fin(cant, ms['anoBlack2'], 0.012, 1))
-    parts.append(fin(cyl('slx3x_cant_bolt', (0.20, ramp(0.20) - 0.10 + 0.012, 0.0), 'y', 0.105, 0.024, 14), ms['hole']))
+    parts.append(fin(cant, ms['anoBlack2'], 0.008, 1))
+    # screw hole at the lower (front) end of the slot
+    sx = px1 - 0.13
+    parts.append(fin(cyl('slx3x_cant_bolt', (sx, ramp(sx) - pdepth + 0.012, 0.0), 'y', 0.075, 0.024, 14), ms['hole']))
     parts.extend(build_pa_clamp('slx3x', ms, length=1.94, bolt_x=0.57, front_deck=0.22, rear_deck=0.06, jaw_bot=-0.24))
     save_part('optics_slx3x.glb', parts)
 

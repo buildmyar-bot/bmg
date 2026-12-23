@@ -67,8 +67,8 @@ SHEETS = {
             [('photo', 'slx1x_pa_04.jpg', None, 'Real photo (rear-right 3/4)'),
              ('render', 'optics_slx1x_pa04.png', None, 'Render (same side and tilt)')],
             [('photo', 'slx1x_pa_02.jpg', (560, 120, 1500, 1060), 'Real photo close-up: illumination dial + saddle'),
-             ('render', 'optics_slx1x_pa02.png', None, 'Render close-up: illumination dial + saddle')],
-            [('render', 'optics_slx1x_pa02.png', None, 'Render (rear-left 3/4)'),
+             ('render', 'optics_slx1x_cu02.png', None, 'Render close-up: illumination dial + saddle')],
+            [('render', 'optics_slx1x_r4l.png', None, 'Render (rear-left 3/4)'),
              ('render', 'optics_slx1x_grey_34.png', None, 'Render (lighter grey)')],
         ]),
     'slx3x': dict(
@@ -79,17 +79,14 @@ SHEETS = {
             [('photo', 'slx3x_pa_04.jpg', None, 'Real photo (rear-right 3/4)'),
              ('render', 'optics_slx3x_pa04.png', None, 'Render (same side and tilt)')],
             [('photo', 'slx3x_pa_03.jpg', (560, 420, 1500, 1300), 'Real photo close-up: cantilever pocket + clamp'),
-             ('render', 'optics_slx3x_pa03.png', None, 'Render close-up: cantilever pocket + clamp')],
-            [('render', 'optics_slx3x_pa04.png', None, 'Render (rear-right 3/4)'),
+             ('render', 'optics_slx3x_cu03.png', None, 'Render close-up: cantilever pocket + clamp')],
+            [('render', 'optics_slx3x_prof_l.png', 'flip', 'Render (left side profile)'),
              ('render', 'optics_slx3x_grey_34.png', None, 'Render (lighter grey)')],
         ]),
 }
 
 # close-up render crops (render pixels, 800x640 frames)
-RCROP = {
-    ('slx1x', 'optics_slx1x_pa02.png'): (170, 60, 800, 640),
-    ('slx3x', 'optics_slx3x_pa03.png'): (0, 150, 520, 640),
-}
+RCROP = {}
 
 for key, spec in SHEETS.items():
     canvas = Image.new('RGB', (W, H), (232, 234, 238))
@@ -104,11 +101,17 @@ for key, spec in SHEETS.items():
             ty = y0 + LBL
             d.rectangle([x0, ty, x0 + TW, ty + TH], fill=(255, 255, 255) if kind == 'photo' else (248, 249, 250),
                         outline=(190, 195, 204), width=2)
+            flip = box == 'flip'
+            if flip:
+                box = None
             if kind == 'photo':
                 im = crop_photo(Image.open(os.path.join(refs, fname)), box)
             else:
                 rb = RCROP.get((key, fname)) if ri == 2 else None
-                im = crop_render(Image.open(os.path.join(render_dir, fname)), rb)
+                rim = Image.open(os.path.join(render_dir, fname))
+                if flip:
+                    rim = rim.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+                im = crop_render(rim, rb)
             im.thumbnail((TW - 28, TH - 28), Image.Resampling.LANCZOS)
             canvas.paste(im, (x0 + (TW - im.width) // 2, ty + (TH - im.height) // 2))
     out = os.path.join(out_dir, f'{key}.png')
