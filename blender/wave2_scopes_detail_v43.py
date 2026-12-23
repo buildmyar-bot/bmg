@@ -180,7 +180,13 @@ def _mk(name, verts, faces):
     return _obj(name, bm)
 
 def _frame(axis):
-    """Return function (t, u, v) -> model point for axis 'x','y','z','-z'."""
+    """Return function (t, u, v) -> model point for axis 'x','y','z','-z', or an arbitrary model direction
+    tuple (u, v are perpendicular axes; t along the direction)."""
+    if not isinstance(axis, str):
+        dv = Vector(axis).normalized()
+        ref = Vector((1, 0, 0)) if abs(dv.x) < 0.9 else Vector((0, 1, 0))
+        uu = dv.cross(ref).normalized(); vv = dv.cross(uu).normalized()
+        return lambda t, u, v: tuple(dv * t + uu * u + vv * v)
     if axis == 'x': return lambda t, u, v: (t, u, v)
     if axis == 'y': return lambda t, u, v: (u, t, v)
     if axis == 'z': return lambda t, u, v: (u, v, t)
@@ -318,9 +324,9 @@ def lens(parts, ms, name, xf, xr, rf, rr, depth_f=0.30, depth_r=0.22):
     # ocular
     lr = xr + depth_r + 0.06
     parts.append(fin(_tube_x(name + '_ocu_bore', xr + 0.012, lr + 0.08, rr - 0.012, rr - 0.002, 24), ms['bore']))
-    parts.append(fin(cyl(name + '_ocu_lens', (lr, 0, 0), 'x', rr - 0.014, 0.02, 32), ms['glass']))
+    parts.append(fin(cyl(name + '_ocu_lens', (lr, 0, 0), 'x', rr - 0.014, 0.02, 32), ms['bore']))
 
-def ptl_nf(parts, ms, name, x, r0):
+def ptl_nf_old(parts, ms, name, x, r0):
     """Small power throw lever: short tapered knurled knob sticking out sideways from the mag ring toward the camera side (-z)."""
     a = math.radians(80.0); dy, dz = math.cos(a), -math.sin(a)
     d = (0, dy, dz)
@@ -330,6 +336,137 @@ def ptl_nf(parts, ms, name, x, r0):
     prof = [(L0, 0.0), (L0, 0.078), (L0 + 0.05, 0.080), (L0 + 0.075, 0.066), (L0 + 0.095, 0.078),
             (L0 + 0.13, 0.064), (L0 + 0.15, 0.076), (L1 - 0.02, 0.070), (L1, 0.060), (L1, 0.0)]
     parts.append(fin(lathe_axis(name + '_ptl', prof, (x, 0, 0), d, 12), ms['anoBlack'], 0.008, 1))
+
+
+# ==============================================================================
+# detail round 2 helpers
+# ==============================================================================
+def facet_dia(name, axis, t0, t1, r, n=26, depth=0.03, rows=2, c=(0.0, 0.0), phase=0.0, cap=True, flat_top=0.16):
+    """Bold Nightforce diamond/hourglass facets: `rows` bands of n facets around. Alternate bands are
+    offset by half a facet so crests line up into diamonds. Flat crests, straight flanks, flat valleys."""
+    F = _frame(axis); spp = 5
+    period = [(0.00, 1.0), (flat_top, 1.0), (0.5 - flat_top, 0.0), (0.5 + flat_top, 0.0), (1.0 - flat_top, 1.0)]
+    m = n * spp
+    ts = list(np.linspace(t0, t1, rows + 1))
+    verts = []; faces = []
+    for j, t in enumerate(ts):
+        ph = phase + (0.0 if j % 2 == 0 else 0.5)
+        for k in range(m):
+            u = (k / spp) % 1.0
+            v = 0.0
+            for q in range(len(period)):
+                a0, v0 = period[q]
+                a1, v1 = period[q + 1] if q + 1 < len(period) else (1.0, 1.0)
+                if a0 <= u <= a1 + 1e-9:
+                    v = v0 + (v1 - v0) * ((u - a0) / max(a1 - a0, 1e-9)); break
+            rr = r - depth * (1.0 - v)
+            a = 2 * math.pi * (k / spp + ph) / n
+            verts.append(F(t, rr * math.cos(a) + c[0], rr * math.sin(a) + c[1]))
+    for j in range(rows):
+        for k in range(m):
+            k2 = (k + 1) % m
+            faces.append([j * m + k, j * m + k2, (j + 1) * m + k2, (j + 1) * m + k])
+    if cap:
+        c0 = len(verts); verts.append(F(t0, c[0], c[1]))
+        c1 = len(verts); verts.append(F(t1, c[0], c[1]))
+        for k in range(m):
+            k2 = (k + 1) % m
+            faces.append([c0, k2, k]); faces.append([c1, rows * m + k, rows * m + k2])
+    return _mk(name, verts, faces)
+
+def rib_band(name, axis, t0, t1, r, n=18, depth=0.045, duty=0.5, c=(0.0, 0.0), phase=0.0):
+    """Chunky raised axial ribs (Trijicon Credo zoom / diopter rings): flat-topped ribs with sloped sides,
+    flat valleys between. r = rib top radius."""
+    F = _frame(axis); verts = []; faces = []
+    ring = []
+    for k in range(n):
+        a0 = 2 * math.pi * (k + phase) / n
+        w = 2 * math.pi / n
+        ring += [(a0, r - depth), (a0 + w * 0.12, r), (a0 + w * duty, r), (a0 + w * (duty + 0.12), r - depth)]
+    m = len(ring)
+    for t in (t0, t1):
+        for a, rr in ring:
+            verts.append(F(t, rr * math.cos(a) + c[0], rr * math.sin(a) + c[1]))
+    for k in range(m):
+        k2 = (k + 1) % m
+        faces.append([k, k2, m + k2, m + k])
+    c0 = len(verts); verts.append(F(t0, c[0], c[1]))
+    c1 = len(verts); verts.append(F(t1, c[0], c[1]))
+    for k in range(m):
+        k2 = (k + 1) % m
+        faces.append([c0, k2, k]); faces.append([c1, m + k, m + k2])
+    return _mk(name, verts, faces)
+
+def saddle_round(name, xc, half_len, hw, ytop, ybot, ch_end=0.24, shoulder_r=0.60, m=24):
+    """Smooth round-shouldered saddle: elliptical cross-sections rolling out of the tube, no box corners."""
+    yc = (ytop + ybot) / 2; hh = (ytop - ybot) / 2
+    def ell(a, b, cy):
+        return [(a * math.cos(2 * math.pi * i / m), cy + b * math.sin(2 * math.pi * i / m)) for i in range(m)]
+    L = half_len
+    # smoothstep blend from tube to full saddle over ch_end
+    steps = [(0.0, 0.0), (0.3, 0.22), (0.6, 0.62), (0.82, 0.88), (1.0, 1.0)]
+    prof = [(L - ch_end * u, s) for u, s in steps]
+    def sec(s):
+        a = shoulder_r + 0.015 + (hw - shoulder_r - 0.015) * s
+        b = shoulder_r + 0.015 + (hh - shoulder_r - 0.015) * s
+        return ell(a, b, yc * s)
+    st = [(xc + dx, sec(s)) for dx, s in prof] + [(xc - dx, sec(s)) for dx, s in reversed(prof)]
+    return loft_x(name, st)
+
+def ptl_nf(parts, ms, name, x, r0, sign=1.0, dia=0.44, neck=0.27, out=0.30):
+    """Nightforce power throw lever: short fat scalloped cylinder on a narrower neck, pointing straight
+    sideways (model z * sign) at mid-height, flat end with a small recessed socket screw."""
+    d = (0, 0, sign)
+    ax = 'z' if sign > 0 else '-z'
+    def tt(t):
+        return t if sign > 0 else -t
+    # neck: from inside ring surface to the head
+    parts.append(fin(cyl(name + '_ptl_neck', (x, 0.0, sign * (r0 - 0.02)), d, neck / 2, 0.20, 20), ms['anoBlack2']))
+    h0 = r0 + 0.05; h1 = h0 + out
+    t0, t1 = sorted([sign * h0, sign * h1])
+    parts.append(fin_flat(facet_dia(name + '_ptl', 'z', t0, t1, dia / 2, 14, 0.020, rows=1, flat_top=0.14, c=(x, 0.0)), ms['knurlBlack']))
+    parts.append(fin(cyl(name + '_ptl_end', (x, 0.0, sign * (h1 - 0.006)), d, dia / 2 - 0.028, 0.014, 28), ms['anoBlack2']))
+    parts.append(fin(cyl(name + '_ptl_screw', (x, 0.0, sign * (h1 - 0.004)), d, 0.046, 0.008, 6), ms['hole']))
+
+
+def pyramid_band(name, axis, t0, t1, r, n=26, depth=0.03, c=(0.0, 0.0), phase=0.0, cap=True, rows=2):
+    """Nightforce diamond tread: `rows` rings of shallow flat-sided pyramids around the band.
+    Each pyramid is a diamond whose 4 corners are low and whose centre is high; the low corners form
+    zigzags along both edges and the middle, mirrored about the band middle."""
+    F = _frame(axis)
+    # axial stations: edge, row0 centre, middle, row1 centre, edge
+    fr = [0.0, 0.25, 0.5, 0.75, 1.0]
+    ts = [t0 + (t1 - t0) * f for f in fr]
+    # angular samples per diamond: 0 = diamond centre angle, 0.5 = boundary between diamonds
+    spp = 4
+    m = n * spp
+    verts = []; faces = []
+    def rad(j, k):
+        u = (k / spp) % 1.0   # position within diamond
+        # distance from diamond centre angle, 0..0.5
+        du = min(u, 1.0 - u)
+        if j in (1, 3):      # row centre station: centre high, boundary low
+            v = 1.0 - du / 0.5
+        else:                # edge / middle station: centre angle low (diamond tip), boundary high
+            v = du / 0.5
+        return r - depth * (1.0 - v)
+    for j, t in enumerate(ts):
+        # row1 is offset by half a diamond relative to row0 so diamonds interlock? keep aligned rows
+        for k in range(m):
+            a = 2 * math.pi * (k / spp + phase) / n
+            rr = rad(j, k)
+            verts.append(F(t, rr * math.cos(a) + c[0], rr * math.sin(a) + c[1]))
+    for j in range(4):
+        for k in range(m):
+            k2 = (k + 1) % m
+            faces.append([j * m + k, j * m + k2, (j + 1) * m + k2, (j + 1) * m + k])
+    if cap:
+        c0 = len(verts); verts.append(F(t0, c[0], c[1]))
+        c1 = len(verts); verts.append(F(t1, c[0], c[1]))
+        for k in range(m):
+            k2 = (k + 1) % m
+            faces.append([c0, k2, k]); faces.append([c1, 4 * m + k, 4 * m + k2])
+    return _mk(name, verts, faces)
 
 def side_dial_nf(parts, ms, name, xc, z0, z1, r, n, depth, face_r, sign=1):
     """Side turret / dial along z. sign=+1 right (windage cap), -1 left (illumination/parallax dial)."""
@@ -392,34 +529,38 @@ def build_nx8():
         (-3.04, 0.725), (-3.14, 0.740), (-3.32, 0.765), (-3.50, 0.785),   # flare toward rear
         (-4.22, 0.792), (-4.30, 0.775), (xr, 0.665),
     ]
-    parts.append(fin(lathe_body('nx8_body', prof, xf, xr, 0.50, 0.64, xf - 0.30, xr + 0.24, 40), ms['anoBlack']))
+    parts.append(fin(lathe_body('nx8_body', prof, xf, xr, 0.50, 0.64, xf - 0.30, xr + 0.24, 26), ms['anoBlack']))
     lens(parts, ms, 'nx8', xf, xr, 0.50, 0.64)
     # magnification ring: shallow diamond band, plus low throw-lever boss on top
-    parts.append(fin_flat(scallop_band('nx8_mag', 'x', -2.22, -1.85, 0.806, 26, 0.037, rows=2), ms['knurlBlack']))
+    parts.append(fin_flat(pyramid_band('nx8_mag', 'x', -2.22, -1.85, 0.812, 26, 0.040, rows=2), ms['knurlBlack']))
     # eyepiece ring: shallow diamond band
-    parts.append(fin_flat(scallop_band('nx8_eye', 'x', -2.97, -2.63, 0.748, 26, 0.034, rows=2), ms['knurlBlack']))
-    # small throw lever on top of the mag ring, toward its rear edge (side photos nx8_c654_3/4)
-    ptl_nf(parts, ms, 'nx8', -2.16, 0.80)
+    parts.append(fin_flat(pyramid_band('nx8_eye', 'x', -2.97, -2.63, 0.754, 26, 0.036, rows=2), ms['knurlBlack']))
+    # small flat screw boss on top of the mag ring (NX8)
+    parts.append(fin(cyl('nx8_mag_boss', (-2.035, 0.80, 0.0), 'y', 0.075, 0.05, 20), ms['anoBlack2'], 0.008, 1))
+    parts.append(fin(cyl('nx8_mag_boss_screw', (-2.035, 0.826, 0.0), 'y', 0.030, 0.008, 6), ms['hole']))
+    # throw lever: fat scalloped cylinder pointing straight out the +z side at mid height
+    ptl_nf(parts, ms, 'nx8', -2.035, 0.80, sign=-1.0, dia=0.44, neck=0.27, out=0.30)
 
     # saddle: compact block, slightly taller than the tube; flat bottom; x 0.76..2.26
     xc = 1.51
-    parts.append(fin(saddle_block('nx8_saddle', xc, 0.75, 0.80, 0.66, -0.73, ch_end=0.15, corner=0.46, shoulder_r=rT, n=4), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(saddle_round('nx8_saddle', xc, 0.75, 0.80, 0.66, -0.73, ch_end=0.24, shoulder_r=rT), ms['anoBlack']))
     # elevation: smooth lower collar, two shallow diamond rows near the top, flat top with small edge round
     parts.append(fin(lathe_axis('nx8_el', [
         (0.60, 0.0), (0.60, 0.636), (1.010, 0.640), (1.022, 0.652),
         (1.040, 0.656),
-        (1.372, 0.664), (1.392, 0.676), (1.406, 0.666), (1.414, 0.600), (1.414, 0.0)], (xc, 0, 0), 'y', 48), ms['anoBlack']))
-    parts.append(fin_flat(scallop_band('nx8_el_f1', 'y', 1.040, 1.380, 0.690, 24, 0.041, rows=3, c=(xc, 0)), ms['knurlBlack']))
+        (1.372, 0.664), (1.392, 0.676), (1.406, 0.666), (1.414, 0.600), (1.414, 0.0)], (xc, 0, 0), 'y', 36), ms['anoBlack']))
+    parts.append(fin_flat(pyramid_band('nx8_el_f1', 'y', 1.040, 1.380, 0.692, 22, 0.040, rows=2, c=(xc, 0)), ms['knurlBlack']))
     # windage cap (right, +z): same capped style, shorter
     parts.append(fin(lathe_axis('nx8_wd', [
         (0.70, 0.0), (0.70, 0.60), (0.86, 0.615), (0.86, 0.640),
-        (1.10, 0.645), (1.16, 0.620), (1.17, 0.560), (1.17, 0.0)], (xc, 0, 0), 'z', 48), ms['anoBlack']))
-    parts.append(fin_flat(scallop_band('nx8_wd_f', 'z', 0.900, 1.100, 0.662, 24, 0.034, rows=2, c=(xc, 0)), ms['knurlBlack']))
+        (1.10, 0.645), (1.16, 0.620), (1.17, 0.560), (1.17, 0.0)], (xc, 0, 0), 'z', 36), ms['anoBlack']))
+    parts.append(fin_flat(pyramid_band('nx8_wd_f', 'z', 0.900, 1.100, 0.664, 22, 0.036, rows=2, c=(xc, 0)), ms['knurlBlack']))
     # left dial (illumination/parallax): large round smooth dial face with scalloped rim
+    # left illumination knob: large flat-faced disc; faceted tread on the outer edge, smooth band behind it
     parts.append(fin(lathe_axis('nx8_il', [
-        (0.70, 0.0), (0.70, 0.66), (0.80, 0.70), (1.06, 0.705), (1.10, 0.690), (1.10, 0.0)], (xc, 0, 0), '-z', 48), ms['anoBlack']))
-    parts.append(fin_flat(scallop_band('nx8_il_f', 'z', -1.075, -0.83, 0.712, 24, 0.034, rows=2, c=(xc, 0)), ms['knurlBlack']))
-    parts.append(fin(cyl('nx8_il_face', (xc, 0, -1.104), (0, 0, -1), 0.640, 0.010, 48), ms['anoBlack2']))
+        (0.66, 0.0), (0.66, 0.70), (0.80, 0.745), (1.00, 0.750), (1.20, 0.750), (1.22, 0.730), (1.22, 0.0)], (xc, 0, 0), '-z', 36), ms['anoBlack']))
+    parts.append(fin_flat(pyramid_band('nx8_il_f', 'z', -1.215, -1.02, 0.762, 22, 0.036, rows=2, c=(xc, 0)), ms['knurlBlack']))
+    parts.append(fin(cyl('nx8_il_face', (xc, 0, -1.222), (0, 0, -1), 0.690, 0.012, 48), ms['anoBlack2']))
     save_part('optics_nx8.glb', parts)
 
 
@@ -448,32 +589,33 @@ def build_atacr18():
         (-3.02, 0.880), (-3.30, 0.895), (-3.60, 0.905),
         (-4.88, 0.915), (-4.97, 0.895), (xr, 0.740),
     ]
-    parts.append(fin(lathe_body('atacr_body', prof, xf, xr, 0.55, 0.71, xf - 0.34, xr + 0.28, 40), ms['anoBlack']))
+    parts.append(fin(lathe_body('atacr_body', prof, xf, xr, 0.55, 0.71, xf - 0.34, xr + 0.28, 26), ms['anoBlack']))
     lens(parts, ms, 'atacr', xf, xr, 0.55, 0.71)
-    parts.append(fin_flat(scallop_band('atacr_mag', 'x', -1.68, -1.30, 0.910, 26, 0.037, rows=2), ms['knurlBlack']))
-    parts.append(fin_flat(scallop_band('atacr_eye', 'x', -2.40, -2.18, 0.910, 26, 0.037, rows=2), ms['knurlBlack']))
-    # small throw lever on top of the mag ring, toward its rear edge (side photos atacr_c653_3/4)
-    ptl_nf(parts, ms, 'atacr', -1.62, 0.86)
+    parts.append(fin_flat(pyramid_band('atacr_mag', 'x', -1.68, -1.30, 0.916, 26, 0.042, rows=2), ms['knurlBlack']))
+    parts.append(fin_flat(pyramid_band('atacr_eye', 'x', -2.40, -2.18, 0.916, 26, 0.040, rows=2), ms['knurlBlack']))
+    # small round screw recess on top of the mag ring (ATACR)
+    parts.append(fin(cyl('atacr_mag_screw', (-1.49, 0.905, 0.0), 'y', 0.040, 0.03, 16), ms['hole']))
+    ptl_nf(parts, ms, 'atacr', -1.49, 0.90, sign=-1.0, dia=0.48, neck=0.29, out=0.32)
 
     xc = 2.05
-    parts.append(fin(saddle_block('atacr_saddle', xc, 0.80, 0.88, 0.76, -0.83, ch_end=0.16, corner=0.52, shoulder_r=rT, n=4), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(saddle_round('atacr_saddle', xc, 0.80, 0.88, 0.76, -0.83, ch_end=0.26, shoulder_r=rT), ms['anoBlack']))
     # elevation: smooth collar, diamond bands, cap with modest lip, slightly domed/flat top
     parts.append(fin(lathe_axis('atacr_el', [
         (0.66, 0.0), (0.66, 0.735), (1.005, 0.740), (1.020, 0.752),
         (1.120, 0.752),
         (1.320, 0.762), (1.350, 0.800), (1.382, 0.806), (1.404, 0.782),
-        (1.418, 0.700), (1.424, 0.560), (1.424, 0.0)], (xc, 0, 0), 'y', 48), ms['anoBlack']))
-    parts.append(fin_flat(scallop_band('atacr_el_f1', 'y', 1.020, 1.372, 0.790, 24, 0.041, rows=3, c=(xc, 0)), ms['knurlBlack']))
+        (1.418, 0.700), (1.424, 0.560), (1.424, 0.0)], (xc, 0, 0), 'y', 36), ms['anoBlack']))
+    parts.append(fin_flat(pyramid_band('atacr_el_f1', 'y', 1.020, 1.372, 0.792, 22, 0.042, rows=2, c=(xc, 0)), ms['knurlBlack']))
     # windage cap right
     parts.append(fin(lathe_axis('atacr_wd', [
         (0.76, 0.0), (0.76, 0.66), (0.92, 0.70), (0.92, 0.725),
-        (1.20, 0.730), (1.27, 0.700), (1.29, 0.620), (1.29, 0.0)], (xc, 0, 0), 'z', 48), ms['anoBlack']))
-    parts.append(fin_flat(scallop_band('atacr_wd_f', 'z', 0.960, 1.195, 0.748, 24, 0.034, rows=2, c=(xc, 0)), ms['knurlBlack']))
+        (1.20, 0.730), (1.27, 0.700), (1.29, 0.620), (1.29, 0.0)], (xc, 0, 0), 'z', 36), ms['anoBlack']))
+    parts.append(fin_flat(pyramid_band('atacr_wd_f', 'z', 0.960, 1.195, 0.750, 22, 0.038, rows=2, c=(xc, 0)), ms['knurlBlack']))
     # left dial
     parts.append(fin(lathe_axis('atacr_il', [
-        (0.76, 0.0), (0.76, 0.74), (0.88, 0.79), (1.16, 0.795), (1.20, 0.775), (1.20, 0.0)], (xc, 0, 0), '-z', 48), ms['anoBlack']))
-    parts.append(fin_flat(scallop_band('atacr_il_f', 'z', -1.175, -0.90, 0.802, 26, 0.034, rows=2, c=(xc, 0)), ms['knurlBlack']))
-    parts.append(fin(cyl('atacr_il_face', (xc, 0, -1.204), (0, 0, -1), 0.720, 0.010, 48), ms['anoBlack2']))
+        (0.72, 0.0), (0.72, 0.78), (0.88, 0.835), (1.10, 0.840), (1.32, 0.840), (1.34, 0.815), (1.34, 0.0)], (xc, 0, 0), '-z', 36), ms['anoBlack']))
+    parts.append(fin_flat(pyramid_band('atacr_il_f', 'z', -1.335, -1.12, 0.852, 22, 0.038, rows=2, c=(xc, 0)), ms['knurlBlack']))
+    parts.append(fin(cyl('atacr_il_face', (xc, 0, -1.342), (0, 0, -1), 0.775, 0.012, 48), ms['anoBlack2']))
     save_part('optics_atacr18.glb', parts)
 
 # ==============================================================================
@@ -500,44 +642,49 @@ def build_credo16():
     ]
     parts.append(fin(lathe_body('credo_body', prof, xf, xr, 0.50, 0.66, xf - 0.30, xr + 0.26, 40), ms['anoBlack']))
     lens(parts, ms, 'credo', xf, xr, 0.50, 0.66)
-    # magnification ring: wider, two bands of straight square slots with a smooth groove between, smooth front collar for the lever
-    parts.append(fin(lathe_x_at('credo_magbase', [(-2.27, 0.80), (-2.27, 0.905), (-2.20, 0.925), (-1.86, 0.925),
-                                                 (-1.80, 0.905), (-1.78, 0.84), (-1.80, 0.905), (-1.78, 0.80)], segs=48), ms['anoBlack']))
-    parts.append(fin_flat(slot_band('credo_mag1', 'x', -2.19, -2.035, 0.952, 32, 0.036, duty=0.55), ms['knurlBlack']))
-    parts.append(fin_flat(slot_band('credo_mag2', 'x', -2.005, -1.865, 0.950, 32, 0.036, duty=0.55), ms['knurlBlack']))
-    # rear diopter ring: straight slots
-    parts.append(fin_flat(slot_band('credo_rear', 'x', -5.22, -4.84, 0.878, 44, 0.030, duty=0.5), ms['serrBlack']))
+    # magnification ring: wide, plain sloped front shoulder, two rows of long chunky axial ribs with a groove between
+    parts.append(fin(lathe_x_at('credo_magbase', [
+        (-2.60, 0.80), (-2.60, 0.880), (-2.56, 0.905),
+        (-1.86, 0.905),
+        (-1.76, 0.860), (-1.66, 0.760), (-1.60, 0.66), (-1.58, rT)], segs=48), ms['anoBlack']))
+    for nm, a0, a1 in (('credo_mag1', -2.55, -2.225), ('credo_mag2', -2.185, -1.875)):
+        rb = rib_band(nm, 'x', a0, a1, 0.965, 18, 0.046, duty=0.52)
+        parts.append(fin_flat(rb, ms['knurlBlack']))
+    # rear diopter ring: same chunky ribs
+    rb = rib_band('credo_rear', 'x', -5.24, -4.80, 0.905, 20, 0.042, duty=0.52)
+    parts.append(fin_flat(rb, ms['knurlBlack']))
     # longer throw lever on the front collar of the mag ring, angled up and to the left (credo16_1.jpg)
     a = math.radians(62.0); dy, dz = math.cos(a), -math.sin(a)
     xl = -1.84
-    parts.append(fin(cyl('credo_lev_base', (xl, dy * 0.90, dz * 0.90), (0, dy, dz), 0.105, 0.10, 14), ms['anoBlack2'], 0.01, 1))
-    parts.append(fin(lathe_axis('credo_lev', [(-0.17, 0.0), (-0.17, 0.100), (0.17, 0.088), (0.17, 0.0)], (xl, dy * 1.08, dz * 1.08), (0, dy, dz), 14), ms['anoBlack'], 0.012, 1))
-    parts.append(fin(cyl('credo_lev_tip', (xl, dy * 1.255, dz * 1.255), (0, dy, dz), 0.080, 0.02, 14), ms['anoBlack2'], 0.006, 1))
+    dd = (0, dy, dz)
+    parts.append(fin(cyl('credo_lev_base', (xl, dy * 0.88, dz * 0.88), dd, 0.085, 0.12, 16), ms['anoBlack2'], 0.01, 1))
+    # narrower neck, then thicker wider ribbed head
+    parts.append(fin(cyl('credo_lev_neck', (xl, dy * 0.97, dz * 0.97), dd, 0.080, 0.12, 16), ms['anoBlack2']))
+    lev = rib_band('credo_lev', dd, 1.02, 1.36, 0.135, 12, 0.022, duty=0.5)
+    lev.location = V(xl, 0, 0)
+    parts.append(fin_flat(lev, ms['knurlBlack']))
+    parts.append(fin(cyl('credo_lev_tip', (xl, dy * 1.365, dz * 1.365), dd, 0.112, 0.018, 20), ms['anoBlack2'], 0.006, 1))
 
     xc = 1.66
-    st = [(xc + 0.62, rrect_sec(rT + 0.02, 0, rT + 0.02, 0.3)),
-          (xc + 0.46, rrect_sec(0.74, -0.02, 0.66, 0.24)),
-          (xc - 0.46, rrect_sec(0.74, -0.02, 0.66, 0.24)),
-          (xc - 0.60, rrect_sec(rT + 0.02, 0, rT + 0.02, 0.3))]
-    parts.append(fin(loft_x('credo_saddle', st), ms['anoBlack'], 0.02, 1))
+    parts.append(fin(saddle_round('credo_saddle', xc, 0.62, 0.74, 0.64, -0.68, ch_end=0.20, shoulder_r=rT), ms['anoBlack']))
     # elevation cap: smooth lower collar, straight-slot band, groove, lipped cap with scalloped rim, domed top (approx, traced)
     parts.append(fin(lathe_axis('credo_el', [
         (0.58, 0.0), (0.58, 0.560), (0.80, 0.565), (0.82, 0.575),
         (0.93, 0.578), (0.945, 0.555),
         (1.17, 0.555), (1.185, 0.585),
         (1.275, 0.590), (1.285, 0.565),
-        (1.335, 0.560), (1.350, 0.545), (1.356, 0.500), (1.356, 0.0)], (xc, 0, 0), 'y', 48), ms['anoBlack']))
+        (1.335, 0.560), (1.350, 0.545), (1.356, 0.500), (1.356, 0.0)], (xc, 0, 0), 'y', 36), ms['anoBlack']))
     parts.append(fin_flat(slot_band('credo_el_kn', 'y', 0.950, 1.168, 0.612, 24, 0.042, duty=0.5, c=(xc, 0)), ms['knurlBlack']))
     parts.append(fin_flat(scallop_disc_edge('credo_el_lip', 'y', 1.190, 1.272, 0.626, 24, 0.046, c=(xc, 0)), ms['knurlBlack']))
     parts.append(fin_flat(scallop_disc_edge('credo_el_top', 'y', 1.290, 1.348, 0.612, 24, 0.050, c=(xc, 0)), ms['knurlBlack']))
     # windage right
     parts.append(fin(lathe_axis('credo_wd', [
         (0.64, 0.0), (0.64, 0.56), (0.78, 0.575),
-        (1.02, 0.580), (1.05, 0.600), (1.16, 0.600), (1.22, 0.540), (1.27, 0.380), (1.29, 0.0)], (xc, 0, 0), 'z', 48), ms['anoBlack']))
+        (1.02, 0.580), (1.05, 0.600), (1.16, 0.600), (1.22, 0.540), (1.27, 0.380), (1.29, 0.0)], (xc, 0, 0), 'z', 36), ms['anoBlack']))
     parts.append(fin_flat(slot_band('credo_wd_kn', 'z', 0.80, 1.02, 0.600, 26, 0.016, duty=0.5, c=(xc, 0)), ms['knurlBlack']))
     # left illumination dial: scalloped coin edge, round face
     parts.append(fin(lathe_axis('credo_il', [
-        (0.64, 0.0), (0.64, 0.62), (0.78, 0.72), (1.12, 0.725), (1.17, 0.690), (1.17, 0.0)], (xc, 0, 0), '-z', 48), ms['anoBlack']))
+        (0.64, 0.0), (0.64, 0.62), (0.78, 0.72), (1.12, 0.725), (1.17, 0.690), (1.17, 0.0)], (xc, 0, 0), '-z', 36), ms['anoBlack']))
     parts.append(fin_flat(scallop_disc_edge('credo_il_sc', 'z', -1.165, -0.80, 0.760, 20, 0.060, c=(xc, 0)), ms['knurlBlack']))
     parts.append(fin(cyl('credo_il_face', (xc, 0, -1.174), (0, 0, -1), 0.640, 0.010, 48), ms['anoBlack2']))
     parts.append(fin(cyl('credo_il_face2', (xc, 0, -1.181), (0, 0, -1), 0.520, 0.006, 48), ms['anoBlack']))
