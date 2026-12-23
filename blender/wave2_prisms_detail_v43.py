@@ -277,12 +277,57 @@ def build_pa_clamp(prefix, ms, length=1.90, bolt_x=0.56, front_deck=0.22, rear_d
         cx, cy = bx, -0.03
         hd = cyl(f'{prefix}_torx_{bx:+.2f}', (cx, cy, 0.69), 'z', 0.18, 0.19, 18)
         tx = profile_prism(f'{prefix}_tx_{bx:+.2f}', 'z', cy,
-                           [(cx + u, cy + v) for u, v in torx_profile(0.092, 0.056, rot=0.26)], 0.725, 0.83)
+                           [(cx + u, cy + v) for u, v in torx_profile(0.100, 0.052, per=4, rot=0.26)], 0.725, 0.83)
         boolean(hd, tx, 'DIFFERENCE')
         parts.append(fin(hd, ms['knurlBlack'], 0.012, 1))
-        parts.append(fin(cyl(f'{prefix}_sockdark_{bx:+.2f}', (cx, cy, 0.727), 'z', 0.050, 0.006, 12), ms['hole']))
+
     return parts
 
+
+
+# ---------------------------------------------------------------- embossed housing details
+def _rot_about_z(ob, cx, cy, ang):
+    """Rotate object about the model z axis through model point (cx, cy); ang>0 tilts +y toward +x."""
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    c = V(cx, cy, 0.0)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=c, matrix=Matrix.Rotation(ang, 3, 'Y'))
+    bm.to_mesh(ob.data); bm.free()
+    return ob
+
+def _rot_about_x(ob, cy, cz, ang):
+    """Rotate about model x axis through (cy, cz); ang>0 tilts +y toward +z."""
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    c = V(0.0, cy, cz)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=c, matrix=Matrix.Rotation(ang, 3, 'X'))
+    bm.to_mesh(ob.data); bm.free()
+    return ob
+
+def panel_cut(body, name, px, py, tilt, hu, hv, depth, out=0.12):
+    """Recessed rounded rectangle on a top slope. tilt = slope angle of the surface in the x-y plane."""
+    prof = rrect_profile(px, 0.0, hu, hv, min(hu, hv) * 0.35, 2)
+    cut = profile_prism(name, 'y', 0.0, prof, py - depth, py + out)
+    _rot_about_z(cut, px, py, tilt)
+    boolean(body, cut, 'DIFFERENCE')
+
+def relief_cut(body, name, px, py, pz, normal, r, depth, out=0.12):
+    """Shallow circular relief on the right (+z) shoulder, cylinder along the local surface normal."""
+    n = Vector(normal).normalized()
+    mid = (out - depth) * 0.5
+    c = cyl(name, (px + n.x * mid, py + n.y * mid, pz + n.z * mid), tuple(n), r, out + depth, 20)
+    boolean(body, c, 'DIFFERENCE')
+
+def chamfer_lower_edges(ob, name, hw, y_bot, c, x0, x1):
+    """45-degree chamfer on both lower side edges of a z-extruded plate (cuts inward, keeps silhouette elsewhere)."""
+    for sz in (-1, 1):
+        z_edge = sz * hw
+        pts = [(x0, y_bot - 0.05, z_edge + sz * 0.05), (x0, y_bot - 0.05, z_edge - sz * (c + 0.05)),
+               (x0, y_bot + c + 0.05, z_edge + sz * 0.05)]
+        bm = bmesh.new()
+        vs = [bm.verts.new(V(*p)) for p in pts] + [bm.verts.new(V(x1, p[1], p[2])) for p in pts]
+        bmesh.ops.convex_hull(bm, input=vs)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        boolean(ob, _obj(f'{name}_ch{sz}', bm), 'DIFFERENCE')
+    return ob
 
 # ---------------------------------------------------------------- builds
 def build_slx1x(ms):
@@ -318,6 +363,11 @@ def build_slx1x(ms):
         stations.append((x, prism_housing_section(r_b, y0, top_b, 0.33, right_b, left_b, bot_y, 0.42, boxy=0.25, n_pts=28)))
 
     housing = loft_x('slx1x_body', stations, cap_start=True, cap_end=False)
+    # recessed label panels on the front/rear slopes of the elevation turret boss (no lettering)
+    panel_cut(housing, 'slx1x_panel_f', x_turret + 0.44, 2.232, math.radians(-22), 0.095, 0.180, 0.028)
+    panel_cut(housing, 'slx1x_panel_r', x_turret - 0.43, 2.228, math.radians(30), 0.095, 0.180, 0.028)
+    # shallow circular shoulder relief on the right shoulder toward the objective (no logo)
+    relief_cut(housing, 'slx1x_relief', x_turret + 0.70, y0 + 0.47, 0.39, (0.05, 0.68, 0.73), 0.115, 0.018)
     parts.append(fin(housing, ms['anoBlack']))
 
     y_top_flat = y0 + 0.650 + 0.225 * 0.84
@@ -337,6 +387,7 @@ def build_slx1x(ms):
     # Saddle plate: FLUSH with the spacer below (z +/-0.40, was +/-0.43).
     lug_poly = [(-0.96, 0.65), (0.38, 0.65), (0.54, 0.74), (0.54, 0.94), (-0.96, 0.94)]
     lug = prism('slx1x_lug', lug_poly, -0.40, 0.40)
+    chamfer_lower_edges(lug, 'slx1x_lug', 0.40, 0.65, 0.055, -1.10, 0.70)
     parts.append(fin(lug, ms['anoBlack'], 0.012, 1))
 
     spacer_poly = [(-0.96, 0.18), (0.34, 0.18), (0.34, 0.635), (-0.96, 0.635)]
@@ -364,6 +415,9 @@ def build_slx3x(ms):
         bot_y = y0 - 0.81 if -2.62 <= x <= -1.04 else None
         stations.append((x, prism_housing_section(r_b, y0, top_b, 0.36, right_b, left_b, bot_y, 0.45, boxy=0.55, n_pts=28)))
     housing = loft_x('slx3x_body', stations, cap_start=True, cap_end=False)
+    panel_cut(housing, 'slx3x_panel_f', x_turret + 0.45, 2.508, math.radians(-38), 0.090, 0.190, 0.028)
+    panel_cut(housing, 'slx3x_panel_r', x_turret - 0.44, 2.520, math.radians(36), 0.090, 0.190, 0.028)
+    relief_cut(housing, 'slx3x_relief', x_turret + 0.66, y0 + 0.47, 0.50, (0.10, 0.62, 0.78), 0.120, 0.018)
     parts.append(fin(housing, ms['anoBlack']))
 
     y_top_flat = y0 + 0.740 + 0.258 * 0.84
