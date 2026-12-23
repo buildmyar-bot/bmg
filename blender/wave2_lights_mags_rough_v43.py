@@ -371,10 +371,10 @@ def build_iris3():
     # stepped angular side panels (shallow raised plates with angled ends), both flanks
     pan_l = [(-1.36, 0.36), (-1.24, 0.26), (0.22, 0.26), (0.36, 0.38), (0.36, 0.86),
              (0.22, 0.98), (-1.22, 0.98), (-1.36, 0.86)]
-    parts.append(prep(prism('panel_l', pan_l, -HW - 0.035, -HW + 0.01), 'body', bev=0.008, segs=1))
+    parts.append(prep(prism('panel_l', pan_l, -HW - 0.06, -HW + 0.01), 'body', bev=0.008, segs=1))
     pan_r = [(-1.36, 0.36), (-1.24, 0.26), (0.50, 0.26), (0.64, 0.38), (0.64, 0.86),
              (0.50, 0.98), (-1.22, 0.98), (-1.36, 0.86)]
-    parts.append(prep(prism('panel_r', pan_r, HW - 0.01, HW + 0.035), 'body', bev=0.008, segs=1))
+    parts.append(prep(prism('panel_r', pan_r, HW - 0.01, HW + 0.06), 'body', bev=0.008, segs=1))
     # raised rounded badge strip on the -z panel
     parts.append(prep(box('badge', -0.62, 0.02, 0.50, 0.68, -HW - 0.06, -HW - 0.03), 'knurl', bev=0.015, segs=2))
     # small slotted dial on the -z flank, rear half
@@ -393,14 +393,15 @@ def build_iris3():
     # outboard/forward (iris3_4 shows the cap face nearly face-on from the side), approx
     ca = math.radians(62)             # face normal yaw from +x toward +z
     nx, nz = math.cos(ca), math.sin(ca)
-    hx, hz = 1.12, iz + 0.40         # hinge (side of the focus ring), approx
-    ccx, ccz = 1.30, 1.02   # cap centre, swung out
+    hx, hz = 1.10, iz + 0.40         # hinge (side of the focus ring), approx
+    ccx, ccz = 1.44, 0.90   # cap centre: beside/in front of the illuminator stub, swung outboard (iris3_3/4), approx
     hinge = cyl('hinge', (hx, iy - 0.05, hz), 'y', 0.06, 0.26, 14)
     dx, dz = ccx - hx, ccz - hz; L = math.hypot(dx, dz)
     arm = cyl('cap_arm', ((hx + ccx) / 2, iy - 0.05, (hz + ccz) / 2), (dx / L, 0, dz / L), 0.07, L, 12)
     cap = cyl('cap', (ccx, iy - 0.06, ccz), (nx, 0, nz), 0.44, 0.08, 40)
     caprim = cyl('caprim', (ccx - 0.05 * nx, iy - 0.06, ccz - 0.05 * nz), (nx, 0, nz), 0.38, 0.03, 40)
-    parts.append(prep(join([hinge, arm, cap, caprim]), 'rubber', bev=0.012, segs=1))
+    parts.append(prep(join([hinge, arm, cap]), 'rubber', bev=0.012, segs=1))
+    parts.append(prep(caprim, 'dark', bev=0.006, segs=1))
     # small round button on top of the illuminator near the front
     parts.append(prep(cyl('illbtn', (1.25, iy + 0.40, iz + 0.02), 'y', 0.12, 0.06, 24), 'rubber', bev=0.008, segs=1))
 
@@ -417,18 +418,16 @@ def build_iris3():
 
     # rear face: two winged selector knobs
     for sz in (-0.32, 0.30):
-        d = cyl('rd', (XR - 0.03, 0.66, sz), 'x', 0.16, 0.07, 24)
-        lv = box('lv', XR - 0.08, XR - 0.01, 0.62, 0.70, sz - 0.05, sz + 0.05)
-        wing = box('wing', XR - 0.08, XR - 0.005, 0.64, 0.98, sz - 0.045, sz + 0.045)
-        wing.rotation_euler = (math.radians(-25 if sz < 0 else 25), 0, 0)
-        # rotate wing about x through the knob centre: do it manually via transform
-        apply_all(wing)
-        ang = math.radians(30 if sz < 0 else -30)
-        import mathutils
-        piv = V(0, 0.66, sz)
-        Rm = mathutils.Matrix.Rotation(ang, 4, 'X')
-        wing.data.transform(mathutils.Matrix.Translation(piv) @ Rm @ mathutils.Matrix.Translation(-piv))
-        parts.append(prep(join([d, wing]), 'dark', bev=0.01, segs=1))
+        d = cyl('rd', (XR - 0.05, 0.66, sz), 'x', 0.17, 0.10, 24)
+        objs = [d]
+        for wa in ((35, 215) if sz < 0 else (-35, 145)):
+            wing = box('wing', XR - 0.13, XR - 0.0, 0.66, 0.98, sz - 0.055, sz + 0.055)
+            import mathutils
+            piv = V(0, 0.66, sz)
+            Rm = mathutils.Matrix.Rotation(math.radians(wa), 4, 'X')
+            wing.data.transform(mathutils.Matrix.Translation(piv) @ Rm @ mathutils.Matrix.Translation(-piv))
+            objs.append(wing)
+        parts.append(prep(join(objs), 'dark', bev=0.01, segs=1))
 
     # low Picatinny clamp under the body, thumb nut on the left (-z)
     clamp = box('clamp', -0.95, 0.50, -0.14, 0.14, -0.44, 0.44)
