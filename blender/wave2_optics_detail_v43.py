@@ -32,6 +32,9 @@ OPT_RGB = {
     'amberLens':  ((0.46,  0.14,  0.07 ), 0.20, 0.10),
     'ember':      ((0.55,  0.14,  0.05 ), 0.20, 0.10),
     'solar':      ((0.04,  0.07,  0.16 ), 0.30, 0.15),
+    'solarDark':  ((0.022, 0.032, 0.060), 0.30, 0.22),
+    'redCoat':    ((0.40,  0.07,  0.10 ), 0.20, 0.08),
+    'screwBlack': ((0.070, 0.072, 0.078), 0.80, 0.34),
     'steel':      ((0.44,  0.46,  0.50 ), 0.90, 0.24),
     'hole':       ((0.010, 0.010, 0.012), 0.10, 0.92),
     'polymer':    ((0.045, 0.047, 0.052), 0.03, 0.68),
@@ -40,7 +43,7 @@ OPT_RGB = {
 def make_mats():
     ms = {}
     for name, (rgb, met, rough) in OPT_RGB.items():
-        cc = 0.8 if name in ('glass', 'lensCoat', 'amberLens', 'ember', 'solar') else 0.0
+        cc = 0.8 if name in ('glass', 'lensCoat', 'amberLens', 'ember', 'solar', 'solarDark', 'redCoat') else 0.0
         ms[name] = material(name, rgb, met, rough, clearcoat=cc)
     return ms
 
@@ -673,7 +676,7 @@ def build_aems():
                          ms['anoBlack2'], 0.03, 1))
 
     # Top solar panel sitting cleanly in recessed trough
-    parts.append(fin(box('aems_solar', -0.44, 0.44, 2.36, 2.41, -0.35, 0.35), ms['solar'], 0.008, 1))
+    parts.append(fin(box('aems_solar', -0.44, 0.44, 2.36, 2.41, -0.35, 0.35), ms['solarDark'], 0.008, 1))
 
     # 2. Front & Rear Flip-Down Clear Lens Cover Frames, Bottom Hinges, and Top Release Latches
     for x_end, sgn_x, nm in [(1.08, 1, 'f'), (-1.08, -1, 'r')]:
@@ -693,10 +696,10 @@ def build_aems():
             (x_end + sgn_x * 0.06, 2.52), (x_end - sgn_x * 0.06, 2.55),
             (x_end - sgn_x * 0.18, 2.48),
         ]
-        parts.append(fin(prism(f'aems_latch_{nm}', latch_poly, -0.22, 0.22), ms['anoBlack2'], 0.012, 1))
+        parts.append(fin(prism(f'aems_latch_{nm}', latch_poly, -0.22, 0.22), ms['rubber'], 0.012, 1))
 
     # Recessed front & rear lenses (red/amber front coating, clear/blue rear glass)
-    parts.append(fin(box('aems_lens_f',  0.84,  0.88, 1.20, 2.08, -0.53, 0.53), ms['amberLens']))
+    parts.append(fin(box('aems_lens_f',  0.84,  0.88, 1.20, 2.08, -0.53, 0.53), ms['redCoat']))
     parts.append(fin(box('aems_lens_r', -0.88, -0.84, 1.20, 2.08, -0.53, 0.53), ms['glass']))
 
     # 3. Left Side (-z) Lower Controls: Raised Contoured +/- Button Pod + Round Windage Dial (aems_d2, aems_d3)
@@ -973,14 +976,14 @@ def detail_aems(ms, parts):
     keep = [o for o in parts if not o.name.startswith('aems_tray_scr')]
     parts[:] = keep
     for xs in (-0.20, 0.58):
-        parts.append(fin(screw(f'aems_tray_scr_{xs}', 'z', None, xs, 1.09, 0.83, 0.872, 0.085, 'phillips', 16), ms['steel']))
+        parts.append(fin(screw(f'aems_tray_scr_{xs}', 'z', None, xs, 1.09, 0.83, 0.872, 0.085, 'phillips', 16), ms['screwBlack']))
     # Hinge screws under front & rear flip covers: Phillips
     keep = [o for o in parts if not o.name.startswith('aems_hscr')]
     parts[:] = keep
     for x_end, sgn_x, nm in [(1.08, 1, 'f'), (-1.08, -1, 'r')]:
         for zs in (-0.24, 0.24):
             s0 = x_end + sgn_x * 0.04
-            parts.append(fin(screw(f'aems_hscr_{nm}_{zs}', 'x', None, 0.96, zs, s0 - sgn_x * 0.025, s0 + sgn_x * 0.028, 0.062, 'phillips', 12), ms['steel']))
+            parts.append(fin(screw(f'aems_hscr_{nm}_{zs}', 'x', None, 0.96, zs, s0 - sgn_x * 0.025, s0 + sgn_x * 0.028, 0.062, 'phillips', 12), ms['screwBlack']))
     return parts
 
 def detail_romeo4t(ms, parts):

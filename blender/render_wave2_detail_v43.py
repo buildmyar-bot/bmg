@@ -82,8 +82,8 @@ def render_glb(glb_path, prefix, views):
             for o in obs:
                 for m in o.data.materials:
                     m['_bc'] = list(m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)
-                    m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.42, 0.43, 0.45, 1)
-            scene.view_settings.exposure = 0.25
+                    m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.16, 0.165, 0.175, 1)
+            scene.view_settings.exposure = -0.9
         cam.location = ctr + vdir.normalized() * (span * 3.5)
         cam.rotation_euler = (ctr - cam.location).to_track_quat('-Z', 'Y').to_euler()
         bpy.context.view_layer.update()
