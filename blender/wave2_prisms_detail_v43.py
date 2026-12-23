@@ -79,7 +79,7 @@ def block_ring_axis(name, center, axis, r_outer, depth, length, n_flutes=16, bev
         base = k / n_flutes
         w = 1.0 / n_flutes
         g0 = land * 0.5
-        for ph, kind in ((0.0, 'o'), (g0, 'o'), (g0 + ramp, 'i'), (1.0 - g0 - ramp, 'i'), (1.0 - g0, 'o')):
+        for ph, kind in ((0.0, 'o'), (land, 'o'), (land + ramp, 'i'), (1.0 - ramp, 'i')):
             pts.append((base + ph * w, kind))
     radii = [(p, r_outer if kind == 'o' else r_outer - depth) for p, kind in pts]
     total = len(radii)
@@ -157,6 +157,27 @@ def slot_cutter_ramp(name, x0, x1, half_w, y_top_fn, y_bot_fn):
     return _obj(name, bm)
 
 # ---------------------------------------------------------------- overrides of Stage 1 shared builders
+def build_objective_end(prefix, ms, x_front, y0, r_outer, r_lens):
+    parts = []
+    prof = [
+        (x_front - 0.40, r_lens * 0.95),
+        (x_front - 0.40, r_outer * 0.72),
+        (x_front - 0.30, r_outer * 0.72),
+        (x_front - 0.30, r_outer * 0.79),
+        (x_front - 0.20, r_outer * 0.79),
+        (x_front - 0.20, r_outer * 0.85),
+        (x_front - 0.10, r_outer * 0.85),
+        (x_front - 0.10, r_outer * 0.91),
+        (x_front,        r_outer * 0.91),
+        (x_front,        r_outer * 0.98),
+        (x_front - 0.025, r_outer),
+        (x_front - 0.42, r_outer),
+    ]
+    parts.append(fin(lathe_x_at(f'{prefix}_obj_hood', prof, y0=y0, segs=20), ms['anoBlack']))
+    parts.append(fin(cyl(f'{prefix}_obj_dark', (x_front - 0.42, y0, 0.0), 'x', r_lens + 0.04, 0.04, 18), ms['hole']))
+    parts.append(fin(convex_lens_x(f'{prefix}_obj_lens', x_front - 0.36, y0, r_lens, 0.10, facing=1, segs=20), ms['lensCoat']))
+    return parts
+
 def build_illum_dial(prefix, ms, cx, cy, z_boss_start, r_dial=0.495):
     parts = []
     parts.append(fin(cyl(f'{prefix}_neck', (cx, cy, z_boss_start - 0.06), 'z', r_dial * 0.89, 0.16, 16), ms['anoBlack'], 0.015, 1))
@@ -178,7 +199,7 @@ def build_illum_dial(prefix, ms, cx, cy, z_boss_start, r_dial=0.495):
     bmesh.ops.translate(bm, verts=bm.verts, vec=V(cx, cy, cap_z - 0.096))
     bm.to_mesh(slot.data); bm.free()
     boolean(cap, slot, 'DIFFERENCE')
-    parts.append(fin(cap, ms['knurlBlack']))
+    parts.append(fin(cap, ms['anoBlack2']))
 
     px, py = cx - r_dial * 0.46, cy - r_dial * 0.96
     parts.append(fin(cyl(f'{prefix}_port', (px, py, z_boss_start + 0.04), 'z', 0.165, 0.18, 18), ms['anoBlack'], 0.016, 1))
@@ -197,7 +218,7 @@ def build_eyepiece_end(prefix, ms, x_rear, y0, r_collar, r_diopter, r_hood,
         (x_c1, r_collar),
         (x_c1, r_diopter * 0.82),
     ]
-    parts.append(fin(lathe_x_at(f'{prefix}_eye_col', c_prof, y0=y0, segs=24), ms['anoBlack']))
+    parts.append(fin(lathe_x_at(f'{prefix}_eye_col', c_prof, y0=y0, segs=20), ms['anoBlack']))
     x_d_mid = x_rear + hood_len + diopter_len * 0.5
     diop = block_ring_axis(f'{prefix}_diop', (x_d_mid, y0, 0.0), 'x',
                            r_outer=r_diopter, depth=0.040, length=diopter_len,
@@ -212,7 +233,7 @@ def build_eyepiece_end(prefix, ms, x_rear, y0, r_collar, r_diopter, r_hood,
         (x_rear + 0.015, r_hood),
         (x_h1, r_hood),
     ]
-    parts.append(fin(lathe_x_at(f'{prefix}_eye_hood', h_prof, y0=y0, segs=24), ms['anoBlack']))
+    parts.append(fin(lathe_x_at(f'{prefix}_eye_hood', h_prof, y0=y0, segs=20), ms['anoBlack']))
     parts.append(fin(cyl(f'{prefix}_eye_dark', (x_h1 + 0.04, y0, 0.0), 'x', r_hood * 0.80, 0.04, 18), ms['hole']))
     parts.append(fin(convex_lens_x(f'{prefix}_eye_lens', x_rear + hood_len * 0.92, y0, r_hood * 0.78, 0.09, facing=-1, segs=20), ms['lensCoat']))
     return parts
@@ -367,7 +388,7 @@ def build_slx1x(ms):
     panel_cut(housing, 'slx1x_panel_f', x_turret + 0.44, 2.232, math.radians(-22), 0.095, 0.180, 0.028)
     panel_cut(housing, 'slx1x_panel_r', x_turret - 0.43, 2.228, math.radians(30), 0.095, 0.180, 0.028)
     # shallow circular shoulder relief on the right shoulder toward the objective (no logo)
-    relief_cut(housing, 'slx1x_relief', x_turret + 0.70, y0 + 0.47, 0.39, (0.05, 0.68, 0.73), 0.115, 0.018)
+    relief_cut(housing, 'slx1x_relief', x_turret + 0.70, y0 + 0.60, 0.25, (0.05, 0.93, 0.36), 0.105, 0.030)
     parts.append(fin(housing, ms['anoBlack']))
 
     y_top_flat = y0 + 0.650 + 0.225 * 0.84
@@ -417,7 +438,7 @@ def build_slx3x(ms):
     housing = loft_x('slx3x_body', stations, cap_start=True, cap_end=False)
     panel_cut(housing, 'slx3x_panel_f', x_turret + 0.45, 2.508, math.radians(-38), 0.090, 0.190, 0.028)
     panel_cut(housing, 'slx3x_panel_r', x_turret - 0.44, 2.520, math.radians(36), 0.090, 0.190, 0.028)
-    relief_cut(housing, 'slx3x_relief', x_turret + 0.66, y0 + 0.47, 0.50, (0.10, 0.62, 0.78), 0.120, 0.018)
+    relief_cut(housing, 'slx3x_relief', x_turret + 0.66, y0 + 0.47, 0.50, (0.10, 0.62, 0.78), 0.120, 0.065)
     parts.append(fin(housing, ms['anoBlack']))
 
     y_top_flat = y0 + 0.740 + 0.258 * 0.84
