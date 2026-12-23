@@ -3756,14 +3756,6 @@
     {
      "retailer": "Mile High Shooting",
      "url": "https://www.milehighshooting.com/holosun-le321-gr-green-ir-laser-white-ir-illuminator-titanium-housing/"
-    },
-    {
-     "retailer": "AT3 Tactical",
-     "url": "https://www.at3tactical.com/products/holosun-iris-3-rifle-illuminator-and-laser-infrared-system"
-    },
-    {
-     "retailer": "Sportsman's Outdoor Superstore",
-     "url": "https://www.sportsmansoutdoorsuperstore.com/products2.cfm/ID/358416/aemsevodual/holosun-aems-evo-dual-enclosed-multi-reticle-red-dot-with-integrated-green-laser-and-ir-laser"
     }
    ]
   },
@@ -5874,16 +5866,20 @@
      "url": "https://www.righttobear.com/holosun-aems-211301-multi-reticle-red-dot-enclosed-sight/"
     },
     {
-     "retailer": "AR15Discounts",
-     "url": "https://ar15discounts.com/products/holosun-aems-211301-aems-black-anodized-1x-2-65-moa-illuminated-red-circle-w-center-dot-reticle-features-lower-1-3-co-witness-mount/"
-    },
-    {
      "retailer": "ABC Sportz",
      "url": "https://abcsportz.com/holosun-technologies-aems-211301-h-sun-aems-red-multi-ret-solar-sight/"
     },
     {
      "retailer": "Rifle Supply",
      "url": "https://riflesupply.com/Holosun-AEMS-Red-Multi-Reticle-System-2MOA-Dot-With-65MOA-Circle-Lower-13-Mount-Black-AEMS-211301_p_6205.html"
+    },
+    {
+     "retailer": "Heart of Texas Armory",
+     "url": "https://heartoftexasarmory.com/holosun-aems-211301-red-dot-fully-enclose-combat-optic/"
+    },
+    {
+     "retailer": "Grit Outdoors",
+     "url": "https://gritroutdoors.com/holosun-advanced-enclosed-red-dot-sight-aems-211301"
     }
    ]
   },
@@ -6042,6 +6038,10 @@
     {
      "retailer": "Rifle Crafters",
      "url": "https://riflecrafters.com/modlite-plhv2-18650-complete-light-package--black.html"
+    },
+    {
+     "retailer": "Sportsman's Warehouse",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/weapon-lights/modlite-plhv2-18650-wml-complete-package-weapon-light-black/p/1858118"
     }
    ]
   },

@@ -34,6 +34,8 @@ Catalog data, sources and prices added. Checkboxes below = 3D model done and rev
 - [ ] **DuraMag aluminum 30rd 5.56 magazine** (mag — 3023001178CPD black, orange follower; `mags_duramag`)
 - [ ] **Okay Industries SureFeed aluminum 30rd 5.56 magazine** (mag — OK483-BLK-P black; `mags_surefeed`)
 
+Link audit Dec 23, 2026: offers checked against SKUs. Removed the AR15Discounts AEMS link (page is AEMS-PRO-X2-RD); AEMS now 7 links incl. Heart of Texas Armory (in stock). PLHv2 now 3 links (added Sportsman's Warehouse). Fixed live holosun-le321-gr (removed IRIS 3 and AEMS EVO links). Details in refs.md "Wave 2 link audit".
+
 ## Wave 3 — Receivers, Rails, Barrels & BCGs
 - [ ] Radian ADAC-15 Ambi Lower
 - [ ] LMT MARS-L Ambi Lower
