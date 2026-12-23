@@ -14,7 +14,7 @@ Coordinate frames match BMG app conventions:
 Silhouette-traced from real studio reference photos. No brand logos or trademark text.
 Usage: blender -b --python blender/wave2_lights_mags_rough_v43.py -- <out_dir> [part_name ...]
 """
-import sys, os, math, bpy, bmesh
+import sys, os, math, bpy, bmesh, json
 from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bmg import *
@@ -234,29 +234,62 @@ def build_m340dft():
     reset(); MATS.clear()
     L = 4.80
     parts = []
-    # (x from tail, radius)  stations measured as fractions of length on the side photo, approx
+    # Profile re-traced from _refs/m340_side.jpg top edge (axis row ~499.5, bezel radius ~165.5 px = 0.629 in), approx.
+    # Order along x from tail (x=0) to bezel (x=L). Body only, no mount.
     prof = [
         (0.07, 0.000), (0.07, 0.300), (0.00, 0.320), (0.00, 0.440),
-        (0.03, 0.480), (0.50, 0.480),                 # tailcap
-        (0.52, 0.440), (0.60, 0.440),
-        (0.62, 0.462), (0.96, 0.462),                 # knurled band before the tailcap
-        (0.98, 0.425), (1.06, 0.425),
-        (1.08, 0.455), (1.30, 0.455),                 # ring
-        (1.31, 0.432), (2.28, 0.432),                 # body tube
-        (2.29, 0.505), (2.52, 0.505),                 # step ring 1
-        (2.53, 0.530), (2.80, 0.530),                 # step ring 2
-        (2.81, 0.548), (3.12, 0.548),                 # step ring 3
-        (3.13, 0.520), (3.30, 0.522),                 # groove
-        (3.36, 0.590), (3.62, 0.612),                 # flared shoulder
-        (3.64, 0.629), (L, 0.629),                    # bezel
+        (0.03, 0.485), (0.46, 0.485),                 # tailcap (wider than neck)
+        (0.47, 0.440), (0.50, 0.380),
+        (0.52, 0.372), (0.98, 0.372),                 # narrow knurled neck
+        (1.00, 0.440), (1.04, 0.452),
+        (1.05, 0.452), (2.36, 0.452),                 # body tube, nearly constant diameter
+        (2.37, 0.500), (2.50, 0.500),                 # stepped ring
+        (2.51, 0.522), (2.80, 0.522),                 # stepped ring
+        (2.81, 0.545), (3.10, 0.545),                 # stepped ring
+        (3.11, 0.520), (3.30, 0.522),                 # groove
+        (3.31, 0.540), (3.62, 0.540),                 # faceted section behind bezel (round core)
+        (3.63, 0.629), (L, 0.629),                    # bezel
         (L, 0.560), (L - 0.22, 0.560), (L - 0.22, 0.000)
     ]
-    body = lathe_x_at('body', prof, segs=48)
-    boolean(body, box('n1', -0.05, 0.16, -0.6, 0.6, -0.08, 0.08))
-    boolean(body, cyl('lh', (0.31, 0.0, 0.0), 'y', 0.055, 1.2, 16))
+    body = lathe_x_at('body', prof, segs=64)
+    # tailcap cutouts (scallops) around the tail rim, and lanyard hole
+    for k in range(6):
+        a_ = 2 * math.pi * k / 6 + math.pi / 6
+        cc = cyl('cut', (0.10, 0, 0), 'x', 0.075, 0.30, 12)
+        cc.location = (0, -0.50 * math.sin(a_), 0.50 * math.cos(a_))
+        bpy.context.view_layer.update()
+        cc.data.transform(cc.matrix_world); cc.matrix_world.identity()
+        boolean(body, cc)
+    # round side holes through the tailcap wall (m340_rear.png), approx
+    for k in range(4):
+        a_ = 2 * math.pi * k / 4 + math.pi / 4
+        hh = cyl('hole', (0.27, 0, 0), (0, math.sin(a_), math.cos(a_)), 0.06, 1.3, 12)
+        boolean(body, hh)
+    boolean(body, cyl('lh', (0.30, 0.0, 0.0), 'z', 0.045, 1.4, 12))
     parts.append(prep(body, 'body'))
-    parts.append(prep(cyl('band', (0.79, 0, 0), 'x', 0.470, 0.34, 40), 'knurl'))
-    parts.append(prep(cyl('btn', (0.07, 0, 0), 'x', 0.27, 0.05, 28), 'rubber'))
+    # faceted section: 8 flat facets, tapering rearward from the bezel (traced from m340_side.jpg), approx
+    bm = bmesh.new()
+    rings = []
+    for xx, rr in ((3.31, 0.585), (3.625, 0.612)):
+        rings.append([bm.verts.new(V(xx, rr * math.sin(2 * math.pi * (k + 0.5) / 8), rr * math.cos(2 * math.pi * (k + 0.5) / 8))) for k in range(8)])
+    for k in range(8):
+        j = (k + 1) % 8
+        bm.faces.new([rings[0][k], rings[0][j], rings[1][j], rings[1][k]])
+    bm.faces.new(rings[0][::-1]); bm.faces.new(rings[1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    parts.append(prep(_obj('fac', bm), 'body', smooth=False))
+    # knurl: narrow neck with axial ridges
+    kn = cyl('knurl', (0.75, 0, 0), 'x', 0.376, 0.44, 40)
+    ko = [kn]
+    for k in range(28):
+        a_ = 2 * math.pi * k / 28
+        rb = box('kr', 0.54, 0.96, -0.012, 0.012, 0.36, 0.392)
+        rb.rotation_euler = (a_, 0, 0)
+        bpy.context.view_layer.update()
+        rb.data.transform(rb.matrix_world); rb.matrix_world.identity()
+        ko.append(rb)
+    parts.append(prep(join(ko), 'knurl', smooth=False))
+    parts.append(prep(cyl('btn', (0.075, 0, 0), 'x', 0.27, 0.05, 28), 'rubber'))
     gx = L - 0.22
     refl = lathe_x_at('refl', [(gx + 0.01, 0.12), (gx + 0.17, 0.550), (gx + 0.17, 0.540), (gx + 0.02, 0.12)], segs=40)
     parts.append(prep(refl, 'reflector'))
@@ -320,7 +353,7 @@ def build_iris3():
     parts.append(prep(box('badge', -0.70, 0.02, 0.46, 0.66, -0.585, -0.555), 'knurl', bev=0.02, segs=2))
 
     # big round side cover on the left flank, front end (real)
-    parts.append(prep(cyl('sidecover', (0.36, 0.62, -0.86), 'z', 0.47, 0.12, 40), 'body', bev=0.02, segs=1))
+    # (no big round side cover: photos 3/4 show flat stepped side panels; the big round disc seen from the side is the open flip cap)
     # small slotted dial on the left flank, rear half (real)
     parts.append(prep(cyl('dial', (-0.92, 0.60, -0.60), 'z', 0.19, 0.08, 28), 'dark', bev=0.01, segs=1))
 
@@ -332,10 +365,15 @@ def build_iris3():
     parts.append(prep(lathe_x_at('illbezel', [(1.22, 0.0), (1.22, 0.40), (1.36, 0.40), (1.40, 0.36),
                                              (1.40, 0.33), (1.24, 0.33), (1.24, 0.0)], iy, iz, segs=40), 'body'))
     parts.append(prep(cyl('ill_lens', (1.25, iy, iz), 'x', 0.33, 0.02, 36), 'lens'))
-    # flip-open lens cap, swung open to the outside (+z)
-    cap_arm = box('cap_arm', 1.22, 1.40, iy - 0.10, iy + 0.10, iz + 0.36, iz + 0.52)
-    cap = cyl('cap', (1.31, iy, iz + 0.52), 'z', 0.42, 0.10, 36)
-    parts.append(prep(join([cap_arm, cap]), 'rubber', bev=0.02, segs=1))
+    # flip-open lens cap: round cap swung open ~180 deg to the outside (+z), face toward the front,
+    # hinged on a small knuckle at the top-outer edge of the bezel (photos 1, 3, 4)
+    hinge = cyl('hinge', (1.30, iy + 0.40, iz + 0.30), 'x', 0.07, 0.30, 16)
+    arm = box('cap_arm', 1.36, 1.46, iy + 0.30, iy + 0.46, iz + 0.30, iz + 0.86)
+    cap = cyl('cap', (1.41, iy + 0.02, iz + 0.86), 'x', 0.46, 0.10, 40)
+    caprim = cyl('caprim', (1.35, iy + 0.02, iz + 0.86), 'x', 0.40, 0.04, 40)
+    parts.append(prep(join([hinge, arm, cap, caprim]), 'rubber', bev=0.015, segs=1))
+    # small round button on top of the illuminator tube near the front (photos 1, 3)
+    parts.append(prep(cyl('illbtn', (1.02, iy + 0.42, iz), 'y', 0.13, 0.08, 24), 'rubber', bev=0.01, segs=1))
 
     # battery tube (left, -z) with lobed cap
     by, bz = 0.60, -0.47
@@ -344,11 +382,11 @@ def build_iris3():
     parts.append(prep(lobed_ring_x('batcap', 0.92, 1.34, 0.44, by, bz, lobes=10, depth=0.055), 'knurl'))
     parts.append(prep(lathe_x_at('batcapf', [(1.34, 0.0), (1.34, 0.41), (1.46, 0.38), (1.50, 0.30), (1.50, 0.0)], by, bz, segs=36), 'body'))
 
-    # top deck buttons
-    parts.append(prep(cyl('fire', (-0.62, 1.18, -0.20), 'y', 0.25, 0.08, 32), 'rubber', bev=0.015, segs=1))
-    parts.append(prep(cyl('mode', (-1.02, 1.18, 0.22), 'y', 0.24, 0.07, 32), 'dark', bev=0.015, segs=1))
-    parts.append(prep(box('slider', -0.10, 0.42, 1.14, 1.27, -0.16, 0.16), 'knurl', bev=0.02, segs=1))
-    parts.append(prep(cyl('turret', (-0.30, 1.18, 0.30), 'y', 0.17, 0.08, 28), 'dark', bev=0.01, segs=1))
+    # top deck: big round FIRE button, slotted mode selector, ridged slider, small round button
+    parts.append(prep(cyl('fire', (-0.95, 1.18, -0.22), 'y', 0.27, 0.10, 32), 'rubber', bev=0.015, segs=1))
+    parts.append(prep(cyl('mode', (-0.92, 1.18, 0.30), 'y', 0.20, 0.10, 28), 'dark', bev=0.01, segs=1))
+    parts.append(prep(box('slider', -0.45, 0.30, 1.14, 1.26, -0.18, 0.20), 'knurl', bev=0.02, segs=1))
+    parts.append(prep(cyl('btn2', (0.40, 1.18, -0.28), 'y', 0.12, 0.06, 24), 'dark', bev=0.01, segs=1))
 
     # rear face: two rotary selector levers
     for sz in (-0.30, 0.22):
@@ -464,84 +502,225 @@ def loft_sections(name, rings):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return _obj(name, bm)
 
-def build_usgi_mag(variant):
-    reset(); MATS.clear()
-    parts = []
-    if variant == 'duramag':
-        body_mat, dark_mat, fol_mat = 'alu_black', 'alu_black_dk', 'follower_orange'  # 3023001178CPD black / orange follower
-        grooves = ((-0.56, 'g'), (0.30, 'g'))
-        sweep = 0.92
+
+# ===== pass 3 mags (from traced sf_upright.png) =====
+OUT = OUT_DIR
+S = 555 / 2.42           # px per inch, uniform
+Y_TOP = 150.0            # image row of the front feed-lip top
+X_REAR = 1143.0          # image column of the upper rear edge
+TOP = 0.36
+W = 0.89                 # body width, approx
+
+# traced edges (image row, front col, rear col) from sf_upright.png
+TR = [[150, 589, 1123], [170, 586, 1123], [190, 587, 1126], [210, 587, 1144], [230, 588, 1143], [250, 588, 1145], [270, 589, 1144], [290, 589, 1143], [310, 589, 1143], [330, 590, 1143], [350, 590, 1143], [370, 590, 1143], [390, 591, 1143], [410, 591, 1144], [430, 592, 1143], [450, 592, 1144], [470, 592, 1143], [490, 593, 1143], [510, 593, 1144], [530, 593, 1143], [550, 594, 1144], [570, 594, 1143], [590, 594, 1143], [610, 595, 1143], [630, 595, 1143], [650, 596, 1143], [670, 596, 1143], [690, 596, 1142], [710, 595, 1142], [730, 595, 1141], [750, 594, 1139], [770, 593, 1138], [790, 592, 1137], [810, 590, 1135], [830, 589, 1134], [850, 587, 1132], [870, 585, 1130], [890, 583, 1128], [910, 580, 1125], [930, 577, 1123], [950, 575, 1120], [970, 571, 1117], [990, 568, 1114], [1010, 564, 1111], [1030, 560, 1107], [1050, 556, 1104], [1070, 552, 1100], [1090, 547, 1096], [1110, 542, 1091], [1130, 537, 1087], [1150, 532, 1082], [1170, 526, 1078], [1190, 521, 1073], [1210, 515, 1068], [1230, 509, 1062], [1250, 503, 1057], [1270, 498, 1051], [1290, 492, 1045], [1310, 486, 1039], [1330, 480, 1033], [1350, 474, 1027], [1370, 469, 1021], [1390, 463, 1014], [1410, 457, 1008], [1430, 451, 1002]]
+ys = np.array([t[0] for t in TR], float)
+fxs = np.array([t[1] for t in TR], float)
+rxs = np.array([t[2] for t in TR], float)
+# straighten the slight photo drift: upper rear is vertical; upper front drifts ~7px over 500 rows -> flatten
+
+def to_model(yimg, ximg):
+    return (X_REAR - ximg) / S - 1.21, TOP - (yimg - Y_TOP) / S
+
+def edges_at_y(yimg):
+    if yimg > 1430:   # extrapolate straight lower section (photo bottom edge is floorplate)
+        f = float(np.interp(1430, ys, fxs)) - 0.29 * (yimg - 1430)
+        r = float(np.interp(1430, ys, rxs)) - 0.28 * (yimg - 1430)
     else:
-        body_mat, dark_mat, fol_mat = 'alu_black', 'alu_black_dk', 'follower_olive'
-        grooves = ((-0.50, 'g'), (0.36, 'g'))
-        sweep = 1.0
+        f = float(np.interp(yimg, ys, fxs)); r = float(np.interp(yimg, ys, rxs))
+    if yimg < 210: r = 1143.0
+    fx, _ = to_model(yimg, f); rx, _ = to_model(yimg, r)
+    return rx, fx
 
-    # stations from the lip-top plane down to the floor line
-    fs = [0.0, 0.012, 0.03, 0.06, 0.074, 0.076, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.39, 0.43, 0.47, 0.51,
-          0.55, 0.59, 0.63, 0.67, 0.71, 0.75, 0.79, 0.83, 0.87, 0.91, 0.95, 0.98, 1.0]
-    rings = []
-    for f in fs:
-        rx, fx, c, th = mag_frame(f, sweep)
-        hw = (fx - rx) / 2.0
-        y = mag_y(f)
-        # front lip step: front top corner lower
-        sec = mag_section(hw, MAG_W / 2.0, grooves=grooves, gw=0.17, gdepth=(0.13 if f >= 0.075 else 0.0))
-        ring = []
-        for u, z in sec:
-            # section plane tilted to stay square to the body axis
-            ring.append((c + u * math.cos(th), y - u * math.sin(th), z))
-        rings.append(ring)
-    body = loft_sections('mag_body', rings)
-    # open top: cut the mouth between the feed lips
-    rx, fx, c, th = mag_frame(0.0, sweep)
-    mouth = box('mouth', rx + 0.13, fx - 0.13, MAG_TOP - 0.62, MAG_TOP + 0.6, -MAG_W / 2.0 + 0.085, MAG_W / 2.0 - 0.085)
-    boolean(body, mouth)
-    # front lip is lower: cut the front portion of the top down by LIP_DROP
-    boolean(body, box('fstep', 0.62, fx + 0.5, MAG_TOP - LIP_DROP, MAG_TOP + 0.6, -MAG_W, MAG_W))
-    # mag-catch window on the left side (-z), upper body toward the front
-    boolean(body, box('catch', 0.30, 0.72, -1.02, -0.66, -MAG_W / 2.0 - 0.2, -MAG_W / 2.0 + 0.16))
-    parts.append(prep(body, body_mat, smooth=True))
+def ymodel(yimg):
+    return TOP - (yimg - Y_TOP) / S
 
-    # follower: sits down between the lips (visible in the mouth, not a lid), with the raised
-    # anti-tilt ridge along its length and a sloped nose toward the front
-    frx, ffx = rx + 0.17, fx - 0.17
-    fy0 = MAG_TOP - 0.62
-    fol_poly = [(frx, fy0), (ffx, fy0), (ffx, MAG_TOP - LIP_DROP - 0.30),
-                (ffx - 0.40, MAG_TOP - LIP_DROP - 0.25), (frx + 0.30, MAG_TOP - 0.24), (frx, MAG_TOP - 0.28)]
-    fol = prism('follower', fol_poly, -MAG_W / 2.0 + 0.10, MAG_W / 2.0 - 0.10)
-    ridge = box('ridge', frx + 0.55, ffx - 0.30, MAG_TOP - 0.30, MAG_TOP - 0.12, -0.11, 0.11)
-    fol = join([fol, ridge])
-    parts.append(prep(fol, fol_mat, bev=0.012, segs=1))
+# floor seam: line through front seam corner; perpendicular to lower axis (lean 15.8 deg)
+LEAN = math.radians(15.8)
+SEAM_F = to_model(1446, 448)     # front corner where body meets floorplate
+FLOOR_T = 0.12                  # floorplate thickness along axis, approx
+FP_SHIFT = 0.0
 
-    # floorplate: the last loft ring (model coords), expanded slightly, extruded straight down
-    rx_, fx_, c_, th_ = mag_frame(1.0, sweep)
-    hw_ = (fx_ - rx_) / 2.0
-    y_ = mag_y(1.0)
-    last = [(c_ + u * math.cos(th_), y_ - u * math.sin(th_), z) for u, z in mag_section(hw_, MAG_W / 2.0)]
-    cx = sum(p[0] for p in last) / len(last); cz = sum(p[2] for p in last) / len(last)
-    def grow(p, d):
-        dx, dz = p[0] - cx, p[2] - cz; L = math.hypot(dx, dz) or 1.0
-        return (p[0] + dx / L * d, p[1], p[2] + dz / L * d)
-    top = [grow(p, 0.02) for p in last]
-    ytop = max(p[1] for p in last) + 0.01
-    ybot = min(p[1] for p in last) - FLOOR_T
+def seam_y(x):
+    # seam line perpendicular to axis: axis direction going down = (sin LEAN, -cos LEAN); perpendicular slope dy/dx = tan(LEAN)
+    return SEAM_F[1] + (x - SEAM_F[0]) * math.tan(LEAN)
+
+def section(rx, fx, hw_extra=0.0, ribs=True, rib_h=0.06, spine=True):
+    """Cross-section (u along depth, z across width). u=-hw rear, +hw front. Rounded corners, two wide raised
+    pressed ribs per side, stepped-out rear spine. Closed, non-self-intersecting loop."""
+    hw = (fx - rx) / 2 + hw_extra
+    wz = W / 2 + hw_extra
+    rc = 0.13
+    depth = 2 * hw
+    def zof(u):
+        z = wz
+        ff = (hw - u) / depth          # 0 at front, 1 at rear
+        if ribs:
+            for c, hwd in ((0.30, 0.12), (0.64, 0.12)):
+                d = abs(ff - c) / hwd
+                if d < 1.0:
+                    z -= rib_h * 0.5 * (1 + math.cos(math.pi * d))
+        if spine and 0.87 < ff < 0.975:
+            e = min(ff - 0.87, 0.975 - ff) / 0.02
+            z += 0.03 * min(1.0, e)
+        return z
+    side = []
+    N = 40
+    u0, u1 = -hw + wz, hw - wz
+    for i in range(N + 1):
+        u = u0 + (u1 - u0) * i / N
+        side.append((u, zof(u)))
+    pts = list(side)                                   # rear->front on +z side
+    for i in range(1, 12):                             # front rounded end, +z to -z (half round)
+        a = math.pi / 2 - math.pi * i / 12
+        pts.append((hw - wz + wz * math.cos(a), wz * math.sin(a)))
+    pts += [(u, -z) for u, z in reversed(side)]         # front->rear on -z side
+    for i in range(1, 12):                             # rear rounded end, -z to +z (half round)
+        a = -math.pi / 2 - math.pi * i / 12
+        pts.append((-hw + wz + wz * math.cos(a), wz * math.sin(a)))
+    return pts
+
+def ring_at(yimg, extra=0.0, ribs=True):
+    rx, fx = edges_at_y(yimg)
+    c = (rx + fx) / 2
+    # local tangent lean
+    d = 12
+    r2, f2 = edges_at_y(min(1700, yimg + d)); r1, f1 = edges_at_y(max(150, yimg - d))
+    dc = ((r2 + f2) - (r1 + f1)) / 2
+    dy = -(min(1700, yimg + d) - max(150, yimg - d)) / S
+    th = math.atan2(dc, -dy)
+    if HORIZ: th = 0.0
+    y = ymodel(yimg)
+    out = []
+    for u, z in section(rx, fx, extra, ribs=ribs):
+        out.append((c + u * math.cos(th), y - u * math.sin(th), z))
+    return out, th, c
+
+def loft(name, rings, cap0=True, cap1=True):
     bm = bmesh.new()
-    vt = [bm.verts.new(V(p[0], ytop, p[2])) for p in top]
-    vb = [bm.verts.new(V(p[0], ybot, p[2])) for p in top]
-    n = len(top)
-    for k in range(n):
-        q = (k + 1) % n
-        bm.faces.new([vt[k], vt[q], vb[q], vb[k]])
+    vs = [[bm.verts.new(V(*p)) for p in r] for r in rings]
+    n = len(rings[0])
+    for i in range(len(rings) - 1):
+        for j in range(n):
+            k = (j + 1) % n
+            bm.faces.new([vs[i][j], vs[i][k], vs[i + 1][k], vs[i + 1][j]])
     from mathutils.geometry import tessellate_polygon
-    for ring_, flip in ((vt, False), (vb, True)):
-        loop = [v.co.copy() for v in ring_]
+    for ring, flip, on in ((vs[0], True, cap0), (vs[-1], False, cap1)):
+        if not on: continue
+        loop = [v.co.copy() for v in ring]
         for tri in tessellate_polygon([loop]):
-            f = [ring_[t] for t in tri]
+            f = [ring[i] for i in tri]
             bm.faces.new(f[::-1] if flip else f)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    fp = _obj('floor', bm)
-    parts.append(prep(fp, dark_mat, bev=0.008, segs=1))
-    save_parts(parts, f'mags_{variant}.glb')
+    return _obj(name, bm)
+
+MATS3 = {}
+HORIZ = True
+def M3(name, rgb, met, rough):
+    if name not in MATS3: MATS3[name] = material(name, rgb, met, rough)
+    return MATS3[name]
+
+def setm(ob, m):
+    ob.data.materials.clear(); ob.data.materials.append(m); return ob
+
+def build_mag3(variant):
+    reset(); MATS3.clear()
+    body_m = M3('alu_black', (0.055, 0.056, 0.060), 0.35, 0.30)
+    floor_m = M3('alu_black_dk', (0.022, 0.023, 0.025), 0.5, 0.48)
+    if variant == 'duramag':
+        fol_m = M3('follower_orange', (0.80, 0.13, 0.005), 0.0, 0.55)
+    else:
+        fol_m = M3('follower_olive', (0.30, 0.31, 0.19), 0.0, 0.6)
+    parts = []
+    # stations: image rows, plus the seam
+    rows = [150, 156, 170, 190, 210, 240, 320, 420, 520, 620, 700, 760, 820, 880, 940, 1000, 1060, 1120, 1180, 1240, 1300, 1360, 1420, 1460, 1520, 1600, 1680]
+    rings = []
+    for r in rows:
+        ring, th, c = ring_at(r, ribs=(r >= 175))
+        rings.append(ring)
+    # last ring: on the seam plane. build ring from edges at the seam height per edge
+    body = loft('body', rings)
+    # cut everything below the seam plane
+    big = box('cut', -4, 5, -12, 0, -2, 2)
+    # seam plane: rotate big box so its top face lies on seam
+    # box top at y=0; rotate about z(model)? easier: build prism
+    bpy.data.objects.remove(big)
+    cutter = prism('seamcut', [(-4, -12), (5, -12), (5, seam_y(5)), (-4, seam_y(-4))], -2, 2)
+    bpy.data.objects.remove(cutter)
+    # bisect instead of boolean (boolean wiped the lofted body)
+    bm = bmesh.new(); bm.from_mesh(body.data)
+    p0 = V(0, seam_y(0), 0)
+    n = V(math.sin(LEAN), -math.cos(LEAN), 0)   # points down along axis
+    geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-5, plane_co=p0, plane_no=n, clear_outer=True, clear_inner=False)
+    bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(body.data); bm.free()
+    cutter = None
+    _vs=[v.co for v in body.data.vertices]
+    print('PRE', round(min(v.z for v in _vs),3), round(max(v.z for v in _vs),3), 'seam rear', round(seam_y(-1.2),3), 'seam front', round(seam_y(1.8),3))
+    if cutter is not None: boolean(body, cutter)
+    print('AFTERBOOL', len(body.data.vertices), len(body.data.polygons))
+    _vs=[v.co for v in body.data.vertices]
+    print('POST', round(min(v.z for v in _vs),3), len(_vs))
+    # ---- open mouth and feed lips
+    rx, fx = edges_at_y(200)
+    wall = 0.075
+    mouth = box('mouth', rx + 0.17, fx - 0.17, TOP - 0.75, TOP + 0.5, -0.31, 0.31)
+    boolean(body, mouth)
+    # front lip lower than rear lip: cut front part of top down (traced: front lip top y=150, rear lip higher)
+    boolean(body, box('fcut', 0.55, fx + 0.6, TOP - 0.0, TOP + 0.6, -W, W))
+    # rear lip is higher than the front lip by ~0.05 (photo: rear lip top ~y=140 vs 150) -> raise rear lip
+    lip_r = box('rearlip', rx - 0.005, rx + 0.12, TOP - 0.3, TOP + 0.0, -W / 2, W / 2)
+    body = join([body, lip_r])
+    # lips curl inward: add thin ledges at top inside edges
+    for sz in (-1, 1):
+        z0, z1 = sorted([sz * (W / 2 - wall - 0.035), sz * (W / 2 - wall + 0.01)])
+        lg = box('lip', rx + 0.11, 0.55, TOP - 0.07, TOP + 0.0, z0, z1)
+        body = join([body, lg])
+        lg = box('lipf', 0.55, fx - 0.11, TOP - 0.07, TOP, z0, z1)
+        body = join([body, lg])
+    # mag-catch slot on left side (-z), upper body, toward the rear (photo: slot right of centre)
+    slot = box('slot', -0.62, -0.30, TOP - 1.15, TOP - 0.86, -W / 2 - 0.1, -W / 2 + 0.035)
+    boolean(body, slot)
+    clean(body); finish_normals(body, 40); setm(body, body_m)
+    parts.append(body)
+
+    # ---- follower
+    fr0, ff0 = rx + 0.13, fx - 0.13
+    top_f = TOP - 0.02
+    fol = prism('fol', [(fr0, TOP - 0.7), (ff0, TOP - 0.7), (ff0, TOP - 0.20), (ff0 - 0.35, TOP - 0.12),
+                        (fr0 + 0.45, TOP - 0.005), (fr0, TOP - 0.06)], -0.29, 0.29)
+    ridge = box('ridge', fr0 + 0.55, ff0 - 0.40, TOP - 0.12, TOP + 0.0, -0.13, 0.13)
+    fol = join([fol, ridge])
+    clean(fol); finish_normals(fol, 40); setm(fol, fol_m)
+    parts.append(fol)
+
+    # ---- floorplate: section at seam, expanded, extruded down along the lower axis
+    ring, th, c = ring_at(1430, extra=0.018, ribs=True)
+    ax = (math.sin(LEAN), -math.cos(LEAN))
+    top_ring = []; bot_ring = []
+    for x, y, z in ring:
+        # shift onto seam plane: move along axis until on seam
+        # point's seam y
+        dyv = seam_y(x) - y
+        # move along axis by dyv / ax[1]
+        t = dyv / (ax[1] - ax[0] * math.tan(LEAN))
+        x2, y2 = x + ax[0] * t, y + ax[1] * t
+        top_ring.append((x2 + ax[0] * FP_SHIFT, y2 + ax[1] * FP_SHIFT, z))
+        bot_ring.append((x2 + ax[0] * (FLOOR_T + FP_SHIFT), y2 + ax[1] * (FLOOR_T + FP_SHIFT), z))
+    fp = loft('floor', [top_ring, bot_ring])
+    clean(fp); setm(fp, floor_m)
+    parts.append(fp)
+
+    # export
+    path = os.path.join(OUT, f'mags_{variant}.glb')
+    export_glb(path, parts)
+    pts = [o.matrix_world @ Vector(cn) for o in parts for cn in o.bound_box]
+    print('BUILT', path, 'X', round(min(p.x for p in pts), 3), round(max(p.x for p in pts), 3),
+          'Zup', round(min(p.z for p in pts), 3), round(max(p.z for p in pts), 3),
+          'tris', sum(len(o.data.polygons) for o in parts))
+
 
 
 BUILDERS = {
@@ -549,8 +728,8 @@ BUILDERS = {
     'lights_plhv2':   build_plhv2,
     'lights_m340dft': build_m340dft,
     'lasers_iris3':   build_iris3,
-    'mags_duramag':   lambda: build_usgi_mag('duramag'),
-    'mags_surefeed':  lambda: build_usgi_mag('surefeed'),
+    'mags_duramag':   lambda: build_mag3('duramag'),
+    'mags_surefeed':  lambda: build_mag3('surefeed'),
 }
 
 for name, fn in BUILDERS.items():
