@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-24T12:54:23Z",
+ "generatedAt": "2026-12-25T12:49:01Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -14,7 +14,7 @@
   },
   "aero-16-mid-556": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -475,7 +475,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-atlas-r-one-m-lok-handguard-for-ar-15-full-top-rail"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -485,7 +485,7 @@
   },
   "aero-r-one-12-7": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -496,7 +496,7 @@
   },
   "aero-r-one-15": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -529,7 +529,7 @@
   },
   "aero-urg-m4e1-rone": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -653,7 +653,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-5-56-10-5-ar-15-barrel-government-profile-carbine-length-modern-series"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -691,7 +691,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-enhanced-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -710,7 +710,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-enhanced-upper-receiver"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -729,7 +729,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -756,7 +756,7 @@
   },
   "bcm-14-5-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -800,7 +800,7 @@
   },
   "bcm-a2-fh": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -823,7 +823,7 @@
   },
   "bcm-bfh-16-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1006,7 +1006,7 @@
      "url": "https://www.at3tactical.com/products/bcm-mod-4-ar-15-pistol-grip"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1091,7 +1091,7 @@
      "url": "https://www.at3tactical.com/products/bcm-gunfighter-mcmr-556-rail-mlok"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1144,7 +1144,7 @@
      "url": "https://www.bigtexordnance.com/product/bcm-mcmr-15-modular-rail-ar-15-handguard-bcm-mcmr-15-556-blk/"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "sportsmans": "2026-12-11"
@@ -1168,7 +1168,7 @@
      "url": "https://www.at3tactical.com/products/bcm-pnt-ar-15-trigger-assembly"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1279,7 +1279,7 @@
   },
   "bcm-urg-11-5-mcmr10": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1290,7 +1290,7 @@
   },
   "bcm-urg-14-5-mid-mcmr13": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1301,7 +1301,7 @@
   },
   "bcm-urg-16-mid-mcmr15": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1312,7 +1312,7 @@
   },
   "bcm-urg-bfh-16-mid-mcmr15": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1890,7 +1890,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 66.45,
+     "price": 56.48,
      "retailer": "at3",
      "since": "2026-12-11",
      "url": "https://www.at3tactical.com/products/mag310-magpul-magpul-ctr-carb-stk-milspec"
@@ -2464,7 +2464,7 @@
      "url": "https://www.at3tactical.com/products/magpul-m3-20-rd-magazine-308-win-7-62nato-caliber-fits-dpms-sr25-larue-obr-mag291"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2491,7 +2491,7 @@
      "url": "https://www.at3tactical.com/products/mag557-magpul-magpul-pmag-m3-5-56-30rd"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -2517,7 +2517,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/magazines-clips/rifle-magazines/magpul-pmag-gen-m3-window-arm4-platform-223556-rifle-magazine-30-rounds/p/1374008"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -3055,7 +3055,7 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
-     "price": 195.49,
+     "price": 229.99,
      "retailer": "sportsmans",
      "since": "2026-12-12",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/scope-rings-bases/vortex-optics-34mm-precision-extended-cantilever-mount/p/1623821"
@@ -3107,7 +3107,7 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
-     "price": 339.99,
+     "price": 399.99,
      "retailer": "sportsmans",
      "since": "2026-12-11",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/vortex-strike-eagle-1-8x-24mm-rifle-scope-ar-bdc3/p/1644198"
@@ -3151,7 +3151,7 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
-     "price": 254.99,
+     "price": 299.99,
      "retailer": "sportsmans",
      "since": "2026-12-11",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/vortex-venom-1-6x-24mm-rifle-scope-illuminated-ar-bdc3-moa/p/1863868"
@@ -3168,19 +3168,19 @@
  },
  "retailers": {
   "ar15discounts": {
-   "checkedAt": "2026-12-24T12:54:23Z",
+   "checkedAt": "2026-12-25T12:49:01Z",
    "note": "ok"
   },
   "at3": {
-   "checkedAt": "2026-12-24T12:54:23Z",
+   "checkedAt": "2026-12-25T12:49:01Z",
    "note": "ok"
   },
   "bigtex": {
-   "checkedAt": "2026-12-24T12:54:23Z",
+   "checkedAt": "2026-12-25T12:49:01Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-24T12:54:23Z",
+   "checkedAt": "2026-12-25T12:49:01Z",
    "note": "ok"
   }
  }
