@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T12:49:01Z",
+ "generatedAt": "2026-12-26T12:49:04Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -36,7 +36,7 @@
   },
   "aero-a2-stock": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -158,7 +158,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-breach-charging-handle-for-ar-15"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -220,7 +220,7 @@
   },
   "aero-ch": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -231,7 +231,7 @@
   },
   "aero-ch-ambi": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -564,7 +564,7 @@
   },
   "alg-qms": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -857,7 +857,7 @@
   },
   "bcm-ch-ambi-mk2": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -898,7 +898,7 @@
   },
   "bcm-comp-mod2": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -909,7 +909,7 @@
   },
   "bcm-comp-mod4": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -975,7 +975,7 @@
   },
   "bcm-grip-mod2": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1040,7 +1040,7 @@
   },
   "bcm-jc-mod4": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1250,7 +1250,7 @@
      "url": "https://www.at3tactical.com/products/bcm-mod-3-ar-15-stock"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1499,7 +1499,7 @@
   },
   "geissele-g2s": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1522,7 +1522,7 @@
   },
   "geissele-s3g": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1590,7 +1590,7 @@
      "url": "https://www.at3tactical.com/products/holosun-510c-open-reflex-sight-with-solar-backup-for-rifles"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1967,7 +1967,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-k2-pistol-grip-ar15-m4-mag532"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2178,7 +2178,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-slim-line-pistol-grip-ar-15-m4-mag539"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2197,7 +2197,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-sl-s-stock-mil-spec-ar15-m4-mag653"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2356,7 +2356,7 @@
      "url": "https://www.at3tactical.com/products/mag470-magpul-magpul-str-carb-stk-milspec"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2446,7 +2446,7 @@
      "url": "https://www.at3tactical.com/products/magpul-pmag-20-round-magazine-223-5-56-nato-black-mag560-blk"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "sportsmans": "2026-12-12"
@@ -2535,7 +2535,7 @@
      "url": "https://www.at3tactical.com/products/mag233-magpul-magpul-pmag-m3-5-56-40rd"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -3071,7 +3071,7 @@
   },
   "vortex-pst16": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -3082,7 +3082,7 @@
   },
   "vortex-razor-g3": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -3129,7 +3129,7 @@
      "url": "https://www.bigtexordnance.com/product/vortex-strike-eagle-1-8x24-30mm-tube-se-1824-2/"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22"
    },
@@ -3157,7 +3157,7 @@
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/vortex-venom-1-6x-24mm-rifle-scope-illuminated-ar-bdc3-moa/p/1863868"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -3168,19 +3168,19 @@
  },
  "retailers": {
   "ar15discounts": {
-   "checkedAt": "2026-12-25T12:49:01Z",
+   "checkedAt": "2026-12-26T12:49:04Z",
    "note": "ok"
   },
   "at3": {
-   "checkedAt": "2026-12-25T12:49:01Z",
+   "checkedAt": "2026-12-26T12:49:04Z",
    "note": "ok"
   },
   "bigtex": {
-   "checkedAt": "2026-12-25T12:49:01Z",
+   "checkedAt": "2026-12-26T12:49:04Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-25T12:49:01Z",
+   "checkedAt": "2026-12-26T12:49:04Z",
    "note": "ok"
   }
  }
