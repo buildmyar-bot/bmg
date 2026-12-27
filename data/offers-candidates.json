@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T12:49:04Z",
+ "generatedAt": "2026-12-27T12:45:26Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -1393,7 +1393,7 @@
   },
   "deadair-keymo-gov": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1404,7 +1404,7 @@
   },
   "deadair-sandman-l": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1415,7 +1415,7 @@
   },
   "deadair-sandman-s": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1471,7 +1471,7 @@
   },
   "fcd-sf50q": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1482,7 +1482,7 @@
   },
   "fcd-sf90": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1570,7 +1570,7 @@
   },
   "holosun-510c-spacer": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1600,7 +1600,7 @@
   },
   "holosun-le221-gr": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1611,7 +1611,7 @@
   },
   "holosun-le321-gr": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1622,7 +1622,7 @@
   },
   "holosun-le420-gr": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1844,7 +1844,7 @@
      "url": "https://www.at3tactical.com/products/magpul-angled-foregrip-fits-m-lok-hand-guard-mag598"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1986,7 +1986,7 @@
      "url": "https://www.at3tactical.com/products/magpul-mbus-gen-3-front-back-up-sight-mag1166"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2005,7 +2005,7 @@
      "url": "https://www.at3tactical.com/products/magpul-mbus-gen-3-rear-back-up-sight-mag1167"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2032,7 +2032,7 @@
      "url": "https://www.at3tactical.com/products/mag275-magpul-magpul-mbus-pro-frnt-flip-sight"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -2058,7 +2058,7 @@
      "url": "https://www.at3tactical.com/products/mag276-magpul-magpul-mbus-pro-rear-flip-sight"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -2386,7 +2386,7 @@
      "url": "https://www.at3tactical.com/products/magpul-pmag-d-60-60-round-drum-magazine-223-5-56-nato"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2421,7 +2421,7 @@
      "url": "https://www.at3tactical.com/products/magpul-pmag-10-round-magazine-223-5-56-nato-black-mag559-blk"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22"
    },
@@ -2589,7 +2589,7 @@
   },
   "radian-talon": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -2615,7 +2615,7 @@
      "url": "https://www.bigtexordnance.com/product/rugged-suppressors-r3-flash-mitigation-system-1-2x28-5-56-fh001/"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -2688,7 +2688,7 @@
   },
   "scalarworks-peak01": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -2699,7 +2699,7 @@
   },
   "scalarworks-peak02": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -2807,7 +2807,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/weapon-lights/surefire-st07-weaponlight-tape-switch/p/1764649"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22"
    },
@@ -2853,7 +2853,7 @@
   },
   "sf-xm07": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -3041,7 +3041,7 @@
   },
   "vortex-pec30": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -3061,7 +3061,7 @@
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/scope-rings-bases/vortex-optics-34mm-precision-extended-cantilever-mount/p/1623821"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -3168,19 +3168,19 @@
  },
  "retailers": {
   "ar15discounts": {
-   "checkedAt": "2026-12-26T12:49:04Z",
+   "checkedAt": "2026-12-27T12:45:26Z",
    "note": "ok"
   },
   "at3": {
-   "checkedAt": "2026-12-26T12:49:04Z",
+   "checkedAt": "2026-12-27T12:45:26Z",
    "note": "ok"
   },
   "bigtex": {
-   "checkedAt": "2026-12-26T12:49:04Z",
+   "checkedAt": "2026-12-27T12:45:26Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-26T12:49:04Z",
+   "checkedAt": "2026-12-27T12:45:26Z",
    "note": "ok"
   }
  }
