@@ -361,16 +361,18 @@ def build_iris3():
             (-HW + CT, RT), (-HW, RT - CT), (-HW, YB + CB)]
     rear = xprism('rear', rsec, XR, -0.70)
     for sz in (-1, 1):
-        vchamfer(rear, XR, sz, 0.13)
+        vchamfer(rear, XR, sz, 0.22)
+        vchamfer(rear, -0.70, sz, 0.10)
     for sx in (XF,):
         for sz in (-1, 1):
             vchamfer(core, sx, sz, 0.10)
     w = box('chr', -0.12, 0.12, -0.12, 0.12, -1.2, 1.2)
     w.rotation_euler = (0, math.radians(45), 0); apply_all(w)
-    d = 0.12 * math.sqrt(2) - 0.10 / math.sqrt(2)
+    d = 0.12 * math.sqrt(2) - 0.18 / math.sqrt(2)
     w.location = (XR - d, 0, RT + d); apply_all(w)
     boolean(rear, w)
     # shallow arch cut out of the bottom edge of the rear section (across z), approx
+    bevel(rear, 0.045, 3, 30)
     core = join([core, rear])
     parts.append(prep(core, 'body', bev=0.008, segs=1, ang=30))
 
@@ -405,12 +407,16 @@ def build_iris3():
     # outboard toward -z, so it reads face-on in the battery-flank side views (iris3_4 / iris3_5), approx
     ccx, ccy, ccz = 0.72, 0.48, 1.00     # cap centre (approx)
     cap = cyl('cap', (ccx, ccy, ccz), 'z', 0.54, 0.10, 48)
-    caprim = cyl('caprim', (ccx, ccy, ccz + 0.055), 'z', 0.47, 0.025, 48)
-    caprim2 = cyl('caprim2', (ccx, ccy, ccz - 0.055), 'z', 0.47, 0.025, 48)
+    # raised outer rim ring on the cap face (iris3_4 shows a rim around the flip cap), approx
+    rim = cyl('caprim', (ccx, ccy, ccz - 0.055), 'z', 0.535, 0.035, 48)
+    boolean(rim, cyl('rimhole', (ccx, ccy, ccz - 0.055), 'z', 0.455, 0.08, 48))
+    caprim = rim
+    caprim2 = cyl('caprim2', (ccx, ccy, ccz + 0.055), 'z', 0.50, 0.02, 48)
     # hinge barrel on the lower front of the battery stub, arm running out to the cap edge
-    hinge = cyl('hinge', (1.02, 0.22, 0.78), 'x', 0.06, 0.34, 14)
-    arm = box('cap_arm', 0.90, 1.10, 0.16, 0.34, 0.72, 1.02)
-    parts.append(prep(join([hinge, arm, cap]), 'rubber', bev=0.012, segs=1))
+    hinge = cyl('hinge', (1.02, 0.16, 0.86), 'x', 0.11, 0.46, 18)
+    arm = box('cap_arm', 0.86, 1.16, 0.12, 0.36, 0.70, 1.02)
+    knuck = cyl('knuckle', (1.02, 0.20, 1.00), 'x', 0.07, 0.16, 16)
+    parts.append(prep(join([hinge, arm, knuck, cap]), 'rubber', bev=0.012, segs=1))
     parts.append(prep(caprim, 'dark', bev=0.006, segs=1))
     parts.append(prep(caprim2, 'dark', bev=0.006, segs=1))
     # small round button on top of the illuminator near the front
@@ -435,18 +441,21 @@ def build_iris3():
     parts.append(prep(box('cblock', -0.60, 0.30, 0.95, 1.09, -0.20, 0.22), 'knurl', bev=0.015, segs=1))
     parts.append(prep(box('cstep', -0.50, 0.20, 1.09, 1.115, -0.15, 0.17), 'dark', bev=0.006, segs=1))
     parts.append(prep(cyl('btn2', (0.58, YT + 0.02, -0.30), 'y', 0.12, 0.06, 24), 'rubber', bev=0.008, segs=1))
-    # rear face: two winged selector knobs
-    for sz in (-0.32, 0.30):
-        d = cyl('rd', (XR - 0.10, 0.66, sz), 'x', 0.19, 0.22, 24)
-        objs = [d]
-        for wa in ((35, 215) if sz < 0 else (-35, 145)):
-            wing = box('wing', XR - 0.34, XR - 0.02, 0.66, 1.14, sz - 0.065, sz + 0.065)
-            import mathutils
-            piv = V(0, 0.66, sz)
-            Rm = mathutils.Matrix.Rotation(math.radians(wa), 4, 'X')
-            wing.data.transform(mathutils.Matrix.Translation(piv) @ Rm @ mathutils.Matrix.Translation(-piv))
-            objs.append(wing)
-        parts.append(prep(join(objs), 'dark', bev=0.01, segs=1))
+    # rear face (fix round): rounded housing, two round selector bosses, longer paddle levers that stay
+    # within the side outline (they lie along the rear face, angled like iris3_5), approx
+    for sz, ang in ((-0.32, 28), (0.30, -28)):
+        boss = cyl('rboss', (XR - 0.025, 0.66, sz), 'x', 0.25, 0.05, 32)
+        parts.append(prep(boss, 'body', bev=0.01, segs=2))
+        hub = cyl('rhub', (XR - 0.09, 0.66, sz), 'x', 0.16, 0.10, 28)
+        # paddle: long flat lever from the hub outward, angled, thin front-to-back so it does not stick out past the rear
+        pad = box('paddle', XR - 0.15, XR - 0.045, 0.66 - 0.03, 0.66 + 0.58, sz - 0.085, sz + 0.085)
+        import mathutils
+        piv = V(XR - 0.08, 0.66, sz)
+        Rm = mathutils.Matrix.Rotation(math.radians(ang), 4, 'X')
+        pad.data.transform(mathutils.Matrix.Translation(piv) @ Rm @ mathutils.Matrix.Translation(-piv))
+        tip = cyl('ptip', (XR - 0.095, 0.66 + 0.55 * math.cos(math.radians(ang)), sz - 0.55 * math.sin(math.radians(ang))), 'x', 0.085, 0.105, 18)
+        parts.append(prep(join([hub, pad, tip]), 'dark', bev=0.012, segs=2))
+        parts.append(prep(box('pslot', XR - 0.125, XR - 0.112, 0.66 - 0.018, 0.66 + 0.018, sz - 0.09, sz + 0.09), 'screw'))
 
     # rear underside: two rounded lower lobes with a shallow scallop between them (iris3_5), approx
     for sz in (-0.62, 0.62):
@@ -613,8 +622,9 @@ VARIANT = 'duramag'
 # Rib layouts traced from photos (approx). c = centre fraction of depth from front; w = half width (fraction).
 # kind 'g' = pressed-in groove, 'r' = raised rib. depth in inches.
 RIBSETS = {
-    'duramag':  [(0.13, 0.036, 'r', 0.075), (0.36, 0.044, 'r', 0.085), (0.66, 0.044, 'r', 0.085), (0.90, 0.032, 'r', 0.065)],
-    'surefeed': [(0.30, 0.050, 'r', 0.090), (0.68, 0.050, 'r', 0.090)],
+    # broad, softly rounded pressed ribs (fix round 2026-12-29); c = centre fraction from front, hwd = half width fraction
+    'duramag':  [(0.17, 0.085, 'r', 0.085), (0.47, 0.100, 'r', 0.090), (0.78, 0.090, 'r', 0.085)],
+    'surefeed': [(0.30, 0.090, 'r', 0.085), (0.66, 0.090, 'r', 0.085)],
 }
 CORNER_R = 0.13     # sheet-metal corner radius, approx
 def section(rx, fx, hw_extra=0.0, ribs=True, rib_h=0.10, spine=True):
@@ -707,7 +717,7 @@ def build_mag3(variant):
     global VARIANT
     VARIANT = variant
     reset(); MATS3.clear()
-    body_m = M3('alu_black', (0.055, 0.056, 0.060), 0.35, 0.30)
+    body_m = M3('alu_black', (0.085, 0.086, 0.092), 0.30, 0.34)
     floor_m = M3('alu_black_dk', (0.022, 0.023, 0.025), 0.5, 0.48)
     if variant == 'duramag':
         fol_m = M3('follower_orange', (0.80, 0.13, 0.005), 0.0, 0.55)
@@ -754,60 +764,84 @@ def build_mag3(variant):
     boolean(body, mouth)
     # front lip lower than rear lip: cut front part of top down
     boolean(body, box('fcut', 0.55, fx + 0.6, TOP - 0.0, TOP + 0.6, -W, W))
-    # feed lips: rear lips curl inward over the follower, front end of the mouth stays open (traced from
-    # duramag_1178_orange / sf_upright top, approx)
+    # fix round: drop the flat top rim of the body walls so the rounded rolled lips form the top edge
+    boolean(body, box('rimcut', rx - 0.3, fx + 0.3, TOP - 0.07, TOP + 0.6, -W - 0.3, W + 0.3))
+    # feed lips (fix round): rolled sheet-metal lips that curl inward over the follower.
+    # Rear ~60% of the mouth: tall lips curling well inward; front part: lower lips (stepped profile), approx, traced from
+    # duramag_1178_orange / sf_upright.
+    hwz = W / 2
+    def curl_profile(sz, drop, reach):
+        # round rolled lip: outer wall, semicircular crown, inner face curling down over the follower
+        R = 0.105
+        cz, cy = hwz - R + 0.005, TOP - 0.10 - drop
+        P = [(hwz - wall - 0.01, TOP - 0.42), (cz + R, TOP - 0.42), (cz + R, cy)]
+        for k in range(1, 11):                     # crown arc, outer -> inner
+            t = math.radians(180 * k / 10)
+            P.append((cz + R * math.cos(t), cy + R * math.sin(t)))
+        inner = cz - R
+        P += [(inner - reach * 0.25, cy - 0.05), (inner - reach * 0.15, cy - 0.13),
+              (inner + 0.03, cy - 0.17), (hwz - wall - 0.01, cy - 0.18)]
+        return [(z * sz, y) for z, y in P]
+    x_rear0 = rx + 0.06
+    x_step = rx + 0.62 * (fx - rx)
+    x_front1 = fx - 0.10
     for sz in (-1, 1):
-        zo = sz * (W / 2 - wall + 0.005)
-        curl = [(W / 2 - wall - 0.005, TOP - 0.16), (W / 2 - wall + 0.005, TOP - 0.16), (W / 2 - wall + 0.005, TOP + 0.015),
-                (W / 2 - wall - 0.09, TOP + 0.03), (W / 2 - 0.20, TOP - 0.005),
-                (W / 2 - 0.20, TOP - 0.055), (W / 2 - wall - 0.075, TOP - 0.035),
-                (W / 2 - wall - 0.005, TOP - 0.06)]
-        curl = [(abs(zz) * sz, yy) for zz, yy in curl]
-        bm = bmesh.new()
-        A = [bm.verts.new(V(rx + 0.10, yy, zz)) for zz, yy in curl]
-        Bv = [bm.verts.new(V(0.52, yy, zz)) for zz, yy in curl]
-        bm.faces.new(A); bm.faces.new(list(reversed(Bv)))
-        for i in range(len(curl)):
-            j = (i + 1) % len(curl); bm.faces.new([A[i], A[j], Bv[j], Bv[i]])
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        body = join([body, _obj('lipr', bm)])
-        z0, z1 = sorted([sz * (W / 2 - wall - 0.045), zo])
-        lg = box('lipf', 0.52, fx - 0.30, TOP - 0.085, TOP - 0.005, z0, z1)
-        body = join([body, lg])
+        body = join([body, xprism('lip_rear', curl_profile(sz, 0.0, 0.17), x_rear0, x_step)])
+        body = join([body, xprism('lip_front', curl_profile(sz, 0.11, 0.11), x_step - 0.01, x_front1)])
+    # rear lip bridge across the back, curled forward over the follower
+    rb = [(TOP - 0.02, rx + 0.02), (TOP + 0.012, rx + 0.02), (TOP + 0.012, rx + 0.10), (TOP - 0.03, rx + 0.20),
+          (TOP - 0.09, rx + 0.21), (TOP - 0.07, rx + 0.12), (TOP - 0.02, rx + 0.08)]
+    # prism in side plane (x, y): polygon list is (x, y)
+    body = join([body, prism('lip_back', [(x, y) for y, x in rb], -hwz + 0.06, hwz - 0.06)])
     # mag-catch slot on left side (-z), upper body, toward the rear (photo: slot right of centre)
     # catch hole near top front (photo: right side), cut through the wall
     fr0_, ff0_ = edges_at_y(300)
-    slot = box('slot', ff0_ - 0.62, ff0_ - 0.30, TOP - 0.95, TOP - 0.62, -W / 2 - 0.2, -W / 2 + 0.26)   # through the wall
+    if variant == 'surefeed':
+        # sf_upright: left = front (lower lip), slot sits toward the rear (right of photo)
+        SL0, SL1 = fr0_ + 0.30, fr0_ + 0.62
+    else:
+        SL0, SL1 = ff0_ - 0.62, ff0_ - 0.30
+    # DuraMag photo (duramag_1178_orange) shows the rear spine on the left and the slot on the right side near the top;
+    # that side is +z when the spine is on the left, so the DuraMag slot goes on +z (SureFeed stays on -z).
+    zs = 1 if variant == 'duramag' else -1
+    za, zb = sorted((zs * (W / 2 + 0.2), zs * (W / 2 - 0.26)))
+    slot = box('slot', SL0, SL1, TOP - 0.95, TOP - 0.62, za, zb)   # through the wall
     boolean(body, slot)
-    ins = box('slotdark', ff0_ - 0.615, ff0_ - 0.305, TOP - 0.945, TOP - 0.625, -W / 2 + 0.10, -W / 2 + 0.25)
+    ia, ib = sorted((zs * (W / 2 - 0.10), zs * (W / 2 - 0.25)))
+    ins = box('slotdark', SL0 + 0.005, SL1 - 0.005, TOP - 0.945, TOP - 0.625, ia, ib)
     clean(ins); setm(ins, M3('slot_dark', (0.004, 0.004, 0.005), 0.0, 0.9))
     parts.append(ins)
-    if variant == 'surefeed':
-        # rounded pressed relief under the catch window (sf_upright), a shallow U-shaped dimple, approx
-        rel = cyl('relief', (ff0_ - 0.46, TOP - 1.10, -W / 2 + 0.012), 'z', 0.13, 0.05, 24)
-        boolean(body, rel)
-        rb = box('reliefb', ff0_ - 0.59, ff0_ - 0.33, TOP - 1.10, TOP - 0.95, -W / 2 - 0.05, -W / 2 + 0.012)
-        boolean(body, rb)
-    dim = cyl('dimple', (ff0_ - 0.46, TOP - 1.12, -W / 2 - 0.035), 'z', 0.06, 0.05, 16)   # shallow dimple
-    boolean(body, dim)
+    if variant == 'duramag':
+        dim = cyl('dimple', (ff0_ - 0.46, TOP - 1.12, W / 2 + 0.035), 'z', 0.06, 0.05, 16)   # shallow dimple
+        boolean(body, dim)
     clean(body); finish_normals(body, 40); setm(body, body_m)
     parts.append(body)
 
-    # ---- follower: base platform between the lips + tall shaped central ridge (DuraMag: stepped ridge with a notch, approx)
+    # ---- follower (fix round): sits up near the lips, not sunk in a tray.
+    # DuraMag: orange follower with a raised centre ridge (transverse notch) and lower side ledges, approx from duramag_1178_orange.
+    # SureFeed: light olive follower, gently crowned, approx from sf_upright.
     fr0, ff0 = rx + 0.15, fx - 0.15
-    fol = prism('fol', [(fr0, TOP - 0.75), (ff0, TOP - 0.75), (ff0, TOP - 0.17), (fr0, TOP - 0.15)], -0.27, 0.27)
     if variant == 'duramag':
-        # raised ridge along the length, front portion taller, transverse notch in the middle, rear slope
-        ridge = prism('ridge', [(fr0 + 0.25, TOP - 0.16), (ff0 - 0.12, TOP - 0.16), (ff0 - 0.12, TOP + 0.03),
-                                (ff0 - 0.55, TOP + 0.05), (fr0 + 0.25, TOP - 0.04)], -0.13, 0.13)
-        ridge = join([ridge])
-        notch = box('notch', fr0 + 0.95, fr0 + 1.15, TOP - 0.07, TOP + 0.2, -0.2, 0.2)
+        # base platform, lower side ledges, raised centre ridge with a transverse notch and a stepped rear, approx
+        fol = prism('fol', [(fr0, TOP - 0.75), (ff0, TOP - 0.75), (ff0, TOP - 0.16), (fr0, TOP - 0.14)], -0.33, 0.33)
+        for z0, z1 in ((-0.33, -0.14), (0.14, 0.33)):
+            fol = join([fol, prism('ledge', [(fr0 + 0.05, TOP - 0.16), (ff0 - 0.04, TOP - 0.16), (ff0 - 0.04, TOP - 0.07),
+                                            (fr0 + 0.30, TOP - 0.05), (fr0 + 0.05, TOP - 0.10)], z0, z1)])
+        ridge = prism('ridge', [(fr0 + 0.10, TOP - 0.14), (ff0 - 0.06, TOP - 0.14), (ff0 - 0.06, TOP + 0.02),
+                                (ff0 - 0.30, TOP + 0.07), (fr0 + 0.95, TOP + 0.06), (fr0 + 0.80, TOP - 0.02),
+                                (fr0 + 0.42, TOP - 0.03), (fr0 + 0.30, TOP + 0.03), (fr0 + 0.10, TOP + 0.01)], -0.14, 0.14)
+        notch = box('notch', fr0 + 1.05, fr0 + 1.22, TOP - 0.005, TOP + 0.3, -0.2, 0.2)
         boolean(ridge, notch)
+        bevel(ridge, 0.02, 2)
         fol = join([fol, ridge])
     else:
-        ridge = prism('ridge', [(fr0 + 0.30, TOP - 0.16), (ff0 - 0.15, TOP - 0.16), (ff0 - 0.15, TOP - 0.02),
-                                (fr0 + 0.55, TOP - 0.04), (fr0 + 0.30, TOP - 0.08)], -0.13, 0.13)
+        fol = prism('fol', [(fr0, TOP - 0.75), (ff0, TOP - 0.75), (ff0, TOP - 0.14), (fr0, TOP - 0.12)], -0.33, 0.33)
+        ridge = prism('ridge', [(fr0 + 0.12, TOP - 0.13), (ff0 - 0.08, TOP - 0.13), (ff0 - 0.08, TOP - 0.02),
+                                (ff0 - 0.35, TOP + 0.04), (fr0 + 0.45, TOP + 0.02), (fr0 + 0.12, TOP - 0.04)], -0.17, 0.17)
+        bevel(ridge, 0.02, 2)
         fol = join([fol, ridge])
+    for v in fol.data.vertices:
+        v.co.z -= 0.05   # blender z = model up: follower sits just under the lip crowns
     clean(fol); finish_normals(fol, 40); setm(fol, fol_m)
     parts.append(fol)
 
@@ -827,6 +861,34 @@ def build_mag3(variant):
     fp = loft('floor', [top_ring, bot_ring])
     clean(fp); setm(fp, floor_m)
     parts.append(fp)
+
+    if variant == 'surefeed':
+        # raised U-shaped rib/boss around the mag-catch slot (sf_upright): two arms beside the slot joined by a rounded bottom
+        zf_ = -W / 2
+        sx0, sx1 = SL0, SL1
+        sy0, sy1 = TOP - 0.95, TOP - 0.62
+        cx_ = (sx0 + sx1) / 2
+        arm_w = 0.07
+        for xa, xb in ((sx0 - arm_w - 0.02, sx0 - 0.01), (sx1 + 0.01, sx1 + arm_w + 0.02)):
+            u = box('uarm', xa, xb, sy0 - 0.20, TOP - 0.30, zf_ - 0.11, zf_ + 0.02)
+            bevel(u, 0.02, 2)
+            clean(u); setm(u, body_m); parts.append(u)
+        # rounded bottom of the U
+        ub = cyl('ubot', (cx_, sy0 - 0.20, zf_ - 0.045), 'z', (sx1 - sx0) / 2 + arm_w + 0.02, 0.11, 28)
+        # keep only lower half
+        bm = bmesh.new(); bm.from_mesh(ub.data)
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=V(cx_, sy0 - 0.20, 0), plane_no=V(0, 0, 1), clear_outer=True)
+        bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+        bm.to_mesh(ub.data); bm.free()
+        clean(ub); setm(ub, body_m); parts.append(ub)
+    if variant == 'duramag':
+        # witness holes down the rear spine (duramag_1178_orange shows ~6), shallow dark discs, approx
+        hole_m = M3('hole_dark', (0.006, 0.006, 0.007), 0.0, 0.9)
+        for yy in (1320, 1150, 960, 760, 560, 380, 250):
+            rxh, fxh = edges_at_y(yy)
+            yh = ymodel(yy)
+            h = cyl('witness', (rxh - 0.004, yh, 0.0), 'x', 0.055, 0.012, 16)
+            clean(h); setm(h, hole_m); parts.append(h)
 
     # export
     VSCALE = 1.147
