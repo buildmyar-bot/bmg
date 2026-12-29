@@ -1344,11 +1344,276 @@ def build_aems_pb33b():
     save_part('optics_aems.glb', parts)
 
 
+
+# ==============================================================================
+# PB33: SIG ROMEO4T-PRO rebuilt from scratch (build_romeo4t_v2)
+# Published: length 2.66"; bore centre y = 1.41" (stock mount, no spacer).
+# Everything else traced from romeo4t_eo1.jpg, r4t_bp1.jpg and the right-front
+# view in the OpticsPlanet ROMEO4T-PRO sell sheet (approx).
+# Model frame: +x muzzle, +y up, +z right.
+# ==============================================================================
+R4_YC = 1.41
+
+def r4_lerp(a, b, t):
+    return a + (b - a) * t
+
+def r4_clamp(v, lo, hi):
+    return max(lo, min(hi, v))
+
+def r4_ss(t):
+    t = r4_clamp(t, 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+def r4_shroud_params(x):
+    """yt top of ramp, zs side half-width, a top of side flat, b bottom of side flat."""
+    if x >= -0.93:
+        yt = 1.905 + (0.40 - x) * (0.275 / 1.33)
+    else:
+        yt = 1.905 + (0.40 + 0.93) * (0.275 / 1.33) - (-0.93 - x) * 0.9
+    if x >= -0.90:
+        zs = 0.600 + 0.072 * r4_clamp((0.40 - x) / 1.30, 0.0, 1.0)
+    else:
+        zs = 0.672 - 0.35 * (-0.90 - x)
+    # side flat grows out of a point at the front (x ~ 0.33) into a band at the rear
+    g = r4_ss((0.33 - x) / 0.75)
+    a = R4_YC + 0.29 * g
+    b = R4_YC - 0.29 * g
+    return yt, zs, a, b
+
+def r4_shroud_sec(x, n_arc=7):
+    yt, zs, a, b = r4_shroud_params(x)
+    kb = r4_clamp((0.40 - x) / 0.22, 0.0, 1.0)
+    yb = r4_lerp(0.80, 0.845, kb)
+    pts = [(0.0, yt)]
+    z_top = 0.27
+    y_top = yt - 0.045
+    pts.append((z_top, y_top))
+    pts.append((zs, a))
+    pts.append((zs, b))
+    z_low = 0.555
+    y_low = r4_lerp(b - 0.005, 0.905, kb)
+    y_low = min(b - 0.004, y_low)
+    pts.append((z_low, y_low))
+    a0 = math.atan2(y_low - R4_YC, z_low)
+    rb0 = math.hypot(z_low, y_low - R4_YC)
+    rb1 = R4_YC - yb
+    for i in range(1, n_arc + 1):
+        t = i / n_arc
+        ang = r4_lerp(a0, -math.pi / 2, t)
+        rr = r4_lerp(rb0, rb1, t)
+        pts.append((rr * math.cos(ang), R4_YC + rr * math.sin(ang)))
+    full = list(pts)
+    for z, y in reversed(pts[1:-1]):
+        full.append((-z, y))
+    return full
+
+
+def r4_pocket_cutter(name, outline, sgn, depth=0.014, out=0.06):
+    """Cutter for the recessed side area: side-plane outline extruded in z, inner face
+    following the side surface zs(x) minus depth."""
+    xs = sorted(set([p[0] for p in outline] + [-0.9, -0.6, -0.3, 0.0, 0.2]))
+    # build a prism whose z faces follow zs(x): do it as a loft along y? simpler: loft along x
+    # cross-section in (z, y): rectangle from ylo to yhi spanning the outline's y range
+    ys = [p[1] for p in outline]
+    ylo, yhi = min(ys) - 0.001, max(ys) + 0.001
+    # The outline is not a rectangle; instead make the cutter by extruding outline in z and
+    # then it has flat z faces. Use a flat inner face at min(zs) - depth would overcut.
+    # So construct mesh directly: for each outline vertex use its own x to get zs.
+    bm = bmesh.new()
+    inner, outer = [], []
+    for x, y in outline:
+        zs = r4_shroud_params(x)[1]
+        zi = sgn * (zs - depth); zo = sgn * (zs + out)
+        inner.append(bm.verts.new(V(x, y, zi)))
+        outer.append(bm.verts.new(V(x, y, zo)))
+    n = len(outline)
+    bm.faces.new(inner); bm.faces.new(list(reversed(outer)))
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new([inner[i], inner[j], outer[j], outer[i]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _obj(name, bm)
+
+def r4_side_pocket_outline():
+    """Elongated arrow outline of the recessed side text area (side plane x, y)."""
+    top = [(-0.965, 1.665), (-0.45, 1.680), (-0.12, 1.660), (0.10, 1.600), (0.24, 1.505), (0.315, 1.410)]
+    bot = [(0.24, 1.315), (0.10, 1.220), (-0.12, 1.160), (-0.45, 1.140), (-0.965, 1.155)]
+    return top + bot
+
+def r4_ear(name, xc, R, ang_deg, ln=0.075, w=0.055, th=0.10, mat=None):
+    """Small rounded tab on a cover ring at clock angle ang_deg (0 = 12 o'clock, + toward +z)."""
+    a = math.radians(ang_deg)
+    uy, uz = math.cos(a), math.sin(a)
+    r0 = R - 0.03
+    c = (xc, R4_YC + (r0 + ln * 0.5) * uy, (r0 + ln * 0.5) * uz)
+    ob = box(name, -th / 2, th / 2, -ln / 2, ln / 2, -w / 2, w / 2)
+    # orient local axes: x -> x, local y -> radial, local z -> tangential
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    for v in bm.verts:
+        lx, ly, lz = v.co.x, v.co.z, -v.co.y   # blender -> model
+        mx = c[0] + lx
+        my = c[1] + ly * uy - lz * uz
+        mz = c[2] + ly * uz + lz * uy
+        v.co = V(mx, my, mz)
+    bm.to_mesh(ob.data); bm.free()
+    return ob
+
+def build_romeo4t_v2():
+    reset(); ms = make_mats(); parts = []
+    yc = R4_YC
+    B = ms['r4tBody']; B2 = ms['r4tBody2']
+
+    # ---- 1. optical tube with front & rear bores -------------------------------
+    prof = [
+        ( 1.07, 0.00), ( 1.07, 0.470),
+        ( 1.17, 0.470), ( 1.17, 0.600),
+        ( 0.80, 0.600),
+        ( 0.80, 0.576), ( 0.47, 0.576),
+        ( 0.44, 0.590), (-0.98, 0.590),
+        (-1.00, 0.600), (-1.17, 0.600),
+        (-1.17, 0.470), (-1.07, 0.470), (-1.07, 0.00),
+    ]
+    tube = lathe_x_at('r4t_tube', prof, yc, 0.0, 24)
+    # small notch/port on the left of the front collar
+    notch = box('r4t_notch', 0.585, 0.705, yc + 0.02, yc + 0.17, -0.70, -0.50)
+    boolean(tube, notch, 'DIFFERENCE')
+    parts.append(fin(tube, B, 0.004, 1))
+    parts.append(fin(cyl('r4t_obj_lens', (1.085, yc, 0.0), 'x', 0.466, 0.02, 28), ms['r4tLens']))
+    parts.append(fin(cyl('r4t_ocu_lens', (-1.085, yc, 0.0), 'x', 0.466, 0.02, 28), ms['r4tLens']))
+
+    # ---- 2. faceted shroud -----------------------------------------------------
+    xs = [0.47, 0.40, 0.36, 0.32, 0.24, 0.16, 0.08, 0.00, -0.10, -0.20, -0.30, -0.40, -0.50,
+          -0.60, -0.70, -0.80, -0.90, -0.95, -0.985]
+    shroud = loft_x('r4t_shroud', [(x, r4_shroud_sec(x)) for x in xs])
+    # recessed side text areas (shallow pockets, fine edges)
+    outl = r4_side_pocket_outline()
+    for sgn in (-1, 1):
+        boolean(shroud, r4_pocket_cutter('r4t_pocket', outl, sgn, 0.022, 0.08), 'DIFFERENCE')
+    # elevation turret well between the two rear ears
+    well = box('r4t_well', -0.93, -0.55, 2.045, 2.60, -0.183, 0.183)
+    boolean(shroud, well, 'DIFFERENCE')
+    parts.append(fin(shroud, B, 0.0))
+
+    # ---- 3. top buttons on the ramp --------------------------------------------
+    def ramp_y(x):
+        return 1.905 + (0.40 - x) * (0.275 / 1.33)
+    for i, bx in enumerate((0.20, -0.035, -0.27)):
+        top = ramp_y(bx)
+        top = top + 0.012 + 0.018 * (0.36 - bx) / 0.86 + 0.004
+        btn = box(f'r4t_btn_{i}', bx - 0.080, bx + 0.080, top - 0.05, top + 0.030, -0.125, 0.125)
+        parts.append(fin(btn, ms['rubber'], 0.022, 1))
+        if i != 1:
+            sy = top + 0.030
+            parts.append(fin(box(f'r4t_sym_h{i}', bx - 0.045, bx + 0.045, sy - 0.004, sy + 0.007, -0.011, 0.011), ms['r4tBody2']))
+            if i == 0:
+                parts.append(fin(box(f'r4t_sym_v{i}', bx - 0.011, bx + 0.011, sy - 0.004, sy + 0.007, -0.045, 0.045), ms['r4tBody2']))
+
+    # raised top ridge (spine) from front of the ramp back to the turret well
+    ridge_poly = [(0.36, ramp_y(0.36) - 0.06), (0.36, ramp_y(0.36) + 0.012),
+                  (-0.50, ramp_y(-0.50) + 0.030), (-0.50, ramp_y(-0.50) - 0.06)]
+    parts.append(fin(prism('r4t_ridge', ridge_poly, -0.165, 0.165), B, 0.008, 1))
+    # rear turret ears: two raised cheeks flanking the elevation turret
+    for sgn in (-1, 1):
+        z0, z1 = sorted((sgn * 0.150, sgn * 0.285))
+        ear = prism('r4t_tear', [(-0.985, 2.00), (-0.50, 2.00), (-0.50, ramp_y(-0.50) + 0.035),
+                                 (-0.93, 2.225), (-0.985, 2.19)], z0, z1)
+        parts.append(fin(ear, B, 0.008, 1))
+
+    # ---- 4. elevation turret (top rear, sunk between ears) ---------------------
+    parts.append(fin(cyl_ab('r4t_el_base', 'y', None, -0.735, 0.0, 1.95, 2.03, 0.17, 28), B, 0.004, 1))
+    parts.append(fin(knurl_band('r4t_el_k', 'y', -0.735, 0.0, 2.02, 2.165, 0.176, 0.012, 14), ms['knurlBlack'], 0.004, 1))
+    cap = cyl_ab('r4t_el_cap', 'y', None, -0.735, 0.0, 2.16, 2.225, 0.168, 32)
+    boolean(cap, box('r4t_el_slot', -0.735 - 0.15, -0.735 + 0.15, 2.205, 2.25, -0.026, 0.026), 'DIFFERENCE')
+    parts.append(fin(cap, ms['knurlBlack'], 0.006, 1))
+
+    # ---- 5. right side: battery cap and windage cap ---------------------------
+    parts.append(fin(cyl_ab('r4t_batt_boss', 'z', None, 0.20, yc + 0.03, 0.50, 0.66, 0.40, 28), B, 0.006, 1))
+    parts.append(fin(knurl_band('r4t_batt_k', 'z', 0.20, yc + 0.03, 0.645, 0.905, 0.385, 0.016, 18), ms['knurlBlack'], 0.006, 1))
+    bc = cyl_ab('r4t_batt_face', 'z', None, 0.20, yc + 0.03, 0.90, 0.925, 0.366, 28)
+    boolean(bc, box('r4t_batt_slot', 0.20 - 0.21, 0.20 + 0.21, yc + 0.03 - 0.03, yc + 0.03 + 0.03, 0.905, 0.95), 'DIFFERENCE')
+    parts.append(fin(bc, ms['knurlBlack'], 0.006, 1))
+    parts.append(fin(cyl_ab('r4t_wd_boss', 'z', None, -0.72, yc, 0.52, 0.64, 0.185, 28), B, 0.005, 1))
+    parts.append(fin(knurl_band('r4t_wd_k', 'z', -0.72, yc, 0.63, 0.775, 0.176, 0.010, 14), ms['knurlBlack'], 0.004, 1))
+    wc = cyl_ab('r4t_wd_face', 'z', None, -0.72, yc, 0.77, 0.79, 0.162, 30)
+    boolean(wc, box('r4t_wd_slot', -0.72 - 0.11, -0.72 + 0.11, yc - 0.02, yc + 0.02, 0.80, 0.84), 'DIFFERENCE')
+    parts.append(fin(wc, ms['knurlBlack'], 0.004, 1))
+
+    # ---- 6. flip-cover rings ---------------------------------------------------
+    def cover(name, x0, x1, r_in, r_out):
+        return ring_axis(name, 'x', yc, 0.0, x0, x1, r_in, r_out, 24)
+    fc = cover('r4t_fcov', 1.165, 1.315, 0.505, 0.652)
+    parts.append(fin(fc, B2, 0.008, 1))
+    parts.append(fin(ring_axis('r4t_fcov_lip', 'x', yc, 0.0, 1.30, 1.33, 0.505, 0.60, 22), B2, 0.004, 1))
+    rc = cover('r4t_rcov', -1.315, -1.165, 0.505, 0.652)
+    parts.append(fin(rc, B2, 0.008, 1))
+    parts.append(fin(ring_axis('r4t_rcov_lip', 'x', yc, 0.0, -1.33, -1.30, 0.505, 0.60, 22), B2, 0.004, 1))
+    for nm, ring, xo in (('f', fc, 1), ('r', rc, -1)):
+        for ang in (35, 70, 110, 145, 215, 250, 290, 325):
+            a = math.radians(ang)
+            cy_, cz_ = R4_YC + 0.652 * math.cos(a), 0.652 * math.sin(a)
+            g = box('r4t_bg', xo * 1.15, xo * 1.35, -0.075, 0.075, -0.020, 0.020)
+            bm = bmesh.new(); bm.from_mesh(g.data)
+            for v in bm.verts:
+                lx, ly, lz = v.co.x, v.co.z, -v.co.y
+                v.co = V(lx, cy_ + ly * math.cos(a) - lz * math.sin(a), cz_ + ly * math.sin(a) + lz * math.cos(a))
+            bm.to_mesh(g.data); bm.free()
+            boolean(ring, g, 'DIFFERENCE')
+    for nm, xc in (('f', 1.225), ('r', -1.225)):
+        for k, ang in enumerate((-60, 60)):
+            parts.append(fin(r4_ear(f'r4t_{nm}_ear{k}', xc, 0.652, ang), B2, 0.018, 1))
+    # front hinge: chunky block hanging below the front ring, arm running back
+    fh = prism('r4t_f_hinge', [(1.33, 0.86), (1.33, 0.66), (1.27, 0.585), (1.13, 0.585), (1.08, 0.66),
+                              (0.80, 0.70), (0.78, 0.82), (1.10, 0.86)], -0.215, 0.215)
+    parts.append(fin(fh, B2, 0.012, 1))
+    # rear hinge with visible pin on the side
+    rh = prism('r4t_r_hinge', [(-1.33, 0.86), (-1.33, 0.66), (-1.27, 0.585), (-1.13, 0.585), (-1.08, 0.66),
+                              (-0.86, 0.70), (-0.84, 0.82), (-1.10, 0.86)], -0.20, 0.20)
+    parts.append(fin(rh, B2, 0.012, 1))
+    parts.append(fin(cyl('r4t_r_pin', (-1.20, 0.72, 0.0), 'z', 0.028, 0.43, 14), ms['screwBlack'], 0.003, 1))
+
+    # ---- 7. saddle under the body ----------------------------------------------
+    sad = prism('r4t_saddle', [(-0.93, 0.66), (0.66, 0.66), (0.66, 0.90), (-0.93, 0.90)], -0.50, 0.50)
+    parts.append(fin(sad, B, 0.01, 1))
+
+    # ---- 8. skeletonized mount -------------------------------------------------
+    mnt_poly = [
+        (-0.86, -0.16), (0.86, -0.16), (0.86, 0.10), (0.80, 0.20),
+        (0.80, 0.66), (-0.80, 0.66), (-0.80, 0.20), (-0.86, 0.10),
+    ]
+    mnt = prism('r4t_mount', mnt_poly, -0.47, 0.47)
+    rail_zy = [(-0.42, -0.18), (-0.36, -0.10), (-0.43, -0.02), (-0.41, 0.00),
+               ( 0.41,  0.00), ( 0.43, -0.02), ( 0.36, -0.10), ( 0.42, -0.18)]
+    boolean(mnt, extrude_x('r4t_rail_cut', rail_zy, -1.00, 1.00), 'DIFFERENCE')
+    boolean(mnt, prism('r4t_side_slot', stadium_xy(-0.10, 0.45, 0.30, 0.075), -0.65, 0.65), 'DIFFERENCE')
+    # round hole through the front of the riser, rounded-rect hole through the rear
+    fh_pts = [(0.0 + 0.150 * math.cos(2 * math.pi * i / 28), 0.40 + 0.185 * math.sin(2 * math.pi * i / 28)) for i in range(28)]
+    boolean(mnt, extrude_x('r4t_front_hole', [(z, y) for z, y in fh_pts], 0.40, 1.0), 'DIFFERENCE')
+    boolean(mnt, extrude_x('r4t_rear_hole', rrect(-0.13, 0.13, 0.27, 0.53, 0.06), -1.0, -0.40), 'DIFFERENCE')
+    boolean(mnt, extrude_x('r4t_tunnel', [(-0.22, 0.12), (0.22, 0.12), (0.22, 0.60), (-0.22, 0.60)], -1.0, 1.0), 'DIFFERENCE')
+    parts.append(fin(mnt, B, 0.0))
+    # flared foot
+    foot = prism('r4t_foot', [(-0.86, -0.16), (0.86, -0.16), (0.80, 0.06), (-0.80, 0.06)], -0.53, 0.53)
+    boolean(foot, extrude_x('r4t_rail_cut2', rail_zy, -1.00, 1.00), 'DIFFERENCE')
+    parts.append(fin(foot, B, 0.012, 1))
+    # oval window through the front leg (front-to-back)
+    # clamp bar on the left, bevelled, angled at both ends
+    clamp_poly = [(-0.80, -0.14), (0.60, -0.14), (0.72, -0.02), (0.62, 0.12), (0.30, 0.30),
+                  (-0.10, 0.34), (-0.55, 0.27), (-0.84, 0.08)]
+    parts.append(fin(prism('r4t_clamp', clamp_poly, -0.76, -0.47), B2, 0.018, 1))
+    # hex nut with screwdriver slot
+    npts = [(-0.22 + 0.215 * math.cos(math.radians(60 * i)), 0.09 + 0.215 * math.sin(math.radians(60 * i))) for i in range(6)]
+    nut = prism('r4t_nut', npts, -0.90, -0.755)
+    boolean(nut, cyl('r4t_nut_rec', (-0.22, 0.09, -0.90), 'z', 0.135, 0.08, 24), 'DIFFERENCE')
+    parts.append(fin(nut, B, 0.012, 1))
+    parts.append(fin(cyl('r4t_nut_screw', (-0.22, 0.09, -0.875), 'z', 0.11, 0.03, 24), ms['screwBlack'], 0.003, 1))
+    parts.append(fin(box('r4t_nut_slot', -0.22 - 0.09, -0.22 + 0.09, 0.09 - 0.016, 0.09 + 0.016, -0.866, -0.856), ms['hole']))
+    save_part('optics_romeo4t.glb', parts)
+
 BUILDERS = {
     'optics_g33': build_g33,
     'optics_g45': build_g45,
     'optics_aems': build_aems_pb33b,
-    'optics_romeo4t': build_romeo4t,
+    'optics_romeo4t': build_romeo4t_v2,
 }
 
 def aems_stretch_body(parts, y0=0.84, k=1.70 / 1.60):
