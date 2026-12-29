@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-23T12:57:26Z",
+ "generatedAt": "2026-12-29T12:59:24Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -14,7 +14,7 @@
   },
   "aero-16-mid-556": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -25,7 +25,7 @@
   },
   "aero-a2": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -36,7 +36,7 @@
   },
   "aero-a2-stock": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -65,7 +65,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-click-adjustable-ar-15-gas-block"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -86,7 +86,7 @@
   },
   "aero-atlas-s1-15": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -97,7 +97,7 @@
   },
   "aero-bcg": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -138,7 +138,7 @@
   },
   "aero-bn-std": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -158,7 +158,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-breach-charging-handle-for-ar-15"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -168,7 +168,7 @@
   },
   "aero-bt-carbine": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -188,7 +188,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-ar-15-carbine-buffer-3-oz-mil-spec"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -198,7 +198,7 @@
   },
   "aero-buf-rifle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -209,7 +209,7 @@
   },
   "aero-castle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -220,7 +220,7 @@
   },
   "aero-ch": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -231,7 +231,7 @@
   },
   "aero-ch-ambi": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -253,7 +253,7 @@
   },
   "aero-endplate": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -264,7 +264,7 @@
   },
   "aero-enh-15": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -284,7 +284,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-enhanced-ar-15-carbine-buffer-kit"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -294,7 +294,7 @@
   },
   "aero-gb-750": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-13",
@@ -305,7 +305,7 @@
   },
   "aero-gt-carbine": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-13",
@@ -316,7 +316,7 @@
   },
   "aero-gt-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-13",
@@ -327,7 +327,7 @@
   },
   "aero-gt-rifle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -338,7 +338,7 @@
   },
   "aero-lpk-moe": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -418,7 +418,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-308-7-62-black-nitride-bolt-carrier-group-for-ar-10"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -475,7 +475,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-atlas-r-one-m-lok-handguard-for-ar-15-full-top-rail"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -485,7 +485,7 @@
   },
   "aero-r-one-12-7": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -496,7 +496,7 @@
   },
   "aero-r-one-15": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -507,7 +507,7 @@
   },
   "aero-spring-carbine": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -518,7 +518,7 @@
   },
   "aero-spring-rifle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -529,7 +529,7 @@
   },
   "aero-urg-m4e1-rone": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -564,7 +564,7 @@
   },
   "alg-qms": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -653,7 +653,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-5-56-10-5-ar-15-barrel-government-profile-carbine-length-modern-series"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -691,7 +691,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-enhanced-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -710,7 +710,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-enhanced-upper-receiver"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -729,7 +729,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -756,7 +756,7 @@
   },
   "bcm-14-5-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -800,7 +800,7 @@
   },
   "bcm-a2-fh": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -823,7 +823,7 @@
   },
   "bcm-bfh-16-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -846,7 +846,7 @@
   },
   "bcm-castle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -857,7 +857,7 @@
   },
   "bcm-ch-ambi-mk2": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -868,7 +868,7 @@
   },
   "bcm-ch-mod4": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -888,7 +888,7 @@
      "url": "https://www.at3tactical.com/products/bcm-compensator-mod0-556-blk-1-2x28-bcm-gfc-mod-0-556"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -898,7 +898,7 @@
   },
   "bcm-comp-mod2": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -909,7 +909,7 @@
   },
   "bcm-comp-mod4": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -946,7 +946,7 @@
      "url": "https://www.at3tactical.com/products/bcm-low-profile-gas-block-625-bbl-bcm-lgb-625"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -965,7 +965,7 @@
      "url": "https://www.at3tactical.com/products/bcm-low-profile-gas-block-750-bbl-bcm-lgb-750"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -975,7 +975,7 @@
   },
   "bcm-grip-mod2": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -986,7 +986,7 @@
   },
   "bcm-grip-mod3": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1006,7 +1006,7 @@
      "url": "https://www.at3tactical.com/products/bcm-mod-4-ar-15-pistol-grip"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1040,7 +1040,7 @@
   },
   "bcm-jc-mod4": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1091,7 +1091,7 @@
      "url": "https://www.at3tactical.com/products/bcm-gunfighter-mcmr-556-rail-mlok"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1118,7 +1118,7 @@
      "url": "https://www.bigtexordnance.com/product/bcm-mcmr-13-modular-rail-ar-15-handguard/"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "sportsmans": "2026-12-11"
@@ -1144,7 +1144,7 @@
      "url": "https://www.bigtexordnance.com/product/bcm-mcmr-15-modular-rail-ar-15-handguard-bcm-mcmr-15-556-blk/"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "sportsmans": "2026-12-11"
@@ -1168,7 +1168,7 @@
      "url": "https://www.at3tactical.com/products/bcm-pnt-ar-15-trigger-assembly"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1187,7 +1187,7 @@
      "url": "https://www.at3tactical.com/products/bravo-company-qd-receiver-end-plate-for-ar-15"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1206,7 +1206,7 @@
      "url": "https://www.at3tactical.com/products/bcm-raider-m-free-float-m-lok-handguard"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1231,7 +1231,7 @@
      "url": "https://www.at3tactical.com/products/bcm-gunfighter-ar-15-stock-mod-0-mil-spec"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1250,7 +1250,7 @@
      "url": "https://www.at3tactical.com/products/bcm-mod-3-ar-15-stock"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1279,7 +1279,7 @@
   },
   "bcm-urg-11-5-mcmr10": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1290,7 +1290,7 @@
   },
   "bcm-urg-14-5-mid-mcmr13": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1301,7 +1301,7 @@
   },
   "bcm-urg-16-mid-mcmr15": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1312,7 +1312,7 @@
   },
   "bcm-urg-bfh-16-mid-mcmr15": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1332,7 +1332,7 @@
      "url": "https://www.at3tactical.com/products/bcm-gunfighter-vertical-grip-mod-3-mlok"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1342,7 +1342,7 @@
   },
   "bfg-vickers": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-13",
@@ -1353,7 +1353,7 @@
   },
   "bfg-vickers-padded": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-13",
@@ -1393,7 +1393,7 @@
   },
   "deadair-keymo-gov": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1404,7 +1404,7 @@
   },
   "deadair-sandman-l": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1415,7 +1415,7 @@
   },
   "deadair-sandman-s": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1428,17 +1428,19 @@
    "cands": [
     {
      "fails": 0,
-     "name": "AT3 Tactical",
-     "retailer": "at3",
-     "since": "2026-12-23",
-     "url": "https://www.at3tactical.com/products/eotech-exps2-holographic-weapon-sight-with-68-moa-circle-dot-and-qd-mount"
-    },
-    {
-     "fails": 0,
      "name": "Big Tex Ordnance",
+     "price": 625.0,
      "retailer": "bigtex",
      "since": "2026-12-23",
      "url": "https://www.bigtexordnance.com/product/eotech-exps2-0-holographic-sight-68moa-ring-with-1moa-dot-qd-lever/"
+    },
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 699.0,
+     "retailer": "at3",
+     "since": "2026-12-23",
+     "url": "https://www.at3tactical.com/products/eotech-exps2-holographic-weapon-sight-with-68-moa-circle-dot-and-qd-mount"
     }
    ],
    "discoveredAt": "2026-12-23",
@@ -1469,7 +1471,7 @@
   },
   "fcd-sf50q": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1480,7 +1482,7 @@
   },
   "fcd-sf90": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1497,7 +1499,7 @@
   },
   "geissele-g2s": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1520,7 +1522,7 @@
   },
   "geissele-s3g": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1558,7 +1560,7 @@
      "url": "https://www.at3tactical.com/products/holosun-510c-open-reflex-sight-with-solar-backup-for-rifles"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1568,7 +1570,7 @@
   },
   "holosun-510c-spacer": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1588,7 +1590,7 @@
      "url": "https://www.at3tactical.com/products/holosun-510c-open-reflex-sight-with-solar-backup-for-rifles"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1598,7 +1600,7 @@
   },
   "holosun-le221-gr": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1609,7 +1611,7 @@
   },
   "holosun-le321-gr": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1620,7 +1622,7 @@
   },
   "holosun-le420-gr": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -1715,7 +1717,7 @@
   },
   "kak-bt-carbine": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1726,7 +1728,7 @@
   },
   "kak-buf-h1": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1737,7 +1739,7 @@
   },
   "kak-buf-h2": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1748,7 +1750,7 @@
   },
   "kak-buf-h3": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1779,7 +1781,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/gas-blocks/kak-industry-low-profile-gas-black-750in-gas-block/p/1955220"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-13",
@@ -1789,7 +1791,7 @@
   },
   "kak-h2-kit": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1810,7 +1812,7 @@
   },
   "kak-spring-carbine": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1842,7 +1844,7 @@
      "url": "https://www.at3tactical.com/products/magpul-angled-foregrip-fits-m-lok-hand-guard-mag598"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1877,7 +1879,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/slings-swivels/magpul-asap-qd-ambidextrous-sling-attachment-point-qd/p/1441905"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22"
    },
@@ -1888,13 +1890,13 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 66.45,
+     "price": 56.48,
      "retailer": "at3",
      "since": "2026-12-11",
      "url": "https://www.at3tactical.com/products/mag310-magpul-magpul-ctr-carb-stk-milspec"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1921,7 +1923,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/rifle-parts/rifle-grips/magpul-m-lok-hand-stop-kit/p/1440137"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -1947,7 +1949,7 @@
      "url": "https://www.at3tactical.com/products/mag522-magpul-magpul-moe-k2-ar-grip"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -1965,7 +1967,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-k2-pistol-grip-ar15-m4-mag532"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1984,7 +1986,7 @@
      "url": "https://www.at3tactical.com/products/magpul-mbus-gen-3-front-back-up-sight-mag1166"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2003,7 +2005,7 @@
      "url": "https://www.at3tactical.com/products/magpul-mbus-gen-3-rear-back-up-sight-mag1167"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2030,7 +2032,7 @@
      "url": "https://www.at3tactical.com/products/mag275-magpul-magpul-mbus-pro-frnt-flip-sight"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -2056,7 +2058,7 @@
      "url": "https://www.at3tactical.com/products/mag276-magpul-magpul-mbus-pro-rear-flip-sight"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -2074,7 +2076,7 @@
      "url": "https://www.at3tactical.com/products/magpul-m-lok-rail-cover-type-1-mag602"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2093,7 +2095,7 @@
      "url": "https://www.at3tactical.com/products/magpul-type-2-m-lok-rail-covers-6-panels-mag603"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2106,7 +2108,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 19.9,
+     "price": 18.91,
      "retailer": "at3",
      "since": "2026-12-13",
      "url": "https://www.at3tactical.com/products/magpul-m-lok-quick-detach-sling-attachment-mag606"
@@ -2120,7 +2122,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/slings-swivels/magpul-m-lok-qd-sling-mount/p/1403218"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -2132,13 +2134,13 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 17.72,
+     "price": 20.85,
      "retailer": "at3",
      "since": "2026-12-11",
      "url": "https://www.at3tactical.com/products/mag415-magpul-magpul-moe-ar-grip"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2157,7 +2159,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-slim-line-carbine-stock-mil-spec-ar15-m4-mag347"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2176,7 +2178,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-slim-line-pistol-grip-ar-15-m4-mag539"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2195,7 +2197,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-sl-s-stock-mil-spec-ar15-m4-mag653"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2214,7 +2216,7 @@
      "url": "https://www.at3tactical.com/products/magpul-ms1-sling-1-or-2-point-fits-ar-rifles-mag513"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2233,7 +2235,7 @@
      "url": "https://www.at3tactical.com/products/magpul-ms1-qdm-2-point-sling"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2252,7 +2254,7 @@
      "url": "https://www.at3tactical.com/products/magpul-ms3-multi-mission-sling-gen-2-mag514"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2271,7 +2273,7 @@
      "url": "https://www.at3tactical.com/products/magpul-ms4-dual-multi-mission-quick-detach-sling-mag518"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2284,13 +2286,13 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 18.53,
+     "price": 21.8,
      "retailer": "at3",
      "since": "2026-12-13",
      "url": "https://www.at3tactical.com/products/magpul-mvg-moe-vertical-grip-fits-m-lok-handguards-mag597"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2309,7 +2311,7 @@
      "url": "https://www.at3tactical.com/products/magpul-prs-gen3-precision-adjustable-stock-mil-spec-for-ar-15-and-308"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2336,7 +2338,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-sl-k-stock-mil-spec-ar15-m4-mag626"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -2354,7 +2356,7 @@
      "url": "https://www.at3tactical.com/products/mag470-magpul-magpul-str-carb-stk-milspec"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2384,7 +2386,7 @@
      "url": "https://www.at3tactical.com/products/magpul-pmag-d-60-60-round-drum-magazine-223-5-56-nato"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2419,7 +2421,7 @@
      "url": "https://www.at3tactical.com/products/magpul-pmag-10-round-magazine-223-5-56-nato-black-mag559-blk"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22"
    },
@@ -2444,7 +2446,7 @@
      "url": "https://www.at3tactical.com/products/magpul-pmag-20-round-magazine-223-5-56-nato-black-mag560-blk"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "sportsmans": "2026-12-12"
@@ -2462,7 +2464,7 @@
      "url": "https://www.at3tactical.com/products/magpul-m3-20-rd-magazine-308-win-7-62nato-caliber-fits-dpms-sr25-larue-obr-mag291"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2489,7 +2491,7 @@
      "url": "https://www.at3tactical.com/products/mag557-magpul-magpul-pmag-m3-5-56-30rd"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -2501,7 +2503,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 17.1,
+     "price": 18.0,
      "retailer": "at3",
      "since": "2026-12-11",
      "url": "https://www.at3tactical.com/products/mag556-magpul-magpul-pmag-m3-5-56-window-30rd"
@@ -2515,7 +2517,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/magazines-clips/rifle-magazines/magpul-pmag-gen-m3-window-arm4-platform-223556-rifle-magazine-30-rounds/p/1374008"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-25",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22"
@@ -2533,7 +2535,7 @@
      "url": "https://www.at3tactical.com/products/mag233-magpul-magpul-pmag-m3-5-56-40rd"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2558,7 +2560,7 @@
      "url": "https://www.at3tactical.com/products/radian-weapons-raptor-ambidextrous-charging-handle"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2577,7 +2579,7 @@
      "url": "https://www.at3tactical.com/products/radian-weapons-raptor-lt-ambidextrous-charging-handle"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2587,7 +2589,7 @@
   },
   "radian-talon": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -2613,7 +2615,7 @@
      "url": "https://www.bigtexordnance.com/product/rugged-suppressors-r3-flash-mitigation-system-1-2x28-5-56-fh001/"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -2638,7 +2640,7 @@
      "url": "https://www.at3tactical.com/products/superlative-arms-clamp-on-adjustable-ar-gas-block"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2657,7 +2659,7 @@
      "url": "https://www.at3tactical.com/products/superlative-arms-clamp-on-adjustable-ar-gas-block"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2670,7 +2672,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 99.99,
+     "price": 94.99,
      "retailer": "at3",
      "since": "2026-12-23",
      "url": "https://www.at3tactical.com/products/sb-tactical-sba3x-ar-15-pistol-brace-no-buffer-tube"
@@ -2686,7 +2688,7 @@
   },
   "scalarworks-peak01": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -2697,7 +2699,7 @@
   },
   "scalarworks-peak02": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -2805,7 +2807,7 @@
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/weapon-lights/surefire-st07-weaponlight-tape-switch/p/1764649"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22"
    },
@@ -2822,7 +2824,7 @@
      "url": "https://www.at3tactical.com/products/surefire-warcomp-ar-15-flash-hider-compensator-for-5-56-1-2x28-thread"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2841,7 +2843,7 @@
      "url": "https://www.at3tactical.com/products/surefire-warcomp-ar-10-flash-hider-compensator-for-7-62-5-8x24-thread"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2851,7 +2853,7 @@
   },
   "sf-xm07": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -2865,6 +2867,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
+     "price": 149.99,
      "retailer": "at3",
      "since": "2026-12-23",
      "url": "https://www.at3tactical.com/products/sig-romeo5-red-dot-sight"
@@ -2880,7 +2883,7 @@
   },
   "slr-jet-750": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-13",
@@ -2891,7 +2894,7 @@
   },
   "slr-sentry7-750": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-28",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-13",
@@ -2916,14 +2919,6 @@
    "cands": [
     {
      "fails": 0,
-     "name": "AT3 Tactical",
-     "price": 1549.99,
-     "retailer": "at3",
-     "since": "2026-12-23",
-     "url": "https://www.at3tactical.com/products/trijicon-acog-4x32-scope"
-    },
-    {
-     "fails": 0,
      "name": "Sportsman's Warehouse",
      "price": 1179.99,
      "retailer": "sportsmans",
@@ -2933,9 +2928,18 @@
     {
      "fails": 0,
      "name": "Big Tex Ordnance",
+     "price": 1299.0,
      "retailer": "bigtex",
      "since": "2026-12-23",
      "url": "https://www.bigtexordnance.com/product/trijicon-acog-rifle-scope-4x32-ta31f-red-chevron-reticle/"
+    },
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 1549.99,
+     "retailer": "at3",
+     "since": "2026-12-23",
+     "url": "https://www.at3tactical.com/products/trijicon-acog-4x32-scope"
     }
    ],
    "discoveredAt": "2026-12-23",
@@ -2982,7 +2986,7 @@
   },
   "vltor-a5-kit": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -2993,7 +2997,7 @@
   },
   "vltor-a5h1": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -3004,7 +3008,7 @@
   },
   "vltor-a5h2": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -3015,7 +3019,7 @@
   },
   "vltor-castle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -3026,7 +3030,7 @@
   },
   "vltor-lockplate": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -3037,7 +3041,7 @@
   },
   "vortex-pec30": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -3051,13 +3055,13 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
-     "price": 195.49,
+     "price": 229.99,
      "retailer": "sportsmans",
      "since": "2026-12-12",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/scope-rings-bases/vortex-optics-34mm-precision-extended-cantilever-mount/p/1623821"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-27",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-12",
@@ -3067,7 +3071,7 @@
   },
   "vortex-pst16": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -3078,7 +3082,7 @@
   },
   "vortex-razor-g3": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -3089,7 +3093,7 @@
   },
   "vortex-se16": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -3103,7 +3107,7 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
-     "price": 339.99,
+     "price": 399.99,
      "retailer": "sportsmans",
      "since": "2026-12-11",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/vortex-strike-eagle-1-8x-24mm-rifle-scope-ar-bdc3/p/1644198"
@@ -3125,7 +3129,7 @@
      "url": "https://www.bigtexordnance.com/product/vortex-strike-eagle-1-8x24-30mm-tube-se-1824-2/"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22"
    },
@@ -3133,7 +3137,7 @@
   },
   "vortex-spitfire3": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-24",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -3147,13 +3151,13 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
-     "price": 254.99,
+     "price": 299.99,
      "retailer": "sportsmans",
      "since": "2026-12-11",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/vortex-venom-1-6x-24mm-rifle-scope-illuminated-ar-bdc3-moa/p/1863868"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-26",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -3254,19 +3258,19 @@
  },
  "retailers": {
   "ar15discounts": {
-   "checkedAt": "2026-12-23T12:57:26Z",
+   "checkedAt": "2026-12-29T12:59:24Z",
    "note": "ok"
   },
   "at3": {
-   "checkedAt": "2026-12-23T12:57:26Z",
+   "checkedAt": "2026-12-29T12:59:24Z",
    "note": "ok"
   },
   "bigtex": {
-   "checkedAt": "2026-12-23T12:57:26Z",
+   "checkedAt": "2026-12-29T12:59:24Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-23T12:57:26Z",
+   "checkedAt": "2026-12-29T12:59:24Z",
    "note": "ok"
   }
  }
