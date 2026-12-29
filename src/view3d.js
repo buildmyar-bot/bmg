@@ -139,7 +139,21 @@ function init3D(){
       let rear = F.optX - 1.6; const om = optic ? modelOf('optic', optic) : null;
       if (om) { om.updateMatrixWorld(true); rear = new THREE.Box3().setFromObject(om).min.x + F.optX; om.traverse(o => o.geometry?.dispose()); }
       m.position.set(rear - 0.15 - mb.max.x + magShift, F.railTop, 0); }
-    if (slot === 'buis') { m.position.set(0.8, F.railTop, 0); const fr = m.getObjectByName('front'); if (fr) fr.position.x = H.end - 0.7 - 0.8; }   // rear sight starts just ahead of the charging-handle latch
+    if (slot === 'buis') { m.position.set(0.8, F.railTop, 0); const fr = m.getObjectByName('front'); if (fr) fr.position.x = H.end - 0.7 - 0.8;   // rear sight starts just ahead of the charging-handle latch
+      // 45° offset rear sight + magnifier: the magnifier takes the rear of the top rail, so show the offset rear sight just ahead of the optic
+      // (a real mounting spot: offset sights are used from the side, so the optic does not block them). The front sight stays at the front.
+      if (part('magnifier') && p.spec.style === 'offset') {
+        let front;
+        const om = optic ? modelOf('optic', optic) : null;
+        if (om) { om.updateMatrixWorld(true); front = new THREE.Box3().setFromObject(om).max.x + F.optX + magShift; om.traverse(o => o.geometry?.dispose()); }
+        else front = F.optX - 0.75;   // no optic: magnifier front (see magnifier placement above, rear = F.optX - 1.6, 0.15 gap, +1 shift)
+        m.updateMatrixWorld(true);
+        const rb = new THREE.Box3();
+        for (const c of m.children) if (c !== fr) rb.union(new THREE.Box3().setFromObject(c));
+        if (!m.children.some(c => c !== fr)) rb.setFromObject(m);
+        const dx = front + 0.15 - rb.min.x;
+        if (dx > 0) { m.position.x += dx; if (fr) fr.position.x -= dx; }
+      } }
     if (slot === 'buisf') m.position.set(H.end - 0.7, H.top, 0);
     const lm = part('lightmount'), light = part('light'), lightX = lightPosX(F, H, light?.spec.len ?? 6);
     if (slot === 'light') { const at = LIGHT_AT[lm?.spec.style] || [0, 0.62]; m.position.set(lightX, -0.05 + at[0], H.z + at[1] + LIFT + (p.id === 'modlite-plhv2' ? 0.10 : 0)); }

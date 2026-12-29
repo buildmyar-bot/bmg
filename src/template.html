@@ -1826,7 +1826,7 @@ function checkBuild() {
       add('warn', 'Magnifier behind a magnified prism', `The ${optic.name} is already magnified, so putting the ${mag.brand} ${mag.name} behind it stacks magnification and shortens eye relief. Magnifiers are meant for red dots and holographic sights.`, ['magnifier','optic']);
     const buis = P.buis;
     if (buis && buis.spec.style !== 'offset')
-      add('warn', 'Magnifier and rear sight share rail space', `The ${mag.name} mounts on the top rail directly behind the optic, where the ${buis.name} also goes. Use 45° offset sights, or remove the rear sight.`, ['magnifier','buis']);
+      add('warn', 'Magnifier and rear sight share rail space', `The 3D view shows the ${mag.name} overlapping the ${buis.name}, but many rear sights can fit with a magnifier in real life. Check the space on your rail, or use 45° offset sights if this combination doesn't fit.`, ['magnifier','buis']);
   }
   fitRules(P, add, platform);
   accessoryRules(P, add, platform);
