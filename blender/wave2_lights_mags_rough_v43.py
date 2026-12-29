@@ -371,7 +371,6 @@ def build_iris3():
     w.location = (XR - d, 0, RT + d); apply_all(w)
     boolean(rear, w)
     # shallow arch cut out of the bottom edge of the rear section (across z), approx
-    boolean(rear, cyl('arch', (XR + 0.40, YB - 0.10, 0), 'z', 0.26, 2.4, 32))
     core = join([core, rear])
     parts.append(prep(core, 'body', bev=0.008, segs=1, ang=30))
 
@@ -382,12 +381,17 @@ def build_iris3():
     pan_r = [(-1.36, 0.36), (-1.24, 0.26), (0.50, 0.26), (0.64, 0.38), (0.64, 0.86),
              (0.50, 0.98), (-1.22, 0.98), (-1.36, 0.86)]
     parts.append(prep(prism('panel_r', pan_r, HW - 0.01, HW + 0.06), 'body', bev=0.008, segs=1))
-    parts.append(prep(cyl('wdial', (-0.30, 0.66, HW + 0.07), 'z', 0.17, 0.06, 28), 'dark', bev=0.008, segs=1))   # windage dial, emitter side
     # raised rounded badge strip on the -z panel
-    parts.append(prep(box('badge', -0.62, 0.02, 0.50, 0.68, -HW - 0.06, -HW - 0.03), 'knurl', bev=0.015, segs=2))
+    parts.append(prep(box('badge', -0.62, 0.02, 0.50, 0.68, HW + 0.03, HW + 0.06), 'knurl', bev=0.015, segs=2))
     # small slotted dial on the -z flank, rear half
-    parts.append(prep(cyl('dial', (-0.98, 0.64, -HW - 0.06), 'z', 0.20, 0.06, 28), 'dark', bev=0.008, segs=1))
-    parts.append(prep(box('dialslot', -1.12, -0.84, 0.625, 0.655, -HW - 0.10, -HW - 0.085), 'screw'))
+    # pass 8: large R turret set into the -z flank: raised outer ring, recessed dial face, coin slot, two index dots (approx)
+    DT = (-0.97, 0.62)
+    parts.append(prep(cyl('dring', (DT[0], DT[1], HW + 0.075), 'z', 0.285, 0.07, 36), 'body', bev=0.01, segs=1))
+    parts.append(prep(cyl('dial', (DT[0], DT[1], HW + 0.105), 'z', 0.215, 0.05, 32), 'dark', bev=0.008, segs=1))
+    parts.append(prep(box('dialslot', DT[0] - 0.15, DT[0] + 0.15, DT[1] - 0.022, DT[1] + 0.022, HW + 0.12, HW + 0.14), 'screw'))
+    for a in (150, 30):
+        aa = math.radians(a)
+        parts.append(prep(cyl('ddot', (DT[0] + 0.25 * math.cos(aa), DT[1] + 0.25 * math.sin(aa), HW + 0.111), 'z', 0.018, 0.012, 10), 'screw'))
 
     # front stubs
     iy, iz = 0.64, 0.46          # illuminator axis (+z)
@@ -397,19 +401,18 @@ def build_iris3():
     parts.append(prep(lathe_x_at('illbezel', [(1.46, 0.0), (1.46, 0.39), (1.55, 0.39), (1.58, 0.35),
                                              (1.58, 0.32), (1.48, 0.32), (1.48, 0.0)], iy, iz, segs=40), 'body'))
     parts.append(prep(cyl('ill_lens', (1.49, iy, iz), 'x', 0.32, 0.02, 36), 'lens'))
-    # flip-open lens cap swung open to the outboard (+z) side and turned so its face points mostly
-    # outboard/forward (iris3_4 shows the cap face nearly face-on from the side), approx
-    ca = math.radians(62)             # face normal yaw from +x toward +z
-    nx, nz = math.cos(ca), math.sin(ca)
-    hx, hz = 1.10, iz + 0.40         # hinge (side of the focus ring), approx
-    ccx, ccz = 1.44, 0.90   # cap centre: beside/in front of the illuminator stub, swung outboard (iris3_3/4), approx
-    hinge = cyl('hinge', (hx, iy - 0.05, hz), 'y', 0.06, 0.26, 14)
-    dx, dz = ccx - hx, ccz - hz; L = math.hypot(dx, dz)
-    arm = cyl('cap_arm', ((hx + ccx) / 2, iy - 0.05, (hz + ccz) / 2), (dx / L, 0, dz / L), 0.07, L, 12)
-    cap = cyl('cap', (ccx, iy - 0.06, ccz), (nx, 0, nz), 0.44, 0.08, 40)
-    caprim = cyl('caprim', (ccx - 0.05 * nx, iy - 0.06, ccz - 0.05 * nz), (nx, 0, nz), 0.38, 0.03, 40)
+    # flip-open illuminator lens cap swung open around to the battery (-z) flank at the front, face pointing
+    # outboard toward -z, so it reads face-on in the battery-flank side views (iris3_4 / iris3_5), approx
+    ccx, ccy, ccz = 0.72, 0.48, 1.00     # cap centre (approx)
+    cap = cyl('cap', (ccx, ccy, ccz), 'z', 0.54, 0.10, 48)
+    caprim = cyl('caprim', (ccx, ccy, ccz + 0.055), 'z', 0.47, 0.025, 48)
+    caprim2 = cyl('caprim2', (ccx, ccy, ccz - 0.055), 'z', 0.47, 0.025, 48)
+    # hinge barrel on the lower front of the battery stub, arm running out to the cap edge
+    hinge = cyl('hinge', (1.02, 0.22, 0.78), 'x', 0.06, 0.34, 14)
+    arm = box('cap_arm', 0.90, 1.10, 0.16, 0.34, 0.72, 1.02)
     parts.append(prep(join([hinge, arm, cap]), 'rubber', bev=0.012, segs=1))
     parts.append(prep(caprim, 'dark', bev=0.006, segs=1))
+    parts.append(prep(caprim2, 'dark', bev=0.006, segs=1))
     # small round button on top of the illuminator near the front
     parts.append(prep(cyl('illbtn', (1.25, iy + 0.40, iz + 0.02), 'y', 0.12, 0.06, 24), 'rubber', bev=0.008, segs=1))
 
@@ -418,18 +421,26 @@ def build_iris3():
     parts.append(prep(lobed_ring_x('batcap', 1.12, 1.52, 0.43, by, bz, lobes=14, depth=0.03), 'knurl'))
     parts.append(prep(lathe_x_at('batcapf', [(1.52, 0.0), (1.52, 0.40), (1.60, 0.36), (1.60, 0.0)], by, bz, segs=36), 'body'))
 
-    # top deck: big round FIRE button (rear, -z), slotted mode dial (rear, +z), raised central block, small front button
-    parts.append(prep(cyl('fire', (-1.02, RT + 0.03, -0.30), 'y', 0.27, 0.08, 32), 'rubber', bev=0.012, segs=1))
-    parts.append(prep(cyl('mode', (-1.00, RT + 0.03, 0.36), 'y', 0.21, 0.08, 28), 'dark', bev=0.01, segs=1))
-    parts.append(prep(box('cblock', -0.62, 0.30, 0.94, 1.10, -0.20, 0.22), 'knurl', bev=0.015, segs=1))
-    parts.append(prep(cyl('btn2', (0.52, YT + 0.02, -0.30), 'y', 0.11, 0.05, 24), 'dark', bev=0.008, segs=1))
-
+    # top deck (iris3_2/3/5): big round FIRE pad with raised rim (rear, -z), ringed U turret with coin slot (rear, +z),
+    # recessed centre channel with a stepped ribbed slider between the tubes, small front button (approx)
+    FX, FZ = -1.02, -0.30
+    parts.append(prep(cyl('firerim', (FX, RT + 0.015, FZ), 'y', 0.31, 0.035, 36), 'body', bev=0.006, segs=1))
+    parts.append(prep(cyl('fire', (FX, RT + 0.035, FZ), 'y', 0.255, 0.05, 32), 'rubber', bev=0.012, segs=1))
+    UX, UZ = -1.00, 0.37
+    parts.append(prep(cyl('utrim', (UX, RT + 0.012, UZ), 'y', 0.25, 0.03, 36), 'body', bev=0.006, segs=1))
+    parts.append(prep(cyl('mode', (UX, RT + 0.035, UZ), 'y', 0.20, 0.05, 28), 'dark', bev=0.008, segs=1))
+    parts.append(prep(box('modeslot', UX - 0.14, UX + 0.14, RT + 0.055, RT + 0.075, UZ - 0.02, UZ + 0.02), 'screw'))
+    # recessed centre channel: shallow dark floor strip, with a stepped slider block
+    parts.append(prep(box('chan', -0.72, 0.42, 0.92, 0.955, -0.22, 0.24), 'dark', bev=0.004, segs=1))
+    parts.append(prep(box('cblock', -0.60, 0.30, 0.95, 1.09, -0.20, 0.22), 'knurl', bev=0.015, segs=1))
+    parts.append(prep(box('cstep', -0.50, 0.20, 1.09, 1.115, -0.15, 0.17), 'dark', bev=0.006, segs=1))
+    parts.append(prep(cyl('btn2', (0.58, YT + 0.02, -0.30), 'y', 0.12, 0.06, 24), 'rubber', bev=0.008, segs=1))
     # rear face: two winged selector knobs
     for sz in (-0.32, 0.30):
-        d = cyl('rd', (XR - 0.05, 0.66, sz), 'x', 0.17, 0.10, 24)
+        d = cyl('rd', (XR - 0.10, 0.66, sz), 'x', 0.19, 0.22, 24)
         objs = [d]
         for wa in ((35, 215) if sz < 0 else (-35, 145)):
-            wing = box('wing', XR - 0.13, XR - 0.0, 0.66, 0.98, sz - 0.055, sz + 0.055)
+            wing = box('wing', XR - 0.34, XR - 0.02, 0.66, 1.14, sz - 0.065, sz + 0.065)
             import mathutils
             piv = V(0, 0.66, sz)
             Rm = mathutils.Matrix.Rotation(math.radians(wa), 4, 'X')
@@ -437,12 +448,24 @@ def build_iris3():
             objs.append(wing)
         parts.append(prep(join(objs), 'dark', bev=0.01, segs=1))
 
-    # low Picatinny clamp under the body, thumb nut on the left (-z)
-    clamp = box('clamp', -0.95, 0.50, -0.14, 0.14, -0.44, 0.44)
-    boolean(clamp, box('rslot', -1.0, 0.55, -0.20, -0.02, -0.32, 0.32))
+    # rear underside: two rounded lower lobes with a shallow scallop between them (iris3_5), approx
+    for sz in (-0.62, 0.62):
+        lobe = cyl('lobe', (XR + 0.16, 0.10, sz), 'x', 0.17, 0.30, 24)
+        parts.append(prep(lobe, 'body', bev=0.01, segs=1))
+    web = box('web', XR, XR + 0.31, 0.02, 0.14, -0.62, 0.62)
+    parts.append(prep(web, 'body', bev=0.01, segs=1))
+    # corner screws on the rear face
+    for sx_, sy_ in ((-0.72, 1.10), (0.72, 1.10), (-0.74, 0.30), (0.74, 0.30)):
+        parts.append(prep(cyl('rsc', (XR - 0.006, sy_, sx_), 'x', 0.045, 0.014, 14), 'screw'))
+        parts.append(prep(box('rscs', XR - 0.016, XR - 0.008, sy_ - 0.008, sy_ + 0.008, sx_ - 0.036, sx_ + 0.036), 'dark'))
+
+    # low Picatinny clamp, mostly tucked under the body (iris3_4): short jaw block, small round cross-bolt
+    # head showing on the battery flank just below the body, near mid-body (approx)
+    clamp = box('clamp', -0.70, 0.30, -0.12, 0.13, -0.40, 0.40)
+    boolean(clamp, box('rslot', -0.75, 0.35, -0.18, -0.01, -0.30, 0.30))
     parts.append(prep(clamp, 'mount', bev=0.012, segs=1))
-    parts.append(prep(cyl('nut', (-0.22, -0.04, -0.56), 'z', 0.16, 0.18, 12), 'screw', bev=0.01, segs=1))
-    parts.append(prep(cyl('nutpost', (-0.22, -0.04, -0.45), 'z', 0.08, 0.08, 16), 'screw'))
+    parts.append(prep(cyl('bolt', (-0.20, 0.02, 0.50), 'z', 0.105, 0.12, 20), 'screw', bev=0.008, segs=1))
+    parts.append(prep(cyl('boltpost', (-0.20, 0.02, 0.42), 'z', 0.06, 0.08, 14), 'screw'))
     save_parts(parts, 'lasers_iris3.glb')
 
 
@@ -586,41 +609,54 @@ def seam_y(x):
     # seam line perpendicular to axis: axis direction going down = (sin LEAN, -cos LEAN); perpendicular slope dy/dx = tan(LEAN)
     return SEAM_F[1] + (x - SEAM_F[0]) * math.tan(LEAN)
 
-RIBS = ((0.25, 0.050, 0.028), (0.55, 0.048, 0.026), (0.80, 0.048, 0.026))   # three ribs: two toward front, one toward spine   # (centre fraction from front, half width, flat-bottom half width), approx
+VARIANT = 'duramag'
+# Rib layouts traced from photos (approx). c = centre fraction of depth from front; w = half width (fraction).
+# kind 'g' = pressed-in groove, 'r' = raised rib. depth in inches.
+RIBSETS = {
+    'duramag':  [(0.13, 0.036, 'r', 0.075), (0.36, 0.044, 'r', 0.085), (0.66, 0.044, 'r', 0.085), (0.90, 0.032, 'r', 0.065)],
+    'surefeed': [(0.30, 0.050, 'r', 0.090), (0.68, 0.050, 'r', 0.090)],
+}
+CORNER_R = 0.13     # sheet-metal corner radius, approx
 def section(rx, fx, hw_extra=0.0, ribs=True, rib_h=0.10, spine=True):
-    """Cross-section (u along depth, z across width). u=-hw rear, +hw front. Rounded corners, two wide raised
-    pressed ribs per side, stepped-out rear spine. Closed, non-self-intersecting loop."""
+    """Cross-section (u along depth, z across width). u=-hw rear, +hw front. Rectangular sheet-metal box:
+    flat side faces, flat front and rear faces, modest corner radii, pressed ribs per variant."""
     hw = (fx - rx) / 2 + hw_extra
     wz = W / 2 + hw_extra
-    rc = 0.13
+    rc = CORNER_R
     depth = 2 * hw
+    RS = RIBSETS[VARIANT]
     def zof(u):
         z = wz
         ff = (hw - u) / depth          # 0 at front, 1 at rear
         if ribs:
-            # crisp pressed channels: flat bottom, short steep walls (traced from sf_upright.png)
-            for c, hwd, fl in RIBS:
+            for c, hwd, kind, dep in RS:
                 d = abs(ff - c)
                 if d < hwd:
-                    z -= rib_h if d < fl else rib_h * (hwd - d) / (hwd - fl)
-        if spine and 0.87 < ff < 0.975:
-            e = min(ff - 0.87, 0.975 - ff) / 0.02
-            z += 0.03 * min(1.0, e)
+                    t = 0.5 * (1 + math.cos(math.pi * d / hwd))    # smooth rounded profile
+                    z += (dep if kind == 'r' else -dep) * t
         return z
     side = []
-    N = 150
-    u0, u1 = -hw + wz, hw - wz
+    N = 96
+    u0, u1 = -hw + rc, hw - rc
     for i in range(N + 1):
         u = u0 + (u1 - u0) * i / N
         side.append((u, zof(u)))
+    zf = wz - rc
     pts = list(side)                                   # rear->front on +z side
-    for i in range(1, 12):                             # front rounded end, +z to -z (half round)
-        a = math.pi / 2 - math.pi * i / 12
-        pts.append((hw - wz + wz * math.cos(a), wz * math.sin(a)))
+    K = 5
+    for i in range(1, K + 1):                          # front +z corner
+        a = math.pi / 2 - (math.pi / 2) * i / K
+        pts.append((hw - rc + rc * math.cos(a), zf + rc * math.sin(a)))
+    for i in range(1, K + 1):                          # front -z corner
+        a = -(math.pi / 2) * i / K
+        pts.append((hw - rc + rc * math.cos(a), -zf + rc * math.sin(a)))
     pts += [(u, -z) for u, z in reversed(side)]         # front->rear on -z side
-    for i in range(1, 12):                             # rear rounded end, -z to +z (half round)
-        a = -math.pi / 2 - math.pi * i / 12
-        pts.append((-hw + wz + wz * math.cos(a), wz * math.sin(a)))
+    for i in range(1, K + 1):                          # rear -z corner
+        a = -math.pi / 2 - (math.pi / 2) * i / K
+        pts.append((-hw + rc + rc * math.cos(a), -zf + rc * math.sin(a)))
+    for i in range(1, K):                              # rear +z corner
+        a = math.pi + (math.pi / 2) * i / K
+        pts.append((-hw + rc + rc * math.cos(a), zf + rc * math.sin(a)))
     return pts
 
 def ring_at(yimg, extra=0.0, ribs=True):
@@ -668,6 +704,8 @@ def setm(ob, m):
     ob.data.materials.clear(); ob.data.materials.append(m); return ob
 
 def build_mag3(variant):
+    global VARIANT
+    VARIANT = variant
     reset(); MATS3.clear()
     body_m = M3('alu_black', (0.055, 0.056, 0.060), 0.35, 0.30)
     floor_m = M3('alu_black_dk', (0.022, 0.023, 0.025), 0.5, 0.48)
@@ -678,9 +716,11 @@ def build_mag3(variant):
     parts = []
     # stations: image rows, plus the seam
     rows = [150, 156, 170, 190, 210, 240, 320, 420, 520, 620, 700, 760, 820, 880, 940, 1000, 1060, 1120, 1180, 1240, 1300, 1360, 1420, 1460, 1520, 1600, 1680]
+    RIB_END_ROW = 1390
+    rows = sorted(set(rows + [RIB_END_ROW, RIB_END_ROW + 14]))
     rings = []
     for r in rows:
-        ring, th, c = ring_at(r, ribs=(r >= 175))
+        ring, th, c = ring_at(r, ribs=(175 <= r <= RIB_END_ROW))
         rings.append(ring)
     # last ring: on the seam plane. build ring from edges at the seam height per edge
     body = loft('body', rings)
@@ -712,21 +752,42 @@ def build_mag3(variant):
     wall = 0.075
     mouth = box('mouth', rx + 0.17, fx - 0.17, TOP - 0.75, TOP + 0.5, -0.325, 0.325)   # open top
     boolean(body, mouth)
-    # front lip lower than rear lip: cut front part of top down (traced: front lip top y=150, rear lip higher)
+    # front lip lower than rear lip: cut front part of top down
     boolean(body, box('fcut', 0.55, fx + 0.6, TOP - 0.0, TOP + 0.6, -W, W))
-    # rear lip is higher than the front lip by ~0.05 (photo: rear lip top ~y=140 vs 150) -> raise rear lip
-    # lips curl inward: add thin ledges at top inside edges
+    # feed lips: rear lips curl inward over the follower, front end of the mouth stays open (traced from
+    # duramag_1178_orange / sf_upright top, approx)
     for sz in (-1, 1):
-        z0, z1 = sorted([sz * (W / 2 - wall - 0.05), sz * (W / 2 - wall + 0.005)])   # thin rolled lips
-        lg = box('lip', rx + 0.11, 0.55, TOP - 0.10, TOP + 0.0, z0, z1)
-        body = join([body, lg])
-        lg = box('lipf', 0.55, fx - 0.11, TOP - 0.10, TOP, z0, z1)
+        zo = sz * (W / 2 - wall + 0.005)
+        curl = [(W / 2 - wall - 0.005, TOP - 0.16), (W / 2 - wall + 0.005, TOP - 0.16), (W / 2 - wall + 0.005, TOP + 0.015),
+                (W / 2 - wall - 0.09, TOP + 0.03), (W / 2 - 0.20, TOP - 0.005),
+                (W / 2 - 0.20, TOP - 0.055), (W / 2 - wall - 0.075, TOP - 0.035),
+                (W / 2 - wall - 0.005, TOP - 0.06)]
+        curl = [(abs(zz) * sz, yy) for zz, yy in curl]
+        bm = bmesh.new()
+        A = [bm.verts.new(V(rx + 0.10, yy, zz)) for zz, yy in curl]
+        Bv = [bm.verts.new(V(0.52, yy, zz)) for zz, yy in curl]
+        bm.faces.new(A); bm.faces.new(list(reversed(Bv)))
+        for i in range(len(curl)):
+            j = (i + 1) % len(curl); bm.faces.new([A[i], A[j], Bv[j], Bv[i]])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        body = join([body, _obj('lipr', bm)])
+        z0, z1 = sorted([sz * (W / 2 - wall - 0.045), zo])
+        lg = box('lipf', 0.52, fx - 0.30, TOP - 0.085, TOP - 0.005, z0, z1)
         body = join([body, lg])
     # mag-catch slot on left side (-z), upper body, toward the rear (photo: slot right of centre)
     # catch hole near top front (photo: right side), cut through the wall
     fr0_, ff0_ = edges_at_y(300)
     slot = box('slot', ff0_ - 0.62, ff0_ - 0.30, TOP - 0.95, TOP - 0.62, -W / 2 - 0.2, -W / 2 + 0.26)   # through the wall
     boolean(body, slot)
+    ins = box('slotdark', ff0_ - 0.615, ff0_ - 0.305, TOP - 0.945, TOP - 0.625, -W / 2 + 0.10, -W / 2 + 0.25)
+    clean(ins); setm(ins, M3('slot_dark', (0.004, 0.004, 0.005), 0.0, 0.9))
+    parts.append(ins)
+    if variant == 'surefeed':
+        # rounded pressed relief under the catch window (sf_upright), a shallow U-shaped dimple, approx
+        rel = cyl('relief', (ff0_ - 0.46, TOP - 1.10, -W / 2 + 0.012), 'z', 0.13, 0.05, 24)
+        boolean(body, rel)
+        rb = box('reliefb', ff0_ - 0.59, ff0_ - 0.33, TOP - 1.10, TOP - 0.95, -W / 2 - 0.05, -W / 2 + 0.012)
+        boolean(body, rb)
     dim = cyl('dimple', (ff0_ - 0.46, TOP - 1.12, -W / 2 - 0.035), 'z', 0.06, 0.05, 16)   # shallow dimple
     boolean(body, dim)
     clean(body); finish_normals(body, 40); setm(body, body_m)
@@ -751,7 +812,7 @@ def build_mag3(variant):
     parts.append(fol)
 
     # ---- floorplate: section at seam, expanded, extruded down along the lower axis
-    ring, th, c = ring_at(1430, extra=0.018, ribs=True)
+    ring, th, c = ring_at(1430, extra=0.022, ribs=False)
     ax = (math.sin(LEAN), -math.cos(LEAN))
     top_ring = []; bot_ring = []
     for x, y, z in ring:
