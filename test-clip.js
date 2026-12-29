@@ -21,7 +21,7 @@ const NEST = [
   'upper|barrel','upper|bcg','upper|charging','upper|handguard','barrel|handguard','barrel|muzzle','barrel|suppressor','muzzle|suppressor',
   'barrel|bcg','bcg|charging','lower|bcg','stock|bcg','bcg|handguard','barrel|gasblock','barrel|gastube','upper|gastube','upper|gasblock','handguard|gasblock',
   'handguard|gastube','handguard|barrelnut','upper|barrelnut','barrel|barrelnut','barrel|washer','muzzle|washer','suppressor|washer','gasblock|gastube',
-  'handguard|washer','barrelnut|gasblock','barrelnut|gastube','light|lightmount','optic|mount','lower|upper','upper|mount','upper|optic','upper|buis','upper|buisf',
+  'handguard|washer','barrelnut|gasblock','barrelnut|gastube','light|lightmount','optic|mount','lower|upper','upper|mount','upper|optic','upper|magnifier','upper|buis','upper|buisf',
   'lower|selector','lower|lpk','stock|lpk','lower|grip_internal',
   // hidden-inside-receiver insertions (fully enclosed by the opaque upper/lower, never visible)
   'trigger|upper','trigger|bcg','mag|upper','mag|bcg','mag|barrel','barrel|charging','qd|sling',

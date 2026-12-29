@@ -123,6 +123,11 @@ function init3D(){
       lpk:[0,F.ly], bufftube:[F.rear,0], buffer:[F.rear,0], bufferspring:[F.rear,0], castlenut:[F.rear,0], endplate:[F.rear,0], washer:[muzzleX, 0]}[slot];
     if (slot === 'barrel') for (const n of ['gasblockB','gastubeB']) m.getObjectByName(n)?.removeFromParent();   // the chosen gas block / tube parts are drawn instead
     if (pos) m.position.set(pos[0], pos[1], 0);
+    // With a magnifier, move the whole optic group forward so the magnifier clears the charging handle; the gap stays the same.
+    // The Aimpoint PRO and (on AR-15) Holosun 510C sights put the magnifier closer to the charging handle and need a larger shift.
+    const ar10 = part('lower')?.spec.platform === 'ar10';
+    const magShift = !part('magnifier') ? 0 : optic?.id === 'aimpoint-pro-fast' ? (ar10 ? 2.0 : 2.3) : optic?.id === 'aimpoint-pro-lrp' ? (ar10 ? 1.2 : 1.6) : !ar10 && ['holosun-510c','holosun-he510c-gr'].includes(optic?.id) ? 1.1 : 1;
+    if (slot === 'optic' || (slot === 'mount' && optic)) m.position.x += magShift;
     if (slot === 'mag') m.rotation.z = -0.04;
     if (slot === 'optic') {
       if (mount?.spec.kind === 'rings' && optic.spec.tube) { { const dead = []; m.traverse(o => { if (o.name === 'ghost') dead.push(o); }); dead.forEach(o => o.removeFromParent()); }   /* drop the stand-in mount: highlight() resets mesh visibility, so hiding it did not stick */ m.position.y += mount.spec.height - optic.spec.height; }
@@ -133,7 +138,7 @@ function init3D(){
       m.updateMatrixWorld(true); const mb = new THREE.Box3().setFromObject(m);
       let rear = F.optX - 1.6; const om = optic ? modelOf('optic', optic) : null;
       if (om) { om.updateMatrixWorld(true); rear = new THREE.Box3().setFromObject(om).min.x + F.optX; om.traverse(o => o.geometry?.dispose()); }
-      m.position.set(rear - 0.15 - mb.max.x, F.railTop, 0); }
+      m.position.set(rear - 0.15 - mb.max.x + magShift, F.railTop, 0); }
     if (slot === 'buis') { m.position.set(0.8, F.railTop, 0); const fr = m.getObjectByName('front'); if (fr) fr.position.x = H.end - 0.7 - 0.8; }   // rear sight starts just ahead of the charging-handle latch
     if (slot === 'buisf') m.position.set(H.end - 0.7, H.top, 0);
     const lm = part('lightmount'), light = part('light'), lightX = lightPosX(F, H, light?.spec.len ?? 6);
