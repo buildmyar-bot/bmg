@@ -45,6 +45,10 @@ function buildModelKit(THREE, mergeGeometries){
     window:[0x3c3d42,0.0,0.3,0.42], ghost:[0x59a8ff,0,0.5,0.18],
     // v30 Vortex Razor HD Gen III burnt bronze (tuned against the maker's product photos) + white dial/scale marks (no digits)
     burntBronze:[0x5c4a45,0.3,0.5,null,'grain'], bronzeKnurl:[0x483a36,0.3,0.55,null,'grain'], dialMark:[0xd6d6d0,0,0.7],
+    // Wave 2 (v43) finishes, colors from the approved Blender materials
+    purpleCoat:[0x3a1248,0.3,0.08], roseLens:[0x2a0e10,0.1,0.08], r4tLens:[0x0c080b,0.1,0.08], irisLens:[0x14206e,0.25,0.08],
+    aemsCharcoal:[0x2b2c2e,0.08,0.6,null,'grain'], aemsCharcoal2:[0x303134,0.08,0.6,null,'grain'], nutMetal:[0x3a3b3e,0.7,0.32],
+    followerOrange:[0xd8430a,0,0.55], followerOlive:[0x5c5e3c,0,0.6],
   };
   const cache = {};
   const M = f => { if (cache[f]) return cache[f]; const d = FIN[f];
@@ -1015,10 +1019,18 @@ function buildModels(K){
   accessoryModels(X);
     // ---------- Wave 2 (v43): GLBs named exactly as agreed; until each file exists the part is not drawn ----------
     // (no stand-in shape from another product). glbPart returns null when the key is not loaded.
-    const w2 = (key, kind) => () => { const s = glbPart(key, 'anoBlack', kind === 'optic' ? OPT_FIN : undefined); if (!s) return null; const g = G(); g.add(s); return g; };
+    // material names from the Wave 2 Blender files mapped to app finishes (an unmapped name would fall back to plain anoBlack)
+    const W2_FIN = {...OPT_FIN, purpleCoat:'purpleCoat', nutMetal:'nutMetal', aemsBody:'aemsCharcoal', aemsBody2:'aemsCharcoal2', solarDark:'solar',
+      screwBlack:'anoBlack2', roseLens:'roseLens', roseLensR:'roseLens', r4tBody:'anoBlack', r4tBody2:'anoBlack2', r4tLens:'r4tLens', polymer:'polymer', bore:'hole',
+      body:'anoBlack', knurl:'knurlBlack', reflector:'steel', dark:'anoBlack2', screw:'anoBlack2', mount:'anoBlack2', lens:'irisLens',
+      alu_black:'anoBlack', alu_black_dk:'anoBlack2', slot_dark:'hole', hole_dark:'hole', follower_orange:'followerOrange', follower_olive:'followerOlive'};
+    const w2 = key => () => { const s = glbPart(key, 'anoBlack', W2_FIN); if (!s) return null; const g = G(); g.add(s); return g; };
     for (const [id, key] of [['eotech-g33','optics_g33'],['eotech-g45','optics_g45'],['pa-slx-1x-microprism','optics_slx1x'],['pa-slx-3x-microprism','optics_slx3x'],
-      ['holosun-aems','optics_aems'],['sig-romeo4t-pro','optics_romeo4t'],['trijicon-credo-16','optics_credo16'],['nightforce-nx8','optics_nx8'],['nightforce-atacr-18','optics_atacr18']])
-      X[id] = w2(key, 'optic');
+      ['holosun-aems','optics_aems'],['sig-romeo4t-pro','optics_romeo4t']])
+      X[id] = w2(key);
+    // bare LPVOs are modelled with the tube axis at y 0; lift to the 1.54" axis height and add the stand-in mount, like the other LPVOs (glbLpvo)
+    for (const [id, v] of [['trijicon-credo-16','credo16'],['nightforce-nx8','nx8'],['nightforce-atacr-18','atacr18']])
+      X[id] = () => { const s = glbPart('optics_' + v, 'anoBlack', W2_FIN); if (!s) return null; s.position.y = 1.54; const g = G(); g.add(s); ghostMount(g, 1.54, 6.0); return g; };
     for (const [id, key] of [['cloud-rein3','lights_rein3'],['modlite-plhv2','lights_plhv2'],['sf-m340dft-pro','lights_m340dft'],
       ['holosun-iris3','lasers_iris3'],['duramag-30','mags_duramag'],['okay-surefeed-30','mags_surefeed']])
       X[id] = w2(key);

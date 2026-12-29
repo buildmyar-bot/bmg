@@ -137,7 +137,7 @@ function init3D(){
     if (slot === 'buis') { m.position.set(0.8, F.railTop, 0); const fr = m.getObjectByName('front'); if (fr) fr.position.x = H.end - 0.7 - 0.8; }   // rear sight starts just ahead of the charging-handle latch
     if (slot === 'buisf') m.position.set(H.end - 0.7, H.top, 0);
     const lm = part('lightmount'), light = part('light'), lightX = lightPosX(F, H, light?.spec.len ?? 6);
-    if (slot === 'light') { const at = LIGHT_AT[lm?.spec.style] || [0, 0.62]; m.position.set(lightX, -0.05 + at[0], H.z + at[1] + LIFT); }
+    if (slot === 'light') { const at = LIGHT_AT[lm?.spec.style] || [0, 0.62]; m.position.set(lightX, -0.05 + at[0], H.z + at[1] + LIFT + (p.id === 'modlite-plhv2' ? 0.10 : 0)); }
     if (slot === 'lightmount') m.position.set(lightX + (light?.spec.len ?? 6)*0.42, -0.05, H.z);
     if (slot === 'switch') m.position.set(F.front + SWX, 0.18, H.z);
     if (slot === 'laser') { m.position.set(0, 0, 0); m.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m), L = bb.max.x - bb.min.x || 3.85;   // v26: real model length; y = 0 is the rail top, jaws sit in the rail slot
