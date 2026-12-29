@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T12:55:59Z",
+ "generatedAt": "2026-12-29T12:59:24Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -138,7 +138,7 @@
   },
   "aero-bn-std": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -168,7 +168,7 @@
   },
   "aero-bt-carbine": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -188,7 +188,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-ar-15-carbine-buffer-3-oz-mil-spec"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -198,7 +198,7 @@
   },
   "aero-buf-rifle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -209,7 +209,7 @@
   },
   "aero-castle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -253,7 +253,7 @@
   },
   "aero-endplate": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -284,7 +284,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-enhanced-ar-15-carbine-buffer-kit"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -327,7 +327,7 @@
   },
   "aero-gt-rifle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -338,7 +338,7 @@
   },
   "aero-lpk-moe": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -507,7 +507,7 @@
   },
   "aero-spring-carbine": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -518,7 +518,7 @@
   },
   "aero-spring-rifle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -846,7 +846,7 @@
   },
   "bcm-castle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1187,7 +1187,7 @@
      "url": "https://www.at3tactical.com/products/bravo-company-qd-receiver-end-plate-for-ar-15"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1717,7 +1717,7 @@
   },
   "kak-bt-carbine": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1728,7 +1728,7 @@
   },
   "kak-buf-h1": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1739,7 +1739,7 @@
   },
   "kak-buf-h2": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1750,7 +1750,7 @@
   },
   "kak-buf-h3": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1791,7 +1791,7 @@
   },
   "kak-h2-kit": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -1812,7 +1812,7 @@
   },
   "kak-spring-carbine": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -2286,7 +2286,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 18.53,
+     "price": 21.8,
      "retailer": "at3",
      "since": "2026-12-13",
      "url": "https://www.at3tactical.com/products/magpul-mvg-moe-vertical-grip-fits-m-lok-handguards-mag597"
@@ -2503,7 +2503,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 17.1,
+     "price": 18.0,
      "retailer": "at3",
      "since": "2026-12-11",
      "url": "https://www.at3tactical.com/products/mag556-magpul-magpul-pmag-m3-5-56-window-30rd"
@@ -2672,7 +2672,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 99.99,
+     "price": 94.99,
      "retailer": "at3",
      "since": "2026-12-23",
      "url": "https://www.at3tactical.com/products/sb-tactical-sba3x-ar-15-pistol-brace-no-buffer-tube"
@@ -2986,7 +2986,7 @@
   },
   "vltor-a5-kit": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -2997,7 +2997,7 @@
   },
   "vltor-a5h1": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -3008,7 +3008,7 @@
   },
   "vltor-a5h2": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -3019,7 +3019,7 @@
   },
   "vltor-castle": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -3030,7 +3030,7 @@
   },
   "vltor-lockplate": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-29",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-14",
@@ -3168,19 +3168,19 @@
  },
  "retailers": {
   "ar15discounts": {
-   "checkedAt": "2026-12-28T12:55:59Z",
+   "checkedAt": "2026-12-29T12:59:24Z",
    "note": "ok"
   },
   "at3": {
-   "checkedAt": "2026-12-28T12:55:59Z",
+   "checkedAt": "2026-12-29T12:59:24Z",
    "note": "ok"
   },
   "bigtex": {
-   "checkedAt": "2026-12-28T12:55:59Z",
+   "checkedAt": "2026-12-29T12:59:24Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-28T12:55:59Z",
+   "checkedAt": "2026-12-29T12:59:24Z",
    "note": "ok"
   }
  }
