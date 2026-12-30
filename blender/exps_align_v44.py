@@ -132,9 +132,41 @@ def add_picatinny_jaws(parts, ms, x0, x1, y_top=0.05, y_bot=-0.20, z_in=0.44, z_
 # ==============================================================================
 # 1. EOTech EXPS3-0 / EXPS2-0 (3.80" L x 2.30" W x 2.90" H, optic center 1.69")
 # ==============================================================================
+def exps_ring(name, cx, cy, profile, segs=48, teeth=0, amp=0.0, modulated=()):
+    """Closed lathe around the side axis; optional serration on selected profile rings."""
+    bm = bmesh.new(); rings = []
+    for i in range(segs):
+        a = 2 * math.pi * i / segs
+        ring = []
+        for j, (r, z) in enumerate(profile):
+            rr = r
+            if j in modulated and teeth:
+                rr -= amp * (0.5 - 0.5 * math.cos(teeth * a))
+            ring.append(bm.verts.new(V(cx + rr * math.cos(a), cy + rr * math.sin(a), z)))
+        rings.append(ring)
+    for i in range(segs):
+        a, b = rings[i], rings[(i + 1) % segs]
+        for j in range(len(profile)):
+            k = (j + 1) % len(profile)
+            bm.faces.new([a[j], a[k], b[k], b[j]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _obj(name, bm)
+
+def exps_join(name, obs, mat):
+    for o in obs:
+        clean(o)
+    ob = join(obs)
+    ob.name = name
+    finish_normals(ob)
+    set_mat(ob, mat)
+    return ob
+
 def build_exps():
     reset()
     ms = make_mats()
+    ms['dialMark'] = material('dialMark', (0.8, 0.8, 0.77), 0, 0.7)
+    ms['expsDial'] = material('expsDial', (0.12, 0.125, 0.13), 0.45, 0.40)
+    ms['expsDialCenter'] = material('expsDialCenter', (0.22, 0.225, 0.23), 0.55, 0.36)
     parts = []
 
     # v44b: hood proportions from Chad's side photo (EXPS aligned by length and base bottom, ~87 px/in).
@@ -143,8 +175,8 @@ def build_exps():
     hood_poly = rounded_poly([
         (-1.58, 0.31),   # bottom rear corner (tighter to QD base)
         (-0.56, 0.31),   # lower base step start
-        (-0.24, 0.52),   # 45 deg step up
-        ( 0.88, 0.52),   # front bottom of hood skirt
+        (-0.40, 0.23),   # front skirt drops below the larger front dial, as in the photo
+        ( 0.88, 0.20),   # front bottom of hood skirt
         ( 0.88, 1.50),   # front vertical skirt
         ( 0.62, 1.50),   # front shoulder
         ( 0.47, 2.02),   # front hood pillar
@@ -170,7 +202,7 @@ def build_exps():
     boolean(hood, xprism('hood_win', win_sec, -1.9, 1.3), 'DIFFERENCE')
 
     for idx, (cx, cy) in enumerate(DIALS):
-        well = cyl(f'rwell_{idx}', (cx, cy, W_HOOD - 0.01), 'z', 0.34, 0.14, 36)
+        well = cyl(f'rwell_{idx}', (cx, cy, W_HOOD - 0.01), 'z', 0.405, 0.14, 48)
         boolean(hood, well, 'DIFFERENCE')
 
     l_pkt = box('l_pkt', -1.42, -0.44, 0.64, 1.04, -W_HOOD - 0.06, -W_HOOD + 0.07)
@@ -191,9 +223,10 @@ def build_exps():
     parts.append(finish_part(box('exps_fglass', 0.30, 0.33, 1.300, 2.150, -0.56, 0.56), ms['lensCoat']))
     parts.append(finish_part(box('exps_rglass', -1.04, -1.01, 1.300, 2.150, -0.56, 0.56), ms['glass']))
 
+    # Battery deck top from the side photo: approx 1.32 in at the rear, 1.25 in toward the front.
     deck_poly = rounded_poly([
-        (0.55, 0.76), (1.76, 0.76), (1.88, 1.18), (1.74, 1.54), (0.68, 1.62), (0.55, 1.48)
-    ], [0.06, 0.12, 0.18, 0.18, 0.08, 0.06], 5)
+        (0.55, 0.76), (1.76, 0.76), (1.88, 1.12), (1.74, 1.25), (0.68, 1.32), (0.55, 1.24)
+    ], [0.06, 0.12, 0.10, 0.10, 0.06, 0.05], 5)
     deck = prism('exps_deck', deck_poly, -0.76, 0.76)
     parts.append(finish_part(deck, ms['anoBlack'], 0.035, 2))
 
@@ -205,6 +238,15 @@ def build_exps():
     parts.append(finish_part(rcap, ms['knurlBlack'], 0.025, 2))
     rface = cyl('exps_rface', (BX, BY, 0.97), 'z', 0.39, 0.03, 36)
     parts.append(finish_part(rface, ms['anoBlack2'], 0.01, 1))
+    # Short radial grip teeth around the battery cap, visible from the side.
+    teeth = []
+    for i in range(32):
+        a = 2 * math.pi * i / 32
+        poly = []
+        for r, da in [(0.388, -0.027), (0.442, -0.018), (0.442, 0.018), (0.388, 0.027)]:
+            poly.append((BX + r * math.cos(a + da), BY + r * math.sin(a + da)))
+        teeth.append(prism(f'cap_tooth_{i}', poly, 0.982, 0.990))
+    parts.append(exps_join('exps_cap_knurl', teeth, ms['hole']))
     rslot = box('exps_rslot', BX - 0.035, BX + 0.035, BY - 0.34, BY + 0.34, 0.975, 0.995)
     parts.append(finish_part(rslot, ms['hole']))
 
@@ -218,11 +260,68 @@ def build_exps():
         seg = cyl(f'tether_{i}', (mx, my, 0.94), (dx / L, dy / L, 0.0), 0.018, L + 0.02, 10)
         parts.append(finish_part(seg, ms['steel']))
 
+    # Approximate photo measurements: 0.81 in recess, 0.75 in dial, 0.36 in raised center,
+    # and a 0.91 in ring of tick dots. Centers remain unchanged.
+    bm_dots = bmesh.new()
     for idx, (cx, cy) in enumerate(DIALS):
-        disc = cyl(f'rdial_{idx}', (cx, cy, W_HOOD - 0.04), 'z', 0.20, 0.05, 28)
-        parts.append(finish_part(disc, ms['anoBlack2'], 0.012, 1))
-        slot = box(f'rslot_{idx}', cx - 0.14, cx + 0.14, cy - 0.025, cy + 0.025, W_HOOD - 0.02, W_HOOD - 0.005)
-        parts.append(finish_part(slot, ms['hole']))
+        W = W_HOOD
+        back = cyl(f'rdial_back_{idx}', (cx, cy, W - 0.073), 'z', 0.404, 0.012, 32)
+        parts.append(finish_part(back, ms['hole']))
+
+        bm = bmesh.new()
+        rings = []
+        n = 80
+        profile = [
+            (0.375, -0.070, True),
+            (0.375, -0.022, True),
+            (0.360, -0.012, True),
+            (0.310, -0.012, False),
+            (0.298, -0.030, False),
+        ]
+        for r, z, serr in profile:
+            ring = []
+            for i in range(n):
+                a = 2 * math.pi * i / n
+                rr = r - (0.034 * (0.5 + 0.5 * math.cos(20 * a)) ** 2 if serr else 0)
+                ring.append(bm.verts.new(V(cx + rr * math.cos(a), cy + rr * math.sin(a), W + z)))
+            rings.append(ring)
+        for j in range(len(rings) - 1):
+            for i in range(n):
+                k = (i + 1) % n
+                bm.faces.new([rings[j][i], rings[j][k], rings[j+1][k], rings[j+1][i]])
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        parts.append(finish_part(_obj(f'rdial_{idx}', bm), ms['expsDial']))
+
+        notch = exps_ring(f'rdial_notch_{idx}', cx, cy,
+            [(0.172, W - 0.032), (0.172, W - 0.016), (0.218, W - 0.016), (0.218, W - 0.032)],
+            segs=36, teeth=12, amp=0.030, modulated=(1, 2))
+        parts.append(finish_part(notch, ms['hole']))
+
+        angle = math.radians(12 if idx == 0 else 43)
+        ca, sa = math.cos(angle), math.sin(angle)
+        center = cyl(f'rcenter_{idx}', (cx, cy, W - 0.016), 'z', 0.180, 0.028, 28)
+        parts.append(finish_part(center, ms['expsDialCenter'], 0.007, 1))
+        sw, sl = 0.030, 0.180
+        poly = [(cx + x*ca-y*sa, cy + x*sa+y*ca) for x,y in
+                [(-sl,-sw),(sl,-sw),(sl,sw),(-sl,sw)]]
+        parts.append(finish_part(prism(f'rslot_{idx}', poly, W - 0.003, W + 0.000), ms['hole']))
+
+        for i in range(24):
+            a = 2 * math.pi * (i + 0.5) / 24
+            x, y = cx + (0.435 if idx == 1 and math.cos(a) > 0 else 0.452) * math.cos(a), cy + 0.452 * math.sin(a)
+            ring_dots = [bm_dots.verts.new(V(x + 0.014 * math.cos(2*math.pi*k/6),
+                         y + 0.014 * math.sin(2*math.pi*k/6), W + 0.003)) for k in range(6)]
+            bm_dots.faces.new(ring_dots)
+    bm_dots.normal_update()
+    for f in bm_dots.faces:
+        f.normal_update()
+        if f.normal.y > 0:
+            f.normal_flip()
+    dot_ob = _obj('rdial_dots', bm_dots)
+    set_mat(dot_ob, ms['dialMark'])
+    parts.append(dot_ob)
     parts.append(finish_part(cyl('rtorx', (-1.38, 0.32, W_HOOD), 'z', 0.09, 0.04, 16), ms['steel'], 0.01, 1))
 
     nv_ring = cyl('nv_ring', (-1.18, 1.48, -W_HOOD - 0.01), 'z', 0.18, 0.06, 24)
@@ -238,7 +337,7 @@ def build_exps():
     base = box('exps_base', -1.50, 0.98, 0.0, 0.54, -0.60, 0.60)
     parts.append(finish_part(base, ms['anoBlack'], 0.03, 2))
     add_picatinny_jaws(parts, ms, -1.50, 0.98, y_top=0.05, y_bot=-0.20, z_in=0.44, z_out=0.61, lug_xs=(-0.25,))
-    parts.append(finish_part(cyl('qd_nut', (0.14, 0.24, 0.61), 'z', 0.13, 0.06, 20), ms['steel'], 0.015, 1))
+    parts.append(finish_part(cyl('qd_nut', (0.14, 0.02, 0.61), 'z', 0.13, 0.06, 20), ms['steel'], 0.015, 1))
     lever_poly = rounded_poly([
         (-1.42, 0.08), (0.34, 0.08), (0.42, 0.34), (-0.42, 0.34), (-0.58, 0.30), (-1.42, 0.30)
     ], 0.04, 4)
@@ -247,6 +346,26 @@ def build_exps():
     latch = box('exps_latch', 0.42, 0.78, 0.04, 0.34, -0.78, -0.60)
     parts.append(finish_part(latch, ms['anoBlack'], 0.025, 2))
 
+    # Join by finish to reduce file size without changing the geometry.
+    groups = {}
+    merged = []
+    for ob in parts:
+        mat = ob.data.materials[0].name
+        if mat in ('glass', 'lensCoat'):
+            merged.append(ob)
+        else:
+            groups.setdefault(mat, []).append(ob)
+    for mat, obs in groups.items():
+        bpy.ops.object.select_all(action='DESELECT')
+        for ob in obs:
+            ob.select_set(True)
+        bpy.context.view_layer.objects.active = obs[0]
+        if len(obs) > 1:
+            bpy.ops.object.join()
+        ob = bpy.context.view_layer.objects.active
+        ob.name = 'exps_' + mat
+        merged.append(ob)
+    parts = merged
     export_glb(os.path.join(OUT_DIR, 'optics_exps.glb'), parts)
     print(f'Built REBUILT optics_exps.glb ({sum(tris(o) for o in parts)} tris)')
 

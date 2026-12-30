@@ -48,7 +48,7 @@ function buildModelKit(THREE, mergeGeometries){
     // Wave 2 (v43) finishes, colors from the approved Blender materials
     purpleCoat:[0x3a1248,0.3,0.08], roseLens:[0x2a0e10,0.1,0.08], r4tLens:[0x0c080b,0.1,0.08], irisLens:[0x14206e,0.25,0.08],
     aemsCharcoal:[0x2b2c2e,0.08,0.6,null,'grain'], aemsCharcoal2:[0x303134,0.08,0.6,null,'grain'], nutMetal:[0x3a3b3e,0.7,0.32],
-    lensClear:[0x9fc8ee,0.2,0.05,0.10],
+    lensClear:[0x9fc8ee,0.2,0.05,0.10], expsDial:[0x3b3d40,0.35,0.40], expsDialCenter:[0x626468,0.40,0.34],
     followerOrange:[0xd8430a,0,0.55], followerOlive:[0x5c5e3c,0,0.6],
   };
   const cache = {};
@@ -557,7 +557,7 @@ function buildModels(K){
   // v14 Blender optics (assets/optics_<v>.glb): materials are named after finishes; body at axis height y (0 for parts built in place)
   const OPT_FIN = {anoBlack:'anoBlack', anoBlack2:'anoBlack2', knurlBlack:'knurlBlack', serrBlack:'serrBlack', rubber:'rubber', glass:'glass',
     lensCoat:'lensCoat', amberLens:'amberLens', ember:'ember', solar:'solar', steel:'steel', hole:'hole', fde:'ddc', smoke:'smoke',
-    burntBronze:'burntBronze', bronzeKnurl:'bronzeKnurl', dialMark:'dialMark'};
+    burntBronze:'burntBronze', bronzeKnurl:'bronzeKnurl', dialMark:'dialMark', expsDial:'expsDial', expsDialCenter:'expsDialCenter'};
   function glbOptic(v, y = 0, g = G(), x = 0){ const s = glbPart('optics_' + v, 'anoBlack', OPT_FIN); if (!s) return null; s.position.y = y; s.position.x = x; g.add(s); return g; }
   function ghostMount(g,h,len){ box(g,'ghost',len,h-0.55,1.2,0,(h-0.55)/2,0).name = 'ghost'; }   // stand-in mount; removed when a real mount is picked
   // Picatinny clamp base (spans slots), with recoil lug
@@ -1026,7 +1026,11 @@ function buildModels(K){
       body:'anoBlack', knurl:'knurlBlack', reflector:'steel', dark:'anoBlack2', screw:'anoBlack2', mount:'anoBlack2', lens:'irisLens',
       alu_black:'anoBlack', alu_black_dk:'anoBlack2', slot_dark:'hole', hole_dark:'hole', follower_orange:'followerOrange', follower_olive:'followerOlive'};
     const seeThru2 = g => { if (!g) return g; g.traverse(o => { if (!o.isMesh) return; const src = o.userData.src || o.material.name || '';
-      if (src === 'lensCoat' || src === 'purpleCoat' || src === 'glass' || o.material.name === 'glass') { const m = o.material.clone(); m.transparent = true; m.opacity = (src === 'glass' || o.material.name === 'glass') ? 0.10 : 0.22; m.depthWrite = false; o.material = m; } }); return g; };
+      if (['lensCoat','purpleCoat','glass','lensClear'].includes(src) || o.material.name === 'glass') {
+        const m = o.material.clone(); m.color.setHex(0xc8e3f5); m.metalness = 0; m.roughness = 0.08; m.envMapIntensity = 0.35;
+        m.transparent = true; m.opacity = src === 'lensClear' ? 0.006 : 0.035; m.depthWrite = false;
+        m.forceSinglePass = true; m.side = THREE.DoubleSide; o.material = m; o.castShadow = false;
+      } }); return g; };
     const w2 = key => () => { const s = glbPart(key, 'anoBlack', W2_FIN); if (!s) return null; const g = G(); g.add(s); return g; };
     for (const [id, key] of [['pa-slx-1x-microprism','optics_slx1x'],['pa-slx-3x-microprism','optics_slx3x'],
       ['holosun-aems','optics_aems'],['sig-romeo4t-pro','optics_romeo4t']])
@@ -1131,7 +1135,11 @@ function buildModels(K){
     X['criterion-core-16'] = () => barrel({len:16, gas:'mid', journal:0.625, thread:'1/2x28', fin:'phosphate', body:coreBody});
     // v44: front coatings on the EXPS and G33/G45 see-through, so from behind the magnifier the sight window shows through.
     const seeThru = g => { if (!g) return g; g.traverse(o => { if (!o.isMesh) return; const src = o.userData.src || o.material.name || '';
-      if (src === 'lensCoat' || src === 'purpleCoat') { const m = o.material.clone(); m.transparent = true; m.opacity = 0.22; m.depthWrite = false; o.material = m; } }); return g; };
+      if (['lensCoat','purpleCoat','glass','lensClear'].includes(src) || o.material.name === 'glass') {
+        const m = o.material.clone(); m.color.setHex(0xc8e3f5); m.metalness = 0; m.roughness = 0.08; m.envMapIntensity = 0.35;
+        m.transparent = true; m.opacity = src === 'lensClear' ? 0.006 : 0.035; m.depthWrite = false;
+        m.forceSinglePass = true; m.side = THREE.DoubleSide; o.material = m; o.castShadow = false;
+      } }); return g; };
     X['eotech-exps3-0'] = () => seeThru(glbOptic('exps')) || OBJ['holosun-510c']();
     X['eotech-exps2-0'] = () => seeThru(glbOptic('exps')) || OBJ['holosun-510c']();
     X['aimpoint-t2'] = () => glbOptic('t2') || OBJ['aimpoint-pro-lrp']();
