@@ -237,6 +237,9 @@
   .opt .info[aria-expanded=true]{background:var(--khaki);color:#16140e;border-color:var(--khaki)}
   .det{margin:0 0 8px 28px;padding:10px 14px 12px;border-left:2px solid var(--khaki);background:#181a16;font-size:13.5px}
   .det .specs{color:#c9c8bd}
+  .det .sight-height{margin-top:8px;overflow-wrap:anywhere}
+  .det .sight-height .dnote{margin-top:2px;line-height:1.4}
+  .w.mag-height{font-size:13px;overflow-wrap:anywhere}
   .det .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin-top:8px}
   .det .kv div:nth-child(odd){color:var(--mute)}
   .det .kv .sale{color:var(--ok)}
@@ -5454,6 +5457,54 @@ function magnifierSetup(P){
   const axis=useLow?MAG_POS.low:MAG_POS.riser;
   return {pos:useLow?'low':'riser', axis, optic:h, offset:+(h-axis).toFixed(3), taller:h>MAG_POS.riser+0.15};
 }
+// Published sight-height information for display only; see refs.md. Does not change the 3D view.
+const SIGHT_INFO = {
+ 'aimpoint-pro-lrp':{h:1.535},
+ 'aimpoint-pro-fast':{h:2.26},
+ 'holosun-510c':{h:1.41, spacer:true},
+ 'holosun-he510c-gr':{h:1.41, spacer:true},
+ 'eotech-exps3-0':{h:1.725},
+ 'eotech-exps2-0':{h:1.725},
+ 'aimpoint-t2':{h:1.535},
+ 'sig-romeo5':{h:1.41},
+ 'pa-slx-1x-microprism':{h:1.535, range:[1.1,2.075], note:'Eight included mount setups, from 1.1 to 2.075 in. Ships at 1.41 in; the 3D view shows 1.535 in.'},
+ 'holosun-aems':{h:1.63},
+ 'sig-romeo4t-pro':{h:1.41, note:'Ships at 1.41 in, as shown in 3D. The included riser raises it to 1.63 in.'}
+};
+const heightIn = h => (+h.toFixed(3)).toString() + ' in';
+function sightHeightHTML(o, slot){
+ if(slot==='mount' && o.id==='holosun-510c-spacer')
+   return '<div class="dnote sight-height"><b>Added height:</b> ' + heightIn(o.spec.adds) + ' (approx). Holosun does not publish the exact added height.</div>';
+ const d=slot==='optic' && SIGHT_INFO[o.id];
+ if(!d) return '';
+ const value=d.range ? (+d.range[0].toFixed(3)) + '–' + heightIn(d.range[1]) : heightIn(d.h);
+ let extra=d.note || '';
+ if(d.spacer){
+   const mt=byId['holosun-510c-spacer'];
+   if(mt) extra='With the optional 510C Spacer: ' + heightIn(d.h+mt.spec.adds) + ' (approx). Holosun does not publish the exact added height.';
+ }
+ return '<div class="sight-height"><div><b>Sight height:</b> ' + esc(value + ' above the rail') + '</div>'
+   + '<div class="dnote">' + (extra ? esc(extra)+' ' : '') + 'Measured from the top of the rail to the center of the sight.</div></div>';
+}
+function magnifierHeightText(P){
+ const mg=P.magnifier, o=P.optic;
+ if(!mg || !o || !['eotech-g33','eotech-g45'].includes(mg.id) || !SIGHT_INFO[o.id]) return '';
+ const ms=magnifierSetup(P);
+ if(ms.optic===null) return '';
+ const riser=P.mount?.spec.kind==='riser' && P.mount.spec.fits.includes(o.id);
+ const d=SIGHT_INFO[o.id];
+ const h=d.h+(riser?P.mount.spec.adds:0);
+ const diff=+(h-ms.axis).toFixed(3);
+ const amount=n => 'about ' + (Math.round(Math.abs(+n.toFixed(3))*100 + 1e-8)/100).toFixed(2) + ' in';
+ if(ms.taller)
+   return 'The magnifier is ' + amount(diff) + " too low for this sight, even with its riser on. You'd need a " + heightIn(h) + ' magnifier mount, such as the Unity FAST FTC OMNI.';
+ const prefix=ms.pos==='riser' ? "Use the magnifier's riser with this sight." : "Take the magnifier's riser off for this sight.";
+ if(Math.abs(diff)<0.005) return prefix + ' Both sit at ' + heightIn(h) + '.';
+ const gap=amount(diff) + (diff>0?' above':' below') + ' the magnifier';
+ if(d.range) return prefix + ' The 3D view shows the 1.535 in setting, ' + gap + '; 1.41 in is the closer match.';
+ if(riser) return prefix + ' With the 510C Spacer, the sight sits ' + gap + ' (approx).';
+ return prefix + ' The sight sits ' + gap + '.';
+}
 function rearSightFit(P){
  const {magnifier:mg,buis:s,optic:o,mount:mt}=P;
  if(!mg||!s||!REAR_FIT.sights[s.id])return null;
@@ -5565,7 +5616,7 @@ function checkBuild() {
       add('warn', 'Magnifier behind a magnified prism', `The ${optic.name} is already magnified, so putting the ${mag.brand} ${mag.name} behind it stacks magnification and shortens eye relief. Magnifiers are meant for red dots and holographic sights.`, ['magnifier','optic']);
     const ms = magnifierSetup(P);
     if (optic && ms.taller)
-      add('warn', 'Magnifier sits below this sight', optic.name + ' sits ' + ms.optic.toFixed(2) + '" above the rail, higher than the ' + mag.name + ' can go with its included mount (1.73" with the 7 mm riser). This pairing needs a taller magnifier mount, such as the Unity FAST FTC, which holds the magnifier at 2.26".', ['magnifier','optic']);
+      add('warn', 'Magnifier sits below this sight', magnifierHeightText(P), ['magnifier','optic']);
     const buis = P.buis;
     const rearFit = rearSightFit(P);
     if (buis && buis.spec.style !== 'offset' && (!rearFit || !rearFit.fits))
@@ -5715,6 +5766,7 @@ function detHTML(o, slot){
   const stock = e ? (e.inStock === true ? '<span class="stk in">In stock</span>' : e.inStock === false ? '<span class="stk out">Out of stock</span>' : '—') : '—';
   return `<div class="det" data-det="${o.id}">
     ${sp ? `<div class="specs">${esc(o.brand)} · ${esc(sp)}</div>` : ''}
+    ${sightHeightHTML(o, slot)}
     <div class="kv"><div>Price now</div><div class="num">${priceRow}</div><div>MSRP</div><div class="num">${pct ? `<s>${fmt(o.price)}</s>` : fmt(o.price)}${o.approx ? ' <span class="approx">approx</span>' : ''}</div><div>Stock</div><div>${stock}</div></div>
     ${inc ? '' : offersPanel(o)}
     ${isSBR(o, slot) ? `<div class="dnote warn">${esc(NFA_TIP)}</div>` : ''}
@@ -5763,7 +5815,8 @@ function specLine(p){
   else if (s.length && p.slot === 'handguard') b.push(`${s.length}" · ${s.nut}`);
   else if (s.thread) b.push(s.thread + (s.mount ? ' · ' + MOUNT_NAMES[s.mount] + ' can mount' : ''));
   if (s.pin) b.push(`${s.pin}" pins · ${s.stages}-stage`);
-  if (s.height) b.push(`${s.type} · ${s.height}" height${s.mountIncluded ? '' : ' · no mount'}${s.tube ? ' · ' + s.tube + 'mm tube' : ''}`);
+  if (s.height && p.slot === 'optic' && SIGHT_INFO[p.id]) b.push(s.type);
+  else if (s.height) b.push(`${s.type} · ${s.height}" height${s.mountIncluded ? '' : ' · no mount'}${s.tube ? ' · ' + s.tube + 'mm tube' : ''}`);
   if (s.buffer) b.push(`${s.type} · ${s.buffer} buffer`);
   if (s.rounds) b.push(`${s.rounds} rd`);
   if (p.includes && s.complete && p.slot === 'upper') b.push('complete upper · includes ' + p.includes.map(i => i.slot).join(', ').replace('charging','charging handle').replace('bcg','BCG'));
@@ -5968,11 +6021,14 @@ function renderWarns(warns){
   // nothing is shown while everything fits. Problems get a banner (errors open, warnings folded); info notes fold into one line.
   const bad = warns.filter(w => w.level !== 'info'), info = warns.filter(w => w.level === 'info');
   const e = warns.filter(w => w.level === 'error').length, wn = warns.filter(w => w.level === 'warn').length;
-  const card = w => w.level === 'error' ? `<div class="w error"><b>✖ ${esc(w.title)}</b>${esc(w.msg)}</div>`
+  const magLine = magnifierHeightText({magnifier:part('magnifier'), optic:part('optic'), mount:part('mount')});
+  const card = w => w.title === 'Magnifier sits below this sight' ? '<div class="w warn mag-height"><b>⚠ ' + esc(w.title) + '</b>' + esc(w.msg) + '</div>'
+    : w.level === 'error' ? `<div class="w error"><b>✖ ${esc(w.title)}</b>${esc(w.msg)}</div>`
     : w.level === 'warn' ? `<details class="w warn"><summary><b>⚠ ${esc(w.title)}</b></summary>${esc(w.msg)}</details>`
     : `<details class="w info"><summary><b>ℹ ${esc(w.title)}</b></summary>${esc(w.msg)}</details>`;
   const banner = bad.length ? `<div class="fitbanner ${e ? 'err' : 'warn'}" role="alert"><b>${e ? '✖' : '⚠'} ${bad.length} fit problem${bad.length > 1 ? 's' : ''}</b><span>${[e && e + ' error' + (e > 1 ? 's' : ''), wn && wn + ' warning' + (wn > 1 ? 's' : '')].filter(Boolean).join(', ')}. The parts involved are marked in the list below.</span></div>` : '';
   $('#warns').innerHTML = banner + bad.map(card).join('')
+    + (magLine && !warns.some(w => w.title === 'Magnifier sits below this sight') ? '<div class="w info mag-height">' + esc(magLine) + '</div>' : '')
     + (info.length ? `<details class="notes"><summary>ℹ ${info.length} build note${info.length>1?'s':''} ›</summary>${info.map(card).join('')}</details>` : '');
   const b = $('#warnBadge');
   b.className = 'badge ' + (e ? 'b-err' : wn ? 'b-warn' : 'b-ok');
@@ -6046,7 +6102,7 @@ function renderGuide(){
   if (!cu || !hasInc('muzzle')) steps.push(['Muzzle device', m ? `Thread on the ${n('muzzle')} (${esc(m.spec.thread)}) with the ${P0('washer') ? n('washer') : 'crush washer or shims'} and time it so the ports point up/sideways as the maker shows.${sp('muzzle')}` : 'No muzzle device picked. Install a thread protector.', 'Crush washer or shim kit, wrench']);
   if (!(cu && hasInc('bcg') && hasInc('charging'))) steps.push(['Bolt carrier group and charging handle', `Lube the ${n('bcg')} (rails, cam pin, bolt). Insert the ${n('charging')}${sp('charging')} into the upper, then the BCG. Check headspace with GO/NO-GO gauges whenever the bolt and barrel weren't sold as a pair.${sp('bcg')}`, 'Headspace gauges (5.56 or .308)']);
   steps.push(
-    ['Optic', o ? `Mount the ${n('optic')} on the upper's top rail${o.spec.mountIncluded ? ` (${o.spec.height}" mount${part('mount')?.spec.kind === 'riser' ? `, with the ${n('mount')} between optic and mount` : ''})` : part('mount')?.spec.kind === 'rings' ? ` in the ${n('mount')}; level the reticle and set eye relief before torquing the ring caps` : '; it needs a scope mount (not picked)'}. Torque to the maker's spec and zero at 50 or 100 yards.` : 'No optic picked. Add back-up iron sights or an optic before shooting.', 'Torque driver, reticle leveling kit for scopes'],
+    ['Optic', o ? `Mount the ${n('optic')} on the upper's top rail${o.spec.mountIncluded ? ` (${SIGHT_INFO[o.id] ? (SIGHT_INFO[o.id].range ? '1.1–2.075' : SIGHT_INFO[o.id].h) : o.spec.height}" sight height${part('mount')?.spec.kind === 'riser' ? `, with the ${n('mount')} between optic and mount` : ''})` : part('mount')?.spec.kind === 'rings' ? ` in the ${n('mount')}; level the reticle and set eye relief before torquing the ring caps` : '; it needs a scope mount (not picked)'}. Torque to the maker's spec and zero at 50 or 100 yards.` : 'No optic picked. Add back-up iron sights or an optic before shooting.', 'Torque driver, reticle leveling kit for scopes'],
     ...accessorySteps(n),
     ['Function check (UNLOADED)', `Pin the upper to the lower. With no ammo in the room: (1) SAFE: pull the trigger; the hammer must not fall. (2) FIRE: pull; hammer falls. (3) Hold the trigger back, cycle the charging handle, release slowly; you should hear and feel the reset. (4) Seat an empty ${n('mag')} and make sure the bolt locks back. If any step fails, don't fire it.`, 'Snap caps (optional)'],
   );
