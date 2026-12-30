@@ -48,6 +48,7 @@ function buildModelKit(THREE, mergeGeometries){
     // Wave 2 (v43) finishes, colors from the approved Blender materials
     purpleCoat:[0x3a1248,0.3,0.08], roseLens:[0x2a0e10,0.1,0.08], r4tLens:[0x0c080b,0.1,0.08], irisLens:[0x14206e,0.25,0.08],
     aemsCharcoal:[0x2b2c2e,0.08,0.6,null,'grain'], aemsCharcoal2:[0x303134,0.08,0.6,null,'grain'], nutMetal:[0x3a3b3e,0.7,0.32],
+    lensClear:[0x9fc8ee,0.2,0.05,0.10],
     followerOrange:[0xd8430a,0,0.55], followerOlive:[0x5c5e3c,0,0.6],
   };
   const cache = {};
@@ -1020,14 +1021,17 @@ function buildModels(K){
     // ---------- Wave 2 (v43): GLBs named exactly as agreed; until each file exists the part is not drawn ----------
     // (no stand-in shape from another product). glbPart returns null when the key is not loaded.
     // material names from the Wave 2 Blender files mapped to app finishes (an unmapped name would fall back to plain anoBlack)
-    const W2_FIN = {...OPT_FIN, purpleCoat:'purpleCoat', nutMetal:'nutMetal', aemsBody:'aemsCharcoal', aemsBody2:'aemsCharcoal2', solarDark:'solar',
+    const W2_FIN = {...OPT_FIN, purpleCoat:'purpleCoat', lensClear:'lensClear', nutMetal:'nutMetal', aemsBody:'aemsCharcoal', aemsBody2:'aemsCharcoal2', solarDark:'solar',
       screwBlack:'anoBlack2', roseLens:'roseLens', roseLensR:'roseLens', r4tBody:'anoBlack', r4tBody2:'anoBlack2', r4tLens:'r4tLens', polymer:'polymer', bore:'hole',
       body:'anoBlack', knurl:'knurlBlack', reflector:'steel', dark:'anoBlack2', screw:'anoBlack2', mount:'anoBlack2', lens:'irisLens',
       alu_black:'anoBlack', alu_black_dk:'anoBlack2', slot_dark:'hole', hole_dark:'hole', follower_orange:'followerOrange', follower_olive:'followerOlive'};
+    const seeThru2 = g => { if (!g) return g; g.traverse(o => { if (!o.isMesh) return; const src = o.userData.src || o.material.name || '';
+      if (src === 'lensCoat' || src === 'purpleCoat' || src === 'glass' || o.material.name === 'glass') { const m = o.material.clone(); m.transparent = true; m.opacity = (src === 'glass' || o.material.name === 'glass') ? 0.10 : 0.22; m.depthWrite = false; o.material = m; } }); return g; };
     const w2 = key => () => { const s = glbPart(key, 'anoBlack', W2_FIN); if (!s) return null; const g = G(); g.add(s); return g; };
-    for (const [id, key] of [['eotech-g33','optics_g33'],['eotech-g45','optics_g45'],['pa-slx-1x-microprism','optics_slx1x'],['pa-slx-3x-microprism','optics_slx3x'],
+    for (const [id, key] of [['pa-slx-1x-microprism','optics_slx1x'],['pa-slx-3x-microprism','optics_slx3x'],
       ['holosun-aems','optics_aems'],['sig-romeo4t-pro','optics_romeo4t']])
       X[id] = w2(key);
+    for (const [id, key] of [['eotech-g33','optics_g33'],['eotech-g45','optics_g45']]) { const mk = w2(key); X[id] = () => seeThru2(mk()); }
     // bare LPVOs are modelled with the tube axis at y 0; lift to the 1.54" axis height and add the stand-in mount, like the other LPVOs (glbLpvo)
     for (const [id, v] of [['trijicon-credo-16','credo16'],['nightforce-nx8','nx8'],['nightforce-atacr-18','atacr18']])
       X[id] = () => { const s = glbPart('optics_' + v, 'anoBlack', W2_FIN); if (!s) return null; s.position.y = 1.54; const g = G(); g.add(s); ghostMount(g, 1.54, 6.0); return g; };
@@ -1125,8 +1129,11 @@ function buildModels(K){
     // ---------- Wave 1 (v42) Stage 1 rough 3D mockups ----------
     const coreBody = (L,gb,j) => [[3.5,0.46],[5.5,0.41],[7.5,0.36],[gb-0.50,0.325],[gb-0.45,j],[gb+0.45,j],[gb+0.50,0.3125],[L-0.75,0.3125]];
     X['criterion-core-16'] = () => barrel({len:16, gas:'mid', journal:0.625, thread:'1/2x28', fin:'phosphate', body:coreBody});
-    X['eotech-exps3-0'] = () => glbOptic('exps') || OBJ['holosun-510c']();
-    X['eotech-exps2-0'] = () => glbOptic('exps') || OBJ['holosun-510c']();
+    // v44: front coatings on the EXPS and G33/G45 see-through, so from behind the magnifier the sight window shows through.
+    const seeThru = g => { if (!g) return g; g.traverse(o => { if (!o.isMesh) return; const src = o.userData.src || o.material.name || '';
+      if (src === 'lensCoat' || src === 'purpleCoat') { const m = o.material.clone(); m.transparent = true; m.opacity = 0.22; m.depthWrite = false; o.material = m; } }); return g; };
+    X['eotech-exps3-0'] = () => seeThru(glbOptic('exps')) || OBJ['holosun-510c']();
+    X['eotech-exps2-0'] = () => seeThru(glbOptic('exps')) || OBJ['holosun-510c']();
     X['aimpoint-t2'] = () => glbOptic('t2') || OBJ['aimpoint-pro-lrp']();
     X['trijicon-acog-ta31'] = () => glbOptic('acog_ta31') || OBJ['vortex-spitfire3']();
     X['sig-romeo5'] = () => glbOptic('romeo5') || OBJ['aimpoint-pro-lrp']();

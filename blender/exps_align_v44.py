@@ -137,29 +137,26 @@ def build_exps():
     ms = make_mats()
     parts = []
 
+    # v44b: hood proportions from Chad's side photo (EXPS aligned by length and base bottom, ~87 px/in).
+    # Hood top 2.48 in, rear shoulder and front slope follow the photo; the window stays 1.30..2.15 (center 1.725).
+    HOOD_TOP = float(os.environ.get('HOOD_TOP', '2.48'))
     hood_poly = rounded_poly([
         (-1.58, 0.31),   # bottom rear corner (tighter to QD base)
         (-0.56, 0.31),   # lower base step start
         (-0.24, 0.52),   # 45 deg step up
         ( 0.88, 0.52),   # front bottom of hood skirt
         ( 0.88, 1.50),   # front vertical skirt
-        ( 0.56, 1.82),   # front shoulder inward curve
-        ( 0.44, 2.38),   # front hood pillar
-        ( 0.34, 2.90),   # front top roof corner
-        (-1.18, 2.90),   # rear top roof corner
-        (-1.10, 2.48),   # concave rear overhang notch
-        (-1.16, 2.02),   # concave curve bottom
-        (-1.46, 1.72),   # rear shoulder
-        (-1.58, 1.48),   # rear upper wall
-    ], [0.06, 0.08, 0.08, 0.11, 0.14, 0.18, 0.14, 0.08, 0.07, 0.18, 0.20, 0.16, 0.12], 6)
-
-    # v44: lower the hood roof and upper housing so the window centers at 1.725 in (was 1.85).
-    # Heights above 1.70 are compressed so the roof drops from 2.90 to HOOD_TOP; lower body, buttons and base stay.
-    HOOD_TOP = float(os.environ.get('HOOD_TOP', '2.23'))
-    def hy(y):
-        return y if y <= 1.70 else 1.70 + (y - 1.70) * (HOOD_TOP - 1.70) / (2.90 - 1.70)
-    hood_poly = [(x, hy(y)) for (x, y) in hood_poly]
+        ( 0.62, 1.50),   # front shoulder
+        ( 0.47, 2.02),   # front hood pillar
+        ( 0.43, HOOD_TOP),   # front top roof corner
+        (-1.19, HOOD_TOP),   # rear top roof corner
+        (-1.25, 1.66),   # rear shoulder top
+        (-1.40, 1.46),   # rear shoulder
+        (-1.58, 1.22),   # rear upper wall
+    ], [0.06, 0.08, 0.08, 0.11, 0.10, 0.14, 0.06, 0.05, 0.05, 0.16, 0.14, 0.10], 6)
     W_HOOD = 1.04
+    DIALS = [(-0.75, 1.01), (0.42, 0.74)]   # DOWN, RIGHT dial centers from Chad's photo
+    BX, BY = 1.50, 0.73                      # battery cap center from Chad's photo
     hood = prism('exps_hood', hood_poly, -W_HOOD, W_HOOD)
     triangulate(hood)
     hood_sec = rounded_poly([
@@ -172,7 +169,7 @@ def build_exps():
     ], [0.10, 0.10, 0.16, 0.16], 6)
     boolean(hood, xprism('hood_win', win_sec, -1.9, 1.3), 'DIFFERENCE')
 
-    for idx, (cx, cy) in enumerate([(-0.62, 1.34), (0.36, 1.04)]):
+    for idx, (cx, cy) in enumerate(DIALS):
         well = cyl(f'rwell_{idx}', (cx, cy, W_HOOD - 0.01), 'z', 0.34, 0.14, 36)
         boolean(hood, well, 'DIFFERENCE')
 
@@ -200,19 +197,19 @@ def build_exps():
     deck = prism('exps_deck', deck_poly, -0.76, 0.76)
     parts.append(finish_part(deck, ms['anoBlack'], 0.035, 2))
 
-    batt = cyl('exps_batt', (1.54, 1.08, 0.0), 'z', 0.48, 1.74, 40)
+    batt = cyl('exps_batt', (BX, BY, 0.0), 'z', 0.48, 1.74, 40)
     parts.append(finish_part(batt, ms['anoBlack'], 0.04, 2))
-    lcap = cyl('exps_lcap', (1.54, 1.08, -0.90), 'z', 0.45, 0.12, 36)
+    lcap = cyl('exps_lcap', (BX, BY, -0.90), 'z', 0.45, 0.12, 36)
     parts.append(finish_part(lcap, ms['anoBlack2'], 0.05, 3))
-    rcap = cyl('exps_rcap', (1.54, 1.08, 0.91), 'z', 0.455, 0.12, 40)
+    rcap = cyl('exps_rcap', (BX, BY, 0.91), 'z', 0.455, 0.12, 40)
     parts.append(finish_part(rcap, ms['knurlBlack'], 0.025, 2))
-    rface = cyl('exps_rface', (1.54, 1.08, 0.97), 'z', 0.39, 0.03, 36)
+    rface = cyl('exps_rface', (BX, BY, 0.97), 'z', 0.39, 0.03, 36)
     parts.append(finish_part(rface, ms['anoBlack2'], 0.01, 1))
-    rslot = box('exps_rslot', 1.505, 1.575, 0.74, 1.42, 0.975, 0.995)
+    rslot = box('exps_rslot', BX - 0.035, BX + 0.035, BY - 0.34, BY + 0.34, 0.975, 0.995)
     parts.append(finish_part(rslot, ms['hole']))
 
     # Clean arched steel tether cable terminating cleanly into the front hood wall
-    tpts = [(1.46, 1.48), (1.34, 1.72), (1.10, 1.84), (0.84, 1.78), (0.64, 1.62)]
+    tpts = [(BX - 0.08, BY + 0.40), (BX - 0.20, BY + 0.64), (1.10, 1.80), (0.84, 1.76), (0.64, 1.60)]
     for i in range(len(tpts) - 1):
         p0, p1 = tpts[i], tpts[i + 1]
         mx, my = (p0[0] + p1[0]) * 0.5, (p0[1] + p1[1]) * 0.5
@@ -221,12 +218,12 @@ def build_exps():
         seg = cyl(f'tether_{i}', (mx, my, 0.94), (dx / L, dy / L, 0.0), 0.018, L + 0.02, 10)
         parts.append(finish_part(seg, ms['steel']))
 
-    for idx, (cx, cy) in enumerate([(-0.62, 1.34), (0.36, 1.04)]):
+    for idx, (cx, cy) in enumerate(DIALS):
         disc = cyl(f'rdial_{idx}', (cx, cy, W_HOOD - 0.04), 'z', 0.20, 0.05, 28)
         parts.append(finish_part(disc, ms['anoBlack2'], 0.012, 1))
         slot = box(f'rslot_{idx}', cx - 0.14, cx + 0.14, cy - 0.025, cy + 0.025, W_HOOD - 0.02, W_HOOD - 0.005)
         parts.append(finish_part(slot, ms['hole']))
-    parts.append(finish_part(cyl('rtorx', (-1.34, 0.62, W_HOOD), 'z', 0.09, 0.04, 16), ms['steel'], 0.01, 1))
+    parts.append(finish_part(cyl('rtorx', (-1.38, 0.32, W_HOOD), 'z', 0.09, 0.04, 16), ms['steel'], 0.01, 1))
 
     nv_ring = cyl('nv_ring', (-1.18, 1.48, -W_HOOD - 0.01), 'z', 0.18, 0.06, 24)
     parts.append(finish_part(nv_ring, ms['anoBlack2'], 0.015, 1))
