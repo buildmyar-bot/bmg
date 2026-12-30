@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T12:59:24Z",
+ "generatedAt": "2026-12-30T12:54:09Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -47,9 +47,10 @@
   },
   "aero-accu-kit": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "at3": "2026-12-15",
+    "bigtex": "2026-12-30",
     "sportsmans": "2026-12-15"
    },
    "mpn": "APRH100050"
@@ -108,7 +109,7 @@
   },
   "aero-bn-atlas": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-15",
@@ -128,7 +129,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-bar-barrel-nut-for-enhanced-and-quantum-ar-15-handguards"
     }
    ],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -242,7 +243,7 @@
   },
   "aero-crush": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-15",
@@ -349,7 +350,7 @@
   },
   "aero-m4e1-enh": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -369,7 +370,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-m4e1-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -388,7 +389,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-stripped-m4e1-threaded-upper-for-ar-15"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -437,7 +438,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-m5-308-stripped-ar-10-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -920,7 +921,7 @@
   },
   "bcm-crush-556": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-15",
@@ -1066,7 +1067,7 @@
      "url": "https://www.bigtexordnance.com/product/bcm-complete-lower-bcm-gunfighter-stock/"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1374,6 +1375,12 @@
    "misses": {},
    "mpn": null
   },
+  "cloud-rein3": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
   "criterion-core-16": {
    "cands": [],
    "discoveredAt": "2026-12-23",
@@ -1424,6 +1431,23 @@
    },
    "mpn": "SMS762"
   },
+  "duramag-30": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "retailer": "at3",
+     "since": "2026-12-30",
+     "url": "https://www.at3tactical.com/products/duramag-speed-ar-15-30-round-aluminum-magazine-223-5-56-nato-orange-follower"
+    }
+   ],
+   "discoveredAt": "2026-12-30",
+   "misses": {
+    "bigtex": "2026-12-30",
+    "sportsmans": "2026-12-30"
+   },
+   "mpn": "3023001178CPD"
+  },
   "eotech-exps2-0": {
    "cands": [
     {
@@ -1468,6 +1492,57 @@
     "sportsmans": "2026-12-23"
    },
    "mpn": "EXPS3-0"
+  },
+  "eotech-g33": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "retailer": "at3",
+     "since": "2026-12-30",
+     "url": "https://www.at3tactical.com/products/eotech-g33-3x-magnifier-with-switch-to-side-quick-detach-mount"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "retailer": "sportsmans",
+     "since": "2026-12-30",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/eotech-g33-3x-magnifier/p/1294943"
+    }
+   ],
+   "discoveredAt": "2026-12-30",
+   "misses": {
+    "bigtex": "2026-12-30"
+   },
+   "mpn": "G33.STS"
+  },
+  "eotech-g45": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "retailer": "at3",
+     "since": "2026-12-30",
+     "url": "https://www.at3tactical.com/products/eotech-g45-5x-mini-magnifier-with-switch-to-side-mount"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "retailer": "sportsmans",
+     "since": "2026-12-30",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/eotech-g45-5x-magnifier-w-mount/p/1734570"
+    },
+    {
+     "fails": 0,
+     "name": "Big Tex Ordnance",
+     "retailer": "bigtex",
+     "since": "2026-12-30",
+     "url": "https://www.bigtexordnance.com/product/eotech-magnifier-g45-with-qd-flip-mount-black/"
+    }
+   ],
+   "discoveredAt": "2026-12-30",
+   "misses": {},
+   "mpn": "G45.STS"
   },
   "fcd-sf50q": {
    "cands": [],
@@ -1579,6 +1654,16 @@
    },
    "mpn": "510C-SPACER"
   },
+  "holosun-aems": {
+   "cands": [],
+   "discoveredAt": "2026-12-30",
+   "misses": {
+    "at3": "2026-12-30",
+    "bigtex": "2026-12-30",
+    "sportsmans": "2026-12-30"
+   },
+   "mpn": "AEMS-211301"
+  },
   "holosun-he510c-gr": {
    "cands": [
     {
@@ -1597,6 +1682,30 @@
     "sportsmans": "2026-12-11"
    },
    "mpn": "HE510C-GR"
+  },
+  "holosun-iris3": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "price": 899.99,
+     "retailer": "at3",
+     "since": "2026-12-30",
+     "url": "https://www.at3tactical.com/products/holosun-iris-3-rifle-illuminator-and-laser-infrared-system"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "retailer": "sportsmans",
+     "since": "2026-12-30",
+     "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/gun-sights-lasers/holosun-iris-gr3-laser-green-and-ir/p/1932670"
+    }
+   ],
+   "discoveredAt": "2026-12-30",
+   "misses": {
+    "bigtex": "2026-12-30"
+   },
+   "mpn": "IRIS-GR3"
   },
   "holosun-le221-gr": {
    "cands": [],
@@ -1761,7 +1870,7 @@
   },
   "kak-crush-half": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-15",
@@ -1802,7 +1911,7 @@
   },
   "kak-shim-half": {
    "cands": [],
-   "discoveredAt": "2026-12-22",
+   "discoveredAt": "2026-12-30",
    "misses": {
     "at3": "2026-12-15",
     "bigtex": "2026-12-22",
@@ -2210,7 +2319,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 40.8,
+     "price": 37.94,
      "retailer": "at3",
      "since": "2026-12-13",
      "url": "https://www.at3tactical.com/products/magpul-ms1-sling-1-or-2-point-fits-ar-rifles-mag513"
@@ -2364,6 +2473,46 @@
    },
    "mpn": "MAG470"
   },
+  "modlite-plhv2": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
+  "nightforce-atacr-18": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "retailer": "sportsmans",
+     "since": "2026-12-30",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/nightforce-atacr-1-8x-24mm-rifle-scope-fc-dmx/p/1735503"
+    }
+   ],
+   "discoveredAt": "2026-12-30",
+   "misses": {
+    "at3": "2026-12-30",
+    "bigtex": "2026-12-30"
+   },
+   "mpn": "C653"
+  },
+  "nightforce-nx8": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "retailer": "sportsmans",
+     "since": "2026-12-30",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/nightforce-nx8-f1-1-8x-24mm-illuminated-black-rifle-scope-fc-dmx/p/1783065"
+    }
+   ],
+   "discoveredAt": "2026-12-30",
+   "misses": {
+    "at3": "2026-12-30",
+    "bigtex": "2026-12-30"
+   },
+   "mpn": "C654"
+  },
   "ocl-polonium-k": {
    "cands": [],
    "discoveredAt": "2026-12-23",
@@ -2374,6 +2523,36 @@
     "sportsmans": "2026-12-23"
    },
    "mpn": "OCL-POL556K-PARENT"
+  },
+  "okay-surefeed-30": {
+   "cands": [],
+   "discoveredAt": "2026-12-30",
+   "misses": {
+    "at3": "2026-12-30",
+    "bigtex": "2026-12-30",
+    "sportsmans": "2026-12-30"
+   },
+   "mpn": "OK483-BLK-P"
+  },
+  "pa-slx-1x-microprism": {
+   "cands": [],
+   "discoveredAt": "2026-12-30",
+   "misses": {
+    "at3": "2026-12-30",
+    "bigtex": "2026-12-30",
+    "sportsmans": "2026-12-30"
+   },
+   "mpn": "PA-SLX-1XMP-CYCLOPS"
+  },
+  "pa-slx-3x-microprism": {
+   "cands": [],
+   "discoveredAt": "2026-12-30",
+   "misses": {
+    "at3": "2026-12-30",
+    "bigtex": "2026-12-30",
+    "sportsmans": "2026-12-30"
+   },
+   "mpn": "PA-SLX-3XMP-RAPTOR-5YP"
   },
   "pmag-d60": {
    "cands": [
@@ -2738,6 +2917,12 @@
    "misses": {},
    "mpn": null
   },
+  "sf-m340dft-pro": {
+   "cands": [],
+   "discoveredAt": null,
+   "misses": {},
+   "mpn": null
+  },
   "sf-m600df": {
    "cands": [],
    "discoveredAt": null,
@@ -2862,6 +3047,29 @@
    },
    "mpn": "XM07"
   },
+  "sig-romeo4t-pro": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "AT3 Tactical",
+     "retailer": "at3",
+     "since": "2026-12-30",
+     "url": "https://www.at3tactical.com/products/sig-sauer-romeo4t-pro-red-dot"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "retailer": "sportsmans",
+     "since": "2026-12-30",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/sig-sauer-romeo4t-pro-1x-20mm-red-dot-quad-ballistic-circle-dot/p/1814310"
+    }
+   ],
+   "discoveredAt": "2026-12-30",
+   "misses": {
+    "bigtex": "2026-12-30"
+   },
+   "mpn": "SOR44101"
+  },
   "sig-romeo5": {
    "cands": [
     {
@@ -2947,6 +3155,23 @@
     "ar15discounts": "2026-12-23"
    },
    "mpn": "TA31F"
+  },
+  "trijicon-credo-16": {
+   "cands": [
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "retailer": "sportsmans",
+     "since": "2026-12-30",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/trijicon-credo-1-6x24-red-55gr-223-bdc-sfp-scope/p/1662091"
+    }
+   ],
+   "discoveredAt": "2026-12-30",
+   "misses": {
+    "at3": "2026-12-30",
+    "bigtex": "2026-12-30"
+   },
+   "mpn": "CR624-C-2900015"
   },
   "unity-axon": {
    "cands": [],
@@ -3164,113 +3389,23 @@
     "bigtex": "2026-12-22"
    },
    "mpn": "VEN-1601"
-  },
-  "cloud-rein3": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": null
-  },
-  "duramag-30": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "3023001178CPD"
-  },
-  "eotech-g33": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "G33.STS"
-  },
-  "eotech-g45": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "G45.STS"
-  },
-  "holosun-aems": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "AEMS-211301"
-  },
-  "holosun-iris3": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "IRIS-GR3"
-  },
-  "modlite-plhv2": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": null
-  },
-  "nightforce-atacr-18": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "C653"
-  },
-  "nightforce-nx8": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "C654"
-  },
-  "okay-surefeed-30": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "OK483-BLK-P"
-  },
-  "pa-slx-1x-microprism": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "PA-SLX-1XMP-CYCLOPS"
-  },
-  "pa-slx-3x-microprism": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "PA-SLX-3XMP-RAPTOR-5YP"
-  },
-  "sf-m340dft-pro": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": null
-  },
-  "sig-romeo4t-pro": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "SOR44101"
-  },
-  "trijicon-credo-16": {
-   "cands": [],
-   "discoveredAt": null,
-   "misses": {},
-   "mpn": "CR624-C-2900015"
   }
  },
  "retailers": {
   "ar15discounts": {
-   "checkedAt": "2026-12-29T12:59:24Z",
-   "note": "ok"
+   "checkedAt": "2026-12-30T12:54:09Z",
+   "note": "blocked (HTTP 403)"
   },
   "at3": {
-   "checkedAt": "2026-12-29T12:59:24Z",
+   "checkedAt": "2026-12-30T12:54:09Z",
    "note": "ok"
   },
   "bigtex": {
-   "checkedAt": "2026-12-29T12:59:24Z",
+   "checkedAt": "2026-12-30T12:54:09Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-29T12:59:24Z",
+   "checkedAt": "2026-12-30T12:54:09Z",
    "note": "ok"
   }
  }
