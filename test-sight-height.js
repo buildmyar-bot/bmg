@@ -5,17 +5,17 @@ const path = require('path');
 const assert = require('assert');
 const base = process.argv[2] || 'file://' + path.resolve(__dirname, 'index-offline.html');
 const expected = {
- 'aimpoint-pro-lrp':['1.535', 'OFF', '0.086 in higher'],
- 'aimpoint-pro-fast':['2.26', 'neither setting fits', 'Unity FAST FTC OMNI'],
- 'holosun-510c':['1.41', 'OFF', '0.039 in lower'],
- 'holosun-he510c-gr':['1.41', 'OFF', '0.039 in lower'],
- 'eotech-exps3-0':['1.725', 'ON', 'both at 1.725 in'],
- 'eotech-exps2-0':['1.725', 'ON', 'both at 1.725 in'],
- 'aimpoint-t2':['1.535', 'OFF', '0.086 in higher'],
- 'sig-romeo5':['1.41', 'OFF', '0.039 in lower'],
- 'pa-slx-1x-microprism':['1.1–2.075', 'OFF', '0.086 in higher'],
- 'holosun-aems':['1.63', 'ON', '0.095 in lower'],
- 'sig-romeo4t-pro':['1.41', 'OFF', '0.039 in lower']
+ "aimpoint-pro-lrp":["1.535", "Take the magnifier's riser off for this sight.", "about 0.09 in above"],
+ "aimpoint-pro-fast":["2.26", "The magnifier is", "about 0.54 in too low"],
+ "holosun-510c":["1.41", "Take the magnifier's riser off for this sight.", "about 0.04 in below"],
+ "holosun-he510c-gr":["1.41", "Take the magnifier's riser off for this sight.", "about 0.04 in below"],
+ "eotech-exps3-0":["1.725", "Use the magnifier's riser with this sight.", "Both sit at 1.725 in."],
+ "eotech-exps2-0":["1.725", "Use the magnifier's riser with this sight.", "Both sit at 1.725 in."],
+ "aimpoint-t2":["1.535", "Take the magnifier's riser off for this sight.", "about 0.09 in above"],
+ "sig-romeo5":["1.41", "Take the magnifier's riser off for this sight.", "about 0.04 in below"],
+ "pa-slx-1x-microprism":["1.1–2.075", "Take the magnifier's riser off for this sight.", "about 0.09 in above"],
+ "holosun-aems":["1.63", "Use the magnifier's riser with this sight.", "about 0.10 in below"],
+ "sig-romeo4t-pro":["1.41", "Take the magnifier's riser off for this sight.", "about 0.04 in below"]
 };
 (async () => {
  const b = await chromium.launch({executablePath:'/usr/bin/google-chrome', args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -60,7 +60,7 @@ const expected = {
    assert(r.text.includes('Measured from the top of the rail to the center of the sight.'),o.id+' explanation');
    if(o.id.includes('510c')) assert(r.text.includes('1.66 in (approx)'),o.id+' spacer approx');
    if(o.id==='sig-romeo4t-pro') assert(r.text.includes('1.63 in'),o.id+' second height');
-   if(o.id==='pa-slx-1x-microprism') for(const h of ['1.1','1.41','1.535','1.64','1.845','1.97','2.075']) assert(r.text.includes(h),o.id+' '+h);
+   if(o.id==='pa-slx-1x-microprism') assert(r.text.includes('Eight included mount setups, from 1.1 to 2.075 in. Ships at 1.41 in; the 3D view shows 1.535 in.'),o.id+' mount setups');
    assert(!r.overflow&&!r.clipped,o.id+' phone overflow');
    console.log('DETAIL '+o.id+': '+r.text.replace(/\n/g,' / '));
   }
@@ -77,12 +77,13 @@ const expected = {
       overflow:document.documentElement.scrollWidth>innerWidth+1,
       clipped:els.some(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth+1)};
     },[id,mg,mt]);
-    const e=mt?['1.66','ON','0.065 in lower']:expected[id];
+    const e=mt?['1.66',"Use the magnifier's riser with this sight.",'With the 510C Spacer, the sight sits about 0.07 in below the magnifier (approx).']:expected[id];
     assert.equal(r.count,1,id+' one magnifier line');
     assert(r.visible,id+' magnifier line visible');
     assert(r.text.includes(e[1])&&r.text.includes(e[2]),[mg,id,mt,r.text].join(' | '));
     assert.equal(r.warn,id==='aimpoint-pro-fast',id+' warning');
     if(mt) assert(r.text.includes('(approx)'),id+' approx offset');
+    if(id==='pa-slx-1x-microprism') assert(r.text.includes('The 3D view shows the 1.535 in setting')&&r.text.includes('1.41 in is the closer match'),id+' setting choice');
     if(id==='aimpoint-pro-fast') assert(r.text.includes('2.26 in magnifier mount'),id+' needed height');
     assert(!r.overflow&&!r.clipped,id+' phone overflow');
     pairs++;

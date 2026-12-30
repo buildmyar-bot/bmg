@@ -5467,7 +5467,7 @@ const SIGHT_INFO = {
  'eotech-exps2-0':{h:1.725},
  'aimpoint-t2':{h:1.535},
  'sig-romeo5':{h:1.41},
- 'pa-slx-1x-microprism':{h:1.535, range:[1.1,2.075], note:'Eight included setups give 1.1, 1.41, 1.535, 1.64, 1.845, 1.97 or 2.075 in. Ships at 1.41 in; the 3D view shows 1.535 in.'},
+ 'pa-slx-1x-microprism':{h:1.535, range:[1.1,2.075], note:'Eight included mount setups, from 1.1 to 2.075 in. Ships at 1.41 in; the 3D view shows 1.535 in.'},
  'holosun-aems':{h:1.63},
  'sig-romeo4t-pro':{h:1.41, note:'Ships at 1.41 in, as shown in 3D. The included riser raises it to 1.63 in.'}
 };
@@ -5495,15 +5495,15 @@ function magnifierHeightText(P){
  const d=SIGHT_INFO[o.id];
  const h=d.h+(riser?P.mount.spec.adds:0);
  const diff=+(h-ms.axis).toFixed(3);
- const amount=n => Math.abs(+n.toFixed(3)) + ' in';
+ const amount=n => 'about ' + (Math.round(Math.abs(+n.toFixed(3))*100 + 1e-8)/100).toFixed(2) + ' in';
  if(ms.taller)
-   return 'Magnifier riser: neither setting fits. This sight sits ' + amount(diff) + ' above the magnifier with its riser on; use a ' + heightIn(h) + ' magnifier mount, such as the Unity FAST FTC OMNI, which fits the EOTech G33 and G45.';
- const prefix=ms.pos==='riser' ? 'Magnifier riser: ON.' : 'Magnifier riser: OFF.';
- if(Math.abs(diff)<0.005) return prefix + ' The sight and magnifier are both at ' + heightIn(h) + '.';
- const subject=d.range ? 'At the 1.535 in setting shown, the sight sits' : riser ? 'With the 510C Spacer, the sight sits' : 'The sight sits';
- let text=prefix + ' ' + subject + ' ' + amount(diff) + (diff>0?' higher':' lower') + ' than the magnifier' + (riser?' (approx).':'.');
- if(d.range) text+=' At its included 1.41 in setting, it sits ' + amount(1.41-MAG_POS.low) + ' lower, also with the riser off.';
- return text;
+   return 'The magnifier is ' + amount(diff) + " too low for this sight, even with its riser on. You'd need a " + heightIn(h) + ' magnifier mount, such as the Unity FAST FTC OMNI.';
+ const prefix=ms.pos==='riser' ? "Use the magnifier's riser with this sight." : "Take the magnifier's riser off for this sight.";
+ if(Math.abs(diff)<0.005) return prefix + ' Both sit at ' + heightIn(h) + '.';
+ const gap=amount(diff) + (diff>0?' above':' below') + ' the magnifier';
+ if(d.range) return prefix + ' The 3D view shows the 1.535 in setting, ' + gap + '; 1.41 in is the closer match.';
+ if(riser) return prefix + ' With the 510C Spacer, the sight sits ' + gap + ' (approx).';
+ return prefix + ' The sight sits ' + gap + '.';
 }
 function rearSightFit(P){
  const {magnifier:mg,buis:s,optic:o,mount:mt}=P;
