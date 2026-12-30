@@ -1154,6 +1154,7 @@ All MSRPs and dimensions below are verified from official manufacturer pages or 
 - **Dimensions:** 3.8" L × 2.3" W × 2.9" H (96.5 × 58.4 × 73.7 mm), 11.2 oz.
 - **Mount / Axis:** Integrated 7mm raised QD lever base, lower-1/3 cowitness (~1.69" optical axis above rail, `approx`). Transverse CR123 battery housing at front, left-side brightness/NV buttons, protective aluminum hood.
 - **3D GLB:** `mockups_v42/optics_exps.glb` (shared with EXPS2-0).
+- **v44 details (photo est., approx):** Recessed dial wells 0.81 in diameter; scalloped dials 0.75 in; raised slotted centers 0.36 in; tick-dot rings about 0.91 in. Battery deck top about 1.25–1.32 in above the rail. Front side skirt and clamp nut lowered to match the side photo; dial centers and window unchanged.
 
 ### 2. EOTech EXPS2-0 (optic)
 - **MSRP:** $739.00 (EOTech official: `https://www.eotechinc.com/products/eotech-hws-exps2`, HTTP 200)
