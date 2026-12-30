@@ -79,7 +79,7 @@ def build(kind):
         open_guard(cuts, adds)
     if kind == 'anderson':
         for x in (3.40, 4.06):
-            praised(adds, 'bcb', L, WB, rpts(x - 0.075, x + 0.075, -1.04, -0.50, 0.06), 0.05)
+            praised(adds, 'bcb', L, WB, rpts(x - 0.10, x + 0.10, -1.06, -0.62, 0.07), 0.08)
         for s in (L, R):
             pocket(cuts, 'pan', s, WM, 4.30, 6.62, -2.30, -0.98, 0.10, 0.025)
     if kind == 'lmt':
