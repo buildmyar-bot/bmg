@@ -72,13 +72,31 @@ def piece(name, S, region, hw, draft=0.0, yref=0.0):
 def make_silhouette(kind):
     rear_bot_x = -0.50 if kind == 'radian' else -0.54
     top_front = [
-        (-0.54, 0.77), (-0.42, 0.81), (-0.04, 0.80),
-        (-0.02, 0.42), (0.02, 0.14), (0.09, -0.08),
-        (0.20, -0.26), (0.34, -0.39), (0.52, -0.48),
-        (0.60, -0.49), (6.72, -0.49),
-        (6.85, -0.52), (6.94, -0.61), (6.97, -0.72),
-        (6.94, -0.84), (6.86, -0.92), (6.72, -0.98),
-    ]
+            (-0.54, 0.77), (-0.42, 0.81), (-0.04, 0.80),
+            (-0.02, 0.42), (0.02, 0.14), (0.09, -0.08),
+            (0.20, -0.26), (0.34, -0.39), (0.52, -0.48),
+            (0.60, -0.49), (6.72, -0.49),
+            (6.85, -0.52), (6.94, -0.61), (6.97, -0.72),
+            (6.94, -0.84), (6.86, -0.92), (6.72, -0.98),
+        ]
+    if kind == 'anderson':
+        # Circular rear and top of the buffer tower, then the original front blend, subdivided.
+        cx, cy, rr = 0.08, 0.15, 0.665
+        tower = arc_pts(cx, cy, rr, 152, 100, 20)
+        blend_ctrl = [tower[-1], (-0.02, 0.42), (0.02, 0.14), (0.09, -0.08),
+                      (0.20, -0.26), (0.34, -0.39), (0.52, -0.48), (0.62, -0.49)]
+        blend = []
+        for i in range(len(blend_ctrl) - 1):
+            x0, y0 = blend_ctrl[i]
+            x1, y1 = blend_ctrl[i + 1]
+            for k in range(4):
+                t = k / 4
+                blend.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t))
+        top_front = tower + blend + [
+            (6.72, -0.49),
+            (6.85, -0.52), (6.94, -0.61), (6.97, -0.72),
+            (6.94, -0.84), (6.86, -0.92), (6.72, -0.98),
+        ]
     if kind == 'radian':
         mw_front = [
             (6.60, -1.08), (6.52, -1.24), (6.50, -2.22),
@@ -94,8 +112,9 @@ def make_silhouette(kind):
             (6.56, -2.47), (6.54, -2.54), (6.44, -2.57),
         ]
         bot = [
-            (3.96, -3.04), (3.76, -3.10), (3.62, -3.06), (3.55, -2.85),
-            (2.15, -2.85), (2.06, -3.08), (1.84, -3.10), (1.70, -3.04), (1.70, -2.66),
+            (3.98, -2.88), (3.92, -2.95), (3.82, -2.99), (3.70, -2.99), (3.62, -2.94), (3.56, -2.86), (3.52, -2.78),
+            (2.20, -2.78),
+            (2.14, -2.88), (2.06, -2.96), (1.94, -2.99), (1.82, -2.96), (1.74, -2.88), (1.70, -2.76), (1.70, -2.66),
         ]
     rear = [
         (1.53, -2.66), (1.12, -2.42), (0.58, -2.10),
@@ -115,11 +134,20 @@ def make_guard_cut(kind):
         )
     else:
         # Anderson AM-15: noticeably flat top (y=-1.72) with tighter upper corners (r=0.28)
-        ul = arc_pts(2.30, -2.02, 0.30, 178, 90, 8)
-        ur = arc_pts(3.40, -2.02, 0.30, 90, 2, 8)
-        return ([(1.94, -3.40), (2.00, -2.96), (2.04, -2.70), (2.00, -2.35)]
+        # flat top, rounded upper corners; lower ears short, curved and rounded, open at the bottom
+        # Opening traced from anderson_pa_02: flat top, rounded upper corners,
+        # lower sides curve inward, ears short and rounded, open at the bottom.
+        ul = arc_pts(2.34, -2.04, 0.28, 180, 90, 12)
+        ur = arc_pts(3.36, -2.04, 0.28, 90, 0, 12)
+        rear_in = arc_pts(2.02, -2.48, 0.20, 200, 320, 8)
+        front_in = arc_pts(3.68, -2.48, 0.20, 220, 340, 8)
+        return ([(1.88, -3.30), (1.88, -2.48)]
+                + rear_in
+                + [(2.06, -2.32)]
                 + ul + ur
-                + [(3.70, -2.35), (3.66, -2.70), (3.70, -2.96), (3.76, -3.40)])
+                + [(3.64, -2.32)]
+                + front_in
+                + [(3.84, -2.48), (3.84, -3.30)])
 
 
 def build_radian():
@@ -366,21 +394,26 @@ def build_anderson():
 
     adds = [mw]
 
-    # 3. RIGHT SIDE: Raised forged upper fence rib (x 3.48..6.75) + mag-button fence (x 3.48..4.18) at +0.610
-    sloped_pad(adds, 'and_rtop_rib', R, W_MW,
-               rrect(3.44, 6.72, -0.86, -0.50, 0.08, 4),
-               rrect(3.54, 6.66, -0.75, -0.57, 0.06, 4), W_RFENCE)
-    sloped_pad(adds, 'and_rmag_fence', R, W_MW,
-               rrect(3.44, 4.24, -1.70, -0.51, 0.10, 5),
-               rrect(3.54, 4.12, -1.58, -0.58, 0.08, 5), W_RFENCE)
+    # 3. RIGHT SIDE: slim rolled step parallel to the top deck, blending into the rounded mag-button fence.
+    # Re-measured: step crest about +0.555 (approx 0.020 proud of the 0.535 wall), not +0.610.
+    # Vertical extent is the slim bead just under the deck, roughly y -0.72 .. -0.96.
+    step = cyl('and_rstep', (5.15, -0.84, 0.300), 'x', 0.255, 3.15, 32)
+    boolean(step, box('and_rstep_clip', 3.55, 6.62, -0.98, -0.70, 0.50, 0.70), 'INTERSECT')
+    adds.append(step)
+    fence = prism('and_rmag_fence', rrect(3.46, 4.22, -1.68, -0.52, 0.16, 8), 0.46, 0.575)
+    bevel(fence, 0.045, 4, 20)
+    adds.append(fence)
 
-    # 4. LEFT SIDE: Subtle raised vertical forged band (-0.568) + round mag-catch ring (-0.586)
-    sloped_pad(adds, 'and_lband', L, W_MW,
-               [(4.30, -2.86), (5.06, -2.74), (5.06, -0.55), (4.30, -0.55)],
-               [(4.38, -2.78), (4.98, -2.66), (4.98, -0.60), (4.38, -0.60)], W_LBAND)
-    ring_base = arc_pts(4.70, -1.25, 0.29, 0, 360, 24)[:-1]
-    ring_top = arc_pts(4.70, -1.25, 0.22, 0, 360, 24)[:-1]
-    sloped_pad(adds, 'and_lmcboss', L, W_LBAND, ring_base, ring_top, W_LMBOSS)
+    # 4. LEFT SIDE: soft raised vertical band + readable round mag-catch boss
+    band = prism('and_lband', rounded_poly(
+        [(4.34, -0.56), (5.02, -0.56), (5.02, -2.62), (4.34, -2.74)],
+        [0.06, 0.06, 0.08, 0.08], 5), -0.556, -0.46)
+    bevel(band, 0.055, 4, 20)
+    adds.append(band)
+    boss = cyl('and_lmcboss', (4.70, -1.25, -0.50), 'z', 0.30, 0.16, 40)
+    boolean(boss, box('and_lmcboss_clip', 4.30, 5.10, -1.62, -0.88, -0.70, -0.545), 'INTERSECT')
+    bevel(boss, 0.030, 3, 20)
+    adds.append(boss)
 
     # 5. LEFT SIDE: Two rounded-top pillowy forged bolt-catch bosses (-0.560)
     for i, (x0, x1) in enumerate(((3.43, 3.66), (3.86, 4.09))):
@@ -400,21 +433,25 @@ def build_anderson():
     guard = piece('guard', S, [(1.60, -1.58), (3.94, -1.58), (3.94, -3.5), (1.60, -3.5)], W_GUARD)
     adds += [tang, guard]
 
-    # 7. Gradual forged bottom flare bead (+-0.545 -> +-0.595 over bottom 0.20")
+    # 7. Gradual forged bottom lip on both sides, plus a rounded bead across the front.
     flare = hull('flare', [
         (x, MOUTH(x) + dy, s * hw)
-        for x in (3.90, 6.64)
-        for dy, hw in ((0.22, W_MW + 0.005), (0.05, W_FLARE), (-0.28, W_FLARE))
+        for x in (3.88, 6.58)
+        for dy, hw in ((0.28, W_MW + 0.004), (0.06, 0.585), (-0.22, 0.585))
         for s in (-1, 1)
     ])
     boolean(flare, prism('flare_s', S, -1, 1), 'INTERSECT')
     adds.append(flare)
+    # Front bottom bead, kept inside the side width so the corners do not stick out as tabs.
+    front_lip = cyl('and_lip_front', (6.50, MOUTH(6.50) + 0.04, 0.0), 'z', 0.070, 1.02, 32)
+    boolean(front_lip, box('and_lip_front_clip', 6.42, 6.72, -3.2, -2.20, -0.56, 0.56), 'INTERSECT')
+    adds.append(front_lip)
 
     # 8. Classic forged buffer-tube ring
     ring = prism('ring', S, -0.8, 0.8)
     boolean(ring, box('rr', -1.0, -0.02, -1.20, 0.90, -2, 2), 'INTERSECT')
     boolean(ring, box('rtop', -0.56, -0.02, 0.40, 1.0, -0.8, 0.8), 'UNION')
-    sec = ([(R_RING * math.cos(a), min(0.81, BY + R_RING * math.sin(a))) for a in [i * math.pi / 32 for i in range(-4, 37)]]
+    sec = ([(R_RING * math.cos(a), min(0.81, BY + R_RING * math.sin(a))) for a in [i * math.pi / 72 for i in range(-9, 82)]]
            + [(-W_BODY, -1.20), (W_BODY, -1.20)])
     boolean(ring, hull('rc', [(x, yy, zz) for x in (-1.5, 0.5) for zz, yy in sec]), 'INTERSECT')
     web_pts = [(-0.02, BY + R_RING * math.sin(a) * 0.82, R_RING * math.cos(a) * 0.85)
@@ -432,6 +469,10 @@ def build_anderson():
 
     # --- Cuts ---
     cuts = []
+    # Concave forged front face, below the pivot lugs, curving between the side walls.
+    front_cut = cyl('c_front_concave', (8.22, -1.80, 0.0), 'y', 1.76, 1.45, 64)
+    boolean(front_cut, box('c_front_lim', 6.43, 8.8, -2.42, -1.05, -0.42, 0.42), 'INTERSECT')
+    cuts.append(front_cut)
     cuts += [box('c_fslot', 6.36, 7.3, -1.03, 1, -0.255, 0.255),
              box('c_rslot', 0.18, 0.93, -0.98, 1, -0.228, 0.228)]
     cuts += [box('c_fcg', 0.92, 3.80, -1.62, 1, -0.33, 0.33),
@@ -446,8 +487,8 @@ def build_anderson():
     cuts += [prism('c_guard', GUARD, -1, 1)]
     cuts += [box('c_earslot_r', 1.66, 2.20, -3.30, -2.62, -0.135, 0.135),
              box('c_earslot_f', 3.50, 4.02, -3.30, -2.62, -0.135, 0.135)]
-    cuts += [cyl('c_tgp_r', (1.88, -2.98, 0), 'z', 0.055, 1.2, 16),
-             cyl('c_tgp_f', (3.78, -2.98, 0), 'z', 0.055, 1.2, 16)]
+    cuts += [cyl('c_tgp_r', (1.99, -2.82, 0), 'z', 0.055, 1.2, 16),
+             cyl('c_tgp_f', (3.76, -2.82, 0), 'z', 0.055, 1.2, 16)]
 
     cuts += [cyl('c_bore', (0.2, BY, 0), 'x', 0.594, 1.6, 48),
              hull('c_chamf', [(-0.70, BY, 0)] +
