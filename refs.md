@@ -1266,3 +1266,25 @@ Every offer for the 15 Wave 2 parts was opened and checked against the SKU/MPN a
 - modlite-plhv2: added Sportsman's Warehouse (MPN PLHV2-650-WML-BLK, complete package, out of stock, $249.97). Now 3 links. Checked and not added: Blackstone Shooting ("No Tailcap" version), BattleHawk Armory (right SKU, but the page has no machine-readable price), Modlite.com (product page now redirects to the home page), RifleGear (403), Brownells (no-tailcap/no-charger version), Endeavour Tactical (UK, tax included), Alexander Ammo (handheld version).
 - Pre-existing live error, holosun-le321-gr: removed the AT3 Tactical IRIS 3 link and the Sportsman's Outdoor Superstore AEMS EVO Dual link. The AT3 page offers both IRIS-RD3 (red) and IRIS-GR3 (green), and the checker reads the red default (harvested MPN IRIS-RD3), so it was not added to holosun-iris3. Best price is now $824.99 at Bauer Precision (in stock). The bad 2026-12-22 history point ($699.99) was dropped and the low reset to $824.99.
 - Multi-variant pages where the checker reads the default/first offer: EOTech G33/G45 pages default to Black / STS; Atomic Defense PLHv2 defaults to Black / Complete Package ($309); Rooftop Defense G33/G45 list tan first, but tan and black are the same price.
+
+## Sight height and riser information (2026-12-30)
+Display-only data in SIGHT_INFO; 3D models and magnifier placement are unchanged. Heights are from the top of the rail to the center of the sight.
+
+| Part | Displayed sight height | Status | Source |
+|---|---|---|---|
+| aimpoint-pro-lrp | 1.535 in (39 mm) | Verified from Aimpoint's spacer and PRO specifications | https://aimpoint.us/aimpoint-ar15-spacer-fits-qrp2-tnp-lrp/ ; https://www.aimpoint.com/products/pro-patrol-rifle-optic-2-moa-red-dot-reflex-sight-with-standard-spacer-and-qrp2-mount/ |
+| aimpoint-pro-fast | 2.26 in | Verified | https://unitytactical.com/product/fast-pro-mount/ |
+| holosun-510c | 1.41 in | Verified | https://www.holosun.com/products/hs510c |
+| holosun-he510c-gr | 1.41 in | Verified | https://www.holosun.com/products/he510c-gr |
+| holosun-510c-spacer, with either 510C | Adds 0.25 in; 1.66 in total | Approx | https://www.holosun.com/products/510c-spacer (lower 1/3 co-witness; no exact added height published) |
+| eotech-exps2-0, eotech-exps3-0 | 1.725 in | Sourced from Arisaka Defense, a mount maker; EOTech itself does not publish a numerical centerline on its product pages | https://arisakadefense.com/eotech-exps-mount-mk2/ ; https://www.eotechinc.com/products/eotech-hws-exps2 ; https://www.eotechinc.com/products/eotech-hws-exps3 |
+| aimpoint-t2 | 1.535 in (39 mm) | Verified | https://www.aimpoint.com/products/micro-t-2-2-moa-red-dot-reflex-sight-with-39-mm-spacer-and-lrp-mount/ |
+| sig-romeo5 | 1.41 in | Verified from SIG's product page | https://sigsauer.com/romeo5-1x20-mm.html |
+| pa-slx-1x-microprism | 1.1–2.075 in range; eight included setups: 1.1, 1.41, 1.535 (cantilever), 1.64, 1.535 (straight), 1.845, 1.97, 2.075 in | Verified | Primary Arms manual: https://www.opticsplanet.com/i/pdf/opplanet-primary-arms-slx-1x-micro-prism-scope-manual-pdf.pdf ; https://www.primaryarms.com/primary-arms-slx-1x-microprism-with-red-illuminated-acss-cyclops-gen-2-reticle |
+| holosun-aems | 1.63 in | Verified from indexed Holosun manual text; the original PDF URL now redirects to Holosun's home page | https://holosun.com/uploads/20210830/0d535ac15dbf7e6686efcbc5d095762b.pdf ; https://www.bhphotovideo.com/c/product/1771940-REG/holosun_aems_211301_aems_advanced_enclosed_micro.html |
+| sig-romeo4t-pro | 1.41 in; included riser gives 1.63 in | Verified | https://www.sigsauer.com/media/sigsauer/resources/OPERATORS_MANUAL_ROMEO4XT-PRO_7403547-01_REV02_WEB_FILE.pdf |
+
+- SLx 1x ships at 1.41 in; the existing 3D view shows 1.535 in. Both are included mounting options. The eight setups give seven distinct heights because two setups are 1.535 in.
+- G33.STS and G45.STS include a 7 mm riser. EOTech says HWS models with side buttons or quick-detach levers require it: https://cdn.shopify.com/s/files/1/0698/3044/3191/files/EOTECH_G-Series_Magnifier_Manual_R5FA.pdf?v=1754447761 . With the riser, the model uses the EXPS height of 1.725 in. Without it, 1.725 − 7/25.4 = 1.449 in (derived, approx). EOTech does not publish these two numerical magnifier heights.
+- Unity FAST FTC OMNI: 2.26 in optical centerline; Unity lists compatibility with EOTech G33 and G45. https://unitytactical.com/product/fast-ftc-omni/
+- LPVOs and magnified prisms are left without the new display.
