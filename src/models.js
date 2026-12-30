@@ -210,7 +210,7 @@ function buildModels(K){
         const [u, v] = az >= ax && az >= ay ? [P.getX(i), P.getY(i)] : ax >= ay ? [P.getZ(i), P.getY(i)] : [P.getX(i), P.getZ(i)];
         uv[i*2] = u; uv[i*2+1] = v; }
       geoU.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo = geoU;
-      { const m = mesh(g, geo, finOf[o.material?.name] || fin, 0, 0, 0); m.userData.src = o.material?.name || ''; m.userData.node = o.name || o.parent?.name || ""; } });
+      { const m = mesh(g, geo, finOf[o.material?.name] || fin, 0, 0, 0); m.userData.src = o.material?.name || ''; m.userData.node = (o.parent?.parent && /^mag_(clamp|spacer|upper)$/.test(o.parent.parent.name)) ? o.parent.parent.name : (o.parent && /^mag_(clamp|spacer|upper)$/.test(o.parent.name)) ? o.parent.name : (o.name || o.parent?.name || ""); } });
     return g; }
 
   /* ---------------- LOWERS ----------------

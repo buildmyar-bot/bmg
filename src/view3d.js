@@ -78,7 +78,7 @@ function init3D(){
     obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (CLIP_SLOTS[slot]) clipToLower(o.material, k, magX(), magFoot());
       if (fc != null && RECOLOR[o.material.name]) o.material.color.setHex(fc);
       if (!o.material.transparent) { o.castShadow = true; o.receiveShadow = true; }
-      o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; meshes.push(o); } }); }
+      const nd = o.userData.node; o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; if (nd !== undefined) o.userData.node = nd; meshes.push(o); } }); }
   function dispose(group){ group.traverse(o => { if (o.isLineSegments) { o.geometry.dispose(); o.material.dispose(); } if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); group.clear(); }
   const lowerFrame = () => MODELS.frames?.[part('lower')?.id] || {};   // a receiver can move the magwell / selector to where they really are
   const magX = () => lowerFrame().mag?.[0] ?? 5.62;
@@ -139,7 +139,16 @@ function init3D(){
       m.updateMatrixWorld(true); const mb = new THREE.Box3().setFromObject(m);
       let rear = F.optX - 1.6; const om = optic ? modelOf('optic', optic) : null;
       if (om) { om.updateMatrixWorld(true); rear = new THREE.Box3().setFromObject(om).min.x + F.optX; om.traverse(o => o.geometry?.dispose()); }
-      m.position.set(rear - 0.15 - mb.max.x + magShift + (rearFit?.fits ? rearFit.magnifier : 0), F.railTop, 0); }
+      m.position.set(rear - 0.15 - mb.max.x + magShift + (rearFit?.fits ? rearFit.magnifier : 0), F.railTop, 0);
+      // Height: clamp stays on the rail; the upper body moves to the closer of the two real mount positions, and the spacer follows.
+      { const dy = magnifierSetup({optic, mount}).axis - MAG_POS.model;
+        const SB = 0.67, ST = 1.115;
+        m.traverse(o => { if (!o.isMesh) return; const n = o.userData.node;
+          if (n === 'mag_upper') o.position.y += dy;
+          else if (n === 'mag_spacer') { const k = (ST + dy - SB) / (ST - SB); const pos = o.geometry.attributes.position;
+            for (let i = 0; i < pos.count; i++) pos.setY(i, SB + (pos.getY(i) - SB) * k);
+            pos.needsUpdate = true; o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere(); } });
+      } }
     if (slot === 'buis') { m.position.set(0.8, F.railTop, 0); const fr = m.getObjectByName('front'); if (fr) fr.position.x = H.end - 0.7 - 0.8;   // rear sight starts just ahead of the charging-handle latch
       if (rearFit?.fits && rearFit.folded) {
         // Fold the rear sight forward under the magnifier when it cannot fit upright; the base stays at the back of the rail.

@@ -1031,18 +1031,18 @@ const PARTS = {
       ],
       optic: [
         {id:'aimpoint-pro-lrp', brand:'Aimpoint', name:'Patrol Rifle Optic (PRO) – LRP Mount', price:512.00,
-         url:'https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-lrp-mount/', spec:{type:'reddot', height:1.536, mountIncluded:true}},
+         url:'https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-lrp-mount/', spec:{type:'reddot', height:1.536, axis:1.536, mountIncluded:true}},
         {id:'aimpoint-pro-fast', brand:'Aimpoint', name:'PRO – Unity FAST PRO 2.26" Mount', price:599.00,
-         url:'https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/', spec:{type:'reddot', height:2.26, mountIncluded:true}},
+         url:'https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/', spec:{type:'reddot', height:2.26, axis:2.26, mountIncluded:true}},
         {id:'holosun-510c', brand:'Holosun', name:'HS510C Open Reflex (QD mount)', price:364.69,
-         url:'https://www.holosun.com/products/hs510c', spec:{type:'reflex', height:1.41, mountIncluded:true}},
+         url:'https://www.holosun.com/products/hs510c', spec:{type:'reflex', height:1.41, axis:1.41, mountIncluded:true}},
         {id:'vortex-se16', brand:'Vortex', name:'Strike Eagle 1-6x24 LPVO', price:499.99,
          url:'https://vortexoptics.com/vortex-strike-eagle-1-6x24-ar-bdc3.html', spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
         {id:'vortex-spitfire3', brand:'Vortex', name:'Spitfire HD Gen II 3x Prism Scope', price:579.99,
          url:'https://vortexoptics.com/spitfire-hd-gen-ii-3x-prism-scope.html', spec:{type:'prism', height:1.575, mountIncluded:true}},
         {id:'holosun-he510c-gr', brand:'Holosun', name:'HE510C-GR Green Dot Open Reflex (QD mount)', price:399.99,
          url:'https://www.holosun.com/products/he510c-gr',
-         spec:{type:'reflex', height:1.41, mountIncluded:true}},
+         spec:{type:'reflex', height:1.41, axis:1.41, mountIncluded:true}},
         {id:'vortex-se18', brand:'Vortex', name:'Strike Eagle 1-8x24 AR-BDC3 LPVO', price:559.99,
          url:'https://vortexoptics.com/vortex-strike-eagle-1-8x24-ar-bdc3.html',
          spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
@@ -1057,31 +1057,31 @@ const PARTS = {
          spec:{type:'lpvo', height:1.62, mountIncluded:false, tube:34}},
         {id:'eotech-exps3-0', brand:'EOTech', name:'EXPS3-0 Holographic Weapon Sight (NV, QD)', price:859.00,
          url:'https://www.eotechinc.com/products/eotech-hws-exps3', note:'68 MOA ring / 1 MOA dot holographic reticle, night-vision compatible, side buttons, integrated 7mm raised QD base (lower-1/3 cowitness), 11.2 oz.',
-         spec:{type:'reflex', height:1.69, mountIncluded:true}},
+         spec:{type:'reflex', height:1.69, axis:1.725, mountIncluded:true}},
         {id:'eotech-exps2-0', brand:'EOTech', name:'EXPS2-0 Holographic Weapon Sight (QD)', price:739.00,
          url:'https://www.eotechinc.com/products/eotech-hws-exps2', note:'68 MOA ring / 1 MOA dot holographic reticle, side buttons, integrated 7mm raised QD base (lower-1/3 cowitness), non-NV, 11.2 oz.',
-         spec:{type:'reflex', height:1.69, mountIncluded:true}},
+         spec:{type:'reflex', height:1.69, axis:1.725, mountIncluded:true}},
         {id:'aimpoint-t2', brand:'Aimpoint', name:'Micro T-2 2 MOA Red Dot (39mm LRP QD Mount)', price:1108.00,
          url:'https://www.primaryarms.com/aimpoint-micro-t-2-2-moa-red-dot-sight-with-39mm-lrp-mount', note:'AR-15 Ready kit (SKU 200198) with 39mm spacer and LRP QD mount (lower-1/3 cowitness). Aimpoint.us blocks automated price checks; tracked via retailers.',
-         spec:{type:'reddot', height:1.535, mountIncluded:true}},
+         spec:{type:'reddot', height:1.535, axis:1.535, mountIncluded:true}},
         {id:'trijicon-acog-ta31', brand:'Trijicon', name:'ACOG 4x32 TA31F (Red Chevron .223 BDC, TA51 Mount)', price:1637.00,
          url:'https://www.primaryarms.com/trijicon-ta31f-acog-4x32-dual-illuminated-red-chevron-reticle-rifle-scope-w-ta51-mount', note:'Dual-illuminated fiber optic + tritium 4x32 prism scope with TA51 flattop Picatinny mount, 15.1 oz w/ mount. Trijicon.com MSRP $1,637; tracked via retailers.',
          spec:{type:'prism', height:1.535, mountIncluded:true}},
         {id:'sig-romeo5', brand:'Sig Sauer', name:'ROMEO5 1x20mm 2 MOA Red Dot (M1913 Riser)', price:139.99,
          url:'https://www.bauer-precision.com/sig-sauer-romeo-5-red-dot-2-moa/', note:'MOTAC motion-activated 2 MOA red dot with 1.41" absolute-cowitness M1913 riser (SKU SOR52001), 5.1 oz. SigSauer.com blocks automated checks; tracked via retailers.',
-         spec:{type:'reddot', height:1.41, mountIncluded:true}},
+         spec:{type:'reddot', height:1.41, axis:1.41, mountIncluded:true}},
         {id:'pa-slx-1x-microprism', brand:'Primary Arms', name:'SLx 1X MicroPrism (Red ACSS Cyclops Gen II, Black)', price:299.99,
          url:'https://www.primaryarms.com/primary-arms-slx-1x-microprism-with-red-illuminated-acss-cyclops-gen-2-reticle', note:'SKU PA-SLX-1XMP-CYCLOPS (MPN 710034). Etched ACSS Cyclops reticle, 2.48" long, includes 8 mounting height options (absolute and lower-1/3). MSRP $299.99 from Primary Arms Optics; primaryarmsoptics.com blocks automated checks, tracked via retailers.',
-         spec:{type:'prism', mag:1, height:1.41, mountIncluded:true}},
+         spec:{type:'prism', mag:1, height:1.41, axis:1.535, mountIncluded:true}},
         {id:'pa-slx-3x-microprism', brand:'Primary Arms', name:'SLx 3X MicroPrism (Red ACSS Raptor 5.56/.308 Yard, Black)', price:399.99,
          url:'https://www.primaryarms.com/primary-arms-slx-3x-microprism-with-red-illuminated-acss-raptor-556-308-reticle-yard', note:'SKU PA-SLX-3XMP-RAPTOR-5YP (MPN 710036). Fixed 3x prism, etched ACSS Raptor reticle, 2.95" long, 2.7" eye relief, includes mounting height options. MSRP $399.99 from Primary Arms Optics.',
          spec:{type:'prism', mag:3, height:1.41, mountIncluded:true}},
         {id:'holosun-aems', brand:'Holosun', name:'AEMS Red Multi-Reticle Enclosed Sight (Lower 1/3 Mount)', price:470.58, approx:true,
          url:'https://www.bauer-precision.com/holosun-aems-lower-1-3-red-multi-reticle-shake-awake/', note:'Original AEMS, SKU AEMS-211301 (red 2 MOA dot + 65 MOA circle), 1.63" lower-1/3 mount. Holosun no longer lists the original AEMS (its AEMS pages now show AEMS-PRO-X2, AEMS-CORE-X2 and AEMS-EVO), and dealers show it out of stock. MSRP approx: $470.58 is Holosun\'s last listed MSRP for it (archived Dec 2025, per reddotsightreviews.com).',
-         spec:{type:'reflex', height:1.63, mountIncluded:true}},
+         spec:{type:'reflex', height:1.63, axis:1.63, mountIncluded:true}},
         {id:'sig-romeo4t-pro', brand:'Sig Sauer', name:'ROMEO4T-PRO 1x20mm Quad Ballistic Circle Dot (Black)', price:569.99,
          url:'https://www.primaryarms.com/sig-sauer-romeo-4t-pro-red-dot-sight-quad-reticle', note:'SKU SOR44101 (black). Quad reticle, top buttons, T1/T2 footprint, 2 mounting heights in the box. MSRP $569.99 is Sig\'s current regular price on sigsauer.com (older Sig sell sheet listed $719.99). SigSauer.com blocks automated checks; tracked via retailers.',
-         spec:{type:'reddot', height:1.41, mountIncluded:true}},
+         spec:{type:'reddot', height:1.41, axis:1.41, mountIncluded:true}},
         {id:'trijicon-credo-16', brand:'Trijicon', name:'Credo 1-6x24 SFP LPVO (Red BDC Segmented Circle .223/55gr, 30mm)', price:1338.00,
          url:'https://www.trijicon.com/products/details/cr624-c-2900015', note:'SKU CR624-C-2900015, matte black, low capped adjusters, 10.9" long, 18.9 oz. Ships without a mount: needs a 30mm scope mount. Trijicon.com shows the price but blocks automated checks; tracked via retailers.',
          spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
@@ -1745,6 +1745,24 @@ const REAR_FIT = {
  magnifiers: {"eotech-g33": 4.015, "eotech-g45": 3.945}, // overall length
  sights: {"magpul-mbus3-rear": [[0.6681, 0.1035], [0.6681, 0.1736]], "magpul-mbuspro-rear": [[0.6275, 0.1035], [0.6275, 0.1736]], "scalarworks-peak01": [[1.0773, null], [1.0773, null]], "scalarworks-peak02": [[0.7502, -0.3665], [0.7502, -0.2964]]}    // for G33 / G45: minimum magnifier rear x that clears this sight, [upright, folded]
 };
+// Magnifier height. The STS mount has two real positions: with the included 7 mm riser the axis is 1.725 in
+// (matches the EXPS), and without it the axis is 7 mm lower. The model is built in the with-riser position.
+const MAG_POS = {riser: 1.725, low: 1.725 - 7/25.4, model: 1.725};
+// Viewing axis above the rail, per optic (model measurement; inches).
+// Axis heights live on each optic's spec.axis (inches above the rail). A riser mount adds spec.adds.
+function opticAxis(o, mt){
+  if(!o || o.spec.axis===undefined) return null;
+  let h=o.spec.axis;
+  if(mt?.spec.kind==='riser' && mt.spec.fits.includes(o.id)) h+=mt.spec.adds;
+  return h;
+}
+function magnifierSetup(P){
+  const h=opticAxis(P.optic, P.mount);
+  if(h===null) return {pos:'riser', axis:MAG_POS.riser, optic:null, offset:0, taller:false};
+  const useLow=Math.abs(h-MAG_POS.low)<Math.abs(h-MAG_POS.riser);
+  const axis=useLow?MAG_POS.low:MAG_POS.riser;
+  return {pos:useLow?'low':'riser', axis, optic:h, offset:+(h-axis).toFixed(3), taller:h>MAG_POS.riser+0.15};
+}
 function rearSightFit(P){
  const {magnifier:mg,buis:s,optic:o,mount:mt}=P;
  if(!mg||!s||!REAR_FIT.sights[s.id])return null;
@@ -1854,6 +1872,9 @@ function checkBuild() {
       add('warn', 'Magnifier behind an LPVO', `An LPVO like the ${optic.name} already zooms, and it blocks the ${mag.brand} ${mag.name} behind it. A red dot with a magnifier and an LPVO are alternative setups; pick one.`, ['magnifier','optic']);
     else if (optic.spec.type === 'prism' && (optic.spec.mag ?? opticMag(optic) ?? 1) > 1)
       add('warn', 'Magnifier behind a magnified prism', `The ${optic.name} is already magnified, so putting the ${mag.brand} ${mag.name} behind it stacks magnification and shortens eye relief. Magnifiers are meant for red dots and holographic sights.`, ['magnifier','optic']);
+    const ms = magnifierSetup(P);
+    if (optic && ms.taller)
+      add('warn', 'Magnifier sits below this sight', optic.name + ' sits ' + ms.optic.toFixed(2) + '" above the rail, higher than the ' + mag.name + ' can go with its included mount (1.73" with the 7 mm riser). This pairing needs a taller magnifier mount, such as the Unity FAST FTC, which holds the magnifier at 2.26".', ['magnifier','optic']);
     const buis = P.buis;
     const rearFit = rearSightFit(P);
     if (buis && buis.spec.style !== 'offset' && (!rearFit || !rearFit.fits))

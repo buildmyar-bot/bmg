@@ -4722,18 +4722,18 @@ const PARTS = {
       ],
       optic: [
         {id:'aimpoint-pro-lrp', brand:'Aimpoint', name:'Patrol Rifle Optic (PRO) – LRP Mount', price:512.00,
-         url:'https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-lrp-mount/', spec:{type:'reddot', height:1.536, mountIncluded:true}},
+         url:'https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-lrp-mount/', spec:{type:'reddot', height:1.536, axis:1.536, mountIncluded:true}},
         {id:'aimpoint-pro-fast', brand:'Aimpoint', name:'PRO – Unity FAST PRO 2.26" Mount', price:599.00,
-         url:'https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/', spec:{type:'reddot', height:2.26, mountIncluded:true}},
+         url:'https://aimpoint.us/patrol-rifle-optic-pro-red-dot-reflex-sight-unity-tactical-fast-pro-2-26-mount-with-built-in-rear-iron-sight/', spec:{type:'reddot', height:2.26, axis:2.26, mountIncluded:true}},
         {id:'holosun-510c', brand:'Holosun', name:'HS510C Open Reflex (QD mount)', price:364.69,
-         url:'https://www.holosun.com/products/hs510c', spec:{type:'reflex', height:1.41, mountIncluded:true}},
+         url:'https://www.holosun.com/products/hs510c', spec:{type:'reflex', height:1.41, axis:1.41, mountIncluded:true}},
         {id:'vortex-se16', brand:'Vortex', name:'Strike Eagle 1-6x24 LPVO', price:499.99,
          url:'https://vortexoptics.com/vortex-strike-eagle-1-6x24-ar-bdc3.html', spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
         {id:'vortex-spitfire3', brand:'Vortex', name:'Spitfire HD Gen II 3x Prism Scope', price:579.99,
          url:'https://vortexoptics.com/spitfire-hd-gen-ii-3x-prism-scope.html', spec:{type:'prism', height:1.575, mountIncluded:true}},
         {id:'holosun-he510c-gr', brand:'Holosun', name:'HE510C-GR Green Dot Open Reflex (QD mount)', price:399.99,
          url:'https://www.holosun.com/products/he510c-gr',
-         spec:{type:'reflex', height:1.41, mountIncluded:true}},
+         spec:{type:'reflex', height:1.41, axis:1.41, mountIncluded:true}},
         {id:'vortex-se18', brand:'Vortex', name:'Strike Eagle 1-8x24 AR-BDC3 LPVO', price:559.99,
          url:'https://vortexoptics.com/vortex-strike-eagle-1-8x24-ar-bdc3.html',
          spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
@@ -4748,31 +4748,31 @@ const PARTS = {
          spec:{type:'lpvo', height:1.62, mountIncluded:false, tube:34}},
         {id:'eotech-exps3-0', brand:'EOTech', name:'EXPS3-0 Holographic Weapon Sight (NV, QD)', price:859.00,
          url:'https://www.eotechinc.com/products/eotech-hws-exps3', note:'68 MOA ring / 1 MOA dot holographic reticle, night-vision compatible, side buttons, integrated 7mm raised QD base (lower-1/3 cowitness), 11.2 oz.',
-         spec:{type:'reflex', height:1.69, mountIncluded:true}},
+         spec:{type:'reflex', height:1.69, axis:1.725, mountIncluded:true}},
         {id:'eotech-exps2-0', brand:'EOTech', name:'EXPS2-0 Holographic Weapon Sight (QD)', price:739.00,
          url:'https://www.eotechinc.com/products/eotech-hws-exps2', note:'68 MOA ring / 1 MOA dot holographic reticle, side buttons, integrated 7mm raised QD base (lower-1/3 cowitness), non-NV, 11.2 oz.',
-         spec:{type:'reflex', height:1.69, mountIncluded:true}},
+         spec:{type:'reflex', height:1.69, axis:1.725, mountIncluded:true}},
         {id:'aimpoint-t2', brand:'Aimpoint', name:'Micro T-2 2 MOA Red Dot (39mm LRP QD Mount)', price:1108.00,
          url:'https://www.primaryarms.com/aimpoint-micro-t-2-2-moa-red-dot-sight-with-39mm-lrp-mount', note:'AR-15 Ready kit (SKU 200198) with 39mm spacer and LRP QD mount (lower-1/3 cowitness). Aimpoint.us blocks automated price checks; tracked via retailers.',
-         spec:{type:'reddot', height:1.535, mountIncluded:true}},
+         spec:{type:'reddot', height:1.535, axis:1.535, mountIncluded:true}},
         {id:'trijicon-acog-ta31', brand:'Trijicon', name:'ACOG 4x32 TA31F (Red Chevron .223 BDC, TA51 Mount)', price:1637.00,
          url:'https://www.primaryarms.com/trijicon-ta31f-acog-4x32-dual-illuminated-red-chevron-reticle-rifle-scope-w-ta51-mount', note:'Dual-illuminated fiber optic + tritium 4x32 prism scope with TA51 flattop Picatinny mount, 15.1 oz w/ mount. Trijicon.com MSRP $1,637; tracked via retailers.',
          spec:{type:'prism', height:1.535, mountIncluded:true}},
         {id:'sig-romeo5', brand:'Sig Sauer', name:'ROMEO5 1x20mm 2 MOA Red Dot (M1913 Riser)', price:139.99,
          url:'https://www.bauer-precision.com/sig-sauer-romeo-5-red-dot-2-moa/', note:'MOTAC motion-activated 2 MOA red dot with 1.41" absolute-cowitness M1913 riser (SKU SOR52001), 5.1 oz. SigSauer.com blocks automated checks; tracked via retailers.',
-         spec:{type:'reddot', height:1.41, mountIncluded:true}},
+         spec:{type:'reddot', height:1.41, axis:1.41, mountIncluded:true}},
         {id:'pa-slx-1x-microprism', brand:'Primary Arms', name:'SLx 1X MicroPrism (Red ACSS Cyclops Gen II, Black)', price:299.99,
          url:'https://www.primaryarms.com/primary-arms-slx-1x-microprism-with-red-illuminated-acss-cyclops-gen-2-reticle', note:'SKU PA-SLX-1XMP-CYCLOPS (MPN 710034). Etched ACSS Cyclops reticle, 2.48" long, includes 8 mounting height options (absolute and lower-1/3). MSRP $299.99 from Primary Arms Optics; primaryarmsoptics.com blocks automated checks, tracked via retailers.',
-         spec:{type:'prism', mag:1, height:1.41, mountIncluded:true}},
+         spec:{type:'prism', mag:1, height:1.41, axis:1.535, mountIncluded:true}},
         {id:'pa-slx-3x-microprism', brand:'Primary Arms', name:'SLx 3X MicroPrism (Red ACSS Raptor 5.56/.308 Yard, Black)', price:399.99,
          url:'https://www.primaryarms.com/primary-arms-slx-3x-microprism-with-red-illuminated-acss-raptor-556-308-reticle-yard', note:'SKU PA-SLX-3XMP-RAPTOR-5YP (MPN 710036). Fixed 3x prism, etched ACSS Raptor reticle, 2.95" long, 2.7" eye relief, includes mounting height options. MSRP $399.99 from Primary Arms Optics.',
          spec:{type:'prism', mag:3, height:1.41, mountIncluded:true}},
         {id:'holosun-aems', brand:'Holosun', name:'AEMS Red Multi-Reticle Enclosed Sight (Lower 1/3 Mount)', price:470.58, approx:true,
          url:'https://www.bauer-precision.com/holosun-aems-lower-1-3-red-multi-reticle-shake-awake/', note:'Original AEMS, SKU AEMS-211301 (red 2 MOA dot + 65 MOA circle), 1.63" lower-1/3 mount. Holosun no longer lists the original AEMS (its AEMS pages now show AEMS-PRO-X2, AEMS-CORE-X2 and AEMS-EVO), and dealers show it out of stock. MSRP approx: $470.58 is Holosun\'s last listed MSRP for it (archived Dec 2025, per reddotsightreviews.com).',
-         spec:{type:'reflex', height:1.63, mountIncluded:true}},
+         spec:{type:'reflex', height:1.63, axis:1.63, mountIncluded:true}},
         {id:'sig-romeo4t-pro', brand:'Sig Sauer', name:'ROMEO4T-PRO 1x20mm Quad Ballistic Circle Dot (Black)', price:569.99,
          url:'https://www.primaryarms.com/sig-sauer-romeo-4t-pro-red-dot-sight-quad-reticle', note:'SKU SOR44101 (black). Quad reticle, top buttons, T1/T2 footprint, 2 mounting heights in the box. MSRP $569.99 is Sig\'s current regular price on sigsauer.com (older Sig sell sheet listed $719.99). SigSauer.com blocks automated checks; tracked via retailers.',
-         spec:{type:'reddot', height:1.41, mountIncluded:true}},
+         spec:{type:'reddot', height:1.41, axis:1.41, mountIncluded:true}},
         {id:'trijicon-credo-16', brand:'Trijicon', name:'Credo 1-6x24 SFP LPVO (Red BDC Segmented Circle .223/55gr, 30mm)', price:1338.00,
          url:'https://www.trijicon.com/products/details/cr624-c-2900015', note:'SKU CR624-C-2900015, matte black, low capped adjusters, 10.9" long, 18.9 oz. Ships without a mount: needs a 30mm scope mount. Trijicon.com shows the price but blocks automated checks; tracked via retailers.',
          spec:{type:'lpvo', height:1.54, mountIncluded:false, tube:30}},
@@ -5436,6 +5436,24 @@ const REAR_FIT = {
  magnifiers: {"eotech-g33": 4.015, "eotech-g45": 3.945}, // overall length
  sights: {"magpul-mbus3-rear": [[0.6681, 0.1035], [0.6681, 0.1736]], "magpul-mbuspro-rear": [[0.6275, 0.1035], [0.6275, 0.1736]], "scalarworks-peak01": [[1.0773, null], [1.0773, null]], "scalarworks-peak02": [[0.7502, -0.3665], [0.7502, -0.2964]]}    // for G33 / G45: minimum magnifier rear x that clears this sight, [upright, folded]
 };
+// Magnifier height. The STS mount has two real positions: with the included 7 mm riser the axis is 1.725 in
+// (matches the EXPS), and without it the axis is 7 mm lower. The model is built in the with-riser position.
+const MAG_POS = {riser: 1.725, low: 1.725 - 7/25.4, model: 1.725};
+// Viewing axis above the rail, per optic (model measurement; inches).
+// Axis heights live on each optic's spec.axis (inches above the rail). A riser mount adds spec.adds.
+function opticAxis(o, mt){
+  if(!o || o.spec.axis===undefined) return null;
+  let h=o.spec.axis;
+  if(mt?.spec.kind==='riser' && mt.spec.fits.includes(o.id)) h+=mt.spec.adds;
+  return h;
+}
+function magnifierSetup(P){
+  const h=opticAxis(P.optic, P.mount);
+  if(h===null) return {pos:'riser', axis:MAG_POS.riser, optic:null, offset:0, taller:false};
+  const useLow=Math.abs(h-MAG_POS.low)<Math.abs(h-MAG_POS.riser);
+  const axis=useLow?MAG_POS.low:MAG_POS.riser;
+  return {pos:useLow?'low':'riser', axis, optic:h, offset:+(h-axis).toFixed(3), taller:h>MAG_POS.riser+0.15};
+}
 function rearSightFit(P){
  const {magnifier:mg,buis:s,optic:o,mount:mt}=P;
  if(!mg||!s||!REAR_FIT.sights[s.id])return null;
@@ -5545,6 +5563,9 @@ function checkBuild() {
       add('warn', 'Magnifier behind an LPVO', `An LPVO like the ${optic.name} already zooms, and it blocks the ${mag.brand} ${mag.name} behind it. A red dot with a magnifier and an LPVO are alternative setups; pick one.`, ['magnifier','optic']);
     else if (optic.spec.type === 'prism' && (optic.spec.mag ?? opticMag(optic) ?? 1) > 1)
       add('warn', 'Magnifier behind a magnified prism', `The ${optic.name} is already magnified, so putting the ${mag.brand} ${mag.name} behind it stacks magnification and shortens eye relief. Magnifiers are meant for red dots and holographic sights.`, ['magnifier','optic']);
+    const ms = magnifierSetup(P);
+    if (optic && ms.taller)
+      add('warn', 'Magnifier sits below this sight', optic.name + ' sits ' + ms.optic.toFixed(2) + '" above the rail, higher than the ' + mag.name + ' can go with its included mount (1.73" with the 7 mm riser). This pairing needs a taller magnifier mount, such as the Unity FAST FTC, which holds the magnifier at 2.26".', ['magnifier','optic']);
     const buis = P.buis;
     const rearFit = rearSightFit(P);
     if (buis && buis.spec.style !== 'offset' && (!rearFit || !rearFit.fits))
@@ -6176,7 +6197,7 @@ document.addEventListener('click', e => {
   if (el.id === 'copyWatch') { (navigator.clipboard?.writeText(watchJSON()) || Promise.reject()).then(() => toast('Copied'), () => toast('Copy blocked; use Download')); }
 });
 
-window.BMG_LAZY = {"dir": "models/", "files": {"bcg_m16": "bcg_m16.6692d582.glb", "bcm_mcmr": "bcm_mcmr.fae543ab.glb", "buis_mbus3": "buis_mbus3.84acacfd.glb", "buis_mbuspro": "buis_mbuspro.ab37b90f.glb", "buis_peak01": "buis_peak01.2d0c9b31.glb", "buis_peak01f": "buis_peak01f.077bb108.glb", "buis_peak02": "buis_peak02.dd94a076.glb", "buis_peak02f": "buis_peak02f.034a6407.glb", "cans_hux": "cans_hux.1fa95cd9.glb", "cans_hyp": "cans_hyp.2273c448.glb", "cans_mcq": "cans_mcq.685cd44f.glb", "cans_mini2": "cans_mini2.d910c611.glb", "cans_omega": "cans_omega.1af2a571.glb", "cans_polonium_k": "cans_polonium_k.38c84bc7.glb", "cans_razor": "cans_razor.57389691.glb", "cans_rc2": "cans_rc2.10b1e958.glb", "cans_rc4": "cans_rc4.ec1e6e52.glb", "cans_saker": "cans_saker.30b9d9b4.glb", "cans_sandl": "cans_sandl.0d00d73e.glb", "cans_sands": "cans_sands.3e6837ab.glb", "chandles_ach": "chandles_ach.1ec726e0.glb", "chandles_aero": "chandles_aero.a1269f4d.glb", "chandles_aeroambi": "chandles_aeroambi.1f7014dd.glb", "chandles_aerosmall": "chandles_aerosmall.75623a0b.glb", "chandles_bcm": "chandles_bcm.9e44b548.glb", "chandles_bcmambi": "chandles_bcmambi.12bc4126.glb", "chandles_gnr": "chandles_gnr.292c1d78.glb", "chandles_raptor": "chandles_raptor.7aa5e0ce.glb", "chandles_raptorlt": "chandles_raptorlt.6f2e6dda.glb", "fcg_g2s": "fcg_g2s.a0337ba6.glb", "fcg_mbt2s": "fcg_mbt2s.25a6917e.glb", "fcg_qms": "fcg_qms.ade90804.glb", "fgrips_afg": "fgrips_afg.ea89d8b2.glb", "fgrips_ahs": "fgrips_ahs.c28022f9.glb", "fgrips_avg": "fgrips_avg.7e19f199.glb", "fgrips_hs": "fgrips_hs.b7599c56.glb", "fgrips_kag": "fgrips_kag.f662695a.glb", "fgrips_mvg": "fgrips_mvg.468172a5.glb", "fgrips_vg3": "fgrips_vg3.b88efa82.glb", "grips_b5_p23": "grips_b5_p23.c788513a.glb", "lasers_dbal": "lasers_dbal.cb15e5aa.glb", "lasers_iris3": "lasers_iris3.2fd4086a.glb", "lasers_le221": "lasers_le221.1a27ead1.glb", "lasers_le321": "lasers_le321.b3941023.glb", "lasers_le420": "lasers_le420.36c8b9ed.glb", "lights_hlx": "lights_hlx.1bc6a799.glb", "lights_m300c": "lights_m300c.ce869963.glb", "lights_m340dft": "lights_m340dft.805c86e1.glb", "lights_m600df": "lights_m600df.7f1d0e1c.glb", "lights_m640": "lights_m640.747540d5.glb", "lights_okw": "lights_okw.7c4bba71.glb", "lights_plhv2": "lights_plhv2.62047736.glb", "lights_rein2": "lights_rein2.39241ad8.glb", "lights_rein3": "lights_rein3.abb3812d.glb", "m4e1_lower": "m4e1_lower.015ccf28.glb", "m4e1_upper_enh": "m4e1_upper_enh.9022611f.glb", "m4e1_upper_thr": "m4e1_upper_thr.3ad43d3c.glb", "magpul_grip_moe": "magpul_grip_moe.49e51629.glb", "magpul_grip_sl": "magpul_grip_sl.35002061.glb", "magpul_sl_stock": "magpul_sl_stock.59e2f93c.glb", "mags_duramag": "mags_duramag.35b6ba50.glb", "mags_lancer": "mags_lancer.d11cc7d3.glb", "mags_p10": "mags_p10.e1c41c06.glb", "mags_p20": "mags_p20.dc58afeb.glb", "mags_p30": "mags_p30.ccd4e644.glb", "mags_p30w": "mags_p30w.e7f84821.glb", "mags_p40": "mags_p40.4e9bc1d4.glb", "mags_surefeed": "mags_surefeed.7e8bdc2f.glb", "mounts_kac30": "mounts_kac30.32a3ca0b.glb", "mounts_kac34": "mounts_kac34.2c2e7d4b.glb", "mounts_pec30": "mounts_pec30.8f4e236c.glb", "mounts_pec34": "mounts_pec34.6d2e2629.glb", "mounts_unity30": "mounts_unity30.2ef56fa4.glb", "muzzles_a2": "muzzles_a2.eaf842f9.glb", "muzzles_asr": "muzzles_asr.e7ee21f2.glb", "muzzles_bcm0": "muzzles_bcm0.a7368dee.glb", "muzzles_bcm2": "muzzles_bcm2.c8761d3a.glb", "muzzles_bcm4": "muzzles_bcm4.4880262d.glb", "muzzles_ddfs": "muzzles_ddfs.6c625114.glb", "muzzles_huxfh": "muzzles_huxfh.2e860614.glb", "muzzles_huxmb": "muzzles_huxmb.cfeaf8b7.glb", "muzzles_kac": "muzzles_kac.b4f161e1.glb", "muzzles_keymo": "muzzles_keymo.7c540452.glb", "muzzles_m2": "muzzles_m2.afb4080f.glb", "muzzles_r3": "muzzles_r3.e2c78135.glb", "muzzles_sf3p": "muzzles_sf3p.6049ac8e.glb", "muzzles_warcomp556": "muzzles_warcomp556.0471086d.glb", "muzzles_warcomp762": "muzzles_warcomp762.35765093.glb", "optics_acog_ta31": "optics_acog_ta31.d59f961e.glb", "optics_aems": "optics_aems.e993c414.glb", "optics_aimpro": "optics_aimpro.d337781e.glb", "optics_atacr18": "optics_atacr18.bb37d385.glb", "optics_credo16": "optics_credo16.1119f06d.glb", "optics_exps": "optics_exps.c10a17c3.glb", "optics_fast": "optics_fast.e015ed7a.glb", "optics_g33": "optics_g33.fd4f0881.glb", "optics_g45": "optics_g45.78dce101.glb", "optics_hs510c": "optics_hs510c.e7d8b36a.glb", "optics_lrp": "optics_lrp.2a657294.glb", "optics_nx8": "optics_nx8.4a99699f.glb", "optics_pst": "optics_pst.bc829676.glb", "optics_razor": "optics_razor.961fd491.glb", "optics_romeo4t": "optics_romeo4t.78dd977a.glb", "optics_romeo5": "optics_romeo5.5c67ec15.glb", "optics_se16": "optics_se16.1b32003f.glb", "optics_se18": "optics_se18.58705885.glb", "optics_slx1x": "optics_slx1x.1635a063.glb", "optics_slx3x": "optics_slx3x.cc798721.glb", "optics_spitfire": "optics_spitfire.94f72ef5.glb", "optics_t2": "optics_t2.ff63abd1.glb", "optics_venom": "optics_venom.e213b19b.glb", "safeties_bad": "safeties_bad.df819b78.glb", "safeties_sf50": "safeties_sf50.225f4866.glb", "safeties_sf90": "safeties_sf90.4034799d.glb", "safeties_talon": "safeties_talon.fa8219f6.glb", "stocks_a2": "stocks_a2.a21739d8.glb", "stocks_b5_bravo": "stocks_b5_bravo.7e2c4852.glb", "stocks_b5_sopmod": "stocks_b5_sopmod.b0c8f838.glb", "stocks_ctr": "stocks_ctr.a71c3084.glb", "stocks_mod0": "stocks_mod0.2ea75668.glb", "stocks_mod3": "stocks_mod3.76ee7bdc.glb", "stocks_prs": "stocks_prs.258f762e.glb", "stocks_sba3": "stocks_sba3.37ae8f65.glb", "stocks_slk": "stocks_slk.1f3843b6.glb", "stocks_sls": "stocks_sls.39a7aeb3.glb", "stocks_str": "stocks_str.fbc6e5b3.glb"}};
+window.BMG_LAZY = {"dir": "models/", "files": {"bcg_m16": "bcg_m16.6692d582.glb", "bcm_mcmr": "bcm_mcmr.fae543ab.glb", "buis_mbus3": "buis_mbus3.84acacfd.glb", "buis_mbuspro": "buis_mbuspro.ab37b90f.glb", "buis_peak01": "buis_peak01.2d0c9b31.glb", "buis_peak01f": "buis_peak01f.077bb108.glb", "buis_peak02": "buis_peak02.dd94a076.glb", "buis_peak02f": "buis_peak02f.034a6407.glb", "cans_hux": "cans_hux.1fa95cd9.glb", "cans_hyp": "cans_hyp.2273c448.glb", "cans_mcq": "cans_mcq.685cd44f.glb", "cans_mini2": "cans_mini2.d910c611.glb", "cans_omega": "cans_omega.1af2a571.glb", "cans_polonium_k": "cans_polonium_k.38c84bc7.glb", "cans_razor": "cans_razor.57389691.glb", "cans_rc2": "cans_rc2.10b1e958.glb", "cans_rc4": "cans_rc4.ec1e6e52.glb", "cans_saker": "cans_saker.30b9d9b4.glb", "cans_sandl": "cans_sandl.0d00d73e.glb", "cans_sands": "cans_sands.3e6837ab.glb", "chandles_ach": "chandles_ach.1ec726e0.glb", "chandles_aero": "chandles_aero.a1269f4d.glb", "chandles_aeroambi": "chandles_aeroambi.1f7014dd.glb", "chandles_aerosmall": "chandles_aerosmall.75623a0b.glb", "chandles_bcm": "chandles_bcm.9e44b548.glb", "chandles_bcmambi": "chandles_bcmambi.12bc4126.glb", "chandles_gnr": "chandles_gnr.292c1d78.glb", "chandles_raptor": "chandles_raptor.7aa5e0ce.glb", "chandles_raptorlt": "chandles_raptorlt.6f2e6dda.glb", "fcg_g2s": "fcg_g2s.a0337ba6.glb", "fcg_mbt2s": "fcg_mbt2s.25a6917e.glb", "fcg_qms": "fcg_qms.ade90804.glb", "fgrips_afg": "fgrips_afg.ea89d8b2.glb", "fgrips_ahs": "fgrips_ahs.c28022f9.glb", "fgrips_avg": "fgrips_avg.7e19f199.glb", "fgrips_hs": "fgrips_hs.b7599c56.glb", "fgrips_kag": "fgrips_kag.f662695a.glb", "fgrips_mvg": "fgrips_mvg.468172a5.glb", "fgrips_vg3": "fgrips_vg3.b88efa82.glb", "grips_b5_p23": "grips_b5_p23.c788513a.glb", "lasers_dbal": "lasers_dbal.cb15e5aa.glb", "lasers_iris3": "lasers_iris3.2fd4086a.glb", "lasers_le221": "lasers_le221.1a27ead1.glb", "lasers_le321": "lasers_le321.b3941023.glb", "lasers_le420": "lasers_le420.36c8b9ed.glb", "lights_hlx": "lights_hlx.1bc6a799.glb", "lights_m300c": "lights_m300c.ce869963.glb", "lights_m340dft": "lights_m340dft.805c86e1.glb", "lights_m600df": "lights_m600df.7f1d0e1c.glb", "lights_m640": "lights_m640.747540d5.glb", "lights_okw": "lights_okw.7c4bba71.glb", "lights_plhv2": "lights_plhv2.62047736.glb", "lights_rein2": "lights_rein2.39241ad8.glb", "lights_rein3": "lights_rein3.abb3812d.glb", "m4e1_lower": "m4e1_lower.015ccf28.glb", "m4e1_upper_enh": "m4e1_upper_enh.9022611f.glb", "m4e1_upper_thr": "m4e1_upper_thr.3ad43d3c.glb", "magpul_grip_moe": "magpul_grip_moe.49e51629.glb", "magpul_grip_sl": "magpul_grip_sl.35002061.glb", "magpul_sl_stock": "magpul_sl_stock.59e2f93c.glb", "mags_duramag": "mags_duramag.35b6ba50.glb", "mags_lancer": "mags_lancer.d11cc7d3.glb", "mags_p10": "mags_p10.e1c41c06.glb", "mags_p20": "mags_p20.dc58afeb.glb", "mags_p30": "mags_p30.ccd4e644.glb", "mags_p30w": "mags_p30w.e7f84821.glb", "mags_p40": "mags_p40.4e9bc1d4.glb", "mags_surefeed": "mags_surefeed.7e8bdc2f.glb", "mounts_kac30": "mounts_kac30.32a3ca0b.glb", "mounts_kac34": "mounts_kac34.2c2e7d4b.glb", "mounts_pec30": "mounts_pec30.8f4e236c.glb", "mounts_pec34": "mounts_pec34.6d2e2629.glb", "mounts_unity30": "mounts_unity30.2ef56fa4.glb", "muzzles_a2": "muzzles_a2.eaf842f9.glb", "muzzles_asr": "muzzles_asr.e7ee21f2.glb", "muzzles_bcm0": "muzzles_bcm0.a7368dee.glb", "muzzles_bcm2": "muzzles_bcm2.c8761d3a.glb", "muzzles_bcm4": "muzzles_bcm4.4880262d.glb", "muzzles_ddfs": "muzzles_ddfs.6c625114.glb", "muzzles_huxfh": "muzzles_huxfh.2e860614.glb", "muzzles_huxmb": "muzzles_huxmb.cfeaf8b7.glb", "muzzles_kac": "muzzles_kac.b4f161e1.glb", "muzzles_keymo": "muzzles_keymo.7c540452.glb", "muzzles_m2": "muzzles_m2.afb4080f.glb", "muzzles_r3": "muzzles_r3.e2c78135.glb", "muzzles_sf3p": "muzzles_sf3p.6049ac8e.glb", "muzzles_warcomp556": "muzzles_warcomp556.0471086d.glb", "muzzles_warcomp762": "muzzles_warcomp762.35765093.glb", "optics_acog_ta31": "optics_acog_ta31.d59f961e.glb", "optics_aems": "optics_aems.e993c414.glb", "optics_aimpro": "optics_aimpro.d337781e.glb", "optics_atacr18": "optics_atacr18.bb37d385.glb", "optics_credo16": "optics_credo16.1119f06d.glb", "optics_exps": "optics_exps.67e522a9.glb", "optics_fast": "optics_fast.e015ed7a.glb", "optics_g33": "optics_g33.e0d4092c.glb", "optics_g45": "optics_g45.efe0bb7e.glb", "optics_hs510c": "optics_hs510c.e7d8b36a.glb", "optics_lrp": "optics_lrp.2a657294.glb", "optics_nx8": "optics_nx8.4a99699f.glb", "optics_pst": "optics_pst.bc829676.glb", "optics_razor": "optics_razor.961fd491.glb", "optics_romeo4t": "optics_romeo4t.78dd977a.glb", "optics_romeo5": "optics_romeo5.5c67ec15.glb", "optics_se16": "optics_se16.1b32003f.glb", "optics_se18": "optics_se18.58705885.glb", "optics_slx1x": "optics_slx1x.1635a063.glb", "optics_slx3x": "optics_slx3x.cc798721.glb", "optics_spitfire": "optics_spitfire.94f72ef5.glb", "optics_t2": "optics_t2.ff63abd1.glb", "optics_venom": "optics_venom.e213b19b.glb", "safeties_bad": "safeties_bad.df819b78.glb", "safeties_sf50": "safeties_sf50.225f4866.glb", "safeties_sf90": "safeties_sf90.4034799d.glb", "safeties_talon": "safeties_talon.fa8219f6.glb", "stocks_a2": "stocks_a2.a21739d8.glb", "stocks_b5_bravo": "stocks_b5_bravo.7e2c4852.glb", "stocks_b5_sopmod": "stocks_b5_sopmod.b0c8f838.glb", "stocks_ctr": "stocks_ctr.a71c3084.glb", "stocks_mod0": "stocks_mod0.2ea75668.glb", "stocks_mod3": "stocks_mod3.76ee7bdc.glb", "stocks_prs": "stocks_prs.258f762e.glb", "stocks_sba3": "stocks_sba3.37ae8f65.glb", "stocks_slk": "stocks_slk.1f3843b6.glb", "stocks_sls": "stocks_sls.39a7aeb3.glb", "stocks_str": "stocks_str.fbc6e5b3.glb"}};
 /* =====================================================================
    3D MODELS — one function per product id (MODELS[id]).
    Units: inches. Frame: bore axis = +x (muzzle forward), +y up, +z = right side.
@@ -6389,7 +6410,7 @@ function buildModels(K){
         const [u, v] = az >= ax && az >= ay ? [P.getX(i), P.getY(i)] : ax >= ay ? [P.getZ(i), P.getY(i)] : [P.getX(i), P.getZ(i)];
         uv[i*2] = u; uv[i*2+1] = v; }
       geoU.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo = geoU;
-      { const m = mesh(g, geo, finOf[o.material?.name] || fin, 0, 0, 0); m.userData.src = o.material?.name || ''; m.userData.node = o.name || o.parent?.name || ""; } });
+      { const m = mesh(g, geo, finOf[o.material?.name] || fin, 0, 0, 0); m.userData.src = o.material?.name || ''; m.userData.node = (o.parent?.parent && /^mag_(clamp|spacer|upper)$/.test(o.parent.parent.name)) ? o.parent.parent.name : (o.parent && /^mag_(clamp|spacer|upper)$/.test(o.parent.name)) ? o.parent.name : (o.name || o.parent?.name || ""); } });
     return g; }
 
   /* ---------------- LOWERS ----------------
@@ -7578,7 +7599,7 @@ function init3D(){
     obj.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); if (CLIP_SLOTS[slot]) clipToLower(o.material, k, magX(), magFoot());
       if (fc != null && RECOLOR[o.material.name]) o.material.color.setHex(fc);
       if (!o.material.transparent) { o.castShadow = true; o.receiveShadow = true; }
-      o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; meshes.push(o); } }); }
+      const nd = o.userData.node; o.userData = {slot, id, baseOpacity: o.material.opacity, baseTransparent: o.material.transparent}; if (nd !== undefined) o.userData.node = nd; meshes.push(o); } }); }
   function dispose(group){ group.traverse(o => { if (o.isLineSegments) { o.geometry.dispose(); o.material.dispose(); } if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); group.clear(); }
   const lowerFrame = () => MODELS.frames?.[part('lower')?.id] || {};   // a receiver can move the magwell / selector to where they really are
   const magX = () => lowerFrame().mag?.[0] ?? 5.62;
@@ -7639,7 +7660,16 @@ function init3D(){
       m.updateMatrixWorld(true); const mb = new THREE.Box3().setFromObject(m);
       let rear = F.optX - 1.6; const om = optic ? modelOf('optic', optic) : null;
       if (om) { om.updateMatrixWorld(true); rear = new THREE.Box3().setFromObject(om).min.x + F.optX; om.traverse(o => o.geometry?.dispose()); }
-      m.position.set(rear - 0.15 - mb.max.x + magShift + (rearFit?.fits ? rearFit.magnifier : 0), F.railTop, 0); }
+      m.position.set(rear - 0.15 - mb.max.x + magShift + (rearFit?.fits ? rearFit.magnifier : 0), F.railTop, 0);
+      // Height: clamp stays on the rail; the upper body moves to the closer of the two real mount positions, and the spacer follows.
+      { const dy = magnifierSetup({optic, mount}).axis - MAG_POS.model;
+        const SB = 0.67, ST = 1.115;
+        m.traverse(o => { if (!o.isMesh) return; const n = o.userData.node;
+          if (n === 'mag_upper') o.position.y += dy;
+          else if (n === 'mag_spacer') { const k = (ST + dy - SB) / (ST - SB); const pos = o.geometry.attributes.position;
+            for (let i = 0; i < pos.count; i++) pos.setY(i, SB + (pos.getY(i) - SB) * k);
+            pos.needsUpdate = true; o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere(); } });
+      } }
     if (slot === 'buis') { m.position.set(0.8, F.railTop, 0); const fr = m.getObjectByName('front'); if (fr) fr.position.x = H.end - 0.7 - 0.8;   // rear sight starts just ahead of the charging-handle latch
       if (rearFit?.fits && rearFit.folded) {
         // Fold the rear sight forward under the magnifier when it cannot fit upright; the base stays at the back of the rail.
