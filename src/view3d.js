@@ -127,7 +127,8 @@ function init3D(){
     // The Aimpoint PRO and (on AR-15) Holosun 510C sights put the magnifier closer to the charging handle and need a larger shift.
     const ar10 = part('lower')?.spec.platform === 'ar10';
     const magShift = !part('magnifier') ? 0 : optic?.id === 'aimpoint-pro-fast' ? (ar10 ? 2.0 : 2.3) : optic?.id === 'aimpoint-pro-lrp' ? (ar10 ? 1.2 : 1.6) : !ar10 && ['holosun-510c','holosun-he510c-gr'].includes(optic?.id) ? 1.1 : 1;
-    if (slot === 'optic' || (slot === 'mount' && optic)) m.position.x += magShift;
+    const rearFit = part('magnifier') ? rearSightFit({magnifier:part('magnifier'),buis:part('buis'),optic,mount,lower:part('lower')}) : null;
+    if (slot === 'optic' || (slot === 'mount' && optic)) m.position.x += magShift + (rearFit?.fits ? rearFit.optic : 0);
     if (slot === 'mag') m.rotation.z = -0.04;
     if (slot === 'optic') {
       if (mount?.spec.kind === 'rings' && optic.spec.tube) { { const dead = []; m.traverse(o => { if (o.name === 'ghost') dead.push(o); }); dead.forEach(o => o.removeFromParent()); }   /* drop the stand-in mount: highlight() resets mesh visibility, so hiding it did not stick */ m.position.y += mount.spec.height - optic.spec.height; }
@@ -138,8 +139,24 @@ function init3D(){
       m.updateMatrixWorld(true); const mb = new THREE.Box3().setFromObject(m);
       let rear = F.optX - 1.6; const om = optic ? modelOf('optic', optic) : null;
       if (om) { om.updateMatrixWorld(true); rear = new THREE.Box3().setFromObject(om).min.x + F.optX; om.traverse(o => o.geometry?.dispose()); }
-      m.position.set(rear - 0.15 - mb.max.x + magShift, F.railTop, 0); }
+      m.position.set(rear - 0.15 - mb.max.x + magShift + (rearFit?.fits ? rearFit.magnifier : 0), F.railTop, 0); }
     if (slot === 'buis') { m.position.set(0.8, F.railTop, 0); const fr = m.getObjectByName('front'); if (fr) fr.position.x = H.end - 0.7 - 0.8;   // rear sight starts just ahead of the charging-handle latch
+      if (rearFit?.fits && rearFit.folded) {
+        // Fold the rear sight forward under the magnifier when it cannot fit upright; the base stays at the back of the rail.
+        const peak = p.id === 'scalarworks-peak02', hx = peak ? -0.15 : -0.30, hy = peak ? 0.45 : 0.30;
+        const rear = peak ? m.children.find(c => c !== fr) : m;
+        if (rear) for (const c of rear.children) {
+          if (c === fr) continue;
+          if (c.isMesh && c.userData.node !== undefined) {
+            c.geometry.computeBoundingBox();
+            if (c.geometry.boundingBox.max.y > 0.7) {
+              const dx = c.position.x - hx, dy = c.position.y - hy;
+              c.rotation.z = -Math.PI / 2;
+              c.position.x = hx + dy; c.position.y = hy - dx;
+            }
+          } else if (!c.isMesh && c.children.length && c.position.x !== 0) c.rotation.z = -Math.PI / 2;   // procedural stand-in while the model loads
+        }
+      }
       // 45° offset rear sight + magnifier: the magnifier takes the rear of the top rail, so show the offset rear sight just ahead of the optic
       // (a real mounting spot: offset sights are used from the side, so the optic does not block them). The front sight stays at the front.
       if (part('magnifier') && p.spec.style === 'offset') {

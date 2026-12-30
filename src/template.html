@@ -1738,6 +1738,36 @@ function fitRules(P, add, platform){
     add('info', 'Check AR-10 sizes', 'The gas tube, buffer system and lower parts kit parts here are listed for AR-15 (the maker pages may also say AR-10, but AR-10/.308 buffers, springs and tubes differ). Confirm the maker\'s fitment for a .308 build.', ['gastube','buffer']);
 }
 
+// Inline rear sight behind a magnifier. Extents were measured once from the approved models (inches).
+// The rear of the magnifier overhangs the rail, so separation uses height bands rather than one full-height box.
+const REAR_FIT = {
+ optics: {"aimpoint-pro-lrp": [-2.18, 1.44, 0.145, 0.145], "aimpoint-pro-fast": [-2.9, 0.6601, 0.1599, 0.19], "holosun-510c": [-1.6398, 1.6499, 0.145, 0.145], "holosun-he510c-gr": [-1.6398, 1.6499, 0.145, 0.145], "eotech-exps3-0": [-1.58, 0.98, 0.145, 0.145], "eotech-exps2-0": [-1.58, 0.98, 0.145, 0.145], "aimpoint-t2": [-1.46, 0.9599, 0.145, 0.145], "sig-romeo5": [-1.235, 0.92, 0.145, 0.145], "pa-slx-1x-microprism": [-1.56, 1.02, 0.1599, 0.1799], "holosun-aems": [-1.173, 0.7991, 0.145, 0.145], "sig-romeo4t-pro": [-1.33, 0.86, 0.145, 0.145]},   // [rear edge, front of base] relative to optic origin; extra room available by closing the gap to G33 / G45
+ magnifiers: {"eotech-g33": 4.015, "eotech-g45": 3.945}, // overall length
+ sights: {"magpul-mbus3-rear": [[0.6681, 0.1035], [0.6681, 0.1736]], "magpul-mbuspro-rear": [[0.6275, 0.1035], [0.6275, 0.1736]], "scalarworks-peak01": [[1.0773, null], [1.0773, null]], "scalarworks-peak02": [[0.7502, -0.3665], [0.7502, -0.2964]]}    // for G33 / G45: minimum magnifier rear x that clears this sight, [upright, folded]
+};
+function rearSightFit(P){
+ const {magnifier:mg,buis:s,optic:o,mount:mt}=P;
+ if(!mg||!s||!REAR_FIT.sights[s.id])return null;
+ const mi=['eotech-g33','eotech-g45'].indexOf(mg.id);
+ if(mi<0||(o&&!REAR_FIT.optics[o.id]))return null;
+ const ar10=P.lower?.spec.platform==='ar10',k=ar10?1.12:1;
+ const base=!o?1:o.id==='aimpoint-pro-fast'?(ar10?2:2.3):o.id==='aimpoint-pro-lrp'?(ar10?1.2:1.6):!ar10&&['holosun-510c','holosun-he510c-gr'].includes(o.id)?1.1:1;
+ const od=o?REAR_FIT.optics[o.id]:null,len=REAR_FIT.magnifiers[mg.id];
+ const rear=od?od[0]+3*k:3*k-1.6;
+ const magRear=rear-.15-len+base;
+ let front=od?od[1]+3*k:rear-.15;
+ if(o&&mt?.spec.kind==='riser'&&mt.spec.fits.includes(o.id))front=Math.max(front,1.6+3*k);   // Holosun 510C spacer front
+ const room=(ar10?7.83:7.10)-(front+base);   // measured front end of the upper receiver rail
+ const sep=REAR_FIT.sights[s.id][mi];
+ const needs=sep.map(v=>v===null?null:Math.max(0,v+.02-magRear));
+ for(let i=0;i<2;i++)if(needs[i]!==null&&needs[i]<=room+1e-6)
+  return {fits:true,optic:needs[i],magnifier:needs[i],folded:i===1,need:needs[i],room};
+ // If the whole group cannot move together, the magnifier can sit directly against the optic (as these parts can sit directly next to each other).
+ if(o&&room>=0)for(let i=0;i<2;i++)if(needs[i]!==null&&needs[i]-room<=od[2+mi]+1e-6)
+  return {fits:true,optic:room,magnifier:needs[i],folded:i===1,need:needs[i],room};
+ return {fits:false,optic:0,magnifier:0,folded:false,need:needs[0],room};
+}
+
 function checkBuild() {
   const out = [], P = Object.fromEntries(CAT.slots.map(s => [s.id, part(s.id)]));
   if (!CAT.slots.some(s => P[s.id])) return out;   // empty build: nothing to check
@@ -1825,8 +1855,9 @@ function checkBuild() {
     else if (optic.spec.type === 'prism' && (optic.spec.mag ?? opticMag(optic) ?? 1) > 1)
       add('warn', 'Magnifier behind a magnified prism', `The ${optic.name} is already magnified, so putting the ${mag.brand} ${mag.name} behind it stacks magnification and shortens eye relief. Magnifiers are meant for red dots and holographic sights.`, ['magnifier','optic']);
     const buis = P.buis;
-    if (buis && buis.spec.style !== 'offset')
-      add('warn', 'Magnifier and rear sight share rail space', `The 3D view shows the ${mag.name} overlapping the ${buis.name}, but many rear sights can fit with a magnifier in real life. Check the space on your rail, or use 45° offset sights if this combination doesn't fit.`, ['magnifier','buis']);
+    const rearFit = rearSightFit(P);
+    if (buis && buis.spec.style !== 'offset' && (!rearFit || !rearFit.fits))
+      add('warn', 'Magnifier and rear sight share rail space', (rearFit ? `There isn't enough room on the upper receiver for the ${optic ? optic.name + ', ' : ''}${mag.name}, and ${buis.name}. Use 45° offset sights, or remove the rear sight.` : `The ${mag.name} overlaps the ${buis.name} in this setup. Use 45° offset sights, or remove the rear sight.`), ['magnifier','buis']);
   }
   fitRules(P, add, platform);
   accessoryRules(P, add, platform);
