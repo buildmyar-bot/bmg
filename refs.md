@@ -1247,6 +1247,10 @@ All MSRPs and dimensions below are verified from official manufacturer pages or 
 
 Dimensions used (maker or dealer listing): G33 4" x 2.2" x 3.3", 10.6 oz with STS; G45 3.9" x 2.3" x 3.3", 12.8 oz with STS; SLx 1x 2.48" long; SLx 3x 2.95" long; Credo 10.9" long, 18.9 oz; NX8 8.7" long; ATACR 10.1" long; REIN 3.0 6.17" long, 1.3" bezel; PLHv2 5.5" with clicky tailcap, 1-3/16" head; M340DFT-PRO 4.8" long, 1.258" bezel; IRIS-GR3 3.2" x 1.97" x 1.34", 6.4 oz.
 
+v46 front barrels (approx; EOTech does not publish front barrel outer diameters): measured from EOTech side-view product photos, scaled against published overall dimensions. Both barrels remain concentric with the existing optical axis.
+- G33: front barrel outer diameter approx 1.27 in (32.3 mm), top approx 2.360 in above the rail with the 7 mm riser. Source: https://www.eotechinc.com/cdn/shop/files/EOTECH-G33-Black-1.webp?v=1763407779
+- G45: front barrel outer diameter approx 1.55 in (39.4 mm), top approx 2.500 in above the rail with the 7 mm riser. Front opening, glass, rubber transition, and cradle fitted to the larger barrel. Source: https://www.eotechinc.com/cdn/shop/files/EOTECH-G45-Black-1.webp?v=1763404016 and https://cdn.shopify.com/s/files/1/0698/3044/3191/files/EOTECH-G45-Black-3.webp?v=1763404016
+
 ### Magnifier slot and compatibility rules
 - New optional slot `magnifier` (Upper section, right after Optic) holding the G33 and G45.
 - Warn "Magnifier without an optic" when no optic is picked. Source: EOTech G-Series quick reference — the magnifier mounts directly behind an EOTech HWS; EOTech lists G33/G45 as compatible with all HWS models.
