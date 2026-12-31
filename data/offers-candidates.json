@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T12:54:09Z",
+ "generatedAt": "2026-12-31T12:55:12Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
@@ -76,7 +76,7 @@
   },
   "aero-ar15-upper": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -87,7 +87,7 @@
   },
   "aero-atlas-s1-15": {
    "cands": [],
-   "discoveredAt": "2026-12-24",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -265,7 +265,7 @@
   },
   "aero-enh-15": {
    "cands": [],
-   "discoveredAt": "2026-12-24",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -399,7 +399,7 @@
   },
   "aero-m5-16": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -457,7 +457,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-m5-308-stripped-upper-receiver-for-ar-10"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -612,7 +612,7 @@
   },
   "b5-bravo": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-23",
     "at3": "2026-12-23",
@@ -623,7 +623,7 @@
   },
   "b5-p-grip-23": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-23",
     "at3": "2026-12-23",
@@ -634,7 +634,7 @@
   },
   "b5-sopmod": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-23",
     "at3": "2026-12-23",
@@ -673,7 +673,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-premium-series-ar-15-barrel-18-223-wylde-spr-ops-12-profile-rifle-length-18-twist"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -746,7 +746,7 @@
   },
   "bcm-11-5": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -768,7 +768,7 @@
   },
   "bcm-16-m4": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -779,7 +779,7 @@
   },
   "bcm-16-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -790,7 +790,7 @@
   },
   "bcm-16-mid-elw-bfh": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1119,7 +1119,7 @@
      "url": "https://www.bigtexordnance.com/product/bcm-mcmr-13-modular-rail-ar-15-handguard/"
     }
    ],
-   "discoveredAt": "2026-12-24",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "sportsmans": "2026-12-11"
@@ -1207,7 +1207,7 @@
      "url": "https://www.at3tactical.com/products/bcm-raider-m-free-float-m-lok-handguard"
     }
    ],
-   "discoveredAt": "2026-12-24",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1270,7 +1270,7 @@
      "url": "https://www.at3tactical.com/products/bravo-company-mil-spec-ar-15-upper-receiver"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1383,7 +1383,7 @@
   },
   "criterion-core-16": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-23",
     "at3": "2026-12-23",
@@ -1436,6 +1436,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
+     "price": 13.69,
      "retailer": "at3",
      "since": "2026-12-30",
      "url": "https://www.at3tactical.com/products/duramag-speed-ar-15-30-round-aluminum-magazine-223-5-56-nato-orange-follower"
@@ -1467,7 +1468,7 @@
      "url": "https://www.at3tactical.com/products/eotech-exps2-holographic-weapon-sight-with-68-moa-circle-dot-and-qd-mount"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-23",
     "sportsmans": "2026-12-23"
@@ -1485,7 +1486,7 @@
      "url": "https://www.at3tactical.com/products/eotech-exps3-holographic-weapon-sight-with-68-moa-circle-dot-and-qd-mount"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-23",
     "bigtex": "2026-12-23",
@@ -1498,6 +1499,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
+     "price": 645.0,
      "retailer": "at3",
      "since": "2026-12-30",
      "url": "https://www.at3tactical.com/products/eotech-g33-3x-magnifier-with-switch-to-side-quick-detach-mount"
@@ -1505,6 +1507,7 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
+     "price": 645.0,
      "retailer": "sportsmans",
      "since": "2026-12-30",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/eotech-g33-3x-magnifier/p/1294943"
@@ -1521,23 +1524,26 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
+     "price": 679.0,
      "retailer": "at3",
      "since": "2026-12-30",
      "url": "https://www.at3tactical.com/products/eotech-g45-5x-mini-magnifier-with-switch-to-side-mount"
     },
     {
      "fails": 0,
-     "name": "Sportsman's Warehouse",
-     "retailer": "sportsmans",
-     "since": "2026-12-30",
-     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/eotech-g45-5x-magnifier-w-mount/p/1734570"
-    },
-    {
-     "fails": 0,
      "name": "Big Tex Ordnance",
+     "price": 679.0,
      "retailer": "bigtex",
      "since": "2026-12-30",
      "url": "https://www.bigtexordnance.com/product/eotech-magnifier-g45-with-qd-flip-mount-black/"
+    },
+    {
+     "fails": 0,
+     "name": "Sportsman's Warehouse",
+     "price": 715.0,
+     "retailer": "sportsmans",
+     "since": "2026-12-30",
+     "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/eotech-g45-5x-magnifier-w-mount/p/1734570"
     }
    ],
    "discoveredAt": "2026-12-30",
@@ -1696,6 +1702,7 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
+     "price": 899.99,
      "retailer": "sportsmans",
      "since": "2026-12-30",
      "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/gun-parts-accessories/gun-parts-magazines/gun-sights-lasers/holosun-iris-gr3-laser-green-and-ir/p/1932670"
@@ -2262,7 +2269,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
-     "price": 66.45,
+     "price": 63.13,
      "retailer": "at3",
      "since": "2026-12-11",
      "url": "https://www.at3tactical.com/products/magpul-moe-slim-line-carbine-stock-mil-spec-ar15-m4-mag347"
@@ -2484,6 +2491,7 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
+     "price": 2800.0,
      "retailer": "sportsmans",
      "since": "2026-12-30",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/nightforce-atacr-1-8x-24mm-rifle-scope-fc-dmx/p/1735503"
@@ -2501,6 +2509,7 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
+     "price": 2000.0,
      "retailer": "sportsmans",
      "since": "2026-12-30",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/nightforce-nx8-f1-1-8x-24mm-illuminated-black-rifle-scope-fc-dmx/p/1783065"
@@ -2515,7 +2524,7 @@
   },
   "ocl-polonium-k": {
    "cands": [],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-23",
     "at3": "2026-12-23",
@@ -2857,7 +2866,7 @@
      "url": "https://www.at3tactical.com/products/sb-tactical-sba3x-ar-15-pistol-brace-no-buffer-tube"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-23",
     "bigtex": "2026-12-23",
@@ -3009,7 +3018,7 @@
      "url": "https://www.at3tactical.com/products/surefire-warcomp-ar-15-flash-hider-compensator-for-5-56-1-2x28-thread"
     }
    ],
-   "discoveredAt": "2026-12-24",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -3052,6 +3061,7 @@
     {
      "fails": 0,
      "name": "AT3 Tactical",
+     "price": 549.99,
      "retailer": "at3",
      "since": "2026-12-30",
      "url": "https://www.at3tactical.com/products/sig-sauer-romeo4t-pro-red-dot"
@@ -3059,6 +3069,7 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
+     "price": 549.99,
      "retailer": "sportsmans",
      "since": "2026-12-30",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/red-dots/sig-sauer-romeo4t-pro-1x-20mm-red-dot-quad-ballistic-circle-dot/p/1814310"
@@ -3081,7 +3092,7 @@
      "url": "https://www.at3tactical.com/products/sig-romeo5-red-dot-sight"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-23",
     "bigtex": "2026-12-23",
@@ -3150,7 +3161,7 @@
      "url": "https://www.at3tactical.com/products/trijicon-acog-4x32-scope"
     }
    ],
-   "discoveredAt": "2026-12-23",
+   "discoveredAt": "2026-12-31",
    "misses": {
     "ar15discounts": "2026-12-23"
    },
@@ -3161,6 +3172,7 @@
     {
      "fails": 0,
      "name": "Sportsman's Warehouse",
+     "price": 909.99,
      "retailer": "sportsmans",
      "since": "2026-12-30",
      "url": "https://www.sportsmans.com/hunting-gear-supplies/optics-binoculars-scopes-rangefinders/rifle-scopes-red-dots/trijicon-credo-1-6x24-red-55gr-223-bdc-sfp-scope/p/1662091"
@@ -3393,19 +3405,19 @@
  },
  "retailers": {
   "ar15discounts": {
-   "checkedAt": "2026-12-30T12:54:09Z",
-   "note": "blocked (HTTP 403)"
+   "checkedAt": "2026-12-31T12:55:12Z",
+   "note": "ok"
   },
   "at3": {
-   "checkedAt": "2026-12-30T12:54:09Z",
+   "checkedAt": "2026-12-31T12:55:12Z",
    "note": "ok"
   },
   "bigtex": {
-   "checkedAt": "2026-12-30T12:54:09Z",
+   "checkedAt": "2026-12-31T12:55:12Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2026-12-30T12:54:09Z",
+   "checkedAt": "2026-12-31T12:55:12Z",
    "note": "ok"
   }
  }
