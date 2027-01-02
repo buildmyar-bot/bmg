@@ -1,9 +1,9 @@
 {
- "generatedAt": "2027-01-01T12:53:28Z",
+ "generatedAt": "2027-01-02T12:46:34Z",
  "parts": {
   "aero-11-5-gov": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -14,7 +14,7 @@
   },
   "aero-16-mid-556": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -476,7 +476,7 @@
      "url": "https://www.at3tactical.com/products/aero-precision-atlas-r-one-m-lok-handguard-for-ar-15-full-top-rail"
     }
    ],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -486,7 +486,7 @@
   },
   "aero-r-one-12-7": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -497,7 +497,7 @@
   },
   "aero-r-one-15": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -530,7 +530,7 @@
   },
   "aero-urg-m4e1-rone": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -654,7 +654,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-5-56-10-5-ar-15-barrel-government-profile-carbine-length-modern-series"
     }
    ],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -692,7 +692,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-enhanced-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -711,7 +711,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-enhanced-upper-receiver"
     }
    ],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -730,7 +730,7 @@
      "url": "https://www.at3tactical.com/products/ballistic-advantage-ar15-lower-receiver"
     }
    ],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -757,7 +757,7 @@
   },
   "bcm-14-5-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -801,7 +801,7 @@
   },
   "bcm-a2-fh": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -824,7 +824,7 @@
   },
   "bcm-bfh-16-mid": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -899,7 +899,7 @@
   },
   "bcm-comp-mod2": {
    "cands": [],
-   "discoveredAt": "2026-12-26",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -910,7 +910,7 @@
   },
   "bcm-comp-mod4": {
    "cands": [],
-   "discoveredAt": "2026-12-26",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1092,7 +1092,7 @@
      "url": "https://www.at3tactical.com/products/bcm-gunfighter-mcmr-556-rail-mlok"
     }
    ],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1145,7 +1145,7 @@
      "url": "https://www.bigtexordnance.com/product/bcm-mcmr-15-modular-rail-ar-15-handguard-bcm-mcmr-15-556-blk/"
     }
    ],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "sportsmans": "2026-12-11"
@@ -1251,7 +1251,7 @@
      "url": "https://www.at3tactical.com/products/bcm-mod-3-ar-15-stock"
     }
    ],
-   "discoveredAt": "2026-12-26",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -1280,7 +1280,7 @@
   },
   "bcm-urg-11-5-mcmr10": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1291,7 +1291,7 @@
   },
   "bcm-urg-14-5-mid-mcmr13": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1302,7 +1302,7 @@
   },
   "bcm-urg-16-mid-mcmr15": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -1313,7 +1313,7 @@
   },
   "bcm-urg-bfh-16-mid-mcmr15": {
    "cands": [],
-   "discoveredAt": "2026-12-25",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "at3": "2026-12-11",
@@ -2313,7 +2313,7 @@
      "url": "https://www.at3tactical.com/products/magpul-moe-sl-s-stock-mil-spec-ar15-m4-mag653"
     }
    ],
-   "discoveredAt": "2026-12-26",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -2472,7 +2472,7 @@
      "url": "https://www.at3tactical.com/products/mag470-magpul-magpul-str-carb-stk-milspec"
     }
    ],
-   "discoveredAt": "2026-12-26",
+   "discoveredAt": "2027-01-02",
    "misses": {
     "ar15discounts": "2026-12-22",
     "bigtex": "2026-12-22",
@@ -3405,19 +3405,19 @@
  },
  "retailers": {
   "ar15discounts": {
-   "checkedAt": "2027-01-01T12:53:28Z",
+   "checkedAt": "2027-01-02T12:46:34Z",
    "note": "ok"
   },
   "at3": {
-   "checkedAt": "2027-01-01T12:53:28Z",
+   "checkedAt": "2027-01-02T12:46:34Z",
    "note": "ok"
   },
   "bigtex": {
-   "checkedAt": "2027-01-01T12:53:28Z",
+   "checkedAt": "2027-01-02T12:46:34Z",
    "note": "ok"
   },
   "sportsmans": {
-   "checkedAt": "2027-01-01T12:53:28Z",
+   "checkedAt": "2027-01-02T12:46:34Z",
    "note": "ok"
   }
  }
